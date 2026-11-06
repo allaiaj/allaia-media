@@ -97,14 +97,16 @@ const ownsItsModal = path === '/about' || path === '/the-studio' || path === '/b
               </div>
             </div>
             <!-- Real cover if file exists -->
-            <img
-              src={book.cover}
-              alt=""
-              loading="eager"
-              decoding="async"
-              class="absolute inset-0 w-full h-full object-cover"
-              onerror="this.style.display='none'"
-            />
+            {book.cover && (
+              <img
+                src={book.cover}
+                alt=""
+                loading="eager"
+                decoding="async"
+                class="absolute inset-0 w-full h-full object-cover"
+                onerror="this.style.display='none'"
+              />
+            )}
           </div>
         </figure>
       </div>

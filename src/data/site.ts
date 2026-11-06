@@ -151,7 +151,7 @@ export const heroBeats = {
   bookCue: 'Become her — a debut',
   ctas: [
     { label: 'The book', href: site.stan.book, primary: true, external: true },
-    { label: 'The Architecture', href: site.stan.application, primary: false, external: true },
+    { label: 'The Architecture', href: site.stan.application, primary: false, external: false },
   ],
 };
 
@@ -163,8 +163,8 @@ export const editorialOpening = {
   body2:
     'The goal is impact and freedom: income from your passion, a name that opens doors, and the kind of life where most days feel a little like a vacation. The book, the collaborations, the numbers — those are the receipts that the method works.',
   ctas: [
-    { label: 'The Architecture', href: '/the-architecture', primary: true },
-    { label: 'The book', href: '/book', primary: false },
+    { label: 'The Architecture', href: '/the-architecture', primary: true, external: false },
+    { label: 'The book', href: '/book', primary: false, external: false },
   ],
 };
 
@@ -173,7 +173,10 @@ export const book = {
   title: 'Become Her',
   subtitle: 'A debut — out 2026',
   meta: 'OUT 2026 · 91,294 WORDS · 22 CHAPTERS',
-  cover: '/img/book/become-her-cover.jpg',
+  // Drop the real cover at public/img/book/become-her-cover.jpg and set
+  // this to that path. Until then the CSS-typeset cover renders on its own
+  // (no <img> is emitted, so no 404 on every page).
+  cover: null as string | null,
   blurb:
     'Identity-led work for women who are tired of performing. Five parts. Twenty-two chapters. The foundational work behind everything else on this site.',
   endorsement: {
@@ -407,7 +410,7 @@ export const closingTiles = [
     title: 'The Architecture',
     sub: 'Twelve weeks, four seats — by selection',
     href: site.stan.application,
-    external: true,
+    external: false,
   },
   {
     eyebrow: 'THE STUDIO',
