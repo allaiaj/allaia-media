@@ -36,6 +36,11 @@ const hasHeroMedia = Astro.slots.has('hero');
           {italic && <> <span class="italic-grad">{italic}</span></>}
         </h1>
         {lead && <p class="reveal serif-lg text-ink-soft mt-7 max-w-prose">{lead}</p>}
+        {Astro.slots.has('stats') && (
+          <div class="reveal mt-9">
+            <slot name="stats" />
+          </div>
+        )}
         {byline && (
           <p class="reveal byline text-ink-mute mt-10 pt-6 border-t border-ink/8 max-w-3xl">
             {byline}
