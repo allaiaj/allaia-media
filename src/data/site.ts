@@ -171,8 +171,8 @@ export const editorialOpening = {
 // Become Her — the book anchor
 export const book = {
   title: 'Become Her',
-  subtitle: 'A debut — out 2026',
-  meta: 'OUT 2026 · 91,294 WORDS · 22 CHAPTERS',
+  subtitle: 'A debut — out now',
+  meta: 'OUT NOW · 91,294 WORDS · 22 CHAPTERS',
   // Drop the real cover at public/img/book/become-her-cover.jpg and set
   // this to that path. Until then the CSS-typeset cover renders on its own
   // (no <img> is emitted, so no 404 on every page).
@@ -257,9 +257,9 @@ export const architecture = {
   },
 };
 
-// Coven — community waitlist (Q3 2026)
+// Coven — community waitlist (no launch date — opening by application)
 export const coven = {
-  eyebrow: 'COMMUNITY · LAUNCHING Q3 2026 · BY APPLICATION',
+  eyebrow: 'COMMUNITY · WAITLIST OPEN · BY APPLICATION',
   heading: 'Coven.',
   lead:
     'An application-based community for women already living it — and the women on the edge of it.',
@@ -401,7 +401,7 @@ export const closingTiles = [
   {
     eyebrow: 'THE BOOK',
     title: 'Become Her',
-    sub: 'Out 2026 — pre-order opens via Stan',
+    sub: 'Out now — on Stan',
     href: site.stan.book,
     external: true,
   },

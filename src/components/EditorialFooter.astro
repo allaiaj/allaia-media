@@ -10,7 +10,7 @@ interface Props {
 }
 const { showNewsletter = true } = Astro.props;
 
-const year = '2026';
+const year = new Date().getFullYear();
 ---
 
 <footer class="relative mt-24 sm:mt-32 bg-bone border-t border-ink/8">
