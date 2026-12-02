@@ -114,10 +114,13 @@ export function rankWindows(clip: Clip, dur: number): Window[] {
       let m = 0;
       let l = 0;
       let n = 0;
+      const lead = a + Math.max(1, Math.round((b - a) * 0.3));
       for (let i = a; i < b && i < clip.motion.length; i++) {
-        m += clip.motion[i];
-        l += clip.luma[i] ?? 128;
-        n++;
+        // The opening of a cut counts double: it is what the eye lands on.
+        const w = i < lead ? 2 : 1;
+        m += clip.motion[i] * w;
+        l += (clip.luma[i] ?? 128) * w;
+        n += w;
       }
       if (n) {
         m /= n;

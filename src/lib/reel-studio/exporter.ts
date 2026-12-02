@@ -201,7 +201,7 @@ export async function renderVariant(
         const next = iter ? await iter.next() : { value: null, done: true };
         const src = next.done ? null : next.value;
         drawFrame(ctx, src, recipe.fit);
-        drawText(ctx, lines, recipe.textStyle, recipe.textY);
+        drawText(ctx, lines, recipe.textStyle, recipe.textY, 1, recipe.textSize);
         await video.add(frame / FPS, 1 / FPS);
         frame++;
         if (frame % 6 === 0) opts.onProgress?.(frame / totalFrames);

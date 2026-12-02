@@ -26,7 +26,7 @@ export interface Clip {
 }
 
 export type TextMode = 'whole' | 'perCut' | 'build';
-export type TextStyle = 'clean' | 'box' | 'serif';
+export type TextStyle = 'classic' | 'clean' | 'box' | 'serif';
 export type FitMode = 'cover' | 'blur';
 export type RhythmMode = 'trend' | 'beat' | 'even' | 'custom';
 
@@ -42,6 +42,8 @@ export interface Recipe {
   textStyle: TextStyle;
   /** Vertical centre of the text block, 0 (top) – 1 (bottom). */
   textY: number;
+  /** Text size multiplier (1 = Instagram's default size). */
+  textSize: number;
   fit: FitMode;
   rhythm: RhythmMode;
   /** Where the trend's audio actually starts inside the reference file. */

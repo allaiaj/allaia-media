@@ -200,6 +200,7 @@ function renderTrend() {
   $<HTMLSelectElement>('beats-per-cut').value = String(r.beatsPerCut);
   $<HTMLTextAreaElement>('texts').value = r.textOptions.join('\n\n');
   $<HTMLInputElement>('text-y').value = String(r.textY);
+  $<HTMLInputElement>('text-size').value = String(r.textSize);
   renderTrendSelect();
   renderSegs();
   renderTimeline();
@@ -363,7 +364,7 @@ function regenerate() {
 function sig(v: Variant) {
   const r = S.recipe;
   const withAudio = $<HTMLInputElement>('with-audio').checked && !!S.audio;
-  return JSON.stringify([v.segments, v.text, r.textMode, r.textStyle, r.textY, r.fit, withAudio, withAudio ? r.audioOffset : 0]);
+  return JSON.stringify([v.segments, v.text, r.textMode, r.textStyle, r.textY, r.textSize, r.fit, withAudio, withAudio ? r.audioOffset : 0]);
 }
 
 /**
@@ -465,7 +466,7 @@ function queuePoster(v: Variant, canvas: HTMLCanvasElement) {
       }
     }
     drawFrame(ctx, src, S.recipe.fit, canvas.width, canvas.height);
-    drawText(ctx, linesForSegment(v.text, S.recipe.textMode, 0), S.recipe.textStyle, S.recipe.textY, scale);
+    drawText(ctx, linesForSegment(v.text, S.recipe.textMode, 0), S.recipe.textStyle, S.recipe.textY, scale, S.recipe.textSize);
   });
 }
 
@@ -683,6 +684,11 @@ function bindTrend() {
     refreshPreview();
   });
   $<HTMLInputElement>('text-y').addEventListener('change', () => onTrendChange('look'));
+  $<HTMLInputElement>('text-size').addEventListener('input', (e) => {
+    r().textSize = parseFloat((e.target as HTMLInputElement).value);
+    refreshPreview();
+  });
+  $<HTMLInputElement>('text-size').addEventListener('change', () => onTrendChange('look'));
 
   document.querySelectorAll<HTMLElement>('.rs-seg').forEach((seg) => {
     seg.addEventListener('click', (e) => {

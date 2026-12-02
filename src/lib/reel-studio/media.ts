@@ -37,8 +37,24 @@ export async function seek(video: HTMLVideoElement, t: number) {
   const target = Math.max(0, Math.min(t, (video.duration || t) - 0.02));
   if (Math.abs(video.currentTime - target) < 0.004 && video.readyState >= 2) return;
   const p = waitFor(video, 'seeked');
+  const frame = nextFrame(video);
   video.currentTime = target;
   await p;
+  // 'seeked' can fire before the new frame is actually presented (paused,
+  // off-DOM videos in Chromium), which would draw the old frame. Wait for it.
+  await frame;
+}
+
+function nextFrame(video: HTMLVideoElement): Promise<void> {
+  const v = video as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
+  if (typeof v.requestVideoFrameCallback !== 'function') return Promise.resolve();
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, 250);
+    v.requestVideoFrameCallback!(() => {
+      clearTimeout(timer);
+      resolve();
+    });
+  });
 }
 
 function makeVideo(url: string) {
@@ -183,6 +199,15 @@ export async function analyseClip(clip: Clip): Promise<void> {
   });
 
   if (motion.length > 1) motion[0] = motion[1];
+  // A one-sample spike is a hard change inside the raw clip (a camera stop,
+  // the jump from a dead intro into the action), not liveliness. Flatten it
+  // to its neighbourhood so a window is never chosen just for straddling it.
+  const raw = motion.slice();
+  for (let i = 0; i < raw.length; i++) {
+    const around = raw.slice(Math.max(0, i - 3), i).concat(raw.slice(i + 1, i + 4)).sort((a, b) => a - b);
+    const med = around[Math.floor(around.length / 2)] ?? raw[i];
+    if (raw[i] > Math.max(4 * med, med + 20)) motion[i] = med;
+  }
   // Normalise so clips are comparable to each other.
   const sorted = motion.slice().sort((a, b) => a - b);
   const p90 = sorted[Math.floor(sorted.length * 0.9)] || 1;

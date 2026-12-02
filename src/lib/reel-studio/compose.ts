@@ -19,6 +19,7 @@ let fontsReady: Promise<void> | null = null;
 export function loadFonts(): Promise<void> {
   if (fontsReady) return fontsReady;
   const faces = [
+    new FontFace('RS Inter', 'url(/fonts/inter-latin-500-normal.woff2)', { weight: '500' }),
     new FontFace('RS Inter', 'url(/fonts/inter-latin-600-normal.woff2)', { weight: '600' }),
     new FontFace('RS Serif', 'url(/fonts/instrument-serif-latin-400-normal.woff2)', { weight: '400' }),
     new FontFace('RS Serif', 'url(/fonts/instrument-serif-latin-400-italic.woff2)', { weight: '400', style: 'italic' }),
@@ -66,6 +67,8 @@ interface StyleSpec {
 }
 
 const STYLES: Record<TextStyle, StyleSpec> = {
+  // Instagram / Edits "Classic": plain sans, medium weight, white, barely-there shadow.
+  classic: { size: 54, lineHeight: 1.28, font: (s) => `500 ${54 * s}px "RS Inter", -apple-system, system-ui, sans-serif` },
   clean: { size: 58, lineHeight: 1.22, font: (s) => `600 ${58 * s}px "RS Inter", system-ui, sans-serif` },
   box: { size: 52, lineHeight: 1.5, font: (s) => `600 ${52 * s}px "RS Inter", system-ui, sans-serif` },
   serif: { size: 92, lineHeight: 1.06, font: (s) => `italic 400 ${92 * s}px "RS Serif", Georgia, serif` },
@@ -119,11 +122,13 @@ export function drawText(
   style: TextStyle,
   y: number,
   scale = 1,
+  size = 1,
 ) {
   if (!lines.length) return;
-  const spec = STYLES[style];
+  const spec = STYLES[style] ?? STYLES.classic;
+  const k = scale * size; // font scale; layout box stays at `scale`
   ctx.save();
-  ctx.font = spec.font(scale);
+  ctx.font = spec.font(k);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
@@ -131,10 +136,10 @@ export function drawText(
   const right = SAFE.right * scale;
   const maxW = right - left;
   const cx = (left + right) / 2;
-  const lh = spec.size * spec.lineHeight * scale;
+  const lh = spec.size * spec.lineHeight * k;
 
   const rows: string[] = [];
-  for (const l of lines) rows.push(...wrapBalanced(ctx, l, maxW - (style === 'box' ? 56 * scale : 0)));
+  for (const l of lines) rows.push(...wrapBalanced(ctx, l, maxW - (style === 'box' ? 56 * k : 0)));
 
   const blockH = rows.length * lh;
   const minTop = SAFE.top * scale;
@@ -146,17 +151,18 @@ export function drawText(
     const ry = top + lh * i + lh / 2;
     if (style === 'box') {
       const tw = ctx.measureText(row).width;
-      const padX = 26 * scale;
-      const bh = spec.size * 1.32 * scale;
+      const padX = 26 * k;
+      const bh = spec.size * 1.32 * k;
       ctx.fillStyle = '#FAF6EE';
-      roundRect(ctx, cx - tw / 2 - padX, ry - bh / 2, tw + padX * 2, bh, 14 * scale);
+      roundRect(ctx, cx - tw / 2 - padX, ry - bh / 2, tw + padX * 2, bh, 14 * k);
       ctx.fill();
       ctx.fillStyle = '#1A1A1A';
-      ctx.fillText(row, cx, ry + 2 * scale);
+      ctx.fillText(row, cx, ry + 2 * k);
     } else {
-      ctx.shadowColor = 'rgba(0,0,0,0.55)';
-      ctx.shadowBlur = 18 * scale;
-      ctx.shadowOffsetY = 2 * scale;
+      const soft = style === 'classic';
+      ctx.shadowColor = soft ? 'rgba(0,0,0,0.32)' : 'rgba(0,0,0,0.55)';
+      ctx.shadowBlur = (soft ? 6 : 18) * k;
+      ctx.shadowOffsetY = (soft ? 1 : 2) * k;
       ctx.fillStyle = style === 'serif' ? '#FAF6EE' : '#FFFFFF';
       ctx.fillText(row, cx, ry);
     }

@@ -98,7 +98,7 @@ export class Player {
     if (!this.variant || !this.recipe) return this.clear();
     const { i } = segmentAt(this.variant.segments, this.t);
     drawFrame(this.ctx, src, this.recipe.fit, this.canvas.width, this.canvas.height);
-    drawText(this.ctx, linesForSegment(this.variant.text, this.recipe.textMode, i), this.recipe.textStyle, this.recipe.textY, this.scale);
+    drawText(this.ctx, linesForSegment(this.variant.text, this.recipe.textMode, i), this.recipe.textStyle, this.recipe.textY, this.scale, this.recipe.textSize);
     if (this.showSafe) drawSafeZone(this.ctx, this.scale);
   }
 
