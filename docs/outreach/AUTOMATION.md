@@ -5,10 +5,14 @@
 - **at most 35 emails per weekday in total, counting new pitches and follow-ups together** (Allaia raised this from 25 on 2026-11-09)
 - new pitches at most 20 per day, sent in chunks across the four runs
 - runs at 08:07, 10:07, 13:07 and 15:07 Bali time (Asia/Makassar), Monday to Friday
-- new pitches until **Tuesday 1 December 2026**
+- new resort and villa pitches until **Tuesday 1 December 2026**. Brand pitches continue after that
 - two follow-ups per resort: day 3 and day 7 after the first email
 
-**Scope: Phuket and Phang Nga** (Allaia, 2026-11-09). That means 5-star resorts and luxury villas on Phuket island, plus Phang Nga (Khao Lak, Natai, Koh Yao, Phang Nga Bay), whose `place` is "the Phuket area". Bali, Bangkok, Samui, Krabi and the rest of Thailand are `skipped`.
+**Travel dates (Allaia, 2026-11-12): December 8 to 16.** Earlier pitches said 8 to 20; new pitches and all follow-ups use 8 to 16.
+
+**Scope: Phuket and Phang Nga** (Allaia, 2026-11-09). That means 5-star resorts and luxury villas on Phuket island (from 2026-11-12, Allaia widened this to any 5-star hotel, not only ultra-luxury ones, plus more villas and villa companies; 4-star hotels stay out), plus Phang Nga (Khao Lak, Natai, Koh Yao, Phang Nga Bay), whose `place` is "the Phuket area". Bali, Bangkok, Samui, Krabi and the rest of Thailand are `skipped`.
+
+**Sending route (Allaia, 2026-11-09): send through the Gmail connector (`send_message`).** Her Mac isn't available, and she checked the test email: the links reached her looking normal, so she approved this route. The connector wraps links in a google.com/url redirect; she has accepted that. `scripts/outreach/send_batch.py` stays as a fallback if she ever wants the Mac route.
 
 Everything goes out from **allaiapower@gmail.com** using the Gmail tools. The source of truth is `docs/outreach/queue.csv` on branch `claude/phuket-resorts-influencer-emails-fe1myw`.
 
@@ -59,29 +63,40 @@ Columns: `n, resort, area, to, cc, greeting, hook, place, proof, draft_id, statu
      - Set `proof`: `LA` for wellness- or spa-led properties, otherwise `AA`.
      - Dedupe: search Gmail `in:sent` for the email domain and the resort name. If it was pitched before, mark `skipped`.
      - If no credible email exists, mark `no_email` and move to the next row.
+     - **Groups:** before pitching, check whether the same hotel group or owner already declined or passed Allaia to marketing (e.g. Minor/Anantara, Banyan Tree, Kasemkij/Cape Kudu). If so, skip and note it.
      - **Villas:** many Phuket villas are run by a management company (Elite Havens, Villa Getaways, Shibumi and others). If the only address you can find belongs to a management company that has already been pitched, mark the villa `skipped` with the note "covered by <company>". Never email the same company twice in the same round. If a villa has its own direct address, pitch the villa.
-   - For a row with `draft_id`: get the draft and check it contains "luxury travel & lifestyle creator", "December 8 and 20", "What I'd create" and "40.8K". If it does, `send_message(draftId=...)`. If not, rebuild the email from the template below.
+   - For a row with `draft_id`: get the draft and check it contains "luxury travel & lifestyle creator", "December 8 and 16", "What I'd create" and "40.8K". If it does, `send_message(draftId=...)`. If not, rebuild the email from the template below.
    - Record `sent_at`, `thread_id`, `subject` and `status=sent`.
 6. Commit `queue.csv` with message `outreach: <date> run <time>` and push it. Use a plain push, never force; if the push is rejected, pull and retry.
 7. **Report** to Allaia in the session: what was sent, any replies (with the resort and a one-line gist), bounces and errors. At the 15:07 run, give the day's totals.
 8. **Safety stops.** Pause the scheduled task (`update_trigger enabled=false`) and tell Allaia if:
    - there are 5 or more bounces in one day,
    - Gmail returns a sending-limit or spam error, or
-   - fewer than 5 sendable rows remain, after researching and appending more 5-star resorts and luxury private villas on Phuket and in Phang Nga first.
-9. **End.** After 2026-12-01, send follow-ups only. Once no rows remain in `sent` or `fu1`, disable the scheduled task and send Allaia a final summary.
+   - fewer than 5 sendable rows remain, after researching and appending more 5-star hotels (ultra-luxury not required) and villas on Phuket and in Phang Nga first.
+9. **End.** After 2026-12-01, send no new resort or villa pitches, but keep sending their follow-ups until they are done. Brand pitches and follow-ups continue. Only disable the scheduled task when Allaia asks, or when the brand list can't be topped up and nothing is left in `sent` or `fu1`, and then send her a final summary.
 
 ## Phase 2: brands (rows where `place` is `brand`)
 
-- **When:** start brand pitches only once no resort or villa rows (any `place` other than `brand`) are left in `queued` or `research`. Resort follow-ups keep priority inside the daily budget. The 35-a-day cap, follow-up rules and the 1 December cut-off for new pitches all still apply.
+- **Sending account (Allaia, 2026-11-09).** Brand emails must go out from **allaiaj.luise@gmail.com**, never from allaiapower@gmail.com. The Gmail tools in this session are connected to allaiapower@gmail.com only. So **do not send any brand pitch or brand follow-up** until a run can confirm that the connected account is allaiaj.luise@gmail.com (check the sender of a recent `in:sent` message). If it can't, skip phase 2 and remind Allaia in the run report. Resort and villa emails stay on allaiapower@gmail.com.
+
+- **When:** start brand pitches only once no resort or villa rows (any `place` other than `brand`) are left in `queued` or `research`. Resort follow-ups keep priority inside the daily budget. The 35-a-day cap and follow-up rules still apply.
+- **Brands are continuous** (Allaia, 2026-11-09). The 1 December cut-off applies to resorts and villas only. Brand pitches carry on Monday to Friday after 1 December until Allaia says stop. When fewer than 10 sendable brand rows remain, research and append more brands, following the tier order below.
+- **Shipping to Bali is hard, so Indonesian brands come first.** Work in `tier` order from `notes`:
+  - **ID**: Indonesian or Bali brands, plus luxury brands sold in Indonesia (for example on sephora.co.id). For these, pitch the brand's Indonesia PR team or distributor, or Sephora Indonesia, never global HQ.
+  - **SEA**: Southeast Asian brands.
+  - **INTL**: global brands. Pitch these only after the ID and SEA rows are done, and only when their site confirms delivery to Indonesia.
+  - When adding new brands, look for Indonesian ones first.
 - **Research each brand before pitching:**
   - Confirm on the brand's own shipping or checkout page that it ships to Indonesia. If it doesn't, set `no_ship`.
   - Find the best contact, in this order: a PR, influencer or creator email for the Indonesia or APAC team, then the global PR or influencer email, then press@ or collabs@ on the official site. If the brand only takes applications through a form, set `form_only` and put the URL in `notes` for Allaia.
   - Dedupe against Gmail `in:sent` and existing collaborations: WISKII, Kitty Activewear, On Me Bali, Stormyy, Bubblegum, Ayo Lab, Dior and Mealira. For a brand she has already worked with (WISKII, Dior), only send a "working together again" variant, and mention the earlier collab.
-- **Beauty and perfume are luxury only.** Never add a mass, drugstore or masstige brand.
+- **Beauty and perfume are luxury only.** Never add a mass, drugstore or masstige brand. The one exception Allaia approved is Fenty Beauty. Rare Beauty: no.
 
 ### Brand pitch template
 
-Subject: `three ways we could work together, <brand>`
+Allaia's rules (2026-11-09): don't over-promise. A **gifted** collab is **one** Reel **or** one carousel, never both, plus **1–3 Stories**. The bigger package is for **paid** partnerships only. There is no "both" option for brands.
+
+Subject: `two ways we could work together, <brand>`
 
 ```
 <p><greeting></p>
@@ -106,7 +121,7 @@ Subject: `three ways we could work together, <resort>`
 
 `<place_line>`:
 
-- If `place` is Phuket, "the Phuket area" or Thailand: `I'll be in <place> anytime between December 8 and 20, and I'd love to feature a stay with you.`
+- If `place` is Phuket, "the Phuket area" or Thailand: `I'll be in <place> anytime between December 8 and 16, and I'd love to feature a stay with you.`
 - If `place` is Bali: `I'm based in Bali, so I can work around dates that suit you, and I'd love to feature a stay with you.`
 
 `<proof>`:
@@ -133,7 +148,7 @@ HTML body (the plain-text body has the same words, with full URLs):
 ```
 <greeting>
 
-Floating this back up in case it got buried. I'm planning my stays for December 8 to 20 and would love to include <resort>.
+Floating this back up in case it got buried. I'm planning my stays for December 8 to 16 and would love to include <resort>.
 
 Just reply 1, 2 or 3 and I'll take it from there.
 

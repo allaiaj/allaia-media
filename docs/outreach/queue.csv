@@ -1,79 +1,79 @@
 n,resort,area,to,cc,greeting,hook,place,proof,draft_id,status,sent_at,thread_id,subject,fu1_at,fu2_at,notes
-1,Kata Rocks,Phuket,reservations@katarocks.com,,"Hi Kata Rocks team,",,Phuket,AA,r-5240861575324035444,queued,,,,,,also has influencer form katarocks.com/influencers
-2,Veranda Resort Phuket,Phuket,info.phuket@verandaresort.com,,"Hi Veranda Resort Phuket team,",,Phuket,AA,r1830435901520441435,queued,,,,,,also has media/influencer form
-3,Keemala,Phuket,stay@keemala.com,,"Hi Keemala team,",,Phuket,LA,r-7939392382169387190,queued,,,,,,
-4,Trisara,Phuket,reservations@trisara.com,info@montarahospitality.com,"Hi Trisara team,",,Phuket,AA,r-4813147457121235539,queued,,,,,,
-5,Banyan Tree Phuket,Phuket,phuket@banyantree.com,,"Hi Banyan Tree Phuket team,",,Phuket,LA,r729613377864392975,queued,,,,,,
-6,Angsana Laguna Phuket,Phuket,reservations-lagunaphuket@angsana.com,,"Hi Angsana Laguna Phuket team,",,Phuket,AA,r-912641194033319287,queued,,,,,,
+1,Kata Rocks,Phuket,reservations@katarocks.com,,"Hi Kata Rocks team,",,Phuket,AA,r-5240861575324035444,done,2026-11-09T13:37+08:00,1a1bc3aedc51e069,"three ways we could work together, Kata Rocks",2026-11-12T08:10+08:00,2026-11-16T08:10+08:00,also has influencer form katarocks.com/influencers
+2,Veranda Resort Phuket,Phuket,info.phuket@verandaresort.com,,"Hi Veranda Resort Phuket team,",,Phuket,AA,r1830435901520441435,done,2026-11-09T13:37+08:00,1a1bc3aef2173b5e,"three ways we could work together, Veranda Resort Phuket",2026-11-12T08:10+08:00,2026-11-16T08:10+08:00,also has media/influencer form
+3,Keemala,Phuket,stay@keemala.com,,"Hi Keemala team,",,Phuket,LA,r-7939392382169387190,done,2026-11-09T13:37+08:00,1a1bc3af1b5c38d8,"three ways we could work together, Keemala",2026-11-12T08:10+08:00,2026-11-16T08:10+08:00,
+4,Trisara,Phuket,reservations@trisara.com,info@montarahospitality.com,"Hi Trisara team,",,Phuket,AA,r-4813147457121235539,done,2026-11-09T13:37+08:00,1a1bc3af27161486,"three ways we could work together, Trisara",2026-11-12T08:10+08:00,2026-11-16T08:10+08:00,
+5,Banyan Tree Phuket,Phuket,phuket@banyantree.com,,"Hi Banyan Tree Phuket team,",,Phuket,LA,r729613377864392975,replied,2026-11-09T13:37+08:00,1a1bc3af5dce51af,"three ways we could work together, Banyan Tree Phuket",,,replied 11-09: passed to marketing team
+6,Angsana Laguna Phuket,Phuket,reservations-lagunaphuket@angsana.com,,"Hi Angsana Laguna Phuket team,",,Phuket,AA,r-912641194033319287,replied,2026-11-09T13:38+08:00,1a1bc3ba2a37c47c,"three ways we could work together, Angsana Laguna Phuket",,,"replied 11-10: asks for socials + media kit; no rooms 20 Nov-14 Dec and 18-21 Dec (Dec 15-17 open) | Allaia replied 11-10 with socials + media kit, offered Dec 14-17 (or from 15th) or next year"
 7,Banyan Tree Samui,Koh Samui,samui@banyantree.com,,"Hi Banyan Tree Samui team,",,Thailand,LA,r1018575910344619353,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
 8,Banyan Tree Krabi,Krabi,krabi@banyantree.com,,"Hi Banyan Tree Krabi team,",,Thailand,LA,r5076417327888192659,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
-9,SAii Laguna Phuket,Phuket,lalita.s@shotelsresorts.com,rsvn.laguna@saiiresorts.com,"Hi Lalita,",,Phuket,AA,r2491158941956995729,queued,,,,,,
-10,Anantara Layan Phuket,Phuket,phuketlayan.ccc@contact.anantara.com,,"Hi Anantara Layan Phuket team,",,Phuket,AA,r2811023784604452037,queued,,,,,,
-11,Anantara Mai Khao Phuket Villas,Phuket,phuket.ccc@contact.anantara.com,,"Hi Anantara Mai Khao Phuket Villas team,",,Phuket,AA,r-6620524652298550843,queued,,,,,,
-12,Meliá Phuket Mai Khao,Phuket,info@meliaphuketmaikhao.com,,"Hi Meliá Phuket Mai Khao team,",,Phuket,LA,r-1961692051784005804,queued,,,,,,
-13,Rosewood Phuket,Phuket,teeraphong.kunklangdone@rosewoodhotels.com,phuket@rosewoodhotels.com,"Hi Teeraphong,",,Phuket,AA,r-6453198400660410415,queued,,,,,,
-14,Sri Panwa,Phuket,reservation@sripanwa.com,,"Hi Sri Panwa team,",,Phuket,AA,r-9146197565356679635,queued,,,,,,
-15,COMO Point Yamu,Phuket,pointyamu@comohotels.com,,"Hi COMO Point Yamu team,",,Phuket,LA,r6108704608009816860,queued,,,,,,
-16,Iniala Beach House,Phang Nga,stay@iniala.com,,"Hi Iniala Beach House team,",,the Phuket area,AA,r1543449673956065187,queued,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-17,The Slate,Phuket,reservations@theslatephuket.com,,"Hi The Slate team,",,Phuket,AA,r3262861060322187495,queued,,,,,,
-18,Six Senses Yao Noi,Phang Nga,reservations-yaonoi@sixsenses.com,,"Hi Six Senses Yao Noi team,",,the Phuket area,LA,r-7919653226409628467,queued,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-19,V Villas Phuket,Phuket,HB775@accor.com,,"Hi V Villas Phuket team,",,Phuket,AA,r-7393010236012755041,queued,,,,,,
-20,The Naka Phuket,Phuket,info@thenakaphuket.com,,"Hi The Naka Phuket team,",,Phuket,AA,r-8470286863040210113,queued,,,,,,
-21,Pullman Phuket Arcadia,Phuket,h7488-re@accor.com,,"Hi Pullman Phuket Arcadia team,",,Phuket,AA,r-8954256232167662896,queued,,,,,,
-22,Amanpuri,Phuket,,,"Hi Amanpuri team,",,Phuket,AA,,research,,,,,,
-23,The Surin Phuket,Phuket,,,"Hi The Surin Phuket team,",,Phuket,AA,,research,,,,,,
-24,Paresa Resort,Phuket,,,"Hi Paresa Resort team,",,Phuket,AA,,research,,,,,,
-25,The Shore at Katathani,Phuket,,,"Hi The Shore at Katathani team,",,Phuket,AA,,research,,,,,,
-26,Avista Hideaway Phuket Patong MGallery,Phuket,,,"Hi Avista Hideaway Phuket Patong MGallery team,",,Phuket,AA,,research,,,,,,
-27,InterContinental Phuket Resort,Phuket,,,"Hi InterContinental Phuket Resort team,",,Phuket,AA,,research,,,,,,
-28,Andara Resort Villas,Phuket,,,"Hi Andara Resort Villas team,",,Phuket,AA,,research,,,,,,
-29,The Nai Harn,Phuket,,,"Hi The Nai Harn team,",,Phuket,AA,,research,,,,,,
-30,JW Marriott Phuket Resort & Spa,Phuket,,,"Hi JW Marriott Phuket Resort & Spa team,",,Phuket,AA,,research,,,,,,
-31,Renaissance Phuket Resort & Spa,Phuket,,,"Hi Renaissance Phuket Resort & Spa team,",,Phuket,AA,,research,,,,,,
-32,Le Méridien Phuket Beach Resort,Phuket,,,"Hi Le Méridien Phuket Beach Resort team,",,Phuket,AA,,research,,,,,,
-33,Phuket Marriott Resort & Spa Nai Yang Beach,Phuket,,,"Hi Phuket Marriott Resort & Spa Nai Yang Beach team,",,Phuket,AA,,research,,,,,,
-34,SALA Phuket Mai Khao Beach Resort,Phuket,,,"Hi SALA Phuket Mai Khao Beach Resort team,",,Phuket,AA,,research,,,,,,
-35,The Pavilions Phuket,Phuket,,,"Hi The Pavilions Phuket team,",,Phuket,AA,,research,,,,,,
-36,Villa Zolitude Resort & Spa,Phuket,,,"Hi Villa Zolitude Resort & Spa team,",,Phuket,AA,,research,,,,,,
-37,Twinpalms Phuket,Phuket,,,"Hi Twinpalms Phuket team,",,Phuket,AA,,research,,,,,,
-38,Twinpalms MontAzure Phuket,Phuket,,,"Hi Twinpalms MontAzure Phuket team,",,Phuket,AA,,research,,,,,,
-39,Mom Tri's Villa Royale,Phuket,,,"Hi Mom Tri's Villa Royale team,",,Phuket,AA,,research,,,,,,
-40,Hyatt Regency Phuket Resort,Phuket,,,"Hi Hyatt Regency Phuket Resort team,",,Phuket,AA,,research,,,,,,
-41,Angsana Villas Resort Phuket,Phuket,,,"Hi Angsana Villas Resort Phuket team,",,Phuket,AA,,research,,,,,,
-42,The Westin Siray Bay Resort & Spa Phuket,Phuket,,,"Hi The Westin Siray Bay Resort & Spa Phuket team,",,Phuket,AA,,research,,,,,,
-43,Silavadee Pool Spa Resort,Phuket,,,"Hi Silavadee Pool Spa Resort team,",,Phuket,AA,,research,,,,,,
-44,Akyra Beach Club Phuket,Phuket,,,"Hi Akyra Beach Club Phuket team,",,Phuket,AA,,research,,,,,,
-45,Baba Beach Club Phuket,Phuket,,,"Hi Baba Beach Club Phuket team,",,Phuket,AA,,research,,,,,,
-46,Wyndham Grand Nai Harn Beach Phuket,Phuket,,,"Hi Wyndham Grand Nai Harn Beach Phuket team,",,Phuket,AA,,research,,,,,,
-47,Pullman Phuket Karon Beach Resort,Phuket,,,"Hi Pullman Phuket Karon Beach Resort team,",,Phuket,AA,,research,,,,,,
-48,Le Méridien Phuket Mai Khao Beach Resort,Phuket,,,"Hi Le Méridien Phuket Mai Khao Beach Resort team,",,Phuket,AA,,research,,,,,,
-49,Kalima Resort & Spa Phuket,Phuket,,,"Hi Kalima Resort & Spa Phuket team,",,Phuket,AA,,research,,,,,,
-50,Cape Sienna Phuket Gourmet Hotel & Villas,Phuket,,,"Hi Cape Sienna Phuket Gourmet Hotel & Villas team,",,Phuket,AA,,research,,,,,,
-51,Amari Phuket,Phuket,,,"Hi Amari Phuket team,",,Phuket,AA,,research,,,,,,
-52,Boathouse Phuket,Phuket,,,"Hi Boathouse Phuket team,",,Phuket,AA,,research,,,,,,
+9,SAii Laguna Phuket,Phuket,lalita.s@shotelsresorts.com,rsvn.laguna@saiiresorts.com,"Hi Lalita,",,Phuket,AA,r2491158941956995729,replied,2026-11-09T13:38+08:00,1a1bc440aca28ade,"three ways we could work together, SAii Laguna Phuket",2026-11-12T08:10+08:00,,2026-11-14: reservations asked her to submit info via their booking/partner enquiry; Allaia to decide
+10,Anantara Layan Phuket,Phuket,phuketlayan.ccc@contact.anantara.com,,"Hi Anantara Layan Phuket team,",,Phuket,AA,r2811023784604452037,replied,2026-11-09T13:38+08:00,1a1bc3baad2b7a51,"three ways we could work together, Anantara Layan Phuket",,,replied 11-09: declined
+11,Anantara Mai Khao Phuket Villas,Phuket,phuket.ccc@contact.anantara.com,,"Hi Anantara Mai Khao Phuket Villas team,",,Phuket,AA,r-6620524652298550843,replied,2026-11-09T13:38+08:00,1a1bc3bace94359e,"three ways we could work together, Anantara Mai Khao Phuket Villas",2026-11-12T08:10+08:00,,"2026-11-12: reservations forwarded to the department that handles this, which will contact Allaia directly"
+12,Meliá Phuket Mai Khao,Phuket,info@meliaphuketmaikhao.com,,"Hi Meliá Phuket Mai Khao team,",,Phuket,LA,r-1961692051784005804,done,2026-11-09T13:38+08:00,1a1bc3c3da9a42c0,"three ways we could work together, Meliá Phuket Mai Khao",2026-11-12T08:10+08:00,2026-11-16T08:10+08:00,
+13,Rosewood Phuket,Phuket,teeraphong.kunklangdone@rosewoodhotels.com,phuket@rosewoodhotels.com,"Hi Teeraphong,",,Phuket,AA,r-6453198400660410415,replied,2026-11-09T15:12+08:00,1a1bc3c3f103f693,"three ways we could work together, Rosewood Phuket",,,replied 11-09: declined
+14,Sri Panwa,Phuket,reservation@sripanwa.com,,"Hi Sri Panwa team,",,Phuket,AA,r-9146197565356679635,done,2026-11-09T15:12+08:00,1a1bc3c439ae361b,"three ways we could work together, Sri Panwa",2026-11-12T08:10+08:00,2026-11-16T08:10+08:00,
+15,COMO Point Yamu,Phuket,pointyamu@comohotels.com,,"Hi COMO Point Yamu team,",,Phuket,LA,r6108704608009816860,replied,2026-11-09T15:12+08:00,1a1bc3c4513c6788,"three ways we could work together, COMO Point Yamu",2026-11-12T08:10+08:00,,declined 2026-11-16 (COMO cluster social media): not moving forward
+16,Iniala Beach House,Phang Nga,stay@iniala.com,,"Hi Iniala Beach House team,",,the Phuket area,AA,r1543449673956065187,replied,2026-11-09T15:12+08:00,1a1bc3c46181769c,"three ways we could work together, Iniala Beach House",,,replied 11-09: declined
+17,The Slate,Phuket,reservations@theslatephuket.com,,"Hi The Slate team,",,Phuket,AA,r3262861060322187495,replied,2026-11-09T15:12+08:00,1a1bc3cd6ecd65e5,"three ways we could work together, The Slate",2026-11-12T10:10+08:00,,2026-11-12: reservations asked for guest numbers (read it as a booking); Allaia to decide
+18,Six Senses Yao Noi,Phang Nga,reservations-yaonoi@sixsenses.com,,"Hi Six Senses Yao Noi team,",,the Phuket area,LA,r-7919653226409628467,done,2026-11-09T15:13+08:00,1a1bc3cdb61ffe02,"three ways we could work together, Six Senses Yao Noi",2026-11-12T10:10+08:00,2026-11-16T08:10+08:00,"Phang Nga, released by Allaia 2026-11-09"
+19,V Villas Phuket,Phuket,HB775@accor.com,,"Hi V Villas Phuket team,",,Phuket,AA,r-7393010236012755041,replied,2026-11-09T15:13+08:00,1a1bc3cdcb2cf69d,"three ways we could work together, V Villas Phuket",,,2026-11-09 Taweeka (Taweeka.IEAMLERTWONG@accor.com): no hosted stay in high season; offered a sunset experience at Akoya Star Lounge. Allaia accepted in principle and asked for details; date TBC.
+20,The Naka Phuket,Phuket,info@thenakaphuket.com,,"Hi The Naka Phuket team,",,Phuket,AA,r-8470286863040210113,done,2026-11-09T15:13+08:00,1a1bc3ce0aadc3cc,"three ways we could work together, The Naka Phuket",2026-11-12T10:10+08:00,2026-11-16T08:10+08:00,
+21,Pullman Phuket Arcadia,Phuket,h7488-re@accor.com,,"Hi Pullman Phuket Arcadia team,",,Phuket,AA,r-8954256232167662896,replied,2026-11-09T15:13+08:00,1a1bc3cdea6134f4,"three ways we could work together, Pullman Phuket Arcadia",,,"2026-11-09 replied: Metheus Suebchartratchompoo (Digital Marketing & PR Manager, Metheus.SUEBCHARTRATCHOMPOO@accor.com) asked for the application form pullmanarcadia.hotels-boutique.com/home/collaborations/. Allaia is preparing a creative concept. | form submitted 2026-11-09, ref b8ba1e7e; confirmation emailed"
+22,Amanpuri,Phuket,amanpuri@aman.com,,"Hi Amanpuri team,",,Phuket,AA,,done,2026-11-10T08:20+08:00,1a1c2ca86c8bde36,"three ways we could work together, Amanpuri",2026-11-13T08:10+08:00,2026-11-17T08:10+08:00,
+23,The Surin Phuket,Phuket,,,"Hi The Surin Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+24,Paresa Resort,Phuket,reservations@paresaresorts.com,,"Hi Paresa Resort team,",,Phuket,AA,,replied,2026-11-10T08:20+08:00,1a1c2ca89a535a5d,"three ways we could work together, Paresa Resort",2026-11-13T08:10+08:00,,2026-11-14: reservations replied with standard booking template (reads it as a stay); Allaia to decide
+25,The Shore at Katathani,Phuket,theshorereservation@katathani.com,,"Hi The Shore at Katathani team,",,Phuket,AA,,done,2026-11-10T08:20+08:00,1a1c2ca8b07c31c4,"three ways we could work together, The Shore at Katathani",2026-11-13T08:10+08:00,2026-11-17T08:10+08:00,
+26,Avista Hideaway Phuket Patong MGallery,Phuket,,,"Hi Avista Hideaway Phuket Patong MGallery team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+27,InterContinental Phuket Resort,Phuket,icphuket.info@ihg.com,,"Hi InterContinental Phuket Resort team,",,Phuket,AA,,done,2026-11-10T08:20+08:00,1a1c2ca8ca8dd403,"three ways we could work together, InterContinental Phuket Resort",2026-11-13T08:10+08:00,2026-11-17T08:10+08:00,
+28,Andara Resort Villas,Phuket,,,"Hi Andara Resort Villas team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+29,The Nai Harn,Phuket,,,"Hi The Nai Harn team,",,Phuket,AA,,no_email,,,,,,only an unconfirmed single-source email found 11-10
+30,JW Marriott Phuket Resort & Spa,Phuket,jwmarriott.phuket@marriotthotels.com,,"Hi JW Marriott Phuket Resort & Spa team,",,Phuket,AA,,replied,2026-11-10T10:12+08:00,1a1c336d14ceb019,"three ways we could work together, JW Marriott Phuket Resort & Spa",2026-11-13T08:10+08:00,2026-11-17T08:10+08:00,2026-11-17 marketing comms declined: December limited and resort under renovation; open to collaboration next year
+31,Renaissance Phuket Resort & Spa,Phuket,,,"Hi Renaissance Phuket Resort & Spa team,",,Phuket,AA,,no_email,,,,,,only an unconfirmed single-source email found 11-10
+32,Le Méridien Phuket Beach Resort,Phuket,,,"Hi Le Méridien Phuket Beach Resort team,",,Phuket,AA,,no_email,,,,,,only an unconfirmed single-source email found 11-10
+33,Phuket Marriott Resort & Spa Nai Yang Beach,Phuket,,,"Hi Phuket Marriott Resort & Spa Nai Yang Beach team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+34,SALA Phuket Mai Khao Beach Resort,Phuket,reservations@salaphuket.com,,"Hi SALA Phuket Mai Khao Beach Resort team,",,Phuket,AA,,replied,2026-11-10T10:12+08:00,1a1c336d3dc9ac88,"three ways we could work together, SALA Phuket",,,declined 2026-11-12 (group marketing): unable to accommodate
+35,The Pavilions Phuket,Phuket,reservations.phuket@pavilionshotels.com,,"Hi The Pavilions Phuket team,",,Phuket,AA,,done,2026-11-10T13:12+08:00,1a1c3dbacf7bc703,"three ways we could work together, The Pavilions Phuket",2026-11-13T08:10+08:00,2026-11-17T08:10+08:00,
+36,Villa Zolitude Resort & Spa,Phuket,,,"Hi Villa Zolitude Resort & Spa team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+37,Twinpalms Phuket,Phuket,,,"Hi Twinpalms Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+38,Twinpalms MontAzure Phuket,Phuket,,,"Hi Twinpalms MontAzure Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+39,Mom Tri's Villa Royale,Phuket,,,"Hi Mom Tri's Villa Royale team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+40,Hyatt Regency Phuket Resort,Phuket,,,"Hi Hyatt Regency Phuket Resort team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+41,Angsana Villas Resort Phuket,Phuket,,,"Hi Angsana Villas Resort Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+42,The Westin Siray Bay Resort & Spa Phuket,Phuket,,,"Hi The Westin Siray Bay Resort & Spa Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+43,Silavadee Pool Spa Resort,Phuket,,,"Hi Silavadee Pool Spa Resort team,",,Phuket,AA,,skipped,,,,,,"Koh Samui, out of scope"
+44,Akyra Beach Club Phuket,Phuket,rsvn.akph@theakyra.com,,"Hi Akyra Beach Club Phuket team,",,the Phuket area,AA,,bounced,2026-11-10T15:16+08:00,1a1c44fb06efa76c,"three ways we could work together, Akyra Beach Club Phuket",,,address not found 2026-11-10
+45,Baba Beach Club Phuket,Phuket,,,"Hi Baba Beach Club Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 11-10
+46,Wyndham Grand Nai Harn Beach Phuket,Phuket,,,"Hi Wyndham Grand Nai Harn Beach Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 2026-11-11
+47,Pullman Phuket Karon Beach Resort,Phuket,,,"Hi Pullman Phuket Karon Beach Resort team,",,Phuket,AA,,no_email,,,,,,no verified email found 2026-11-11
+48,Le Méridien Phuket Mai Khao Beach Resort,Phuket,rsvn@lemeridienmaikhao.com,,"Hi Le Méridien Phuket Mai Khao Beach Resort team,",,Phuket,AA,,done,2026-11-11T08:10+08:00,1a1c7ef6f0d8c1b6,"three ways we could work together, Le Méridien Phuket Mai Khao",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,email from official press release
+49,Kalima Resort & Spa Phuket,Phuket,,,"Hi Kalima Resort & Spa Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email found 2026-11-11
+50,Cape Sienna Phuket Gourmet Hotel & Villas,Phuket,,,"Hi Cape Sienna Phuket Gourmet Hotel & Villas team,",,Phuket,AA,,no_email,,,,,,no verified email found 2026-11-11
+51,Amari Phuket,Phuket,reservations.phuket@amari.com,,"Hi Amari Phuket team,",,Phuket,AA,,replied,2026-11-11T13:15+08:00,1a1c9026a8e842a7,"three ways we could work together, Amari Phuket",,,2026-11-12: reservations forwarded to Marketing (cc)
+52,Boathouse Phuket,Phuket,,,"Hi Boathouse Phuket team,",,Phuket,AA,,no_email,,,,,,single-source email only 2026-11-11
 53,Andaman Beach Suites Hotel,Phuket,,,"Hi Andaman Beach Suites Hotel team,",,Phuket,AA,,research,,,,,,
-54,The Charm Resort Phuket,Phuket,,,"Hi The Charm Resort Phuket team,",,Phuket,AA,,research,,,,,,
-55,Thanyapura Health & Sports Resort,Phuket,,,"Hi Thanyapura Health & Sports Resort team,",,Phuket,AA,,research,,,,,,
-56,Avadina Hills Phuket,Phuket,,,"Hi Avadina Hills Phuket team,",,Phuket,AA,,research,,,,,,
-57,Mövenpick Resort Bangtao Beach Phuket,Phuket,,,"Hi Mövenpick Resort Bangtao Beach Phuket team,",,Phuket,AA,,research,,,,,,
-58,Aleenta Phuket-Phang Nga Resort & Spa,Phang Nga/Khao Lak,,,"Hi Aleenta Phuket-Phang Nga Resort & Spa team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-59,"The Naka Island, a Luxury Collection Resort",Phang Nga/Khao Lak,,,"Hi The Naka Island, a Luxury Collection Resort team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-60,Koyao Island Resort,Phang Nga/Khao Lak,,,"Hi Koyao Island Resort team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-61,TreeHouse Villas Koh Yao Noi,Phang Nga/Khao Lak,,,"Hi TreeHouse Villas Koh Yao Noi team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-62,Santhiya Koh Yao Yai Resort & Spa,Phang Nga/Khao Lak,,,"Hi Santhiya Koh Yao Yai Resort & Spa team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-63,Cape Kudu Hotel Koh Yao Noi,Phang Nga/Khao Lak,,,"Hi Cape Kudu Hotel Koh Yao Noi team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-64,The Sarojin Khao Lak,Phang Nga/Khao Lak,,,"Hi The Sarojin Khao Lak team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-65,JW Marriott Khao Lak Resort & Spa,Phang Nga/Khao Lak,,,"Hi JW Marriott Khao Lak Resort & Spa team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-66,Devasom Khao Lak Beach Resort & Villas,Phang Nga/Khao Lak,,,"Hi Devasom Khao Lak Beach Resort & Villas team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-67,Pullman Khao Lak Resort,Phang Nga/Khao Lak,,,"Hi Pullman Khao Lak Resort team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-68,Le Méridien Khao Lak Resort & Spa,Phang Nga/Khao Lak,,,"Hi Le Méridien Khao Lak Resort & Spa team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-69,La Vela Khao Lak,Phang Nga/Khao Lak,,,"Hi La Vela Khao Lak team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-70,Casa de La Flora Khao Lak,Phang Nga/Khao Lak,,,"Hi Casa de La Flora Khao Lak team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-71,Avani+ Khao Lak Resort,Phang Nga/Khao Lak,,,"Hi Avani+ Khao Lak Resort team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-72,The Haven Khao Lak,Phang Nga/Khao Lak,,,"Hi The Haven Khao Lak team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-73,ananea Beyond Khaolak,Phang Nga/Khao Lak,,,"Hi ananea Beyond Khaolak team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-74,Moracea by Khao Lak Resort,Phang Nga/Khao Lak,,,"Hi Moracea by Khao Lak Resort team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
-75,Natai Beach Resort,Phang Nga/Khao Lak,,,"Hi Natai Beach Resort team,",,the Phuket area,AA,,research,,,,,,"Phang Nga, released by Allaia 2026-11-09"
+54,The Charm Resort Phuket,Phuket,,,"Hi The Charm Resort Phuket team,",,Phuket,AA,,no_email,,,,,,conflicting single-source emails 2026-11-11
+55,Thanyapura Health & Sports Resort,Phuket,info@thanyapura.com,,"Hi Thanyapura Health & Sports Resort team,",,Phuket,LA,,replied,2026-11-11T10:20+08:00,1a1c85d857018056,"three ways we could work together, Thanyapura",,,declined 2026-11-12 (BD & partnerships)
+56,Avadina Hills Phuket,Phuket,,,"Hi Avadina Hills Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-11
+57,Mövenpick Resort Bangtao Beach Phuket,Phuket,,,"Hi Mövenpick Resort Bangtao Beach Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-11
+58,Aleenta Phuket-Phang Nga Resort & Spa,Phang Nga/Khao Lak,,,"Hi Aleenta Phuket-Phang Nga Resort & Spa team,",,the Phuket area,AA,,no_email,,,,,,no verified email found 2026-11-11
+59,"The Naka Island, a Luxury Collection Resort",Phang Nga/Khao Lak,,,"Hi The Naka Island, a Luxury Collection Resort team,",,the Phuket area,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-11
+60,Koyao Island Resort,Phang Nga/Khao Lak,,,"Hi Koyao Island Resort team,",,the Phuket area,AA,,no_email,,,,,,single-source email only 2026-11-11
+61,TreeHouse Villas Koh Yao Noi,Phang Nga/Khao Lak,res@treehouse-villas.com,,"Hi TreeHouse Villas Koh Yao Noi team,",,the Phuket area,AA,,done,2026-11-11T08:30+08:00,1a1c7f1d97473288,"three ways we could work together, TreeHouse Villas",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,email confirmed by 2 independent listings
+62,Santhiya Koh Yao Yai Resort & Spa,Phang Nga/Khao Lak,reservation@santhiya.com,,"Hi Santhiya Koh Yao Yai Resort & Spa team,",,the Phuket area,AA,,done,2026-11-11T08:20+08:00,1a1c7f1643c7b2ad,"three ways we could work together, Santhiya Koh Yao Yai",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,email from official site
+63,Cape Kudu Hotel Koh Yao Noi,Phang Nga/Khao Lak,reservations@capekuduhotel.com,,"Hi Cape Kudu Hotel Koh Yao Noi team,",,the Phuket area,AA,,replied,2026-11-11T08:20+08:00,1a1c7f16619ed901,"three ways we could work together, Cape Kudu Hotel",,,2026-11-11: referred to digital marketing + PR; PR address asst-prmanager@capekantary.com failed permanently (DNS) 2026-11-14; online_com@kasemkij.com delivered
+64,The Sarojin Khao Lak,Phang Nga/Khao Lak,,,"Hi The Sarojin Khao Lak team,",,the Phuket area,AA,,no_email,,,,,,no verified email found 2026-11-11
+65,JW Marriott Khao Lak Resort & Spa,Phang Nga/Khao Lak,jw.khaolak.reservation@marriott.com,,"Hi JW Marriott Khao Lak Resort & Spa team,",,the Phuket area,AA,,replied,2026-11-11T10:20+08:00,1a1c85d838b4f3e4,"three ways we could work together, JW Marriott Khao Lak",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,"email from official Marriott pages; 2026-11-20 Director of Marketing Comms asked for demographics, avg views/ER, hotel case studies, usage rights, media kit; reply drafted for Allaia"
+66,Devasom Khao Lak Beach Resort & Villas,Phang Nga/Khao Lak,rsvn.khaolak@devasom.com,,"Hi Devasom Khao Lak Beach Resort & Villas team,",,the Phuket area,AA,,replied,2026-11-11T08:30+08:00,1a1c7f1da9a76416,"three ways we could work together, Devasom Khao Lak",,,"2026-11-11: reservations forwarded to MarCom (cc), who will contact Allaia if interested"
+67,Pullman Khao Lak Resort,Phang Nga/Khao Lak,HB436-RE@accor.com,,"Hi Pullman Khao Lak Resort team,",,the Phuket area,AA,,replied,2026-11-11T13:15+08:00,1a1c9026799c74a2,"three ways we could work together, Pullman Khao Lak Resort",,,"2026-11-12: marketing declined, peak season during Dec dates; open to future"
+68,Le Méridien Khao Lak Resort & Spa,Phang Nga/Khao Lak,,,"Hi Le Méridien Khao Lak Resort & Spa team,",,the Phuket area,AA,,no_email,,,,,,no verified email found 2026-11-11
+69,La Vela Khao Lak,Phang Nga/Khao Lak,,,"Hi La Vela Khao Lak team,",,the Phuket area,AA,,no_email,,,,,,single-source email only 2026-11-11
+70,Casa de La Flora Khao Lak,Phang Nga/Khao Lak,,,"Hi Casa de La Flora Khao Lak team,",,the Phuket area,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-11
+71,Avani+ Khao Lak Resort,Phang Nga/Khao Lak,salesadmin.vkhl@avanihotels.com,,"Hi Avani+ Khao Lak Resort team,",,the Phuket area,AA,,replied,2026-11-11T10:25+08:00,1a1c85e0e94048a6,"three ways we could work together, Avani+ Khao Lak",,,declined 2026-11-11: no budget or allocation for now
+72,The Haven Khao Lak,Phang Nga/Khao Lak,reservation@thehavenkhaolak.com,,"Hi The Haven Khao Lak team,",,the Phuket area,AA,,done,2026-11-11T13:15+08:00,1a1c902683cbbb8e,"three ways we could work together, The Haven Khao Lak",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,email confirmed by 2 independent listings
+73,ananea Beyond Khaolak,Phang Nga/Khao Lak,,,"Hi ananea Beyond Khaolak team,",,the Phuket area,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-11
+74,Moracea by Khao Lak Resort,Phang Nga/Khao Lak,rsvn@moraceakhaolakresort.com,,"Hi Moracea by Khao Lak Resort team,",,the Phuket area,AA,,done,2026-11-11T15:15+08:00,1a1c97080725c998,"three ways we could work together, Moracea Khao Lak",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,email confirmed by 2 independent listings
+75,Natai Beach Resort,Phang Nga/Khao Lak,,,"Hi Natai Beach Resort team,",,the Phuket area,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-11
 76,Rayavadee Krabi,,,,"Hi Rayavadee Krabi team,",,Thailand,AA,,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
 77,"Phulay Bay, a Ritz-Carlton Reserve",,,,"Hi Phulay Bay, a Ritz-Carlton Reserve team,",,Thailand,AA,,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
 78,Centara Grand Beach Resort & Villas Krabi,,,,"Hi Centara Grand Beach Resort & Villas Krabi team,",,Thailand,AA,,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
@@ -274,105 +274,168 @@ n,resort,area,to,cc,greeting,hook,place,proof,draft_id,status,sent_at,thread_id,
 273,The Westin Resort Nusa Dua,Bali,,,"Hi The Westin Resort Nusa Dua team,",,Bali,AA,,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
 274,Kimpton Naranta Bali,Bali,,,"Hi Kimpton Naranta Bali team,",,Bali,AA,,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
 275,Hotel Indigo Bali Seminyak Beach,Bali,,,"Hi Hotel Indigo Bali Seminyak Beach team,",,Bali,AA,,skipped,,,,,,out of scope: Allaia wants Phuket only (2026-11-09)
-276,Villa Getaways,Phuket,Sales@VillaGetaways.com,,"Hi Villa Getaways team,",your Phuket villas have,Phuket,AA,,queued,,,,,,villa operator; hosted LA influencer groups at Andara & Baan Paradise (villagetaways blog)
-277,Elite Havens Phuket,Phuket,,,"Hi Elite Havens Phuket team,",,Phuket,AA,,research,,,,,,"villa operator, 30+ Phuket villas; find PR/marketing or Phuket reservations email on elitehavens.com"
-278,Shibumi Services,Phuket,,,"Hi Shibumi Services team,",,Phuket,AA,,research,,,,,,"luxury villa manager, Kamala; pitch as villa portfolio"
-279,The Luxury Signature,Phuket,,,"Hi The Luxury Signature team,",,Phuket,AA,,research,,,,,,Phuket luxury villa collection (theluxurysignature.com)
-280,Latisha Villa,Phuket,,,"Hi Latisha Villa team,",,Phuket,AA,,research,,,,,,"Rawai; markets itself for influencer shoots; may be WhatsApp-only, so mark no_email if there is no email"
-281,Villa Amanzi,Phuket,,,"Hi Villa Amanzi team,",,Phuket,AA,,research,,,,,,"villa: Kamala (Cape Sol), Elite Havens"
-282,Samsara Private Estate,Phuket,,,"Hi Samsara Private Estate team,",,Phuket,AA,,research,,,,,,villa: Kamala
-283,Malaiwana Estate,Phuket,,,"Hi Malaiwana Estate team,",,Phuket,AA,,research,,,,,,villa: Layan; Villa Haleana / Duplex / Villa M
-284,Villa Sammasan,Phuket,,,"Hi Villa Sammasan team,",,Phuket,AA,,research,,,,,,"villa: Surin, Elite Havens"
-285,Villa Sapna,Phuket,,,"Hi Villa Sapna team,",,Phuket,AA,,research,,,,,,"villa: Cape Yamu, Elite Havens"
-286,Casa Alma,Phuket,,,"Hi Casa Alma team,",,Phuket,AA,,research,,,,,,"villa: Rawai, Elite Havens"
-287,Katamanda,Phuket,,,"Hi Katamanda team,",,Phuket,AA,,research,,,,,,villa: Kata
-288,Grand Villa Noi,Phuket,,,"Hi Grand Villa Noi team,",,Phuket,AA,,research,,,,,,villa: architect Duangrit Bunnag
-289,Baan Paradise,Phuket,,,"Hi Baan Paradise team,",,Phuket,AA,,research,,,,,,villa: Villa Getaways villa
+276,Villa Getaways,Phuket,Sales@VillaGetaways.com,,"Hi Villa Getaways team,",your Phuket villas have,Phuket,AA,,done,2026-11-11T13:25+08:00,1a1c903480662bea,"three ways we could work together, Villa Getaways",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,sales email from official contact page
+277,Elite Havens Phuket,Phuket,reservations@elitehavens.com,,"Hi Elite Havens Phuket team,",,Phuket,AA,,replied,2026-11-11T13:25+08:00,1a1c903474b3fea8,"three ways we could work together, Elite Havens Phuket",2026-11-16T10:10+08:00,,2026-11-16 villa specialist replied asking guests/bedrooms/location (treats it as a booking enquiry)
+278,Shibumi Services,Phuket,,,"Hi Shibumi Services team,",,Phuket,AA,,no_email,,,,,,no email published (form/phone only) 2026-11-11
+279,The Luxury Signature,Phuket,,,"Hi The Luxury Signature team,",,Phuket,AA,,no_email,,,,,,no email published (form/phone only) 2026-11-11
+280,Latisha Villa,Phuket,,,"Hi Latisha Villa team,",,Phuket,AA,,no_email,,,,,,no direct email; agency or booking-platform contact only 2026-11-12
+281,Villa Amanzi,Phuket,,,"Hi Villa Amanzi team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-11
+282,Samsara Private Estate,Phuket,,,"Hi Samsara Private Estate team,",,Phuket,AA,,no_email,,,,,,no verified email found 2026-11-11
+283,Malaiwana Estate,Phuket,,,"Hi Malaiwana Estate team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-11
+284,Villa Sammasan,Phuket,,,"Hi Villa Sammasan team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-11
+285,Villa Sapna,Phuket,,,"Hi Villa Sapna team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-11
+286,Casa Alma,Phuket,,,"Hi Casa Alma team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-11
+287,Katamanda,Phuket,,,"Hi Katamanda team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-11
+288,Grand Villa Noi,Phuket,,,"Hi Grand Villa Noi team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-12
+289,Baan Paradise,Phuket,,,"Hi Baan Paradise team,",,Phuket,AA,,done,,,,,,Villa Getaways villa; covered by Villa Getaways pitch 2026-11-11
 290,Villa Padma,Phuket,,,"Hi Villa Padma team,",,Phuket,AA,,research,,,,,,villa: Naithon; verify it exists
 291,Villa Chan Grajang,Phuket,,,"Hi Villa Chan Grajang team,",,Phuket,AA,,research,,,,,,villa: Surin; verify
-292,Villa Lomchoy,Phuket,,,"Hi Villa Lomchoy team,",,Phuket,AA,,research,,,,,,villa: Surin; verify
+292,Villa Lomchoy,Phuket,,,"Hi Villa Lomchoy team,",,Phuket,AA,,done,,,,,,Haute Retreats villa; covered by Haute Retreats pitch 2026-11-13
 293,Villa Akatsuki,Phuket,,,"Hi Villa Akatsuki team,",,Phuket,AA,,research,,,,,,villa: Kalim; verify
 294,Villa Sawarin,Phuket,,,"Hi Villa Sawarin team,",,Phuket,AA,,research,,,,,,villa: Kamala; verify
 295,Villa Yin,Phuket,,,"Hi Villa Yin team,",,Phuket,AA,,research,,,,,,villa: Kamala; verify
 296,Villa Aye,Phuket,,,"Hi Villa Aye team,",,Phuket,AA,,research,,,,,,villa: Kamala; verify
-297,Villa Analaya,Phuket,,,"Hi Villa Analaya team,",,Phuket,AA,,research,,,,,,villa: verify
-298,Baan Paa Talee,Phuket,,,"Hi Baan Paa Talee team,",,Phuket,AA,,research,,,,,,villa: verify
-299,WISKII Active,Activewear,,,"Hi WISKII Active team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-300,Liquido Active,Activewear,,,"Hi Liquido Active team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-301,Yoga Design Lab,Activewear,,,"Hi Yoga Design Lab team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-302,Kydra,Activewear,,,"Hi Kydra team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-303,Alo Yoga,Activewear,,,"Hi Alo Yoga team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-304,Set Active,Activewear,,,"Hi Set Active team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-305,Oner Active,Activewear,,,"Hi Oner Active team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-306,Bo+Tee,Activewear,,,"Hi Bo+Tee team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-307,Adanola,Activewear,,,"Hi Adanola team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-308,P.E Nation,Activewear,,,"Hi P.E Nation team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-309,Lorna Jane,Activewear,,,"Hi Lorna Jane team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-310,LSKD,Activewear,,,"Hi LSKD team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-311,Stax,Activewear,,,"Hi Stax team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-312,Girlfriend Collective,Activewear,,,"Hi Girlfriend Collective team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-313,Halara,Activewear,,,"Hi Halara team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-314,CRZ Yoga,Activewear,,,"Hi CRZ Yoga team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-315,Faithfull the Brand,Fashion,,,"Hi Faithfull the Brand team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-316,St Agni,Fashion,,,"Hi St Agni team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-317,Arnhem,Fashion,,,"Hi Arnhem team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-318,Natalie Rolt,Fashion,,,"Hi Natalie Rolt team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-319,Bird & Knoll,Fashion,,,"Hi Bird & Knoll team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-320,"Love, Bonito",Fashion,,,"Hi Love, Bonito team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-321,Pomelo,Fashion,,,"Hi Pomelo team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-322,In Good Company,Fashion,,,"Hi In Good Company team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-323,Sir the Label,Fashion,,,"Hi Sir the Label team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-324,Shona Joy,Fashion,,,"Hi Shona Joy team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-325,Réalisation Par,Fashion,,,"Hi Réalisation Par team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-326,Aje,Fashion,,,"Hi Aje team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-327,Bec + Bridge,Fashion,,,"Hi Bec + Bridge team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-328,Meshki,Fashion,,,"Hi Meshki team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-329,White Fox,Fashion,,,"Hi White Fox team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-330,Oh Polly,Fashion,,,"Hi Oh Polly team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-331,House of CB,Fashion,,,"Hi House of CB team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-332,Princess Polly,Fashion,,,"Hi Princess Polly team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-333,Hello Molly,Fashion,,,"Hi Hello Molly team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-334,Sabo,Fashion,,,"Hi Sabo team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-335,Cotton Ink,Fashion,,,"Hi Cotton Ink team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-336,Sare Studio,Fashion,,,"Hi Sare Studio team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-337,La Mer,Skincare,,,"Hi La Mer team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-338,La Prairie,Skincare,,,"Hi La Prairie team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-339,Sisley Paris,Skincare,,,"Hi Sisley Paris team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-340,Augustinus Bader,Skincare,,,"Hi Augustinus Bader team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-341,Dr. Barbara Sturm,Skincare,,,"Hi Dr. Barbara Sturm team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-342,111SKIN,Skincare,,,"Hi 111SKIN team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-343,Clé de Peau Beauté,Skincare,,,"Hi Clé de Peau Beauté team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-344,SK-II,Skincare,,,"Hi SK-II team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-345,Sulwhasoo,Skincare,,,"Hi Sulwhasoo team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-346,Tatcha,Skincare,,,"Hi Tatcha team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-347,Omorovicza,Skincare,,,"Hi Omorovicza team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-348,Aesop,Skincare,,,"Hi Aesop team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-349,Dior Beauty (skincare),Skincare,,,"Hi Dior Beauty (skincare) team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-350,Guerlain,Skincare,,,"Hi Guerlain team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-351,Dior Beauty,Make-up,,,"Hi Dior Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-352,Chanel Beauty,Make-up,,,"Hi Chanel Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-353,YSL Beauty,Make-up,,,"Hi YSL Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-354,Armani Beauty,Make-up,,,"Hi Armani Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-355,Valentino Beauty,Make-up,,,"Hi Valentino Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-356,Prada Beauty,Make-up,,,"Hi Prada Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-357,Tom Ford Beauty,Make-up,,,"Hi Tom Ford Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-358,Charlotte Tilbury,Make-up,,,"Hi Charlotte Tilbury team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-359,Pat McGrath Labs,Make-up,,,"Hi Pat McGrath Labs team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-360,Hourglass,Make-up,,,"Hi Hourglass team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-361,Natasha Denona,Make-up,,,"Hi Natasha Denona team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-362,Gucci Beauty,Make-up,,,"Hi Gucci Beauty team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-363,Byredo,Perfume,,,"Hi Byredo team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-364,Le Labo,Perfume,,,"Hi Le Labo team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-365,Maison Francis Kurkdjian,Perfume,,,"Hi Maison Francis Kurkdjian team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-366,Diptyque,Perfume,,,"Hi Diptyque team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-367,Jo Malone London,Perfume,,,"Hi Jo Malone London team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-368,Kilian Paris,Perfume,,,"Hi Kilian Paris team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-369,Creed,Perfume,,,"Hi Creed team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-370,Parfums de Marly,Perfume,,,"Hi Parfums de Marly team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-371,Initio Parfums Privés,Perfume,,,"Hi Initio Parfums Privés team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-372,Frédéric Malle,Perfume,,,"Hi Frédéric Malle team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-373,Penhaligon's,Perfume,,,"Hi Penhaligon's team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-374,Xerjoff,Perfume,,,"Hi Xerjoff team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-375,Amouage,Perfume,,,"Hi Amouage team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-376,Maison Margiela Replica,Perfume,,,"Hi Maison Margiela Replica team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
-377,Tom Ford Private Blend,Perfume,,,"Hi Tom Ford Private Blend team,",,brand,BB,,research,,,,,,phase 2 brand; check that it ships to Indonesia first
+297,Villa Analaya,Phuket,,,"Hi Villa Analaya team,",,Phuket,AA,,no_email,,,,,,no direct email; agency or booking-platform contact only 2026-11-12
+298,Baan Paa Talee,Phuket,,,"Hi Baan Paa Talee team,",,Phuket,AA,,done,,,,,,Elite Havens villa; covered by Elite Havens pitch 2026-11-12
+299,Liquido Active,Activewear,,,"Hi Liquido Active team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand; check that it ships to Indonesia first
+300,Yoga Design Lab,Activewear,,,"Hi Yoga Design Lab team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand; check that it ships to Indonesia first
+301,Natalie Rolt,Fashion,,,"Hi Natalie Rolt team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand; check that it ships to Indonesia first
+302,Bird & Knoll,Fashion,,,"Hi Bird & Knoll team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand; check that it ships to Indonesia first
+303,Cotton Ink,Fashion,,,"Hi Cotton Ink team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand; check that it ships to Indonesia first
+304,Sare Studio,Fashion,,,"Hi Sare Studio team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand; check that it ships to Indonesia first
+305,Aesop,Skincare,,,"Hi Aesop team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+306,Dior Beauty (skincare),Skincare,,,"Hi Dior Beauty (skincare) team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+307,Guerlain,Skincare,,,"Hi Guerlain team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+308,Dior Beauty,Make-up,,,"Hi Dior Beauty team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+309,Tom Ford Beauty,Make-up,,,"Hi Tom Ford Beauty team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+310,Charlotte Tilbury,Make-up,,,"Hi Charlotte Tilbury team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+311,Fenty Beauty,Make-up,,,"Hi Fenty Beauty team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; Allaia's approved exception; check that it ships to Indonesia first
+312,Jo Malone London,Perfume,,,"Hi Jo Malone London team,",,brand,BB,,research,,,,,,tier=ID (Sephora Indonesia / Indonesian presence: pitch the Indonesia PR); phase 2 brand; check that it ships to Indonesia first
+313,Sephora Indonesia,Beauty retailer,,,"Hi Sephora Indonesia team,",,brand,BB,,research,,,,,,tier=ID; retailer PR/creator team; can seed several luxury brands at once
+314,Givenchy Beauty,Make-up,,,"Hi Givenchy Beauty team,",,brand,BB,,research,,,,,,tier=ID; on sephora.co.id; pitch the Indonesian distributor or PR
+315,Hermès Beauty,Make-up,,,"Hi Hermès Beauty team,",,brand,BB,,research,,,,,,tier=ID; on sephora.co.id
+316,Chloé Parfums,Perfume,,,"Hi Chloé Parfums team,",,brand,BB,,research,,,,,,tier=ID; on sephora.co.id
+317,Biasa,Fashion,,,"Hi Biasa team,",,brand,BB,,research,,,,,,tier=ID; Bali resortwear since 1994
+318,Je Suis Flirt,Fashion,,,"Hi Je Suis Flirt team,",,brand,BB,,research,,,,,,"tier=ID; Bali, beach-club dresses"
+319,Lily Jean,Fashion,,,"Hi Lily Jean team,",,brand,BB,,research,,,,,,tier=ID; Bali resort and evening dresses
+320,Magali Pascal,Fashion,,,"Hi Magali Pascal team,",,brand,BB,,research,,,,,,tier=ID; Bali womenswear since 2002
+321,Veresa,Fashion,,,"Hi Veresa team,",,brand,BB,,research,,,,,,tier=ID; Bali resortwear
+322,Sejauh Mata Memandang,Fashion,,,"Hi Sejauh Mata Memandang team,",,brand,BB,,research,,,,,,tier=ID; Jakarta it-label
+323,Nadjani,Fashion,,,"Hi Nadjani team,",,brand,BB,,research,,,,,,tier=ID; Jakarta
+324,Hunting Fields,Fashion,,,"Hi Hunting Fields team,",,brand,BB,,research,,,,,,tier=ID; Jakarta womenswear
+325,Yumi Active,Activewear,,,"Hi Yumi Active team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand
+326,Miniletics,Activewear,,,"Hi Miniletics team,",,brand,BB,,research,,,,,,tier=ID; Surabaya
+327,Ryse & Shyne,Activewear,,,"Hi Ryse & Shyne team,",,brand,BB,,research,,,,,,tier=ID; phase 2 brand
+328,ARUS,Activewear,,,"Hi ARUS team,",,brand,BB,,research,,,,,,tier=ID; lounge and activewear
+329,Kydra,Activewear,,,"Hi Kydra team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+330,Faithfull the Brand,Fashion,,,"Hi Faithfull the Brand team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+331,St Agni,Fashion,,,"Hi St Agni team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+332,Arnhem,Fashion,,,"Hi Arnhem team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+333,"Love, Bonito",Fashion,,,"Hi Love, Bonito team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+334,Pomelo,Fashion,,,"Hi Pomelo team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+335,In Good Company,Fashion,,,"Hi In Good Company team,",,brand,BB,,research,,,,,,tier=SEA; phase 2 brand; check that it ships to Indonesia first
+336,WISKII Active,Activewear,,,"Hi WISKII Active team,",,brand,BB,,skipped,,,,,,"tier=INTL; active collab in progress (order #WIS190790, awaiting shipping); handled by Allaia with Brooklyn, collab@wiskiiactive.com"
+337,Alo Yoga,Activewear,,,"Hi Alo Yoga team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+338,Set Active,Activewear,,,"Hi Set Active team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+339,Oner Active,Activewear,,,"Hi Oner Active team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+340,Bo+Tee,Activewear,,,"Hi Bo+Tee team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+341,Adanola,Activewear,,,"Hi Adanola team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+342,P.E Nation,Activewear,,,"Hi P.E Nation team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+343,Lorna Jane,Activewear,,,"Hi Lorna Jane team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+344,LSKD,Activewear,,,"Hi LSKD team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+345,Stax,Activewear,,,"Hi Stax team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+346,Girlfriend Collective,Activewear,,,"Hi Girlfriend Collective team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+347,Halara,Activewear,,,"Hi Halara team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+348,CRZ Yoga,Activewear,,,"Hi CRZ Yoga team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+349,Sir the Label,Fashion,,,"Hi Sir the Label team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+350,Shona Joy,Fashion,,,"Hi Shona Joy team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+351,Réalisation Par,Fashion,,,"Hi Réalisation Par team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+352,Aje,Fashion,,,"Hi Aje team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+353,Bec + Bridge,Fashion,,,"Hi Bec + Bridge team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+354,Meshki,Fashion,,,"Hi Meshki team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+355,White Fox,Fashion,,,"Hi White Fox team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+356,Oh Polly,Fashion,,,"Hi Oh Polly team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+357,House of CB,Fashion,,,"Hi House of CB team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+358,Princess Polly,Fashion,,,"Hi Princess Polly team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+359,Hello Molly,Fashion,,,"Hi Hello Molly team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+360,Sabo,Fashion,,,"Hi Sabo team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+361,La Mer,Skincare,,,"Hi La Mer team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+362,La Prairie,Skincare,,,"Hi La Prairie team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+363,Sisley Paris,Skincare,,,"Hi Sisley Paris team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+364,Augustinus Bader,Skincare,,,"Hi Augustinus Bader team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+365,Dr. Barbara Sturm,Skincare,,,"Hi Dr. Barbara Sturm team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+366,111SKIN,Skincare,,,"Hi 111SKIN team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+367,Clé de Peau Beauté,Skincare,,,"Hi Clé de Peau Beauté team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+368,SK-II,Skincare,,,"Hi SK-II team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+369,Sulwhasoo,Skincare,,,"Hi Sulwhasoo team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+370,Tatcha,Skincare,,,"Hi Tatcha team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+371,Omorovicza,Skincare,,,"Hi Omorovicza team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+372,Chanel Beauty,Make-up,,,"Hi Chanel Beauty team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+373,YSL Beauty,Make-up,,,"Hi YSL Beauty team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+374,Armani Beauty,Make-up,,,"Hi Armani Beauty team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+375,Valentino Beauty,Make-up,,,"Hi Valentino Beauty team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+376,Prada Beauty,Make-up,,,"Hi Prada Beauty team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+377,Pat McGrath Labs,Make-up,,,"Hi Pat McGrath Labs team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+378,Hourglass,Make-up,,,"Hi Hourglass team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+379,Natasha Denona,Make-up,,,"Hi Natasha Denona team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+380,Gucci Beauty,Make-up,,,"Hi Gucci Beauty team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+381,Byredo,Perfume,,,"Hi Byredo team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+382,Le Labo,Perfume,,,"Hi Le Labo team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+383,Maison Francis Kurkdjian,Perfume,,,"Hi Maison Francis Kurkdjian team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+384,Diptyque,Perfume,,,"Hi Diptyque team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+385,Kilian Paris,Perfume,,,"Hi Kilian Paris team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+386,Creed,Perfume,,,"Hi Creed team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+387,Parfums de Marly,Perfume,,,"Hi Parfums de Marly team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+388,Initio Parfums Privés,Perfume,,,"Hi Initio Parfums Privés team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+389,Frédéric Malle,Perfume,,,"Hi Frédéric Malle team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+390,Penhaligon's,Perfume,,,"Hi Penhaligon's team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+391,Xerjoff,Perfume,,,"Hi Xerjoff team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+392,Amouage,Perfume,,,"Hi Amouage team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+393,Maison Margiela Replica,Perfume,,,"Hi Maison Margiela Replica team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+394,Tom Ford Private Blend,Perfume,,,"Hi Tom Ford Private Blend team,",,brand,BB,,research,,,,,,tier=INTL; phase 2 brand; check that it ships to Indonesia first
+395,Amatara Welleisure Resort,Phuket,reservations.phuket@amatara.com,,"Hi Amatara Welleisure Resort team,",,Phuket,LA,,done,2026-11-11T15:20+08:00,1a1c9715f3631227,"three ways we could work together, Amatara Welleisure Resort",2026-11-16T10:10+08:00,2026-11-18T08:10+08:00,"email confirmed by 2 independent listings (Amex, KTC); proof LA"
+396,The Mangosteen Ayurveda & Wellness Resort,Phuket,,,"Hi The Mangosteen Ayurveda & Wellness Resort team,",,Phuket,LA,,no_email,,,,,,no verified email (masked or single source) 2026-11-11
+397,Proud Phuket,Phuket,,,"Hi Proud Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email (masked or single source) 2026-11-11
+398,Dusit Thani Laguna Phuket,Phuket,dtlprsvn@dusit.com,,"Hi Dusit Thani Laguna Phuket team,",,Phuket,AA,,done,2026-11-12T10:20+08:00,1a1cd83d239ec5b7,"three ways we could work together, Dusit Thani Laguna Phuket",2026-11-16T13:10+08:00,2026-11-19T08:10+08:00,email from official dusit.com page
+399,Outrigger Laguna Phuket Beach Resort,Phuket,,,"Hi Outrigger Laguna Phuket Beach Resort team,",,Phuket,AA,,skipped,,,,,,"rebranded as SAii Laguna Phuket, already pitched (#9)"
+400,Cape Panwa Hotel,Phuket,reservations@capepanwa.com,,"Hi Cape Panwa Hotel team,",,Phuket,AA,,research,,,,,,"HOLD: official email found, but same group as Cape Kudu (Kasemkij), whose PR is already engaged; ask Allaia first"
+401,The Mangrove Panwa Phuket Resort,Phuket,,,"Hi The Mangrove Panwa Phuket Resort team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-12
+402,Bandara Phuket Beach Resort,Phuket,,,"Hi Bandara Phuket Beach Resort team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-12
+403,Sunsuri Phuket,Phuket,,,"Hi Sunsuri Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email 2026-11-12
+404,Crest Resort & Pool Villas Phuket,Phuket,rsvn@crestphuket.com,,"Hi Crest Resort & Pool Villas Phuket team,",,Phuket,AA,,done,2026-11-12T10:25+08:00,1a1cd844ae07f66e,"three ways we could work together, Crest Resort & Pool Villas",2026-11-16T13:10+08:00,2026-11-19T08:10+08:00,"email confirmed by 2 independent listings (KTC, Trip.com)"
+405,Mandarava Resort and Spa Karon,Phuket,,,"Hi Mandarava Resort and Spa Karon team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-12
+406,Paradise Koh Yao,Phang Nga/Koh Yao,res@paradise-kohyao.com,,"Hi Paradise Koh Yao team,",,the Phuket area,AA,,done,2026-11-12T10:20+08:00,1a1cd83d5bdc505f,"three ways we could work together, Paradise Koh Yao",2026-11-16T13:10+08:00,2026-11-19T08:10+08:00,email confirmed by 2 independent listings
+407,The Racha,Phuket,reservation@theracha.com,,"Hi The Racha team,",,Phuket,AA,,done,2026-11-12T13:20+08:00,1a1ce2895b859831,"three ways we could work together, The Racha",2026-11-16T13:10+08:00,2026-11-19T08:10+08:00,"email confirmed by multiple listings (KTC, Coral)"
+408,Phuket Marriott Resort & Spa Merlin Beach,Phuket,,,"Hi Phuket Marriott Resort & Spa Merlin Beach team,",,Phuket,AA,,no_email,,,,,,"no verified email (masked, conflicting or single source) 2026-11-12"
+409,Avista Grande Phuket Karon MGallery,Phuket,,,"Hi Avista Grande Phuket Karon MGallery team,",,Phuket,AA,,no_email,,,,,,"no verified email (masked, conflicting or single source) 2026-11-12"
+410,Hotel Indigo Phuket Patong,Phuket,hotelindigopatong.reservations@ihg.com,,"Hi Hotel Indigo Phuket Patong team,",,Phuket,AA,,done,2026-11-12T13:20+08:00,1a1ce28de3b200e0,"three ways we could work together, Hotel Indigo Phuket Patong",2026-11-16T13:10+08:00,2026-11-19T08:10+08:00,"email confirmed by 2 independent listings (KTC, Coral)"
+411,Katathani Phuket Beach Resort,Phuket,,,"Hi Katathani Phuket Beach Resort team,",,Phuket,AA,,skipped,,,,,,"same company as The Shore at Katathani (#25), already pitched"
+412,Avani+ Mai Khao Phuket Suites,Phuket,,,"Hi Avani+ Mai Khao Phuket Suites team,",,Phuket,AA,,no_email,,,,,,"no verified email (masked, conflicting or single source) 2026-11-12"
+413,Pullman Phuket Panwa Beach Resort,Phuket,,,"Hi Pullman Phuket Panwa Beach Resort team,",,Phuket,AA,,no_email,,,,,,"no verified email (masked, conflicting or single source) 2026-11-12"
+414,Koh Yao Yai Village,Phang Nga/Koh Yao,,,"Hi Koh Yao Yai Village team,",,the Phuket area,AA,,no_email,,,,,,"no verified email (masked, conflicting or single source) 2026-11-12"
+415,Centara Grand Beach Resort Phuket,Phuket,cpbr@chr.co.th,,"Hi Centara Grand Beach Resort Phuket team,",,Phuket,AA,,replied,2026-11-13T08:20+08:00,1a1d23cbe9b370b4,"three ways we could work together, Centara Grand Beach Resort Phuket",2026-11-16T13:10+08:00,,2026-11-16 online reservations replied with room-type info (treats it as a booking)
+416,Mövenpick Resort & Spa Karon Beach Phuket,Phuket,,,"Hi Mövenpick Resort & Spa Karon Beach Phuket team,",,Phuket,AA,,no_email,,,,,,single or outdated source only 2026-11-13
+417,Swissôtel Resort Phuket Kamala Beach,Phuket,,,"Hi Swissôtel Resort Phuket Kamala Beach team,",,Phuket,AA,,no_email,,,,,,renamed Radisson Resort and Suites Phuket; conflicting emails 2026-11-13
+418,Diamond Cliff Resort & Spa,Phuket,,,"Hi Diamond Cliff Resort & Spa team,",,Phuket,AA,,no_email,,,,,,single or outdated source only 2026-11-13
+419,Grand Mercure Phuket Patong,Phuket,H8109-re@accor.com,,"Hi Grand Mercure Phuket Patong team,",,Phuket,AA,,done,2026-11-16T08:10+08:00,1a1d2a9b2391cc16,"three ways we could work together, Grand Mercure Phuket Patong",2026-11-19T08:10+08:00,2026-11-23T08:10+08:00,"email from official hotel fact sheet; 2026-11-13 auto-reply: address changed, pitch resent to H8109-re@accor.com on 2026-11-16 (fu clock restarts)"
+421,Wyndham Grand Phuket Kalim Bay,Phuket,reservations@wyndhamgrandphuket.com,,"Hi Wyndham Grand Phuket Kalim Bay team,",,Phuket,AA,,replied,2026-11-13T10:15+08:00,1a1d2a9b4967fec6,"three ways we could work together, Wyndham Grand Phuket Kalim Bay",,,2026-11-13 marketing: no hosted stays; offers 5% direct-booking discount + floating breakfast upgrade if she books
+422,Andaman White Beach Resort,Phuket,reservation@andamanwhitebeach.com,,"Hi Andaman White Beach Resort team,",,Phuket,AA,,done,2026-11-13T10:15+08:00,1a1d2a9b76826394,"three ways we could work together, Andaman White Beach Resort",2026-11-16T13:10+08:00,2026-11-20T08:10+08:00,email confirmed by 2 independent listings
+423,Ayara Kamala Resort & Spa,Phuket,,,"Hi Ayara Kamala Resort & Spa team,",,Phuket,LA,,no_email,,,,,,single-source email only 2026-11-13
+424,Marriott's Phuket Beach Club,Phuket,,,"Hi Marriott's Phuket Beach Club team,",,Phuket,AA,,skipped,,,,,,"shares team and email with JW Marriott Phuket (#30), already pitched"
+425,Maikhao Dream Villa Resort & Spa,Phuket,,,"Hi Maikhao Dream Villa Resort & Spa team,",,Phuket,AA,,no_email,,,,,,single-source email or none 2026-11-13
+426,Bandara Villas Phuket,Phuket,,,"Hi Bandara Villas Phuket team,",,Phuket,AA,,no_email,,,,,,single-source email or none 2026-11-13
+431,Kalima Resort & Villas Khao Lak,Phang Nga/Khao Lak,,,"Hi Kalima Resort & Villas Khao Lak team,",,the Phuket area,AA,,no_email,,,,,,single-source email or none 2026-11-13
+432,Khao Lak Marriott Beach Resort & Spa,Phang Nga/Khao Lak,mhrs.hktmk.reservation@marriott.com,,"Hi Khao Lak Marriott Beach Resort & Spa team,",,the Phuket area,AA,,replied,2026-11-13T10:25+08:00,1a1d2aa4882f89b8,"three ways we could work together, Khao Lak Marriott Beach Resort & Spa",2026-11-16T13:10+08:00,,2026-11-16 marketing: no complimentary stays; offers special media rates if she shares dates
+433,Apsara Beachfront Resort & Villa,Phang Nga/Khao Lak,,,"Hi Apsara Beachfront Resort & Villa team,",,the Phuket area,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-13
+435,Elixir Resort Koh Yao Yai,Phang Nga/Koh Yao,,,"Hi Elixir Resort Koh Yao Yai team,",,the Phuket area,LA,,no_email,,,,,,no verified email (single source or none) 2026-11-13
+436,Glow Elixir Koh Yao Yai,Phang Nga/Koh Yao,,,"Hi Glow Elixir Koh Yao Yai team,",,the Phuket area,LA,,no_email,,,,,,no verified email (single source or none) 2026-11-13
+437,Sava Beach Villas,Phang Nga/Natai,,,"Hi Sava Beach Villas team,",,the Phuket area,AA,,done,,,,,,Sava estate is listed by Elite Havens; covered by Elite Havens pitch 2026-11-13
+438,Sava Villas,Phuket,,,"Hi Sava Villas team,",,Phuket,AA,,done,,,,,,Sava estate is listed by Elite Havens; covered by Elite Havens pitch 2026-11-13
+439,Thai Island Dreams,Phuket,,,"Hi Thai Island Dreams team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-13
+440,Phuket Luxury Villas,Phuket,,,"Hi Phuket Luxury Villas team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-13
+441,Villa Finder Phuket,Phuket,,,"Hi Villa Finder Phuket team,",,Phuket,AA,,no_email,,,,,,no verified email (single source or none) 2026-11-13
+442,Haute Retreats,Phuket,reservations@hauteretreats.com,,"Hi Haute Retreats team,",,Phuket,AA,,done,2026-11-13T13:20+08:00,1a1d354bc4b4c988,"three ways we could work together, Haute Retreats Phuket",2026-11-16T13:10+08:00,2026-11-20T08:10+08:00,email from official Haute Retreats site
+443,Navera Phuket MGallery Collection,Phuket,,,"Hi Navera Phuket MGallery Collection team,",,Phuket,AA,,no_email,,,,,,"top-up 2026-11-13: opening Q4 2026, Surin; only a single third-party listing shows an email"
+444,Chatrium Rawai Phuket,Phuket,,,"Hi Chatrium Rawai Phuket team,",,Phuket,AA,,no_email,,,,,,"top-up 2026-11-13: new 2026, Rawai; no email published (website/reservations team only)"
+445,Hotel Riu Palace Phuket,Phuket,,,"Hi Hotel Riu Palace Phuket team,",,Phuket,AA,,no_email,,,,,,"top-up 2026-11-13: 5-star all-inclusive, Mai Khao; no hotel email published"
+446,Kora Beach Resort Phuket,Phuket,,,"Hi Kora Beach Resort Phuket team,",,Phuket,AA,,no_email,,,,,,"top-up 2026-11-13: 5-star, Cherngtalay; no email published"
