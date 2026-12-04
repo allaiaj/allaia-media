@@ -224,7 +224,7 @@ const featuredFilms = [
   { brand: 'Quora Medical Wellness', note: 'Wellness clinic · Bangkok', code: 'quora-medical-wellness', self: true, views: null, saves: null, sends: null, likes: null },
   // Luxury stays are pinned to the front of the grid (see `reels` below).
   { brand: 'Aksari Ubud', note: 'Resort · Ubud', code: 'Dc2IZwZvCu_', pin: true, views: 106000, saves: null, sends: null, likes: null },
-  { brand: 'Cyrus Villa Bali', note: 'Villa · Bali', code: 'DeTb3jIM3tL', pin: true, views: 43000, saves: null, sends: null, likes: null },
+  { brand: 'Cyrus Villa Bali', note: 'Villa · Seminyak', code: 'DeTb3jIM3tL', pin: true, views: 43000, saves: null, sends: null, likes: null },
   { brand: 'Hotel Tugu Bali', note: 'Hotel · Canggu', code: 'DfRhp6-MWBr', pin: true, views: 24000, saves: null, sends: null, likes: null },
   { brand: 'Lumeira Bali × Bubblegum the Brand', note: 'Wellness space · fashion collab', code: 'De3mCSiMqYh', views: 879000, saves: null, sends: null, likes: null },
   { brand: 'Lumeira Bali', note: 'Wellness space · Bali', code: 'DfOKQtesIgK', views: 100000, saves: null, sends: null, likes: null },
@@ -239,6 +239,12 @@ const featuredFilms = [
   { brand: 'Ayo Lab', note: 'Product collab', code: 'DcgCLmPMgWn', views: 16000, saves: null, sends: null, likes: null },
   // Carousel posts rather than reels — Instagram serves those under /p/.
   { brand: 'Dior Beauty', note: 'Beauty · carousel', code: 'DM0d0OMP4Qn', kind: 'p', views: null, saves: null, sends: null },
+  // Stills with no Instagram post yet (local: true) — image only, no link.
+  { brand: 'Hotel Tugu Bali', note: 'Hotel · Canggu', code: 'hotel-tugu-bali', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Cyrus Villa', note: 'Villa · Seminyak', code: 'cyrus-villa-1', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Cyrus Villa', note: 'Villa · Seminyak · floating breakfast', code: 'cyrus-villa-2', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Aksari Ubud', note: 'Resort · Ubud', code: 'aksari-ubud-1', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Aksari Ubud', note: 'Resort · Ubud · floating breakfast', code: 'aksari-ubud-2', kind: 'p', local: true, views: null, saves: null, sends: null },
   { brand: 'Amazónico Dubai', note: 'Restaurant · Dubai', code: 'DWO6qQkiFcT', kind: 'p', views: null, saves: null, sends: null },
   { brand: 'La Villa Medusa Dubai', note: 'Dubai', code: 'DU7pOaqD55V', kind: 'p', views: null, saves: null, sends: null },
   { brand: 'Mondoux Café Dubai', note: 'Café · Dubai', code: 'DVVZlRbj4Jq', kind: 'p', views: null, saves: null, sends: null },
@@ -386,12 +392,12 @@ const faqs = [
 
 <PageLayout
   title="Brand collaborations"
-  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.6M views and 3.3M people reached in the last 90 days, more than 8 in 10 views from non-followers, 40.8K Instagram and 32K TikTok followers, content you own outright. Selective, paid."
+  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.6M views and 3.3M people reached in the last 90 days, more than 8 in 10 views from non-followers, 72K+ followers across Instagram and TikTok, content you own outright. Selective, paid."
   eyebrow="Brand collaborations · Wellness · Luxury travel · Feminine power"
   heading="8.6M views."
   italic="Last 90 days."
   lead="I make films about wellness, luxury travel and feminine power. More than eight in ten of those views come from people who don’t follow me yet — so your product reaches new eyes, not the same crowd twice."
-  byline="40.8K on Instagram · 32K on TikTok · Built to this size in 8 months · I reply within a day"
+  byline="72K+ followers across Instagram & TikTok · Built to this size in 8 months · I reply within a day"
   showNewsletter={false}
 >
   <!-- ── Hero stats strip — sits right under the lead ── -->
@@ -583,7 +589,7 @@ const faqs = [
       <p class="eyebrow mb-5">The stills · carousels</p>
       <h2 class="display-sm mb-4 max-w-2xl">The rooms, the plates, <span class="italic-grad">the light.</span></h2>
       <p class="serif-body text-ink-soft max-w-prose mb-10">
-        Carousel work across Dubai, Bali and Ubud — from Dior Beauty to At.mosphere at the top of the Burj Khalifa. Tap any to open the post.
+        Carousel work across Dubai, Bali and Ubud — from Hotel Tugu and Aksari Ubud to Dior Beauty and At.mosphere at the top of the Burj Khalifa. Tap a post to open it on Instagram.
       </p>
 
       <div class="mood-grid">
@@ -593,13 +599,19 @@ const faqs = [
           // Only the flaky Instagram embeds are deferred past the sixth to
           // keep the first paint light.
           const deferred = !img && i >= 6;
+          // Stills with no Instagram post render as a plain tile, not a link.
+          const Tile = c.local ? 'div' : 'a';
           return (
-          <a
-            href={`https://www.instagram.com/p/${c.code}/`}
-            target="_blank"
-            rel="noopener"
-            class={`mood-tile${deferred ? ' is-deferred' : ''}`}
-            aria-label={`${c.brand} — open the post on Instagram`}
+          <Tile
+            {...(c.local
+              ? {}
+              : {
+                  href: `https://www.instagram.com/p/${c.code}/`,
+                  target: '_blank',
+                  rel: 'noopener',
+                  'aria-label': `${c.brand} — open the post on Instagram`,
+                })}
+            class={`mood-tile${deferred ? ' is-deferred' : ''}${c.local ? ' is-still' : ''}`}
           >
             <div class="mood-media">
               {img ? (
@@ -619,7 +631,7 @@ const faqs = [
             </div>
             <p class="mood-name">{c.brand}</p>
             <p class="mood-note">{c.note}</p>
-          </a>
+          </Tile>
           );
         })}
       </div>
@@ -1241,7 +1253,7 @@ const faqs = [
   /* The iframe swallows pointer events, so this sits over it and makes the
      whole tile a single link rather than an embed the visitor gets stuck in. */
   .mood-veil { position: absolute; inset: 0; }
-  .mood-tile:hover .mood-media {
+  .mood-tile:not(.is-still):hover .mood-media {
     transform: translateY(-4px);
     box-shadow: 0 26px 52px -26px rgba(28, 26, 23, 0.32);
   }

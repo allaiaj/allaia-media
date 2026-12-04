@@ -257,15 +257,15 @@ export const architecture = {
   },
 };
 
-// Coven — community waitlist (no launch date — opening by application)
-export const coven = {
+// Goddess Creator Circle — community waitlist (no launch date — opening by application)
+export const circle = {
   eyebrow: 'COMMUNITY · WAITLIST OPEN · BY APPLICATION',
-  heading: 'Coven.',
+  heading: 'Goddess Creator Circle.',
   lead:
-    'An application-based community for women already living it — and the women on the edge of it.',
+    'For the woman who wants to live as her divine feminine — and get paid for it.',
   body:
-    'Coven exists for women who do not need more content. They need company. A room for the kind of woman who is letting herself be seen and known — without performing either. Phase one is waitlist only.',
-  cta: { label: 'Join the waitlist', href: '/coven' },
+    'A circle where I teach you to embody your goddess, create content as her, and turn that into income: brand deals, partnerships, paid work. Not by performing. By existing as her, on camera.',
+  cta: { label: 'Join the waitlist', href: '/goddess-creator-circle' },
 };
 
 // The Operator — anthracite section, COO at Blacklyne
@@ -454,7 +454,7 @@ export const footerNav = {
     { label: 'The Studio', href: '/the-studio' },
     { label: 'Book', href: '/book' },
     { label: 'Brand Collabs', href: '/brand-collabs' },
-    { label: 'Coven', href: '/coven' },
+    { label: 'Goddess Creator Circle', href: '/goddess-creator-circle' },
   ],
   work: [
     { label: 'Watch', href: '/watch' },
