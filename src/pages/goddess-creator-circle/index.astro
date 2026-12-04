@@ -1,44 +1,67 @@
 ---
-// Coven — mystical, magical, 3D. Coming soon.
-// Standalone visual register: midnight palette, a dimensional CSS moon,
-// floating glass orbs at three depth tiers, a constellation field, parallax
-// on the moon and orbs tracking the cursor. Minimal copy on purpose —
-// the room is not a feature list, it's a frequency. Maybe fifty women per
-// city, when the room opens.
+// Goddess Creator Circle — community, waitlist open, by application.
+// Women who want to live as their divine feminine and create content
+// from that place — and get paid for it (brand deals, partnerships).
+// Midnight palette, a dimensional CSS moon, floating glass orbs,
+// a constellation field, cursor parallax on the moon and orbs.
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { site } from '@data/site';
+import { site, circle } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 import Instagram from '@components/icons/Instagram.astro';
+
+const pillars = [
+  {
+    n: 'I',
+    title: 'Embody her.',
+    body: 'Come home to your divine feminine. How you move, dress, rest, speak and receive. The goddess comes first. The content follows her.',
+  },
+  {
+    n: 'II',
+    title: 'Create as her.',
+    body: 'Film your life the way it feels to live it. How I shoot, edit and post, so your content carries your energy instead of chasing trends.',
+  },
+  {
+    n: 'III',
+    title: 'Get paid as her.',
+    body: 'Land brand deals by being exactly who you are. How to pitch, what to charge, what goes in your media kit, and how I work with hotels, spas and beauty brands.',
+  },
+];
+
+const forYou = [
+  'You feel her in you, and you are ready to let her be seen.',
+  'You want to create content without turning into someone else to do it.',
+  'You want brands to pay you for the life you already love living.',
+];
 ---
 
 <BaseLayout
-  title="Coven — coming soon"
-  description="A private room — coming. For the women already living it. Maybe fifty women per city. A signal, not a launch."
+  title="Goddess Creator Circle — waitlist open"
+  description="A community where Allaia teaches women to embody their divine feminine, create content as her, and get paid for it — brand deals included. Waitlist open, by application."
   noindex={false}
-  bodyClass="coven-page"
+  bodyClass="gcc-page"
 >
-  <main class="coven-canvas relative overflow-hidden text-cream">
+  <main class="gcc-canvas relative overflow-hidden text-cream">
     <!-- Deep cosmos background -->
-    <div class="coven-cosmos pointer-events-none absolute inset-0 -z-30" aria-hidden="true"></div>
+    <div class="gcc-cosmos pointer-events-none absolute inset-0 -z-30" aria-hidden="true"></div>
     <!-- Aurora drift -->
-    <div class="coven-aurora pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+    <div class="gcc-aurora pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
       <span class="aurora aurora-a"></span>
       <span class="aurora aurora-b"></span>
       <span class="aurora aurora-c"></span>
     </div>
     <!-- Constellation field — fine stars, parallax depth -->
-    <div class="coven-stars pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+    <div class="gcc-stars pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
       <div class="star-layer star-layer-far"></div>
       <div class="star-layer star-layer-mid"></div>
       <div class="star-layer star-layer-near"></div>
     </div>
 
-    <!-- Hero: huge italic Coven + 3D moon -->
+    <!-- Hero: the name + 3D moon -->
     <section class="relative min-h-[100svh] flex items-center px-6 pt-32 pb-20">
       <div class="mx-auto max-w-7xl w-full relative">
         <!-- 3D moon — dimensional CSS sphere with radial gradient + craters + halo -->
-        <div class="coven-moon-wrap absolute" data-coven-parallax data-parallax-depth="0.05">
-          <div class="coven-moon" aria-hidden="true">
+        <div class="gcc-moon-wrap absolute" data-gcc-parallax data-parallax-depth="0.05">
+          <div class="gcc-moon" aria-hidden="true">
             <div class="moon-halo"></div>
             <div class="moon-body">
               <div class="moon-shading"></div>
@@ -57,63 +80,99 @@ import Instagram from '@components/icons/Instagram.astro';
         </div>
 
         <!-- Floating glass orbs — three depth tiers -->
-        <span class="orb orb-1" data-coven-parallax data-parallax-depth="0.12" aria-hidden="true"></span>
-        <span class="orb orb-2" data-coven-parallax data-parallax-depth="0.08" aria-hidden="true"></span>
-        <span class="orb orb-3" data-coven-parallax data-parallax-depth="0.04" aria-hidden="true"></span>
+        <span class="orb orb-1" data-gcc-parallax data-parallax-depth="0.12" aria-hidden="true"></span>
+        <span class="orb orb-2" data-gcc-parallax data-parallax-depth="0.08" aria-hidden="true"></span>
+        <span class="orb orb-3" data-gcc-parallax data-parallax-depth="0.04" aria-hidden="true"></span>
 
-        <!-- Editorial chrome -->
         <div class="relative z-10 max-w-3xl">
           <div class="reveal flex items-center gap-3 mb-10">
             <span class="h-1.5 w-1.5 rounded-full animate-pulse-slow" style="background:#D4AF6C;"></span>
             <p class="text-[0.6875rem] uppercase tracking-[0.32em] text-gold-soft font-medium">
-              A signal · not a launch
+              Community · Waitlist open · By application
             </p>
           </div>
 
-          <h1 class="reveal coven-display font-display font-medium italic leading-[0.86] mb-12">
-            Coven<span class="coven-dot">.</span>
+          <h1 class="reveal gcc-display font-display font-medium italic leading-[0.9] mb-12">
+            Goddess<br/>Creator<br/>Circle<span class="gcc-dot">.</span>
           </h1>
 
           <p class="reveal font-display italic text-[clamp(1.5rem,3vw,2.25rem)] text-cream/85 leading-[1.18] mb-9 max-w-2xl">
-            A room for the women already&nbsp;living it.<br/>
-            A frequency, kept&nbsp;private.
+            For the woman who wants to live as her divine&nbsp;feminine —<br class="hidden sm:block"/>
+            and get paid for&nbsp;it.
           </p>
 
           <p class="reveal serif-lg text-cream/65 max-w-prose mb-10">
-            Maybe fifty women per city. No more, on purpose.
-            Quiet company in person. A long table, a long letter,
-            and the long arc of being known — without performing it.
+            A circle where I teach you to embody your goddess, create content as her,
+            and turn that into income: brand deals, partnerships, paid work.
+            Not by performing. By existing as her, on camera.
           </p>
 
-          <div class="reveal flex flex-col sm:flex-row gap-3">
-            <a href={site.instagram} target="_blank" rel="noopener" class="cta-gold">
-              <Instagram size={13} /> <span>Whisper @allaia.power</span> <ArrowUpRight size={12} />
+          <div class="reveal flex flex-col sm:flex-row gap-3 sm:items-center">
+            <a href="#waitlist" class="cta-gold">
+              <span>{circle.cta.label}</span> <ArrowUpRight size={12} />
             </a>
-            <span class="byline text-cream/45 self-center sm:ml-2">
-              Doors open when they open.
-            </span>
+            <a href={site.instagram} target="_blank" rel="noopener" class="byline text-cream/55 hover:text-cream transition-colors sm:ml-3 inline-flex items-center gap-2">
+              <Instagram size={12} /> Or say hi @allaia.power
+            </a>
           </div>
-        </div>
-
-        <!-- Mast-row of city pulses, dim & rotating attention -->
-        <div class="reveal absolute hidden lg:flex flex-col gap-5 top-1/3 right-0 text-right">
-          <p class="text-[0.625rem] uppercase tracking-[0.32em] text-cream/40">In waiting</p>
-          <ul class="space-y-3 font-display italic text-cream/70 text-lg leading-none">
-            <li>Dubai</li>
-            <li>Bali</li>
-            <li>London</li>
-            <li>Mumbai</li>
-            <li class="text-cream/35">— more</li>
-          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Sigil row + threshold copy -->
-    <section class="relative px-6 py-24 sm:py-32">
-      <div class="mx-auto max-w-4xl text-center">
+    <!-- Three pillars -->
+    <section class="relative px-6 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl">
+        <p class="reveal text-[0.6875rem] uppercase tracking-[0.32em] text-gold-soft font-medium mb-6">What I teach</p>
+        <h2 class="reveal font-display italic text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.02] text-cream mb-14 max-w-3xl">
+          Embody her. Create as her. Get paid as&nbsp;her.
+        </h2>
+        <div class="grid gap-5 md:grid-cols-3">
+          {pillars.map((p) => (
+            <article class="reveal gcc-card">
+              <p class="gcc-numeral font-display">{p.n}</p>
+              <h3 class="font-display italic text-[1.75rem] leading-tight text-cream mb-4">{p.title}</h3>
+              <p class="serif-body text-cream/65">{p.body}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Who it's for + why me -->
+    <section class="relative px-6 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl grid gap-14 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <p class="reveal text-[0.6875rem] uppercase tracking-[0.32em] text-gold-soft font-medium mb-6">It is for you if</p>
+          <ul class="space-y-6">
+            {forYou.map((line) => (
+              <li class="reveal flex gap-4 font-display italic text-[clamp(1.25rem,2.2vw,1.6rem)] leading-snug text-cream/85">
+                <span class="gcc-star" aria-hidden="true">✦</span>
+                <span>{line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="reveal text-[0.6875rem] uppercase tracking-[0.32em] text-gold-soft font-medium mb-6">Why me</p>
+          <p class="reveal serif-lg text-cream/75 mb-6">
+            I built my own account to 72K+ followers across Instagram and TikTok in eight months,
+            with 8.6M views in the last 90 days and brands like Dior Beauty already in my work.
+          </p>
+          <p class="reveal serif-body text-cream/55">
+            I did not get there by copying anyone. I got there by becoming her first,
+            and letting the camera catch up. The Circle is how I did it, taught.
+          </p>
+          <a href="/brand-collabs" class="reveal byline text-gold-soft hover:text-cream transition-colors inline-flex items-center gap-2 mt-8">
+            See my brand work <ArrowUpRight size={11} />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist -->
+    <section id="waitlist" class="relative scroll-mt-28 px-6 py-24 sm:py-32">
+      <div class="mx-auto max-w-3xl text-center">
         <div class="reveal flex justify-center gap-7 sm:gap-12 mb-12 text-gold/85">
-          <!-- Sigils — geometric and quiet, hand-drawn feel -->
           <svg width="44" height="44" viewBox="0 0 60 60" fill="none" aria-hidden="true" class="sigil">
             <circle cx="30" cy="30" r="22" stroke="currentColor" stroke-width="0.8" opacity="0.6"/>
             <circle cx="30" cy="30" r="14" stroke="currentColor" stroke-width="0.6" opacity="0.45"/>
@@ -130,33 +189,53 @@ import Instagram from '@components/icons/Instagram.astro';
           </svg>
         </div>
 
-        <p class="reveal font-display italic text-[clamp(1.5rem,2.5vw,2rem)] text-cream/85 leading-[1.2] mb-6 max-w-2xl mx-auto">
-          The door opens when the room is ready.<br/>
-          Not before.
+        <h2 class="reveal font-display italic text-[clamp(2rem,4vw,3rem)] text-cream leading-[1.1] mb-6">
+          The circle opens when it is&nbsp;ready.
+        </h2>
+        <p class="reveal serif-body text-cream/60 max-w-prose mx-auto mb-10">
+          Entry is by application. The women on the waitlist hear first — when it opens,
+          what it includes, and how to apply.
         </p>
-        <p class="reveal serif-body text-cream/55 max-w-prose mx-auto">
-          When the first city is set, the women already in the diary will be the first to know.
-        </p>
+
+        <form
+          action="https://allaia.beehiiv.com/subscribe?utm_source=site&utm_campaign=goddess-creator-circle"
+          method="post"
+          class="reveal flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
+        >
+          <label class="flex-1">
+            <span class="sr-only">Email address for the Goddess Creator Circle waitlist</span>
+            <input
+              type="email"
+              name="email"
+              required
+              placeholder="your email address"
+              class="gcc-input w-full px-5 py-3.5 rounded-full font-serif text-[1.05rem]"
+            />
+          </label>
+          <button type="submit" class="cta-gold justify-center whitespace-nowrap">
+            {circle.cta.label} <ArrowUpRight size={11} />
+          </button>
+        </form>
       </div>
     </section>
   </main>
 </BaseLayout>
 
 <style>
-  /* The Coven page lifts itself out of the cream layout register and
+  /* The Goddess Creator Circle page lifts itself out of the cream layout register and
      into a midnight world. Body class lets us override cream defaults. */
-  :global(body.coven-page) {
+  :global(body.gcc-page) {
     background: #07060A;
     color: #F2EDE5;
   }
-  :global(body.coven-page main) {
+  :global(body.gcc-page main) {
     background: transparent;
   }
 
-  .coven-canvas { background: transparent; }
+  .gcc-canvas { background: transparent; }
 
   /* Cosmos — deep gradient, lifted with a subtle warmth top-right */
-  .coven-cosmos {
+  .gcc-cosmos {
     background:
       radial-gradient(ellipse 70% 50% at 80% -10%, rgba(184,85,66,0.18), transparent 60%),
       radial-gradient(ellipse 60% 50% at 10% 110%, rgba(94,68,124,0.22), transparent 60%),
@@ -164,7 +243,7 @@ import Instagram from '@components/icons/Instagram.astro';
   }
 
   /* Aurora drift — three slow-moving blooms */
-  .coven-aurora { mix-blend-mode: screen; opacity: 0.65; }
+  .gcc-aurora { mix-blend-mode: screen; opacity: 0.65; }
   .aurora {
     position: absolute;
     border-radius: 9999px;
@@ -248,7 +327,7 @@ import Instagram from '@components/icons/Instagram.astro';
 
   /* 3D moon — dimensional sphere with halo, lit from upper-left,
      terminator on the lower-right, soft craters. */
-  .coven-moon-wrap {
+  .gcc-moon-wrap {
     top: clamp(-2rem, 4vw, 4rem);
     right: clamp(-3rem, -2vw, 0rem);
     width: clamp(220px, 32vw, 460px);
@@ -257,7 +336,7 @@ import Instagram from '@components/icons/Instagram.astro';
     pointer-events: none;
     will-change: transform;
   }
-  .coven-moon {
+  .gcc-moon {
     position: relative; width: 100%; height: 100%;
     perspective: 1000px;
     transform-style: preserve-3d;
@@ -365,13 +444,13 @@ import Instagram from '@components/icons/Instagram.astro';
   }
 
   /* Display word — huge, italic, with terracotta-gold gradient on dot */
-  .coven-display {
-    font-size: clamp(5rem, 14vw, 11rem);
+  .gcc-display {
+    font-size: clamp(3.75rem, 10.5vw, 8.5rem);
     letter-spacing: -0.035em;
     color: #F2EDE5;
     text-shadow: 0 24px 80px rgba(140,108,200,0.4);
   }
-  .coven-display .coven-dot {
+  .gcc-display .gcc-dot {
     background: linear-gradient(135deg, #EED9A8, #C99B5B 60%, #B85542);
     -webkit-background-clip: text; background-clip: text;
     color: transparent;
@@ -421,13 +500,39 @@ import Instagram from '@components/icons/Instagram.astro';
     50%      { opacity: 1; transform: scale(1.4); }
   }
 
+  /* Pillar cards — glass on midnight */
+  .gcc-card {
+    padding: 2rem 1.75rem 2.25rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(160deg, rgba(242,237,229,0.07), rgba(242,237,229,0.02));
+    border: 1px solid rgba(212,175,108,0.22);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .gcc-numeral {
+    font-style: italic;
+    color: #D4AF6C;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+  }
+  .gcc-star { color: #D4AF6C; font-style: normal; font-size: 0.9em; line-height: 1.6; }
+  .gcc-input {
+    background: rgba(242,237,229,0.06);
+    border: 1px solid rgba(212,175,108,0.35);
+    color: #F2EDE5;
+    transition: border-color 300ms;
+  }
+  .gcc-input::placeholder { color: rgba(242,237,229,0.45); }
+  .gcc-input:focus { outline: none; border-color: #D4AF6C; }
+
   @media (prefers-reduced-motion: reduce) {
     .aurora, .star-layer, .orb, .moon-body, .moon-halo, .sigil, .animate-pulse-slow,
-    .coven-moon-wrap[data-coven-parallax] { animation: none !important; }
+    .gcc-moon-wrap[data-gcc-parallax] { animation: none !important; }
   }
 
   @media (max-width: 640px) {
-    .coven-moon-wrap {
+    .gcc-moon-wrap {
       top: -8%; right: -22%;
       width: 78vw;
     }
@@ -438,7 +543,7 @@ import Instagram from '@components/icons/Instagram.astro';
   // Subtle cursor parallax — moon + orbs drift slightly with mouse.
   // Tiny multiplier per element (data-parallax-depth).
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-coven-parallax]'));
+    const els = Array.from(document.querySelectorAll<HTMLElement>('[data-gcc-parallax]'));
     if (els.length) {
       let raf = 0;
       let tx = 0, ty = 0;
