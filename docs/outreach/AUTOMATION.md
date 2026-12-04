@@ -89,7 +89,7 @@ Subject: `three ways we could work together, <brand>`
 <p>I handle everything - concept, styling, shooting and production - so you receive beautiful lifestyle content you can repost on your own channels.</p>
 <p>What I'd create:<br>- 1 cinematic Instagram Reel, potentially as a Collab Post<br>- 1 carousel of professionally styled photography<br>- 3–5 Instagram Stories<br>- Optional short-form video assets for your ads and social channels, separately negotiated</p>
 <p>Three ways we could work together:<br>1. Gifted collab - you send pieces to Bali, I create the content above, with organic usage rights<br>2. Paid partnership - a content package built to your brief, full usage rights<br>3. Both</p>
-<p>40.8K followers on Instagram and 32K on TikTok, with 8.1M Instagram views in the last 90 days. Recent collabs: Bubblegum the Brand (879K views) and Kitty Activewear (562K).</p>
+<p>40.8K followers on Instagram and 32K on TikTok, with 8.6M Instagram views in the last 90 days. Recent collabs: Bubblegum the Brand (879K views) and Kitty Activewear (562K).</p>
 <p>Media kit: <a href="https://www.allaiamedia.com/brand-collabs">allaiamedia.com/brand-collabs</a></p>
 <p>Just reply 1, 2 or 3 and I'll take it from there.</p>
 <p>Allaia<br><a href="https://www.instagram.com/allaia.power/">@allaia.power</a></p>
@@ -122,7 +122,7 @@ HTML body (the plain-text body has the same words, with full URLs):
 <p>I handle everything - concept, shooting and production - so you receive beautiful lifestyle photos and films you can repost on your own channels.</p>
 <p>What I'd create:<br>- 1 cinematic Instagram Reel, potentially as a Collab Post<br>- 1 carousel of professionally styled photography<br>- 3–5 Instagram Stories documenting the experience<br>- Optional short-form video assets for your social channels, separately negotiated</p>
 <p>Three ways we could work together:<br>1. Hosted stay - the content above, with organic usage rights<br>2. Paid partnership - a content package built to your brief, full usage rights<br>3. Both</p>
-<p>40.8K followers on Instagram and 32K on TikTok, with 8.1M Instagram views in the last 90 days. <proof></p>
+<p>40.8K followers on Instagram and 32K on TikTok, with 8.6M Instagram views in the last 90 days. <proof></p>
 <p>Media kit: <a href="https://www.allaiamedia.com/brand-collabs">allaiamedia.com/brand-collabs</a></p>
 <p>Just reply 1, 2 or 3 and I'll take it from there.</p>
 <p>Allaia<br><a href="https://www.instagram.com/allaia.power/">@allaia.power</a></p>
