@@ -13,7 +13,7 @@ import Instagram from '@components/icons/Instagram.astro';
 const PLANNING = {
   perFilm: 150000,      // conservative planning figure per film
   trailingAvg: 175000,  // actual trailing average, last 19 films
-  newAudience: 0.868,   // 86.8% of reach are non-followers
+  newAudience: 0.85,    // >8 in 10 views from non-followers (Insights, 90 days)
   saveRate: 0.015,      // conservative vs 1.76% on the top film
   cpm: 10,              // industry-standard social CPM, USD
 };
@@ -50,14 +50,31 @@ const libraryRow2 = [
   { img: '/img/collabs/DbAA3vbsC8t.jpg', views: '45K', title: 'The quiet work', href: 'https://www.instagram.com/reel/DbAA3vbsC8t/' },
 ];
 
+// ── Headline numbers — Instagram Insights, last 90 days (to 3 Dec 2026) ──
+// Exact figures: 8,640,658 views · 3,302,296 viewers · 667,194 interactions
+// · +13,975 net followers. Displays always round DOWN, never up.
+// Non-follower share is read off the Insights bar (~85% of all views,
+// ~88% of Reels) and stated conservatively as "8 in 10".
+const insights90 = {
+  views: 8640658,
+  viewers: 3302296,
+  interactions: 667194,
+  netFollowers: 13975,
+};
+
+// Hero strip — the three numbers under the headline
+const heroStats = [
+  { value: '3.3M', label: 'reached' },
+  { value: '667K', label: 'interactions' },
+  { value: '+13.9K', label: 'new followers' },
+];
+
 // ── Proof band — each stat translated into what it BUYS the brand ──
 const proofStats = [
-  { value: 37400, display: '37.4K', label: 'Instagram followers', body: 'The women who see every film, not only the ones the algorithm finds.' },
-  { value: 32000, display: '32K', label: 'TikTok followers', body: 'A second audience on a second platform, built the same way.' },
-  { value: 6837062, display: '6.8M', label: 'views · last 90 days', body: 'Six-figure reach is your baseline, not your best case.' },
-  { value: 86.8, suffix: '%', decimals: 1, label: 'reach from non-followers', body: 'You are paying for discovery, not for the same crowd seeing you twice.' },
-  { value: 11.1, suffix: '%', decimals: 1, label: 'peak engagement rate', body: 'Sponsored content averages 1–3%. Mine stops the scroll and gets saved.' },
-  { value: 2733226, display: '2.73M', label: 'unique people reached', body: 'Real individual humans, not impressions counted twice.' },
+  { value: insights90.views, display: '8.6M', label: 'views · last 90 days', body: 'Close to a hundred thousand views a day, on average — with a single day past a million.' },
+  { value: insights90.viewers, display: '3.3M', label: 'people reached · 90 days', body: 'Real individual people, not impressions counted twice.' },
+  { value: 8, display: '8 in 10', label: 'views from non-followers', body: 'You are paying for discovery, not for the same crowd seeing you twice.' },
+  { value: insights90.interactions, display: '667K', label: 'interactions · 90 days', body: 'Likes, saves, shares and comments. They do not just watch — they act.' },
 ];
 
 // ── Packages — what a brand actually buys ──
@@ -140,7 +157,7 @@ const hasClip = (code: string): boolean =>
 //
 // HERO_ORDER sets the lead sequence (by filename, no extension). Listed
 // clips come first in that order; anything not listed follows in file order.
-const HERO_ORDER = ['09', '10', '01', '02', '04'];
+const HERO_ORDER = ['11', '09', '10', '01', '02', '04'];
 let heroClips: string[] = [];
 try {
   const dir = new URL('../../public/video/hero/', import.meta.url);
@@ -248,12 +265,13 @@ const reels = featuredFilms
 const carousels = featuredFilms.filter((f) => f.kind === 'p');
 
 // ── Who the audience is ──
-// Qualitative for now. If Allaia exports the age/gender/geo splits from
-// Instagram Insights, these become hard percentages, which brands prefer.
+// Age and geography from Instagram Insights (Audience tab, Nov 2026):
+// 25–34 47.4% + 35–44 28.0% = 75.4%. English 69.4%. Top countries:
+// Philippines, US, Indonesia, India, Mexico.
 const audience = [
   {
-    k: '25–45',
-    label: 'the age band',
+    k: '75%',
+    label: 'aged 25 to 44',
     body: 'Established enough to buy the good version, still curious enough to try the new thing.',
   },
   {
@@ -268,55 +286,31 @@ const audience = [
   },
   {
     k: 'Global',
-    label: 'not local',
-    body: 'Which matters if you ship internationally, run retreats, or sell a destination rather than a shelf.',
+    label: '69% English-speaking',
+    body: 'Philippines, US, Indonesia, India, Mexico. Which matters if you ship internationally, run retreats, or sell a destination rather than a shelf.',
   },
 ];
 
-// ── Content pillars — with the brand categories that belong in each ──
+// ── Content pillars — the three worlds, with the brands that belong in each ──
 const pillars = [
   {
     n: '01',
-    t: 'Recovery & contrast therapy',
-    d: 'Sauna, ice bath, cold plunge. The swing between heat and cold, and why it is the part people actually stick to.',
-    fits: 'Saunas · plunge tubs · recovery tech',
-    wide: true,
+    t: 'Wellness',
+    d: 'Sauna and ice bath, low-cortisol mornings, movement, and the treatments that read as maintenance rather than indulgence. Supplements are tested on myself for weeks before they are ever mentioned out loud.',
+    fits: 'Spas · clinics · recovery · supplements · activewear',
   },
   {
     n: '02',
-    t: 'Low-cortisol living',
-    d: 'Nervous system first. Sleep, stress load, slow mornings and the unglamorous basics that move the needle.',
-    fits: 'Adaptogens · sleep · magnesium',
+    t: 'Luxury travel',
+    d: 'The hotels, villas, tables and retreats worth flying for — Bali, Dubai, Bangkok. Filmed so the place does the selling, somewhere the audience is already dreaming of being.',
+    fits: 'Hotels · villas · resorts · restaurants · destinations',
   },
   {
     n: '03',
-    t: 'Biohacking & longevity',
-    d: 'Supplements, protocols and tracking. Tested on myself for weeks before it is ever mentioned out loud.',
-    fits: 'Supplements · wearables · diagnostics',
-  },
-  {
-    n: '04',
-    t: 'Fitness & movement',
-    d: 'Strength, pilates, mobility. Training framed as maintenance of a life, never as punishment for a body.',
-    fits: 'Activewear · equipment · studios',
-  },
-  {
-    n: '05',
-    t: 'Holistic healing & bodywork',
-    d: 'Massage, lymphatic drainage, the treatments that read as maintenance rather than indulgence.',
-    fits: 'Clinics · spas · at-home tools',
-  },
-  {
-    n: '06',
-    t: 'Wellness travel',
-    d: 'Retreats, spas and the destinations built around feeling well — filmed where the audience is already dreaming.',
-    fits: 'Hotels · retreats · destinations',
-  },
-  {
-    n: '07',
-    t: 'Soft, feminine inspiration',
+    t: 'Feminine power',
     d: 'The films on standards, self-respect and becoming her. My highest-reaching work by a distance, and the reason the audience trusts everything else I say.',
     fits: 'Beauty · fragrance · fashion · jewellery',
+    wide: true,
   },
 ];
 
@@ -324,16 +318,16 @@ const pillars = [
 const contrast = [
   { them: 'Interrupts someone who did not ask for it.', me: 'Arrives inside content she chose to watch.' },
   { them: 'Skipped in three seconds, then forgotten.', me: 'Saved, sent to a friend, returned to later.' },
-  { them: 'Trust borrowed from nothing.', me: 'Trust I spent four months earning, pointed at you.' },
+  { them: 'Trust borrowed from nothing.', me: 'Trust I spent eight months earning, pointed at you.' },
   { them: 'Stops the moment the budget stops.', me: 'Lives on my grid permanently, and the file is yours forever.' },
   { them: 'You rent the creative.', me: 'You own it — run it as ads, on your grid, in email.' },
 ];
 
 const fits = [
-  { img: '/img/collabs/DZMr2wxs_47.jpg', label: 'Recovery & wellness tech' },
-  { img: '/img/collabs/DXjGCtWjGYk.jpg', label: 'Supplements & longevity' },
-  { img: '/img/collabs/DYv4c-YMHFR.jpg', label: 'Activewear & movement' },
-  { img: '/img/collabs/DZzFKFYM2wg.jpg', label: 'Wellness travel & retreats' },
+  { img: '/img/collabs/DZTyZlzMrJO.jpg', label: 'Spas, recovery & wellness' },
+  { img: '/img/collabs/DZTtOngsOBG.jpg', label: 'Hotels, villas & resorts' },
+  { img: '/img/collabs/DWdaXwVDP97.jpg', label: 'Luxury travel & experiences' },
+  { img: '/img/collabs/DXjGCtWjGYk.jpg', label: 'Beauty, fragrance & jewellery' },
 ];
 
 const marqueeA = [
@@ -392,14 +386,27 @@ const faqs = [
 
 <PageLayout
   title="Brand collaborations"
-  description="Editorial brand partnerships in wellness, recovery and travel. Reaching women 25–45 who travel and spend on feeling well. 37.4K Instagram and 32K TikTok followers, 6.8M views in 90 days, 86.8% non-follower reach, content you own outright. Selective, paid."
-  eyebrow="Brand collaborations · 2026"
-  heading="Soft luxury living,"
-  italic="wellness, low-cortisol life."
-  lead="I make content about recovery, low-cortisol living, biohacking and wellness travel, alongside the soft, feminine, inspirational films my audience keeps coming back for. It is made for women aged 25 to 45 who travel often and spend on feeling well. When your product lives inside that world, it reads as a recommendation rather than an ad. Below is exactly who you reach, what you get, and what it is worth."
-  byline="37.4K on Instagram · 32K on TikTok · Built to this size in 4 months · I reply within a day"
+  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.6M views and 3.3M people reached in the last 90 days, more than 8 in 10 views from non-followers, 40.8K Instagram and 32K TikTok followers, content you own outright. Selective, paid."
+  eyebrow="Brand collaborations · Wellness · Luxury travel · Feminine power"
+  heading="8.6M views."
+  italic="Last 90 days."
+  lead="I make films about wellness, luxury travel and feminine power. More than eight in ten of those views come from people who don’t follow me yet — so your product reaches new eyes, not the same crowd twice."
+  byline="40.8K on Instagram · 32K on TikTok · Built to this size in 8 months · I reply within a day"
   showNewsletter={false}
 >
+  <!-- ── Hero stats strip — sits right under the lead ── -->
+  <div slot="stats">
+    <dl class="hero-stats">
+      {heroStats.map((h) => (
+        <div class="hero-stat">
+          <dt class="byline text-ink-mute">{h.label}</dt>
+          <dd class="font-display italic text-terracotta tabular-nums">{h.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <a href="#receipts" class="hero-receipts-link byline">Instagram Insights · last 90 days · see the screenshots ↓</a>
+  </div>
+
   {heroColumns.length > 0 && (
     <!-- ── Hero video wall — two vertical columns beside the text ── -->
     <div slot="hero" class="hero-wall" aria-label="Brand work in motion" data-hero-marquee>
@@ -426,8 +433,46 @@ const faqs = [
     </div>
   )}
 
+  <!-- ── The receipts — proof first: counters + Insights screenshots ── -->
+  <div id="receipts" class="mx-auto max-w-6xl px-6 scroll-mt-28">
+    <section class="reveal">
+      <p class="eyebrow mb-5">The receipts · Instagram Insights · last 90 days</p>
+      <h2 class="display-sm mb-4 max-w-2xl">Straight from my Insights. <span class="italic-grad">Nothing rounded up.</span></h2>
+      <p class="serif-body text-ink-soft max-w-prose mb-10">
+        You are not buying a post. You are borrowing the trust my audience gives me — earned one film at a time. Here is what that looks like, unedited.
+      </p>
+      <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-10 items-start">
+        <div class="grid sm:grid-cols-2 gap-4">
+          {proofStats.map((s) => (
+            <div class="stat-card rounded-[1.5rem] p-7">
+              <p
+                class="font-display italic text-5xl text-terracotta leading-none mb-3 tabular-nums"
+                data-countup
+                data-value={s.value}
+                data-display={s.display}
+              >{s.display}</p>
+              <p class="text-micro uppercase tracking-[0.14em] text-ink font-medium mb-3">{s.label}</p>
+              <p class="serif-body text-ink-soft">{s.body}</p>
+            </div>
+          ))}
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <a href="/img/collabs/insights/insights-90-days.jpg" target="_blank" rel="noopener" class="receipt group">
+            <img src="/img/collabs/insights/insights-90-days.jpg" alt="Instagram Insights, last 90 days: 8,640,658 views, 3,302,296 viewers, 667,194 interactions, +13,975 net followers; most Reels views from non-followers" width="720" height="1360" loading="lazy" decoding="async" />
+            <span class="receipt-cap byline">90-day overview</span>
+          </a>
+          <a href="/img/collabs/insights/insights-audience.jpg" target="_blank" rel="noopener" class="receipt group">
+            <img src="/img/collabs/insights/insights-audience.jpg" alt="Instagram Insights audience: 47.4% aged 25–34, 28.0% aged 35–44; top countries Philippines, United States, Indonesia, India, Mexico" width="720" height="1376" loading="lazy" decoding="async" />
+            <span class="receipt-cap byline">Audience</span>
+          </a>
+          <p class="col-span-2 byline text-ink-mute">Tap to see full size. Overview to 3 December, audience to 28 November 2026.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- ── Brands already featured ── -->
-  <div class="mx-auto max-w-6xl px-6">
+  <div class="mx-auto max-w-6xl px-6 mt-20 sm:mt-28">
     <section class="reveal">
       <p class="eyebrow mb-5">Brands I’ve featured</p>
       <h2 class="display-sm mb-4 max-w-2xl">Already trusted by <span class="italic-grad">hotels, villas, wellness houses and the brands I wear.</span></h2>
@@ -621,30 +666,6 @@ const faqs = [
     </section>
   </div>
 
-  <!-- ── Proof band — animated counters, each translated for the brand ── -->
-  <div class="mx-auto max-w-6xl px-6 mt-20 sm:mt-28">
-    <section class="reveal">
-      <p class="eyebrow mb-5">What the numbers buy you</p>
-      <h2 class="display-sm mb-10 max-w-2xl">You are not buying a post. You are borrowing trust my audience gives me — <span class="italic-grad">earned one film at a time.</span></h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {proofStats.map((s) => (
-          <div class="stat-card rounded-[1.5rem] p-7">
-            <p
-              class="font-display italic text-5xl text-terracotta leading-none mb-3 tabular-nums"
-              data-countup
-              data-value={s.value}
-              data-display={s.display ?? ''}
-              data-suffix={s.suffix ?? ''}
-              data-decimals={s.decimals ?? 0}
-            >0</p>
-            <p class="text-micro uppercase tracking-[0.14em] text-ink font-medium mb-3">{s.label}</p>
-            <p class="serif-body text-ink-soft">{s.body}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  </div>
-
   <!-- ── Collage intro — who you'd work with ── -->
   <div class="mx-auto max-w-6xl px-6 mt-20 sm:mt-28">
     <section class="reveal grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -656,11 +677,11 @@ const faqs = [
           <img src="/img/portraits/DXv8snOlDS-.jpg" alt="Allaia — in transit" class="w-full h-full object-cover" loading="lazy" />
         </div>
         <div class="collage-chip chip-views">
-          <p class="font-display italic text-2xl text-terracotta leading-none">6.8M</p>
+          <p class="font-display italic text-2xl text-terracotta leading-none">8.6M</p>
           <p class="byline text-ink-mute mt-1">views · last 90 days</p>
         </div>
         <div class="collage-chip chip-er">
-          <p class="font-display italic text-2xl text-terracotta leading-none">4 months</p>
+          <p class="font-display italic text-2xl text-terracotta leading-none">8 months</p>
           <p class="byline text-ink-mute mt-1">to build all of this</p>
         </div>
       </div>
@@ -672,7 +693,7 @@ const faqs = [
         </p>
         <p class="serif-body text-ink-mute max-w-prose mb-8">Dubai &amp; Bali · always in transit · every inquiry read personally.</p>
         <div class="flex flex-wrap gap-3">
-          <span class="fit-pill">Recovery</span><span class="fit-pill">Contrast therapy</span><span class="fit-pill">Low cortisol</span><span class="fit-pill">Biohacking</span><span class="fit-pill">Movement</span><span class="fit-pill">Wellness travel</span>
+          <span class="fit-pill">Wellness</span><span class="fit-pill">Luxury travel</span><span class="fit-pill">Feminine power</span><span class="fit-pill">Hotels &amp; villas</span><span class="fit-pill">Spas &amp; recovery</span><span class="fit-pill">Beauty &amp; fragrance</span>
         </div>
       </div>
     </section>
@@ -685,7 +706,7 @@ const faqs = [
         <img src="/img/portraits/DVEQKoVj4DN.jpg" alt="Allaia — in transit" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
         <div class="absolute inset-0 bg-gradient-to-t from-ink/75 via-transparent to-transparent"></div>
         <div class="absolute inset-x-0 bottom-0 p-7">
-          <p class="byline text-white/70 mb-2">Her, roughly</p>
+          <p class="byline text-white/70 mb-2">The audience, roughly</p>
           <p class="font-display italic text-3xl sm:text-4xl text-white leading-tight">
             Travels often. Books the treatment. Reads the label.
           </p>
@@ -693,9 +714,9 @@ const faqs = [
       </div>
       <div>
         <p class="eyebrow mb-5">Who you’re reaching</p>
-        <h2 class="display-sm mb-6">Women 25 to 45 who travel — <span class="italic-grad">and spend on feeling well.</span></h2>
+        <h2 class="display-sm mb-6">Three in four are 25 to 44 — <span class="italic-grad">old enough to buy the good version.</span></h2>
         <p class="serif-lg text-ink-soft max-w-prose mb-9">
-          This is not a general lifestyle audience with a wellness hobby. She plans trips around retreats, pays for the sauna membership, and researches a supplement before she buys it. If that is who you are trying to reach, she is already here.
+          Established, global, and paying attention. They follow the places as much as the person — the retreat, the hotel, the treatment, the bottle on the nightstand. If that is who you are trying to reach, they are already here.
         </p>
         <div class="grid sm:grid-cols-2 gap-3">
           {audience.map((a) => (
@@ -714,7 +735,7 @@ const faqs = [
   <div class="mx-auto max-w-6xl px-6 mt-20 sm:mt-28">
     <section class="reveal">
       <p class="eyebrow mb-5">What the content is about</p>
-      <h2 class="display-sm mb-4 max-w-2xl">Seven pillars. <span class="italic-grad">Your product has to belong in one.</span></h2>
+      <h2 class="display-sm mb-4 max-w-2xl">Three worlds. <span class="italic-grad">Your product has to belong in one.</span></h2>
       <p class="serif-body text-ink-soft max-w-prose mb-10">
         I do not take products that need explaining to my audience. If yours sits inside one of these, it lands without friction — because she is already watching me for exactly this.
       </p>
@@ -925,7 +946,7 @@ const faqs = [
           <p class="eyebrow text-terracotta mb-5">One film · a closer look</p>
           <h2 class="display-sm text-cream mb-6">619K views. 10.9K saves. <span class="italic text-terracotta">And most of it strangers.</span></h2>
           <p class="serif-body text-cream/75 max-w-prose mb-9">
-            Here is the part that matters for you: a film like this doesn’t preach to my choir — it carries your product to hundreds of thousands of new women who discover it, save it, and send it on. Top-of-funnel and trust, in the same post.
+            Here is the part that matters for you: a film like this doesn’t preach to my choir — it carries your product to hundreds of thousands of new people who discover it, save it, and send it on. Top-of-funnel and trust, in the same post.
           </p>
           <div class="grid grid-cols-3 gap-4">
             <div class="rounded-xl bg-cream/[0.06] px-4 py-4 text-center"><p class="font-display italic text-3xl text-terracotta">619K</p><p class="byline text-cream/60 mt-1">Views</p></div>
@@ -1396,6 +1417,55 @@ const faqs = [
     box-shadow: 0 28px 56px -28px rgba(28, 26, 23, 0.3);
   }
   .pillar-wide { grid-column: span 6; }
+
+  /* ── Hero stats strip ── */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    max-width: 34rem;
+  }
+  .hero-stat {
+    border-top: 1px solid rgba(28, 26, 23, 0.14);
+    padding-top: 0.75rem;
+  }
+  .hero-stat dd {
+    font-size: clamp(1.75rem, 4.5vw, 2.5rem);
+    line-height: 1;
+    margin-top: 0.4rem;
+  }
+  .hero-receipts-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: #6B4F3D;
+    border-bottom: 1px solid rgba(107, 79, 61, 0.3);
+    transition: color 300ms, border-color 300ms;
+  }
+  .hero-receipts-link:hover { color: #B85542; border-color: #B85542; }
+
+  /* ── Receipts — Insights screenshots ── */
+  .receipt {
+    display: block;
+    position: relative;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid rgba(28, 26, 23, 0.1);
+    box-shadow: 0 18px 40px -24px rgba(28, 26, 23, 0.35);
+    transition: transform 400ms var(--ease-editorial), box-shadow 400ms;
+  }
+  .receipt:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -24px rgba(28, 26, 23, 0.45); }
+  .receipt img { display: block; width: 100%; height: auto; }
+  .receipt-cap {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0.6rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(28, 26, 23, 0.82);
+    color: #F2EDE5;
+    font-size: 0.6rem;
+  }
   .pillar-fits {
     margin-top: auto;
     padding-top: 1rem;
