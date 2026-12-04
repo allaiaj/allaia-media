@@ -238,6 +238,12 @@ const featuredFilms = [
   { brand: 'Stormyy', note: 'Product collab', code: 'DeWFRS9yqNY', views: 22000, saves: null, sends: null, likes: null },
   { brand: 'Ayo Lab', note: 'Product collab', code: 'DcgCLmPMgWn', views: 16000, saves: null, sends: null, likes: null },
   // Carousel posts rather than reels — Instagram serves those under /p/.
+  // Stills with no Instagram post yet (local: true) — image only, no link.
+  { brand: 'Hotel Tugu Bali', note: 'Hotel · Bali', code: 'hotel-tugu-bali', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Cyrus Villa', note: 'Villa', code: 'cyrus-villa-1', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Cyrus Villa', note: 'Villa · floating breakfast', code: 'cyrus-villa-2', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Aksari Ubud', note: 'Resort · Ubud', code: 'aksari-ubud-1', kind: 'p', local: true, views: null, saves: null, sends: null },
+  { brand: 'Aksari Ubud', note: 'Resort · Ubud · floating breakfast', code: 'aksari-ubud-2', kind: 'p', local: true, views: null, saves: null, sends: null },
   { brand: 'Dior Beauty', note: 'Beauty · carousel', code: 'DM0d0OMP4Qn', kind: 'p', views: null, saves: null, sends: null },
   { brand: 'Amazónico Dubai', note: 'Restaurant · Dubai', code: 'DWO6qQkiFcT', kind: 'p', views: null, saves: null, sends: null },
   { brand: 'La Villa Medusa Dubai', note: 'Dubai', code: 'DU7pOaqD55V', kind: 'p', views: null, saves: null, sends: null },
@@ -583,7 +589,7 @@ const faqs = [
       <p class="eyebrow mb-5">The stills · carousels</p>
       <h2 class="display-sm mb-4 max-w-2xl">The rooms, the plates, <span class="italic-grad">the light.</span></h2>
       <p class="serif-body text-ink-soft max-w-prose mb-10">
-        Carousel work across Dubai, Bali and Ubud — from Dior Beauty to At.mosphere at the top of the Burj Khalifa. Tap any to open the post.
+        Carousel work across Dubai, Bali and Ubud — from Hotel Tugu and Aksari Ubud to Dior Beauty and At.mosphere at the top of the Burj Khalifa. Tap a post to open it on Instagram.
       </p>
 
       <div class="mood-grid">
@@ -593,13 +599,19 @@ const faqs = [
           // Only the flaky Instagram embeds are deferred past the sixth to
           // keep the first paint light.
           const deferred = !img && i >= 6;
+          // Stills with no Instagram post render as a plain tile, not a link.
+          const Tile = c.local ? 'div' : 'a';
           return (
-          <a
-            href={`https://www.instagram.com/p/${c.code}/`}
-            target="_blank"
-            rel="noopener"
-            class={`mood-tile${deferred ? ' is-deferred' : ''}`}
-            aria-label={`${c.brand} — open the post on Instagram`}
+          <Tile
+            {...(c.local
+              ? {}
+              : {
+                  href: `https://www.instagram.com/p/${c.code}/`,
+                  target: '_blank',
+                  rel: 'noopener',
+                  'aria-label': `${c.brand} — open the post on Instagram`,
+                })}
+            class={`mood-tile${deferred ? ' is-deferred' : ''}${c.local ? ' is-still' : ''}`}
           >
             <div class="mood-media">
               {img ? (
@@ -619,7 +631,7 @@ const faqs = [
             </div>
             <p class="mood-name">{c.brand}</p>
             <p class="mood-note">{c.note}</p>
-          </a>
+          </Tile>
           );
         })}
       </div>
@@ -1241,7 +1253,7 @@ const faqs = [
   /* The iframe swallows pointer events, so this sits over it and makes the
      whole tile a single link rather than an embed the visitor gets stuck in. */
   .mood-veil { position: absolute; inset: 0; }
-  .mood-tile:hover .mood-media {
+  .mood-tile:not(.is-still):hover .mood-media {
     transform: translateY(-4px);
     box-shadow: 0 26px 52px -26px rgba(28, 26, 23, 0.32);
   }
