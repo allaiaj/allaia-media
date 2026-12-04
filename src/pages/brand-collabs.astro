@@ -157,7 +157,7 @@ const hasClip = (code: string): boolean =>
 //
 // HERO_ORDER sets the lead sequence (by filename, no extension). Listed
 // clips come first in that order; anything not listed follows in file order.
-const HERO_ORDER = ['01', '02', '04'];
+const HERO_ORDER = ['09', '10', '01', '02', '04'];
 let heroClips: string[] = [];
 try {
   const dir = new URL('../../public/video/hero/', import.meta.url);
@@ -178,6 +178,8 @@ const heroColumns = heroClips.length
       return { dir: (c % 2 === 0 ? 'up' : 'down') as 'up' | 'down', clips: [...own, ...own] };
     })
   : [];
+// Phones show one column, so it carries every clip (not just half of them).
+const heroMobileClips = heroClips.length ? [...heroClips, ...heroClips] : [];
 
 // A carousel tile uses a self-hosted cover image when one exists — instant,
 // reliable, no dependency on Instagram's flaky embed. Drop a JPG at
@@ -212,7 +214,7 @@ const featuredFilms = [
   // is unconfirmed rather than guessed.
   { brand: 'The Iggy Bali', note: 'Bali', code: 'DYv4c-YMHFR', views: 40531, saves: 252, sends: 202 , likes: 1600},
   { brand: 'Bubble Hotel Bali', note: 'Hotel · Bali', code: 'Daw6LsPM-Wt', views: 192000, likes: 9000, reposts: 1002, sends: 2704, saves: null },
-  { brand: 'Public House Bangkok', note: 'Restaurant · Bangkok', code: 'DbzllgEswXo', views: 104000, likes: 6000, reposts: 1030, sends: 880, saves: null },
+  { brand: 'Public House Bangkok', note: 'Restaurant · Bangkok', code: 'DbzllgEswXo', views: 121000, likes: 6000, reposts: 1030, sends: 880, saves: null },
   { brand: 'Morning Kiss Bangkok', note: 'Café · Bangkok', code: 'Dbp6RF_MWHV', views: 57100, likes: 3500, reposts: 205, sends: 157, saves: null },
   { brand: 'Arah Ice Bath & Sauna', note: 'Ice bath & sauna · Bangkok', code: 'DbdBlWOMepy', views: 47000, likes: 2300, reposts: 218, sends: 480, saves: null },
   { brand: 'Isora Wellness', note: 'Wellness · Bangkok', code: 'DbD9GGSsMqA', views: 44000, likes: 2275, reposts: 265, sends: 491, saves: null },
@@ -220,6 +222,21 @@ const featuredFilms = [
   // Self-hosted clip (no Instagram post): plays from public/video/collabs.
   // `self: true` marks it so no "Open on Instagram" link is rendered.
   { brand: 'Quora Medical Wellness', note: 'Wellness clinic · Bangkok', code: 'quora-medical-wellness', self: true, views: null, saves: null, sends: null, likes: null },
+  // Luxury stays are pinned to the front of the grid (see `reels` below).
+  { brand: 'Aksari Ubud', note: 'Resort · Ubud', code: 'Dc2IZwZvCu_', pin: true, views: 106000, saves: null, sends: null, likes: null },
+  { brand: 'Cyrus Villa Bali', note: 'Villa · Bali', code: 'DeTb3jIM3tL', pin: true, views: 43000, saves: null, sends: null, likes: null },
+  { brand: 'Hotel Tugu Bali', note: 'Hotel · Canggu', code: 'DfRhp6-MWBr', pin: true, views: 24000, saves: null, sends: null, likes: null },
+  { brand: 'Lumeira Bali × Bubblegum the Brand', note: 'Wellness space · fashion collab', code: 'De3mCSiMqYh', views: 879000, saves: null, sends: null, likes: null },
+  { brand: 'Lumeira Bali', note: 'Wellness space · Bali', code: 'DfOKQtesIgK', views: 100000, saves: null, sends: null, likes: null },
+  // Product collabs: clothing and activewear brands (views from Insights, Nov 2026).
+  { brand: 'Kitty Activewear', note: 'Activewear', code: 'Dd1DazLMF4y', views: 562000, saves: null, sends: null, likes: null },
+  { brand: 'Kitty Activewear', note: 'Activewear', code: 'Dd6id8csbBr', views: 172000, saves: null, sends: null, likes: null },
+  { brand: 'Kitty Activewear', note: 'Activewear', code: 'DezXq-Ss0xt', views: 144000, saves: null, sends: null, likes: null },
+  { brand: 'Kitty Activewear', note: 'Activewear', code: 'DeyTPzfsLIn', views: 90000, saves: null, sends: null, likes: null },
+  { brand: 'Kitty Activewear', note: 'Activewear', code: 'DeuSKSMs4Wc', views: 32000, saves: null, sends: null, likes: null },
+  { brand: 'On Me Bali', note: 'Product collab · Bali', code: 'DeI_F9aMSdm', views: 164000, saves: null, sends: null, likes: null },
+  { brand: 'Stormyy', note: 'Product collab', code: 'DeWFRS9yqNY', views: 22000, saves: null, sends: null, likes: null },
+  { brand: 'Ayo Lab', note: 'Product collab', code: 'DcgCLmPMgWn', views: 16000, saves: null, sends: null, likes: null },
   // Carousel posts rather than reels — Instagram serves those under /p/.
   { brand: 'Dior Beauty', note: 'Beauty · carousel', code: 'DM0d0OMP4Qn', kind: 'p', views: null, saves: null, sends: null },
   { brand: 'Amazónico Dubai', note: 'Restaurant · Dubai', code: 'DWO6qQkiFcT', kind: 'p', views: null, saves: null, sends: null },
@@ -240,10 +257,11 @@ const featuredFilms = [
 
 // Reels carry performance figures and lead the page. Carousel posts are a
 // separate visual wall further down — no stats, just the work.
-// Highest-performing first; anything still awaiting Insights trails.
+// Pinned stays lead (newest luxury work, so it is never hidden behind
+// "Show all"), then highest-performing first; anything awaiting Insights trails.
 const reels = featuredFilms
   .filter((f) => f.kind !== 'p')
-  .sort((a, b) => (b.views ?? -1) - (a.views ?? -1));
+  .sort((a, b) => Number(!!b.pin) - Number(!!a.pin) || (b.views ?? -1) - (a.views ?? -1));
 const carousels = featuredFilms.filter((f) => f.kind === 'p');
 
 // ── Who the audience is ──
@@ -368,12 +386,12 @@ const faqs = [
 
 <PageLayout
   title="Brand collaborations"
-  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.1M views and 3.1M people reached in the last 90 days, more than 8 in 10 views from non-followers, content you own outright. Selective, paid."
+  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.1M views and 3.1M people reached in the last 90 days, more than 8 in 10 views from non-followers, 39.5K Instagram and 32K TikTok followers, content you own outright. Selective, paid."
   eyebrow="Brand collaborations · Wellness · Luxury travel · Feminine power"
   heading="8.1M views."
   italic="Last 90 days."
   lead="I make films about wellness, luxury travel and feminine power. More than eight in ten of those views come from people who don’t follow me yet — so your product reaches new eyes, not the same crowd twice."
-  byline="Built to this size in 4 months · by personal inquiry · I reply within a day"
+  byline="39.5K on Instagram · 32K on TikTok · Built to this size in 4 months · I reply within a day"
   showNewsletter={false}
 >
   <!-- ── Hero stats strip — sits right under the lead ── -->
@@ -403,6 +421,15 @@ const faqs = [
           </div>
         </div>
       ))}
+      <div class="hero-col hero-col-all">
+        <div class="hero-col-track hero-track-up hero-track-all">
+          {heroMobileClips.map((src) => (
+            <div class="hero-clip">
+              <video src={src} muted loop playsinline preload="none" data-hero-video></video>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   )}
 
@@ -448,9 +475,9 @@ const faqs = [
   <div class="mx-auto max-w-6xl px-6 mt-20 sm:mt-28">
     <section class="reveal">
       <p class="eyebrow mb-5">Brands I’ve featured</p>
-      <h2 class="display-sm mb-4 max-w-2xl">Already trusted by <span class="italic-grad">hotels, villas, restaurants and wellness houses.</span></h2>
+      <h2 class="display-sm mb-4 max-w-2xl">Already trusted by <span class="italic-grad">hotels, villas, wellness houses and the brands I wear.</span></h2>
       <p class="serif-body text-ink-soft max-w-prose mb-10">
-        Across Bali, Ubud and Dubai — plus one campaign for Jason Derulo. Every film below is the real post, with the numbers it actually did.
+        Across Bali, Bangkok and Dubai, from activewear and fashion labels to a campaign for Jason Derulo. Every film below is the real post, with the numbers it actually did.
       </p>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -1144,7 +1171,13 @@ const faqs = [
   .hero-track-down { animation: hero-down 40s linear infinite; }
   .hero-col-1 .hero-col-track { animation-delay: -13s; }
   .hero-wall:hover .hero-col-track { animation-play-state: paused; }
-  @media (max-width: 640px) { .hero-col-1 { display: none; } }
+  /* Phones: one column holding every clip; the two desktop columns hide. */
+  .hero-col-all { display: none; }
+  .hero-track-all { animation-duration: 80s; }
+  @media (max-width: 640px) {
+    .hero-col-0, .hero-col-1 { display: none; }
+    .hero-col-all { display: block; }
+  }
   .hero-clip {
     flex: 0 0 auto;
     width: 100%;
@@ -1772,7 +1805,8 @@ const faqs = [
       const onScreen = entries[0]?.isIntersecting;
       heroVids.forEach((v) => {
         v.muted = true;
-        if (onScreen) v.play().catch(() => { /* autoplay refused — poster frame stays */ });
+        // Only the column(s) shown at this screen size play — hidden ones never download.
+        if (onScreen && v.offsetParent !== null) v.play().catch(() => { /* autoplay refused — poster frame stays */ });
         else v.pause();
       });
     }, { threshold: 0.05 });
