@@ -21,7 +21,8 @@ export default defineConfig({
   },
   integrations: [
     tailwind({ applyBaseStyles: false }),
-    sitemap(),
+    // The Reel Studio is a private tool: keep it out of search.
+    sitemap({ filter: (page) => !page.includes('/reel-studio') }),
   ],
   vite: {
     ssr: { noExternal: ['@lucide/astro'] },

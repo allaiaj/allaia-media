@@ -5,7 +5,16 @@ import { architecture, site } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 // Application quiz — one question per step, submits to Allaia by email.
-const applyQuestions = [
+type ApplyQuestion = {
+  name: string;
+  label: string;
+  type: 'text' | 'email' | 'textarea';
+  required: boolean;
+  placeholder: string;
+  hint?: string;
+};
+
+const applyQuestions: ApplyQuestion[] = [
   { name: 'name', label: 'What should I call you?', type: 'text', required: true, placeholder: 'Your name' },
   { name: 'email', label: 'Where can I reach you?', type: 'email', required: true, placeholder: 'you@email.com', hint: 'I reply to every application myself.' },
   { name: 'instagram', label: 'Where do you live on Instagram?', type: 'text', required: false, placeholder: '@yourhandle' },
