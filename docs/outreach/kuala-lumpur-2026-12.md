@@ -2,55 +2,66 @@
 
 Handles marked ✓ were confirmed by a published source. For every other name, search the brand on Instagram and check that the account is verified, or links to the official website, before you DM it.
 
-## Fashion and clothing
+## Fashion: small independent labels
 
 | # | Name | What it is | Instagram |
 |---|---|---|---|
-| 1 | Rizman Ruzaini | Couture and occasionwear label, boutiques expanding to Dubai and Indonesia | @rizmanruzaini ✓ |
-| 2 | Mimpikita | Feminine ready-to-wear label | @mimpi_kita ✓ |
-| 3 | FashionValet | Multi-brand fashion store (Pavilion KL, Bangsar Village II) | search "FashionValet" |
-| 4 | Ivan Young (KL boutique) | Luxury designer, first KL boutique | search |
-| 5 | Khoon Hooi | Malaysian designer known internationally | search |
-| 6 | Bernard Chandran | Couture designer, KL and Paris flagships | search |
-| 7 | BEHATI | Malaysian label in SEA fashion guides | search |
-| 8 | Never Follow Suit | Independent boutique, Jalan Telawi, Bangsar | search |
-| 9 | Sbahar | Bespoke tailoring, personal consultations | search |
+| 1 | Kanoe | Everyday batik in modern cuts, founded in KL in 2016 | @kanoewear ✓ |
+| 2 | Fern Batik Collective | Flowy batik dresses and shirts, KL boutique | @fernbatikcollective ✓ |
+| 3 | Better Than Blouses | Minimalist dresses, jumpsuits and two-piece sets | @betterthanblouses ✓ |
+| 4 | Anaabu | Cult minimalist label with clean silhouettes and neutral tones (anaabu.co) | search |
+| 5 | Oh Sebenar | KL studio making small-run seasonal womenswear | search |
+| 6 | Hanya | Slow-fashion label, limited production runs | search |
+| 7 | Shals | KL ready-to-wear label run by two sisters | search |
+| 8 | Whimsigirl | Womenswear founded by an architect turned designer | search |
+| 9 | Doublewoot | Sister-founded womenswear label | search |
 
-## Beauty and skincare products
+## Activewear and swimwear: small labels
 
 | # | Name | What it is | Instagram |
 |---|---|---|---|
-| 10 | Chuck's | Jane Chuck's KL skincare brand | search |
-| 11 | Ulu Soleil | Homegrown body and skin care | search |
-| 12 | B&B Labs | Homegrown cosmeceutical skincare | search |
-| 13 | Lumi Beauty | K-formulated, cruelty-free skincare | search |
-| 14 | MASMUQA | Barrier-first skincare, launching its full line in 2026 | search |
-| 15 | Beauté Library | Facials and home skincare, "cold wave" treatment | search |
+| 10 | Hwoofit | Sports bras and sets in earthy tones | @hwoofit ✓ |
+| 11 | OWN | Bold athleisure | @own.active ✓ |
+| 12 | Banana Fighter | Women's sportswear label | @bananafighter.activewear ✓ |
+| 13 | Camellia Activewear | Women's activewear | @shopcamelliawear ✓ |
+| 14 | Āina Collective | Ethically made activewear | search |
+| 15 | Terrae | Activewear in recycled ECONYL nylon | search |
+| 16 | Ozero Swimwear | KL swimwear label | search |
+| 17 | Dona Plant Base | Minimalist, eco-minded swimwear in neutral tones | search |
+
+## Beauty and skincare: smaller homegrown brands
+
+| # | Name | What it is | Instagram |
+|---|---|---|---|
+| 18 | Ulu Soleil | Homegrown body and skin care | search |
+| 19 | B&B Labs | Homegrown cosmeceutical skincare | search |
+| 20 | Lumi Beauty | K-formulated, cruelty-free skincare | search |
+| 21 | MASMUQA | New barrier-first skincare, launching its full line in 2026 | search |
 
 ## Salons, nails and spa
 
 | # | Name | What it is | Instagram |
 |---|---|---|---|
-| 16 | LUXE by The Nail Parlour | Award-winning nail chain, Suria KLCC | @thenailparlour.my ✓ |
-| 17 | POSH Nail Spa | Nail spa | @poshnailspa.my ✓ |
-| 18 | The Met Grand Salon | Hair salon at PARKROYAL KL, Balmain Hair Couture | @themetkl ✓ |
-| 19 | Centro W Salon | Luxury hair salon, The Gardens Mall | search |
-| 20 | Her Maison | Luxury beauty and hair experience, Bukit Jalil | search |
-| 21 | Number76 Hair Salon | Bangsar, Jalan Telawi | search |
-| 22 | BMIC Nail Spa | Starhill Gallery | search |
+| 22 | LUXE by The Nail Parlour | Award-winning nail chain, Suria KLCC | @thenailparlour.my ✓ |
+| 23 | POSH Nail Spa | Nail spa | @poshnailspa.my ✓ |
+| 24 | The Met Grand Salon | Hair salon at PARKROYAL KL, Balmain Hair Couture | @themetkl ✓ |
+| 25 | Centro W Salon | Luxury hair salon, The Gardens Mall | search |
+| 26 | Her Maison | Luxury beauty and hair experience, Bukit Jalil | search |
+| 27 | Number76 Hair Salon | Bangsar, Jalan Telawi | search |
+| 28 | BMIC Nail Spa | Starhill Gallery | search |
 
 ## Aesthetic clinics
 
 | # | Name | What it is | Instagram |
 |---|---|---|---|
-| 23 | Euphie Clinic | Aesthetic wellness, Damansara Heights and Damansara Uptown | @euphie.my ✓ |
-| 24 | La Jung Clinic | Anti-ageing clinic, The Shoppes at Four Seasons Place | search |
-| 25 | AsterSpring | Signature outlet in Bangsar Shopping Centre, exosome facial | search |
-| 26 | Premier Clinic | Busiest outlet on Jalan Telawi, Bangsar | search |
-| 27 | Nexus Clinic | Long-established clinic near KLCC | search |
-| 28 | CLEO Clinic | Skin-focused clinic, Desa Sri Hartamas | search |
-| 29 | Zenith Clinic | Menara Alfa Bangsar | search |
-| 30 | Da Vinci Clinic | Mid Valley City | search |
+| 29 | Euphie Clinic | Aesthetic wellness, Damansara Heights and Damansara Uptown | @euphie.my ✓ |
+| 30 | La Jung Clinic | Anti-ageing clinic, The Shoppes at Four Seasons Place | search |
+| 31 | AsterSpring | Signature outlet in Bangsar Shopping Centre, exosome facial | search |
+| 32 | Premier Clinic | Busiest outlet on Jalan Telawi, Bangsar | search |
+| 33 | Nexus Clinic | Long-established clinic near KLCC | search |
+| 34 | CLEO Clinic | Skin-focused clinic, Desa Sri Hartamas | search |
+| 35 | Zenith Clinic | Menara Alfa Bangsar | search |
+| 36 | Da Vinci Clinic | Mid Valley City | search |
 
 Clinic note: Malaysia restricts how medical treatments can be advertised, so a clinic may ask you to focus on the experience and avoid before-and-after or results claims. Agree the wording with them before you post.
 
