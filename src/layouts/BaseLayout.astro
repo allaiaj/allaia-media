@@ -6,6 +6,7 @@ import AtmosphericBackdrop from '@components/AtmosphericBackdrop.astro';
 import BookModal from '@components/BookModal.astro';
 import InstagramModal from '@components/InstagramModal.astro';
 import EditorialFooter from '@components/EditorialFooter.astro';
+import ApplyForm from '@components/sections/ApplyForm.astro';
 
 interface Props {
   title?: string;
@@ -73,6 +74,7 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <main id="main" class="main-clip">
       <slot />
     </main>
+    <ApplyForm />
     <EditorialFooter showNewsletter={showNewsletter} />
     <InstagramModal />
     <BookModal />

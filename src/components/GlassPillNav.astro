@@ -33,13 +33,21 @@ import ArrowUpRight from './icons/ArrowUpRight.astro';
           1:1 coaching · by selection
         </span>
         <a
-          href={site.stan.application}
+          href="#apply"
           class="cta-dark !py-2 !px-4 !text-[0.75rem]"
         >
           <span>Apply now</span>
           <ArrowUpRight size={11} />
         </a>
       </div>
+
+      <a
+        href="#apply"
+        class="lg:hidden cta-dark !py-2 !px-4 !text-[0.75rem] ml-auto"
+      >
+        <span>Apply now</span>
+        <ArrowUpRight size={11} />
+      </a>
 
       <button
         type="button"
