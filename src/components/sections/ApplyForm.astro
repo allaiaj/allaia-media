@@ -43,7 +43,7 @@ const applyQuestions: ApplyQuestion[] = [
       <form
         class="apply-quiz"
         data-apply-form
-        action="https://formsubmit.co/allaiaj.luise@gmail.com"
+        action="https://formsubmit.co/allaiapower@gmail.com"
         method="POST"
       >
         <!-- FormSubmit config -->
@@ -173,12 +173,16 @@ const applyQuestions: ApplyQuestion[] = [
         const btn = form.querySelector<HTMLButtonElement>('.quiz-submit');
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
         try {
-          const res = await fetch('https://formsubmit.co/ajax/allaiaj.luise@gmail.com', {
+          const res = await fetch('https://formsubmit.co/ajax/allaiapower@gmail.com', {
             method: 'POST',
             headers: { Accept: 'application/json' },
             body: new FormData(form),
           });
           if (!res.ok) throw new Error('bad response');
+          // FormSubmit answers 200 even when it did not deliver (e.g. the
+          // address still needs activating) — only show success on "true".
+          const data = await res.json().catch(() => ({}));
+          if (String(data.success) !== 'true') throw new Error(data.message || 'not delivered');
           form.style.display = 'none';
           if (doneEl) { doneEl.hidden = false; doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
         } catch {

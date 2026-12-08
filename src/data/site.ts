@@ -25,7 +25,7 @@ export const site = {
     application: '/the-architecture#apply',
     // Kept as a "prefer email?" fallback under the quiz.
     applicationMailto:
-      'mailto:allaiaj.luise@gmail.com' +
+      'mailto:allaiapower@gmail.com' +
       '?subject=' + encodeURIComponent('Application — The Architecture') +
       '&body=' + encodeURIComponent(
         [
@@ -70,7 +70,7 @@ export const site = {
   },
 
   // Email
-  email: 'allaiaj.luise@gmail.com',
+  email: 'allaiapower@gmail.com',
 
   // The studio Allaia is COO at — the credibility lever
   blacklyne: 'https://blacklyne.ai/en',
