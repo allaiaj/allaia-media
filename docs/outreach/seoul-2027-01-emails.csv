@@ -1,0 +1,21 @@
+n,name,type,to,status,sent_at,thread_id
+1,Four Seasons Hotel Seoul,hotel,inyoung.moon@fourseasons.com,sent,2026-12-11,1a2636702a429438
+2,Signiel Seoul,hotel,rsv.signiel.seoul@lotte.net,sent,2026-12-11,1a263670569fbe81
+3,Josun Palace,hotel,rsvn@josunpalace.com,sent,2026-12-11,1a263670600a3e27
+4,Grand Hyatt Seoul,hotel,seoul.grand@hyatt.com,sent,2026-12-11,1a26367080d61340
+5,Andaz Seoul Gangnam,hotel,seoulgangnam@andaz.com,sent,2026-12-11,1a2636744a8a4c27
+6,Mondrian Seoul Itaewon,hotel,info@mondrianseoul.com,sent,2026-12-11,1a2636746b457e76
+7,Sofitel Ambassador Seoul,hotel,sofitel.seoul@sofitel.com,sent,2026-12-11,1a2636746b0c081d
+8,InterContinental Seoul COEX,hotel,iccoex@parnas.co.kr,sent,2026-12-11,1a2636749e270423
+9,Fairmont Ambassador Seoul,hotel,Fairmont.Seoul@fairmont.com,sent,2026-12-11,1a263678aa4a3473
+10,The Westin Josun Seoul,hotel,email@westinjosun.com,sent,2026-12-11,1a263678cc37d658
+11,Lotte Hotel Seoul,hotel,rsv.hotel.seoul@lotte.net,sent,2026-12-11,1a263678c028e220
+12,Grand InterContinental Seoul Parnas,hotel,grandic@parnas.co.kr,sent,2026-12-11,1a263678e1dbb5ae
+13,Korean Air,airline,globalpr@koreanair.com,sent,2026-12-11,1a26367cfb2fe6d5
+14,Cathay Pacific,airline,socialmedia@cathaypacific.com,sent,2026-12-11,1a26367d104a56ee
+15,Singapore Airlines,airline,public_affairs@singaporeair.com.sg,sent,2026-12-11,1a26367d2f392811
+16,Garuda Indonesia,airline,corpcomm@garuda-indonesia.com,sent,2026-12-11,1a26367d5079c9f5
+17,Delight Dermatology,clinic,delightskin.global@gmail.com,sent,2026-12-11,1a263680bd5e72d4
+18,Nest Clinic,clinic,info@nest-clinic.com,sent,2026-12-11,1a263680c5cbe30a
+19,RE:BERRY Clinic,clinic,reberryclinicgn@gmail.com,sent,2026-12-11,1a263680efad605b
+20,YAAN Skin Clinic,clinic,yaan09@naver.com,sent,2026-12-11,1a2636811459cf84
