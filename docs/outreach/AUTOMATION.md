@@ -181,7 +181,7 @@ Use Allaia's voice: short, warm and confident. No exclamation marks. No "journey
 
 Allaia asked: "Send more emails every day. You should send to new leads, plus follow-ups, and reply to those who replied."
 
-- **Runs:** every day, including weekends, at 09:23 and 15:23 Bali time (Asia/Makassar).
+- **Runs:** every day, including weekends, at 10:00 and 16:00 Seoul time (Asia/Seoul), which is 09:00 and 15:00 in Bali (Allaia, 2026-12-13).
 - **Queue:** `docs/outreach/seoul-2027-01-emails.csv`. Columns: `n,name,type,to,subject,status,sent_at,thread_id,fu1_at,fu2_at,notes`. Status values are the same as queue.csv.
 - **Caps:** at most 25 emails a day in total. New pitches are capped at 15 a day. Follow-ups come first, then new pitches. Replies don't count toward the cap.
 - **New pitches stop on 2027-01-06.** Follow-ups stop on 2027-01-10. After that, only handle replies, until Allaia says stop.
