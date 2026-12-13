@@ -172,3 +172,113 @@ Allaia
 ## Voice rules
 
 Use Allaia's voice: short, warm and confident. No exclamation marks. No "journey", "vibes", "queen" or "let's go". Follow the pitch rules in `phuket-resorts-2026-11.md`.
+
+---
+
+# Phase 3: Seoul, January 15–22, 2027 (Allaia, 2026-12-13)
+
+**This phase replaces the run steps above for scheduled runs from 2026-12-14.** Phuket, Phang Nga and KL are finished. Brand pitches (phase 2) stay blocked until allaiaj.luise@gmail.com is connected.
+
+Allaia asked: "Send more emails every day. You should send to new leads, plus follow-ups, and reply to those who replied."
+
+- **Runs:** every day, including weekends, at 09:23 and 15:23 Bali time (Asia/Makassar).
+- **Queue:** `docs/outreach/seoul-2027-01-emails.csv`. Columns: `n,name,type,to,subject,status,sent_at,thread_id,fu1_at,fu2_at,notes`. Status values are the same as queue.csv.
+- **Caps:** at most 25 emails a day in total. New pitches are capped at 15 a day. Follow-ups come first, then new pitches. Replies don't count toward the cap.
+- **New pitches stop on 2027-01-06.** Follow-ups stop on 2027-01-10. After that, only handle replies, until Allaia says stop.
+- **Account:** send from allaiapower@gmail.com with `send_message`.
+
+## Each run
+
+1. `git pull`. Get the Bali date and time.
+2. **Check replies on every outreach thread.** That means every row in this CSV with status `sent`, `fu1` or `replied`, plus the KL CSV threads. Use `get_thread`. Then search `in:inbox newer_than:2d -from:allaiapower@gmail.com` for collab replies that arrived in a new thread. Check bounces with `from:mailer-daemon newer_than:2d`.
+3. **Answer replies** using the reply rules below.
+4. **Send follow-ups** that are due: day 3 (`fu1`) and day 7 (`fu2`), in the same thread, and only to rows still in `sent` or `fu1`. Re-check the thread right before sending. An auto-acknowledgement is not a reply.
+5. **Send new pitches.** When fewer than 15 sendable leads are left, research more first.
+6. Update the CSV, then commit and push (`outreach: seoul <date> <time>`).
+7. **Report to Allaia** in the session:
+   - what was sent
+   - every reply and what you did with it
+   - every draft waiting for her, with a link
+   - bounces
+
+## Reply rules (Allaia's voice: short, warm, no exclamation marks)
+
+**Send the reply yourself** only when it uses facts Allaia has already given and commits her to nothing new:
+
+- Thank-yous, and polite answers to a no ("I completely understand, I'd love to stay in touch").
+- "Forwarded to our team" messages: send a short thank-you.
+- **Contact details.** WhatsApp: +971 50 866 8299 or +63 956 216 1407 (both WhatsApp). Instagram: @allaia.power. TikTok handle: @allaia.power. Media kit: https://www.allaiamedia.com/brand-collabs.
+- **Stats:** 40.8K Instagram, 32K TikTok, 8.6M Instagram views in the last 90 days, more than 8 in 10 views from non-followers.
+- **Her dates:** in Seoul January 15–22, 2027, flying from Bali.
+- **The deliverables already pitched:**
+  - hotel: 1 Reel plus Stories, plus photos for their channels
+  - clinic: 1 Reel plus Stories, experience-focused, no before-and-after claims, labelled as a collab
+  - airline: 1 Reel plus Stories on the flights, plus photos and videos
+
+**Write a draft in the thread, and don't send it,** when the reply needs her decision. Examples:
+
+- picking specific nights or dates
+- accepting a counter-offer, or any change to the deliverables
+- rates, fees, payment, contracts or usage rights
+- passport details, or medical or health forms
+- anything she hasn't told you
+
+Put her known facts in the draft and mark the gaps with [brackets]. Tell her about each draft in the report.
+
+**Things to watch:**
+
+- **Night clashes.** Track confirmed hotel nights in `notes` so two hotels never get the same night.
+- **Clinic bookings.** Every clinic booking draft must mention her **NSAID painkiller allergy**.
+- **Her medical details** (shared with Yonsei An): TMJ for about 5 years, no medications, allergic to NSAIDs, not pregnant, no fear of needles. Only put these in a draft, never in a sent email, unless she approves.
+- **Never invent** a fact, a handle, a promise or a date. If in doubt, draft.
+
+## New leads
+
+Research types, in this order:
+
+1. **Luxury 5-star hotels in Seoul**, plus Paradise City Incheon once you have a second source for its address.
+2. **Aesthetic and dermatology clinics.** Boutique ones, registered for foreign patients, with a named doctor. Avoid factory chains.
+3. **Business-class airlines** flying Bali to Seoul, nonstop or with one stop.
+4. **Luxury spas and wellness places in Seoul**, such as hanok spas and head spas.
+
+**Rules:**
+
+- **Email check:** accept an address only from the official site, or from two independent listings. Never guess one.
+- **Avoid lead-gen pages.** Skip "Gangnam skin clinic for foreigners" style websites unless you can tie them to the real clinic.
+- **Dedupe** against Gmail `in:sent` (by domain and name) and against this CSV.
+- **Groups:** skip any hotel whose group has already declined. Four Seasons Seoul declined on 12-11.
+- **Track the rest:** add leads with no email to `seoul-2027-01.md` as DM leads.
+
+### Templates
+
+Use the exact wording sent on 2026-12-11. You can read it in any thread in the CSV.
+
+- Hotel subject: `Seoul collab, January 15–22, <Hotel>`
+- Clinic subject: same pattern as the hotel subject.
+- Airline subject: `Creator collab, Bali to Seoul in Business Class, January 15–22`
+
+**Follow-up 1 (day 3):**
+
+```
+Hi <name/team>,
+
+Floating this back up in case it got buried. I'm planning my Seoul trip for January 15 to 22 and would love to include <name>.
+
+Would you be open to it?
+
+Warmly,
+Allaia
+@allaia.power
+```
+
+**Follow-up 2 (day 7):**
+
+```
+Hi <name/team>,
+
+A last note from me - I'm finalising my Seoul plans for January 15 to 22. If a collaboration with <name> could work, I'd love to hear from you. Either way, thank you for your time.
+
+Warmly,
+Allaia
+@allaia.power
+```
