@@ -207,7 +207,7 @@ Allaia asked: "Send more emails every day. You should send to new leads, plus fo
 
 - Thank-yous, and polite answers to a no ("I completely understand, I'd love to stay in touch").
 - "Forwarded to our team" messages: send a short thank-you.
-- **Contact details.** WhatsApp: +971 50 866 8299 or +63 956 216 1407 (both WhatsApp). Instagram: @allaia.power. TikTok handle: @allaia.power. Media kit: https://www.allaiamedia.com/brand-collabs.
+- **Contact details.** WhatsApp: +971 50 866 8299 or +63 956 216 1407 (both WhatsApp). Instagram: @allaia.power. Media kit: https://www.allaiamedia.com/brand-collabs. (Her TikTok handle is not confirmed, so do not give it.)
 - **Stats:** 40.8K Instagram, 32K TikTok, 8.6M Instagram views in the last 90 days, more than 8 in 10 views from non-followers.
 - **Her dates:** in Seoul January 15–22, 2027, flying from Bali.
 - **The deliverables already pitched:**
