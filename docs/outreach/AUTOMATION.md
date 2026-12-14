@@ -282,3 +282,21 @@ Warmly,
 Allaia
 @allaia.power
 ```
+
+## Daily lead scraping (Allaia, 2026-12-14: "Don't forget to scrape more leads daily")
+
+Research new leads in **every** run, even when the day's sending cap is already used.
+
+- **Target:** at least **10 new leads a day**, split across the 10:00 and 16:00 runs.
+- **Leads with a verified email:** add them to `seoul-2027-01-emails.csv` as `queued`, then pitch them within the daily caps. Any left over go out in the next run.
+- **Leads with no email** (WhatsApp, KakaoTalk or Instagram only): add them to the "DM leads" table in `seoul-2027-01.md`, with their WhatsApp number or Instagram handle and the source. List them in the run report so Allaia can message them herself.
+- **Widen the search beyond hotels, clinics and airlines**, still keeping it luxury and Seoul only:
+  - luxury K-beauty brands with Seoul flagships or spas (for example Sulwhasoo, the history of Whoo, Amorepacific)
+  - head spas and hanok spas
+  - luxury hanok stays
+  - premium pilates and wellness studios
+  - fine-dining restaurants with a hotel or brand tie-in
+  - luxury fashion concept stores
+  - foreigner-friendly hair salons in Cheongdam
+- **Sources:** official sites first. The Visit Seoul and Gangnam Medical Tourism Center listings, Michelin Guide pages, Creatrip, and press releases come next. The email rules still apply: official site or two independent listings, and never guess.
+- **Every report shows the day's lead count:** how many were found, how many have an email, and how many are DM-only.
