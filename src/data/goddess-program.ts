@@ -492,6 +492,87 @@ export const prompts: PromptItem[] = [
     prompt:
       'Write the copy for my media kit. I am {{name}} ({{handle}}). Niche: {{niche}}. Audience: {{audience}}. My numbers: [followers, average reel views, audience location, age, gender].\n\nSections: about me (60 words), what I create, who my audience is, collaboration options (stay for content, reels, story sets, UGC), and a short call to action.',
   },
+  {
+    id: 'chart-brand',
+    category: 'Astrology',
+    title: 'My brand, from my chart',
+    use: 'Add your birth details in My profile first. Your chart fills in by itself.',
+    prompt:
+      'My natal chart: {{chart}}.\nMy niche is {{niche}} and I speak to {{audience}}.\n\nRead my chart as a personal brand. Give me: my brand essence in one sentence (from my Sun), my aesthetic and first impression (from my Rising), my caption voice (from Mercury), my visual palette and how I receive money (from Venus), how I should post (from Mars), and the work I can be known for (from my Midheaven). Then give me 3 content pillars that fit both my chart and my niche.',
+  },
+  {
+    id: 'chart-bio',
+    category: 'Astrology',
+    title: 'A bio written in the stars',
+    use: 'Five bios that carry your big three.',
+    prompt:
+      'My natal chart: {{chart}}. I am {{name}} ({{handle}}), in {{niche}}, speaking to {{audience}}.\n\nWrite 5 Instagram bios, under 150 characters each, that carry the energy of my Sun, Moon and Rising without naming the signs. Each ends with a reason to tap my link. My offer: {{offer}}.',
+  },
+  {
+    id: 'chart-calendar',
+    category: 'Astrology',
+    title: 'A month planned with the moon',
+    use: 'Plan your next month around the new and full moon.',
+    prompt:
+      'My natal chart: {{chart}}. My niche: {{niche}}. My pillars: {{pillars}}.\n\nPlan 4 weeks of content around the moon. New moon week: plant and tease. Waxing week: build and teach. Full moon week: launch, celebrate, share results. Waning week: reflect, repurpose, rest. For each week give me 3 reel ideas with hooks and 1 story sequence, in my voice ({{voice}}).',
+  },
+  {
+    id: 'chart-offer',
+    category: 'Astrology',
+    title: 'The offer my chart is made for',
+    use: 'Week 6. Find the offer that feels like you.',
+    tier: 'creator',
+    prompt:
+      'My natal chart: {{chart}}. My niche: {{niche}}. My audience: {{audience}}.\n\nSuggest 3 first offers (a guide, a service or a small program) that fit my Midheaven, my Sun and my Venus. For each: the name, who it is for, what she gets, a price range, and the one sentence I would use to sell it.',
+  },
+  {
+    id: 'hooks-20',
+    category: 'Content',
+    title: '20 hooks for my niche',
+    use: 'Any day you need a first line.',
+    prompt:
+      'Write 20 hooks for short videos in my niche: {{niche}}, for {{audience}}. Mix five types: becoming her, money, lifestyle, teaching and honest story. Each under 12 words, said in the first second. My voice: {{voice}}. No exclamation marks, no clichés.',
+  },
+  {
+    id: 'repurpose',
+    category: 'Content',
+    title: 'One video, seven posts',
+    use: 'After every reel that does well.',
+    prompt:
+      'Here is the script or caption of a reel that did well: [paste it].\n\nTurn it into: 1 carousel (slide by slide), 1 story sequence (5 frames), 2 new reel angles with hooks, 1 caption-only post, 1 question for my audience, and 1 short newsletter paragraph. Keep my voice: {{voice}}.',
+  },
+  {
+    id: 'carousel',
+    category: 'Content',
+    title: 'A carousel that gets saved',
+    use: 'Teaching posts people keep.',
+    prompt:
+      'Write a 7-slide carousel for {{audience}} about [topic]. Slide 1 is a hook that promises something specific. Slides 2 to 6 give one idea each, in under 20 words. Slide 7 asks her to save and follow. Then write the caption in my voice ({{voice}}).',
+  },
+  {
+    id: 'comments',
+    category: 'Content',
+    title: 'Replies that start conversations',
+    use: 'When the comments come in.',
+    prompt:
+      'Here are comments on my latest post: [paste them].\n\nWrite a warm reply to each that sounds like me ({{voice}}), answers properly, and ends with a question so the conversation keeps going. Flag any comment I could turn into a new video.',
+  },
+  {
+    id: 'stories-week',
+    category: 'Planning',
+    title: 'A week of stories',
+    use: 'Sunday, for the week ahead.',
+    prompt:
+      'Plan 7 days of Instagram stories for my account in {{niche}}. Each day: a theme, 4 to 6 frames, one interactive sticker (poll, quiz or question), and the one feeling I want her to leave with. One day softly mentions my offer: {{offer}}.',
+  },
+  {
+    id: 'trend',
+    category: 'Content',
+    title: 'Make any trend mine',
+    use: 'When you see a trend you like.',
+    prompt:
+      'This is a trend I saw: [describe the format or paste the audio name and idea].\n\nGive me 5 ways to use it for {{niche}} that still look like my brand. For each: what I film, the on-screen text and the caption opening.',
+  },
 ];
 
 // ---------------------------------------------------------------------------
