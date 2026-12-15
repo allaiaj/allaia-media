@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, BookOpen, Sparkles, Handshake,
-  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy,
+  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -21,6 +21,8 @@ import {
   rituals, ritualKinds, slots, wellnessMethod, pillars, routineTemplates, moods,
   postCategories, communityPrompts, communityGuidelines, affirmationThemes, affirmationPractice,
 } from '@data/goddess-rituals';
+import { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes } from '@data/goddess-astro';
+import { bank, bankSections } from '@data/goddess-bank';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
@@ -37,6 +39,7 @@ const appData = {
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
   rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
+  astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
 };
 
 const nav = [
@@ -46,6 +49,7 @@ const nav = [
     { id: 'community', label: 'Community', icon: Users },
     { id: 'rituals', label: 'Rituals', icon: Moon },
     { id: 'wellness', label: 'Wellness', icon: Leaf },
+    { id: 'profile', label: 'My profile & chart', icon: Orbit },
   ] },
   { group: 'The program', items: [
     { id: 'weeks', label: 'The 6 weeks', icon: CalendarDays },
@@ -53,6 +57,7 @@ const nav = [
     { id: 'workbook', label: 'Workbook', icon: BookOpen },
   ] },
   { group: 'Create', items: [
+    { id: 'bank', label: 'Creator bank', icon: Library },
     { id: 'prompts', label: 'AI prompts', icon: Sparkles },
     { id: 'deals', label: 'Brand deals', icon: Handshake },
   ] },
@@ -145,13 +150,13 @@ const upgradeHref =
             </div>
           ))}
         </nav>
-        <div class="gp-side-me">
+        <a href="#profile" class="gp-side-me" aria-label="My profile and chart">
           <span class="gp-avatar" data-me-avatar aria-hidden="true"></span>
           <span class="min-w-0">
             <span class="block truncate font-medium" data-me-name></span>
-            <span class="block truncate text-xs text-ink-mute" data-me-tier></span>
+            <span class="block truncate text-xs text-ink-mute" data-me-signs></span>
           </span>
-        </div>
+        </a>
       </aside>
 
       <div class="gp-main">
@@ -159,6 +164,7 @@ const upgradeHref =
           <a href="#home" class="gp-brand lg:hidden">Allaia <span class="italic gp-accent">Goddess</span></a>
           <p id="day-chip" class="gp-chip"></p>
           <p id="moon-chip" class="gp-chip hidden sm:inline-flex"></p>
+          <a href="#profile" class="gp-avatar gp-top-me ml-auto lg:hidden" data-me-avatar aria-label="My profile and chart"></a>
           <button type="button" class="gp-icon-btn ml-auto lg:hidden" data-open-more aria-label="All sections">
             <Menu size={20} stroke-width={1.6} aria-hidden="true" />
           </button>
@@ -208,6 +214,7 @@ const upgradeHref =
                   </div>
                 </div>
                 <p class="mt-5 border-t border-ink/10 pt-4 font-serif text-lg leading-snug text-ink-soft" data-moon-next></p>
+                <p class="gp-home-astro mt-3" id="home-astro" hidden></p>
                 <span class="gp-link mt-3 inline-block" data-moon-cta></span>
               </a>
 
@@ -344,6 +351,125 @@ const upgradeHref =
             </div>
           </section>
 
+          <!-- ======================= PROFILE & CHART ======================= -->
+          <section id="panel-profile" class="gp-panel" data-panel="profile" hidden>
+            <div class="gp-card gp-me-hero">
+              <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+                <span class="gp-avatar gp-avatar-xl" data-me-avatar aria-hidden="true"></span>
+                <div class="min-w-0 flex-1">
+                  <p class="gp-eyebrow" data-me-tier></p>
+                  <h2 class="mt-2 font-display text-[clamp(2.4rem,6vw,3.6rem)] leading-none"><span data-me-name></span></h2>
+                  <p class="mt-2 text-ink-soft"><span id="me-handle"></span> <span class="gp-me-signs" data-me-signs></span></p>
+                  <p class="mt-4 max-w-2xl font-serif text-xl italic text-brown" id="me-becoming"></p>
+                </div>
+                <button type="button" class="gp-btn gp-btn-ghost self-start" id="me-edit-btn" aria-expanded="false" aria-controls="me-form">Edit profile</button>
+              </div>
+              <form id="me-form" class="mt-8 grid gap-4 border-t border-[color:var(--line)] pt-6 md:grid-cols-2" hidden>
+                <div>
+                  <label for="me-name" class="gp-label">First name</label>
+                  <input id="me-name" class="gp-input mt-1" maxlength="40" required autocomplete="given-name" />
+                </div>
+                <div>
+                  <label for="me-handle-in" class="gp-label">Instagram</label>
+                  <input id="me-handle-in" class="gp-input mt-1" maxlength="31" placeholder="@yourname" autocapitalize="none" spellcheck="false" />
+                </div>
+                <div class="md:col-span-2">
+                  <label for="me-becoming-in" class="gp-label">Who I am becoming in 2027</label>
+                  <input id="me-becoming-in" class="gp-input mt-1" maxlength="120" placeholder="The woman who travels for work and gets paid to be herself" />
+                </div>
+                <label class="gp-check md:col-span-2"><input type="checkbox" id="me-circle" /> <span>Show me in the circle on the community dashboard</span></label>
+                <label class="gp-check md:col-span-2"><input type="checkbox" id="me-share-signs" /> <span>Show my sun, moon and rising next to my name</span></label>
+                <div class="flex gap-3 md:col-span-2">
+                  <button class="gp-btn gp-btn-dark" type="submit">Save</button>
+                  <button class="gp-btn gp-btn-ghost" type="button" id="me-cancel">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Birth details -->
+            <div class="gp-card mt-6" id="birth-card">
+              <div class="flex flex-wrap items-start gap-4">
+                <div class="min-w-[16rem] flex-1">
+                  <p class="gp-eyebrow">Your goddess chart</p>
+                  <h3 class="mt-2 font-display text-[2.1rem] leading-tight" id="birth-title">Your chart is your <span class="italic gp-accent">brand blueprint</span></h3>
+                  <p class="mt-2 max-w-2xl text-ink-soft" id="birth-lead">Add the day, time and place you were born. Your natal chart shows the brand you are here to build, your aesthetic, your voice and how money comes to you.</p>
+                </div>
+                <button type="button" class="gp-btn gp-btn-ghost" id="birth-edit" hidden>Change birth details</button>
+              </div>
+              <form id="birth-form" class="mt-6 grid gap-4 md:grid-cols-[1fr_1fr_2fr]" autocomplete="off">
+                <div>
+                  <label for="birth-date" class="gp-label">Date of birth</label>
+                  <input id="birth-date" type="date" class="gp-input mt-1" min="1920-01-01" max="2012-12-31" required />
+                </div>
+                <div>
+                  <label for="birth-time" class="gp-label">Time of birth</label>
+                  <input id="birth-time" type="time" class="gp-input mt-1" />
+                  <label class="gp-check mt-2"><input type="checkbox" id="birth-notime" /> <span>I don't know my time</span></label>
+                </div>
+                <div class="relative">
+                  <label for="birth-place" class="gp-label">Place of birth</label>
+                  <input id="birth-place" class="gp-input mt-1" placeholder="Start typing a city" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="birth-places" required />
+                  <ul id="birth-places" class="gp-places" role="listbox" hidden></ul>
+                  <p class="mt-2 text-xs text-ink-mute">Small town? Choose the nearest city. It changes nothing but a few minutes.</p>
+                </div>
+                <p class="text-sm text-terracotta-deep md:col-span-3" id="birth-err" role="alert"></p>
+                <div class="flex flex-wrap items-center gap-3 md:col-span-3">
+                  <button class="gp-btn gp-btn-dark" type="submit">Reveal my chart</button>
+                  <p class="text-xs text-ink-mute">{chartNotes.privacy}</p>
+                </div>
+              </form>
+            </div>
+
+            <div id="chart-out" hidden>
+              <div class="gp-grid mt-6">
+                <div class="gp-card col-span-12 lg:col-span-6 xl:col-span-5">
+                  <div id="chart-wheel" class="gp-wheel-wrap"></div>
+                  <p class="mt-3 text-center text-xs text-ink-mute" id="chart-born"></p>
+                </div>
+                <div class="col-span-12 grid gap-4 lg:col-span-6 xl:col-span-7" id="big-three"></div>
+              </div>
+
+              <div class="gp-card gp-today-astro mt-6" id="astro-today"></div>
+
+              <div class="mt-10 flex flex-wrap items-end gap-3">
+                <div>
+                  <p class="gp-eyebrow">Your chart, read as a brand</p>
+                  <h3 class="mt-2 font-display text-[clamp(2.2rem,4.5vw,3rem)] leading-none">Your brand <span class="italic gp-accent">blueprint</span></h3>
+                </div>
+                <button type="button" class="gp-btn gp-btn-ghost ml-auto" id="blueprint-copy">Copy for my AI prompts</button>
+              </div>
+              <div class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3" id="blueprint"></div>
+
+              <div class="gp-grid mt-6">
+                <div class="gp-card col-span-12 lg:col-span-5">
+                  <h3 class="gp-h3" id="element-title"></h3>
+                  <p class="mt-2 text-ink-soft" id="element-body"></p>
+                  <div class="mt-5 grid gap-3" id="element-bars"></div>
+                  <h4 class="gp-label mt-7">Your palette</h4>
+                  <div class="mt-3 flex flex-wrap gap-3" id="chart-palette"></div>
+                </div>
+                <div class="gp-card col-span-12 lg:col-span-7">
+                  <h3 class="gp-h3">Content that comes easily to you</h3>
+                  <ul class="gp-dots mt-4" id="chart-content"></ul>
+                  <div class="mt-7 rounded-[1.3rem] bg-[color:var(--bone)] p-5">
+                    <p class="gp-eyebrow">Your chart affirmation</p>
+                    <p class="mt-2 font-serif text-2xl italic leading-snug" id="chart-aff"></p>
+                    <button type="button" class="gp-btn gp-btn-dark mt-4" id="chart-aff-add">Add to my affirmations</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="gp-card mt-6 overflow-x-auto">
+                <h3 class="gp-h3">Every placement</h3>
+                <table class="gp-table gp-table-sm mt-4">
+                  <thead><tr><th scope="col">Planet</th><th scope="col">Sign</th><th scope="col">Degree</th><th scope="col">House</th><th scope="col">In your brand</th></tr></thead>
+                  <tbody id="placements"></tbody>
+                </table>
+                <p class="mt-4 text-xs text-ink-mute" id="chart-note"></p>
+              </div>
+            </div>
+          </section>
+
           <!-- ======================= COMMUNITY ======================= -->
           <section id="panel-community" class="gp-panel" data-panel="community" hidden>
             <header class="gp-panel-head">
@@ -351,6 +477,24 @@ const upgradeHref =
               <h2 class="gp-h2">Wins, questions, and the women <span class="italic gp-accent">who get it</span></h2>
               <p class="gp-lead">Post your wins, however small. Ask for help. Hold each other to what you said you would do.</p>
             </header>
+
+            <!-- Community dashboard -->
+            <div id="comm-dash" class="mb-8" hidden>
+              <div class="grid grid-cols-2 gap-4 xl:grid-cols-4" id="comm-stats"></div>
+              <div class="gp-grid mt-6">
+                <div class="gp-card gp-wotw col-span-12 lg:col-span-5" id="comm-win"></div>
+                <div class="gp-card col-span-12 lg:col-span-7">
+                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <h3 class="gp-h3">The circle</h3>
+                    <p class="text-sm text-ink-mute" id="circle-sub"></p>
+                    <a href="#profile" class="gp-link ml-auto" id="circle-me-link">Edit my card</a>
+                  </div>
+                  <div class="gp-el-mini mt-4" id="circle-elements" aria-label="The circle by element"></div>
+                  <ul class="gp-circle mt-5" id="circle"></ul>
+                </div>
+              </div>
+            </div>
+
             <div class="grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-start">
               <div class="min-w-0">
                 <form class="gp-card" id="composer">
@@ -378,6 +522,7 @@ const upgradeHref =
                     <RefreshCw size={18} stroke-width={1.6} aria-hidden="true" />
                   </button>
                 </div>
+                <p class="gp-who-bar mt-4" id="who-bar" hidden></p>
                 <div class="mt-4 grid gap-4" id="feed" aria-live="polite"></div>
               </div>
 
@@ -679,6 +824,30 @@ const upgradeHref =
             </div>
           </section>
   
+          <!-- ======================= CREATOR BANK ======================= -->
+          <section id="panel-bank" class="gp-panel" data-panel="bank" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">Hooks · captions · ideas · formats · stories · bios · the cosmic calendar</p>
+              <h2 class="gp-h2">The creator <span class="italic gp-accent">bank</span></h2>
+              <p class="gp-lead">Everything you need to post today, written and ready. Fill in <a href="#prompts" class="underline underline-offset-4">My brand</a> once and your niche, audience and offer appear in every line.</p>
+            </header>
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="gp-search">
+                <Search size={18} stroke-width={1.6} aria-hidden="true" />
+                <label for="bank-q" class="sr-only">Search the bank</label>
+                <input id="bank-q" type="search" placeholder="Search hooks, ideas, captions" autocomplete="off" />
+              </div>
+              <p class="text-sm text-ink-mute" id="bank-count" aria-live="polite"></p>
+            </div>
+            <div class="gp-filters mt-4" role="group" aria-label="Sections" id="bank-tabs">
+              <button type="button" class="is-on" data-bank-tab="all">Everything</button>
+              <button type="button" data-bank-tab="saved"><Bookmark size={14} stroke-width={1.8} aria-hidden="true" class="mr-1 inline" />Saved</button>
+              {bankSections.map((x) => <button type="button" data-bank-tab={x.id}>{x.title} <span class="opacity-60">{bank.filter((b) => b.s === x.id).length}</span></button>)}
+            </div>
+            <p class="mt-5 max-w-2xl font-serif text-lg italic text-brown" id="bank-lead"></p>
+            <div class="mt-5 grid gap-8" id="bank-list"></div>
+          </section>
+
           <!-- ======================= BRAND DEALS ======================= -->
           <section id="panel-deals" class="gp-panel" data-panel="deals" hidden>
             <header class="gp-panel-head">
@@ -1220,6 +1389,79 @@ const upgradeHref =
   .gp-empty { text-align: center; padding: 2.5rem 1.5rem; }
   .gp-skel { height: 8.5rem; border-radius: 1.6rem; background: linear-gradient(90deg, rgba(255,252,247,0.7), rgba(255,255,255,1), rgba(255,252,247,0.7)); background-size: 200% 100%; animation: gp-shimmer 1.4s infinite linear; border: 1px solid var(--line); }
   @keyframes gp-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  /* Profile and chart */
+  .gp-check { display: flex; align-items: center; gap: 0.6rem; font-size: 0.92rem; color: #3A3530; cursor: pointer; }
+  .gp-check input { width: 1.1rem; height: 1.1rem; accent-color: var(--terra); }
+  .gp-avatar-xl { width: 5.5rem; height: 5.5rem; font-size: 2.8rem; box-shadow: 0 10px 30px -12px rgba(184,85,66,0.55); }
+  .gp-top-me { width: 2.25rem; height: 2.25rem; font-size: 1.1rem; margin-right: 0.25rem; }
+  .gp-top-me + .gp-icon-btn { margin-left: 0 !important; }
+  @media (min-width: 1024px) { .gp-top .gp-top-me { display: none; } }
+  .gp-me-hero { background: radial-gradient(ellipse 60% 120% at 100% 0%, rgba(240,196,170,0.45), transparent 65%), radial-gradient(ellipse 50% 90% at 0% 100%, rgba(232,207,150,0.35), transparent 70%), var(--bone); }
+  .gp-me-signs { margin-left: 0.4rem; color: #7A6F62; font-size: 0.92rem; }
+  .gp-places { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% - 1.4rem); max-height: 18rem; overflow: auto; background: #fff; border: 1px solid rgba(26,26,26,0.12); border-radius: 1rem; box-shadow: 0 18px 40px -18px rgba(60,40,30,0.35); padding: 0.35rem; }
+  .gp-places li { padding: 0.6rem 0.8rem; border-radius: 0.7rem; cursor: pointer; font-size: 0.92rem; }
+  .gp-places li[aria-selected="true"], .gp-places li:hover { background: var(--cream); }
+  .gp-wheel-wrap { max-width: 30rem; margin: 0 auto; }
+  .gp-wheel { width: 100%; height: auto; display: block; }
+  .gp-wheel-sign { font-size: 17px; fill: #6B4F3D; font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+  .gp-wheel-planet { paint-order: stroke; stroke: #FFFDF8; stroke-width: 5px; stroke-linejoin: round; font-size: 17px; fill: #1A1A1A; font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "DejaVu Sans", sans-serif; }
+  .gp-wheel-house { font: 500 9px Inter, sans-serif; fill: #9A8E80; }
+  .gp-wheel-angle { paint-order: stroke; stroke: #FFFDF8; stroke-width: 4px; font: 600 9px Inter, sans-serif; fill: #1A1A1A; letter-spacing: 0.06em; }
+  .gp-big3 { display: flex; gap: 1.1rem; align-items: flex-start; }
+  .gp-big3-glyph { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; color: #fff; background: linear-gradient(135deg, #E2BE7E, #B85542); font-family: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", sans-serif; }
+  .gp-big3[data-el="Earth"] .gp-big3-glyph { background: linear-gradient(135deg, #B9BE9C, #6E7A57); }
+  .gp-big3[data-el="Air"] .gp-big3-glyph { background: linear-gradient(135deg, #C9DCE6, #6F92A8); }
+  .gp-big3[data-el="Water"] .gp-big3-glyph { background: linear-gradient(135deg, #AFC0DD, #56709C); }
+  .gp-big3.is-empty .gp-big3-glyph { background: var(--cream); color: #9A8E80; }
+  .gp-today-astro { background: radial-gradient(ellipse 70% 120% at 100% 50%, rgba(201,184,216,0.35), transparent 65%), var(--bone); }
+  .gp-blue { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; text-align: left; transition: transform 240ms, box-shadow 240ms; }
+  .gp-blue:hover { transform: translateY(-2px); }
+  .gp-el-row { display: grid; grid-template-columns: 4rem 1fr 2.6rem; align-items: center; gap: 0.75rem; font-size: 0.85rem; }
+  .gp-el-row b { font-weight: 500; text-align: right; }
+  .gp-el-bar { height: 0.55rem; border-radius: 999px; background: var(--cream); overflow: hidden; }
+  .gp-el-bar i { display: block; height: 100%; border-radius: inherit; }
+  [data-el="Fire"] .gp-el-bar i, .gp-el-stack i[data-el="Fire"], .gp-el-dot[data-el="Fire"] { background: #D98F5C; }
+  [data-el="Earth"] .gp-el-bar i, .gp-el-stack i[data-el="Earth"], .gp-el-dot[data-el="Earth"] { background: #8E9A72; }
+  [data-el="Air"] .gp-el-bar i, .gp-el-stack i[data-el="Air"], .gp-el-dot[data-el="Air"] { background: #8FB0C4; }
+  [data-el="Water"] .gp-el-bar i, .gp-el-stack i[data-el="Water"], .gp-el-dot[data-el="Water"] { background: #6F88B5; }
+  .gp-swatch { display: flex; align-items: center; gap: 0.6rem; padding: 0.35rem 0.85rem 0.35rem 0.35rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 0.85rem; text-align: left; }
+  .gp-swatch i { width: 2.1rem; height: 2.1rem; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); }
+  .gp-swatch small { display: block; font-size: 0.7rem; color: #9A8E80; }
+  .gp-table.gp-table-sm { min-width: 34rem; }
+  .gp-home-astro { font-size: 0.92rem; line-height: 1.5; color: #3A3530; }
+  .gp-signs-sm { font-size: 0.75rem; color: #8A7E70; white-space: nowrap; }
+
+  /* Community dashboard */
+  .gp-wotw { background: radial-gradient(ellipse 80% 100% at 0% 0%, rgba(232,207,150,0.45), transparent 65%), var(--bone); }
+  .gp-circle { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); max-height: 22rem; overflow-y: auto; padding-right: 0.25rem; }
+  .gp-member { width: 100%; display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.8rem; border-radius: 1.1rem; border: 1px solid var(--line); background: rgba(255,255,255,0.7); transition: background 240ms, border-color 240ms; }
+  .gp-member:hover { background: #fff; border-color: rgba(184,85,66,0.3); }
+  .gp-member.is-me { border-color: rgba(212,175,108,0.7); }
+  .gp-member[data-el="Earth"] .gp-avatar { background: linear-gradient(135deg, #B9BE9C, #6E7A57); }
+  .gp-member[data-el="Air"] .gp-avatar { background: linear-gradient(135deg, #C9DCE6, #6F92A8); }
+  .gp-member[data-el="Water"] .gp-avatar { background: linear-gradient(135deg, #AFC0DD, #56709C); }
+  .gp-el-stack { display: flex; height: 0.55rem; border-radius: 999px; overflow: hidden; gap: 2px; }
+  .gp-el-dot { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: middle; }
+  .gp-who-bar { padding: 0.7rem 1rem; border-radius: 1rem; background: var(--cream); font-size: 0.92rem; }
+
+  /* Creator bank */
+  .gp-search { flex: 1 1 18rem; max-width: 30rem; display: flex; align-items: center; gap: 0.6rem; padding: 0 1rem; min-height: 48px; border-radius: 999px; border: 1px solid rgba(26,26,26,0.12); background: #fff; color: #7A6F62; }
+  .gp-search input { flex: 1; min-width: 0; background: none; border: 0; outline: none; font-size: 0.95rem; color: #1A1A1A; }
+  .gp-search:focus-within { border-color: var(--terra); box-shadow: 0 0 0 3px rgba(184,85,66,0.12); }
+  .gp-bank-grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .gp-bank-item { display: flex; flex-direction: column; border-radius: 1.3rem; padding: 1.1rem 1.1rem 0.5rem; background: var(--bone); border: 1px solid var(--line); }
+  .gp-bank-item.is-used { opacity: 0.6; }
+  .gp-bank-item.is-saved { border-color: rgba(212,175,108,0.75); }
+  .gp-bank-text { white-space: pre-line; font-size: 0.98rem; line-height: 1.55; color: #2A2520; }
+  .gp-bank-item[data-s="hooks"] .gp-bank-text, .gp-bank-item[data-s="ctas"] .gp-bank-text { font: italic 400 1.4rem/1.22 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .gp-bank-text mark, .gp-prompt-text mark { background: rgba(232,207,150,0.45); color: inherit; border-radius: 0.3rem; padding: 0 0.15rem; }
+  .gp-bank-text mark.is-empty { background: rgba(184,85,66,0.1); color: var(--terra-deep); }
+  .gp-bank-steps { counter-reset: s; display: grid; gap: 0.35rem; margin-top: 0.75rem; }
+  .gp-bank-steps li { counter-increment: s; display: grid; grid-template-columns: 1.5rem 1fr; font-size: 0.88rem; color: #3A3530; line-height: 1.45; }
+  .gp-bank-steps li::before { content: counter(s); font: 500 0.7rem/1.7 Inter, sans-serif; color: var(--terra); }
+  .gp-bank-actions { margin-top: auto; padding-top: 0.6rem; display: flex; align-items: center; gap: 0.15rem; }
+  .gp-act.is-on svg { fill: currentColor; }
 
   /* Affirmations */
   .gp-aff-hero { background: radial-gradient(ellipse 70% 100% at 100% 0%, rgba(240,196,170,0.55), transparent 65%), radial-gradient(ellipse 60% 80% at 0% 100%, rgba(232,207,150,0.4), transparent 70%), var(--bone); }

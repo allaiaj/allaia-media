@@ -16,19 +16,23 @@ A sidebar on desktop and a bottom bar on phones (Home, Affirmations, Community, 
 | --- | --- |
 | Home | Her dashboard: greeting by name, day X of 90 (or the countdown), the moon today, her streak and stats, her routine for the morning, midday and evening, a daily check-in (water, sleep, movement, mood), today's affirmation with mirror practice and a heart to save it, the confidence ritual, the next live call, this week's tasks and the latest wins from the community |
 | Affirmations | A new affirmation every day, drawn from 64 across 8 themes (becoming her, self-worth, money and receiving, beauty and body, confidence and being seen, love, brand and business, calm and trust). Mirror practice walks her through each one three times out loud and keeps her streak. She saves favourites, writes her own (the app nudges "I will" into "I am"), filters by theme and copies any of them for her stories |
-| Community | The shared wall. Wins, introductions, questions, accountability and gratitude posts, with hearts and replies. A share prompt for each of the 13 weeks. Members can remove their own posts. You can pin and remove anything |
+| My profile & chart | Her name, handle and "who I am becoming" line, then her natal chart from her birth date, time and city: the chart wheel, her big three, "Today for you" (where today's Moon lands in her chart), her brand blueprint in 9 cards (essence, aesthetic, voice, how money comes, action, nourishment, growth, lesson, what she is known for), her element balance, a colour palette, content ideas and a chart affirmation she can add to her own. No birth time still gives a chart, with the Moon and houses marked as uncertain |
+| Community | A dashboard on top: members, wins this week, members posting this week, hearts on her posts, the win of the week, and the circle (every member who chose to share, with her big three and becoming line, and the circle's element mix). Tap a member to see only her posts. Below it, the shared wall. Wins, introductions, questions, accountability and gratitude posts, with hearts and replies. A share prompt for each of the 13 weeks. Members can remove their own posts. You can pin and remove anything |
 | Rituals | The moon today and the next new and full moons with their signs and names, an 8-moon calendar, 11 rituals (full moon, new moon, morning, evening, mirror work, before the camera, self-love bath, Friday Venus, script her day, Sunday reset, New Year's Eve) with steps to tick, journal prompts and a practice log |
 | Wellness | Her routine builder (morning, midday, evening, three starter templates), her last 7 days, how to build a routine that lasts, and the six pillars with habits she can add in one tap |
 | The 6 weeks | Each week's live call, lessons, actions and walk-away, with the recording link once it exists |
 | 90-day roadmap | All 13 weeks of the roadmap as checklists, with dates and progress |
 | Workbook | Every reflection prompt, saved as she types. Download (ritual journal answers included) or print |
-| AI prompts | "My brand" form fills every prompt in automatically. Copy button on each |
+| Creator bank | 199 ready-to-use pieces in 8 shelves: 76 hooks in 8 groups, 12 caption frameworks, 50 content ideas, 12 reel formats with steps, 8 story sequences, 19 calls to action, 6 bio formulas and 16 astrology seasons (each sign season and moon phase). Her niche, audience and offer fill in by themselves. Search, copy, save and mark as used |
+| AI prompts | 25 prompts. "My brand" form fills every prompt in automatically, and the 4 astrology prompts also take her chart (brand from my chart, bio from my chart, a content calendar by the sky, an offer from my chart). Copy button on each |
 | Brand deals | Outreach tracker with day 4 and day 10 follow-up reminders, deal totals, CSV export, 5 pitch templates that fill themselves in, negotiation script |
 | Bonuses | The Goddess Aesthetic (with a content day shot list) and The Goddess Confidence Code (with the 7-day camera challenge) |
 | Resources | Audios, PDFs, ebooks, templates, program links, backup and restore |
 | Inner Circle | VIP only: 1:1 calls, what's included, pitch review |
 
 Tiers unlock automatically from the code she enters. Goddess Rising sees an upgrade note instead of Brand deals and the three brand-deal prompts. The first time she signs in she gives her first name (and her Instagram, if she wants); it shows on her posts.
+
+Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for each part of the blueprint) and the creator bank in `src/data/goddess-bank.ts`. The chart is calculated in her browser (`src/scripts/natal.ts`, using astronomy-engine: tropical zodiac, whole sign houses), so it costs nothing to run and her birth details never leave her phone. The only signs that leave it are her big three, and only if she ticks "share my signs in the circle". The city list is `public/data/goddess-cities.json` (7,284 cities with time zones, from the city-timezones package, Natural Earth data).
 
 Affirmations, rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. To add an affirmation, add a line to a theme in `affirmationThemes`; it joins the daily rotation by itself. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
 
@@ -40,7 +44,7 @@ The wall needs somewhere to keep the posts. Until it is connected, members see "
 2. Connect it to the project for all environments. Vercel adds the connection settings itself.
 3. **Deployments** → the latest one → **Redeploy**.
 
-The free plan covers a cohort comfortably. The wall is `api/community.js`.
+The free plan covers a cohort comfortably. The wall and the circle are `api/community.js` (posts in `gcp:posts`, the circle in `gcp:members` and `gcp:profile:<member>`).
 
 **Your host code** opens every tier, posts as Allaia with a Host badge, and lets you pin a post to the top and remove any post or reply. It is not in this repo; Claude gave it to you in chat. To change it, set `GODDESS_HOST_CODE` in Vercel's environment variables and redeploy.
 

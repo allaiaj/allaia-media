@@ -3,6 +3,8 @@
 // a single JSON file. The community wall is the one shared part: it talks to
 // /api/community with her access code and a private device id.
 import { moonNow, upcomingMoons, moonPath, type MoonEvent } from './moon';
+import { initProfile, signsLine, type Big3, type Profile } from './goddess-profile';
+import type { Birth } from './natal';
 
 type Tier = 'rising' | 'creator' | 'inner';
 type Slot = 'morning' | 'midday' | 'evening';
@@ -14,7 +16,9 @@ type State = {
   host?: boolean;
   code?: string;
   memberId?: string;
-  profile: { name: string; handle: string };
+  profile: Profile;
+  birth?: Birth;
+  big3?: Big3;
   checks: Record<string, boolean>;
   notes: Record<string, string>;
   brand: Record<string, string>;
@@ -26,11 +30,15 @@ type State = {
   favs?: string[];
   myAffirmations?: string[];
   affirmLog?: string[]; // yyyy-mm-dd of each mirror practice
+  bankSaved?: string[];
+  chartText?: string;
+  bankUsed?: string[];
   deals: Deal[];
 };
 
 type Ritual = { id: string; title: string; kind: string; when: string; minutes: number; intro: string; need: string[]; steps: string[]; prompts: string[]; close: string };
-type Post = { id: string; category: string; text: string; name: string; handle: string; host: boolean; at: number; mine: boolean; hearts: number; hearted: boolean; replies: { id: string; text: string; name: string; host: boolean; at: number; mine: boolean }[] };
+type Member = { who: string; name: string; handle: string; becoming: string; signs: (number | null)[] | null; host: boolean; me: boolean };
+type Post = { id: string; category: string; text: string; name: string; handle: string; host: boolean; signs?: (number | null)[] | null; who?: string; at: number; mine: boolean; hearts: number; hearted: boolean; replies: { id: string; text: string; name: string; host: boolean; at: number; mine: boolean }[] };
 
 type AppData = {
   program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; links: Record<string, string> };
@@ -55,6 +63,9 @@ type AppData = {
   moods: string[];
   postCategories: { id: string; label: string; placeholder: string }[];
   communityPrompts: string[];
+  astro: any;
+  bank: { s: string; g: string; t: string; title?: string; steps?: string[] }[];
+  bankSections: { id: string; title: string; lead: string }[];
 };
 
 const KEY = 'gcp:v1';
@@ -77,6 +88,9 @@ const svg = (paths: string, cls = '') =>
 const ICON = {
   heart: svg('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
   reply: svg('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+  bookmark: svg('<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>'),
+  check: svg('<path d="M20 6 9 17l-5-5"/>'),
+  copy: svg('<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
   trash: svg('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'),
   pin: svg('<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'),
   drop: svg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
@@ -204,7 +218,7 @@ export function initProgramApp() {
     const name = $<HTMLInputElement>('#profile-name').value.trim().slice(0, 40);
     if (!name) return;
     const handle = $<HTMLInputElement>('#profile-handle').value.trim().replace(/^@/, '');
-    state.profile = { name, handle: /^[A-Za-z0-9._]{1,30}$/.test(handle) ? handle : '' };
+    state.profile = { ...state.profile, name, handle: /^[A-Za-z0-9._]{1,30}$/.test(handle) ? handle : '' };
     save();
     if (profileForm.dataset.fromApp) { hideGate(); renderMe(); toast('Saved'); }
     else enter();
@@ -614,7 +628,7 @@ export function initProgramApp() {
   }
 
   // -------------------------------------------------------------- community
-  const feed: { status: 'idle' | 'loading' | 'ok' | 'off' | 'error' | 'nocode'; posts: Post[]; pinned: string | null; loadedAt: number; message: string } =
+  const feed: { status: 'idle' | 'loading' | 'ok' | 'off' | 'error' | 'nocode'; posts: Post[]; pinned: string | null; loadedAt: number; message: string; circle?: Member[]; stats?: { members: number; posts: number }; me?: string } =
     { status: 'idle', posts: [], pinned: null, loadedAt: 0, message: '' };
   let feedFilter = 'all';
   let composerCat = 'win';
@@ -639,6 +653,9 @@ export function initProgramApp() {
       const res = await api('GET');
       feed.posts = res.posts;
       feed.pinned = res.pinned;
+      feed.circle = res.circle || [];
+      feed.stats = res.stats;
+      feed.me = res.me;
       feed.status = 'ok';
     } catch (e: any) {
       feed.status = e.status === 503 ? 'off' : e.status === 401 ? 'nocode' : 'error';
@@ -647,6 +664,32 @@ export function initProgramApp() {
     }
     feed.loadedAt = Date.now();
     renderFeed();
+    if (feed.status === 'ok') syncCircle();
+  }
+
+  // Her card in the circle follows her profile. Sent when it changes, and
+  // once a day so the circle shows who is active.
+  const mySigns = () => (state.big3 && state.profile.shareSigns !== false ? [state.big3.sun, state.big3.moon, state.big3.asc ?? null] : null);
+  let circleBusy = false;
+  async function syncCircle(changed = false, retry = true) {
+    if (!state.code || feed.status === 'off' || feed.status === 'nocode' || circleBusy) return;
+    const p = state.profile;
+    const card = p.circle === false ? 'out' : JSON.stringify([p.name, p.handle, p.becoming || '', mySigns()]);
+    const stamp = card + '|' + (card === 'out' ? '' : today());
+    if ((state as any).circleStamp === stamp) return;
+    circleBusy = true;
+    try {
+      await api('POST', p.circle === false ? { action: 'profile', circle: false } : { action: 'profile', name: p.name, handle: p.handle, becoming: p.becoming || '', signs: mySigns() });
+      (state as any).circleStamp = stamp;
+      save();
+      if (feed.status === 'ok' && changed) loadFeed();
+    } catch (e: any) {
+      // Saved twice in a moment: try once more shortly. Otherwise the
+      // community may be closed, and the next visit tries again.
+      if (e.status === 429 && retry) setTimeout(() => syncCircle(changed, false), 2500);
+    } finally {
+      circleBusy = false;
+    }
   }
   $('#feed-refresh').addEventListener('click', loadFeed);
   document.addEventListener('visibilitychange', () => {
@@ -674,7 +717,8 @@ export function initProgramApp() {
         ${avatar(p.name, p.host)}
         <div class="min-w-0 flex-1">
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1"><b class="font-medium">${esc(p.name)}</b>${p.host ? '<span class="gp-badge">Host</span>' : ''}
-          ${p.handle ? `<a class="text-sm text-ink-mute hover:text-ink" href="https://instagram.com/${encodeURIComponent(p.handle)}" target="_blank" rel="noopener">@${esc(p.handle)}</a>` : ''}</p>
+          ${p.handle ? `<a class="text-sm text-ink-mute hover:text-ink" href="https://instagram.com/${encodeURIComponent(p.handle)}" target="_blank" rel="noopener">@${esc(p.handle)}</a>` : ''}
+          ${p.signs ? `<span class="gp-signs-sm">${esc(signsOf(p.signs))}</span>` : ''}</p>
           <p class="text-xs text-ink-mute">${ago(p.at)} · ${esc(catLabel(p.category))}${pinned ? ' · Pinned' : ''}</p>
         </div>
       </header>
@@ -705,6 +749,83 @@ export function initProgramApp() {
     return pinned ? [pinned, ...rest] : rest;
   }
 
+  const signsOf = (sg: (number | null)[]) => signsLine({ sun: sg[0]!, moon: sg[1]!, ...(sg[2] != null ? { asc: sg[2] } : {}) }, true);
+  const ELEMENT = ['Fire', 'Earth', 'Air', 'Water'];
+  let feedWho = '';
+
+  function circleMix(counts: number[]) {
+    const max = Math.max(...counts);
+    const top = ELEMENT.filter((_, k) => counts[k] === max).map((e) => e.toLowerCase());
+    if (top.length === 1) return `By sun sign, the circle is mostly <b>${top[0]}</b>.`;
+    if (top.length === 4) return 'By sun sign, the circle holds every element in balance.';
+    return `By sun sign, the circle is a mix of <b>${top.slice(0, -1).join(', ')}</b> and <b>${top[top.length - 1]}</b>.`;
+  }
+
+  function renderCommDash() {
+    const week = Date.now() - 7 * DAY;
+    const recent = feed.posts.filter((p) => p.at >= week);
+    const wins = recent.filter((p) => p.category === 'win');
+    const heartsMine = feed.posts.filter((p) => p.mine).reduce((a, p) => a + p.hearts, 0);
+    const active = new Set(recent.map((p) => p.who)).size;
+    const tiles: [string, string][] = [
+      [String(feed.stats?.members ?? feed.circle?.length ?? 0), 'Goddesses in the circle'],
+      [String(wins.length), 'Wins this week'],
+      [String(active), 'Posting this week'],
+      [String(heartsMine), 'Hearts on your posts'],
+    ];
+    $('#comm-stats').innerHTML = tiles.map(([n, l]) => `<div class="gp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+
+    // Win of the week: the most loved win in the last seven days.
+    const best = [...wins].sort((a, b) => b.hearts - a.hearts || b.at - a.at)[0];
+    $('#comm-win').innerHTML = best
+      ? `<p class="gp-eyebrow">Win of the week</p>
+        <p class="mt-4 font-display text-[1.65rem] leading-snug">${esc(best.text.length > 220 ? best.text.slice(0, 220) + '…' : best.text)}</p>
+        <div class="mt-5 flex items-center gap-3">${avatar(best.name, best.host, true)}<b class="text-sm font-medium">${esc(best.name)}</b>
+        <span class="text-xs text-ink-mute">${best.hearts ? plural(best.hearts, 'heart') + ' · ' : ''}${ago(best.at)}</span>
+        <button type="button" class="gp-act ml-auto ${best.hearted ? 'is-on' : ''}" data-heart-post="${best.id}" aria-pressed="${best.hearted}" aria-label="${best.hearted ? 'Remove your heart' : 'Send a heart'}">${ICON.heart}</button></div>`
+      : `<p class="gp-eyebrow">Win of the week</p><p class="mt-4 font-display text-[1.65rem] leading-snug">No wins yet this week. Yours could be the first one here.</p>
+        <button type="button" class="gp-btn gp-btn-dark mt-5" data-share-win-now>Share a win</button>`;
+
+    const circle = feed.circle || [];
+    $('#circle-sub').textContent = circle.length ? `${plural(circle.length, 'goddess', 'goddesses')}, most recently active first` : '';
+    $('#circle-me-link').textContent = circle.some((m) => m.me) ? 'Edit my card' : 'Join the circle';
+    const counts = [0, 0, 0, 0];
+    circle.forEach((m) => { if (m.signs) counts[m.signs[0]! % 4]++; });
+    const tot = counts.reduce((a, b) => a + b, 0);
+    $('#circle-elements').innerHTML = tot
+      ? `<p class="text-sm text-ink-soft">${circleMix(counts)}</p>
+        <div class="gp-el-stack mt-2">${counts.map((n, i) => (n ? `<i data-el="${ELEMENT[i]}" style="flex:${n}" title="${ELEMENT[i]}: ${n}"></i>` : '')).join('')}</div>
+        <p class="mt-2 flex flex-wrap gap-x-4 text-xs text-ink-mute">${counts.map((n, i) => (n ? `<span><i class="gp-el-dot" data-el="${ELEMENT[i]}"></i>${ELEMENT[i]} ${n}</span>` : '')).join('')}</p>`
+      : '';
+    $('#circle').innerHTML = circle.length
+      ? circle.map((m) => `<li><button type="button" class="gp-member ${m.me ? 'is-me' : ''}" data-who="${esc(m.who)}" ${m.signs ? `data-el="${ELEMENT[m.signs[0]! % 4]}"` : ''} aria-label="Show posts by ${esc(m.name)}">
+          ${avatar(m.name, m.host)}
+          <span class="min-w-0 text-left">
+            <span class="flex items-center gap-1.5"><b class="truncate font-medium">${esc(m.name)}</b>${m.host ? '<span class="gp-badge">Host</span>' : ''}${m.me ? '<span class="gp-badge">You</span>' : ''}</span>
+            ${m.signs ? `<span class="block truncate text-xs text-ink-mute">${esc(signsOf(m.signs))}</span>` : ''}
+            ${m.becoming ? `<span class="mt-1 block line-clamp-2 font-serif text-[0.95rem] italic leading-snug text-brown">${esc(m.becoming)}</span>` : ''}
+          </span></button></li>`).join('')
+      : '<li class="text-ink-soft">No one in the circle yet. Add your birth details and who you are becoming in your profile, and you will be the first.</li>';
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const w = t.closest<HTMLElement>('[data-who]');
+    if (w) { feedWho = w.dataset.who!; renderFeed(); $('#feed-filters').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (t.closest('[data-who-clear]')) { feedWho = ''; renderFeed(); return; }
+    const hp = t.closest<HTMLElement>('[data-heart-post]');
+    if (hp) {
+      const p = feed.posts.find((x) => x.id === hp.dataset.heartPost);
+      if (!p) return;
+      p.hearted = !p.hearted;
+      p.hearts += p.hearted ? 1 : -1;
+      renderFeed();
+      api('POST', { action: 'heart', id: p.id, on: p.hearted }).catch((err) => toast(err.message));
+      return;
+    }
+    if (t.closest('[data-share-win-now]')) { $<HTMLElement>('[data-cat="win"]')?.click(); $<HTMLTextAreaElement>('#composer-text').focus(); }
+  });
+
   function renderFeed() {
     const el = $('#feed');
     const dash = $('#dash-feed');
@@ -713,6 +834,7 @@ export function initProgramApp() {
     const dashMsg = (body: string) => `<p class="text-ink-soft md:col-span-3">${body}</p>`;
 
     $('#composer').hidden = feed.status === 'off' || feed.status === 'nocode';
+    $('#comm-dash').hidden = feed.status !== 'ok';
     if (feed.status === 'loading' || feed.status === 'idle') {
       el.innerHTML = '<div class="gp-skel"></div><div class="gp-skel"></div>';
       dash.innerHTML = '<div class="gp-skel"></div><div class="gp-skel"></div><div class="gp-skel"></div>';
@@ -738,7 +860,11 @@ export function initProgramApp() {
       dash.innerHTML = dashMsg('The community could not load. Try again in a minute.');
       return;
     }
-    const posts = sortedPosts().filter((p) => feedFilter === 'all' || p.category === feedFilter);
+    renderCommDash();
+    const whoName = feedWho ? feed.circle?.find((m) => m.who === feedWho)?.name || feed.posts.find((p) => p.who === feedWho)?.name || '' : '';
+    $('#who-bar').hidden = !feedWho;
+    $('#who-bar').innerHTML = feedWho ? `Showing posts by <b>${esc(whoName)}</b> <button type="button" class="gp-link ml-2" data-who-clear>Show everyone</button>` : '';
+    const posts = sortedPosts().filter((p) => (feedFilter === 'all' || p.category === feedFilter) && (!feedWho || p.who === feedWho));
     el.innerHTML = posts.length
       ? posts.map(postHTML).join('')
       : msgCard(feed.posts.length ? 'Nothing here yet' : 'Be the first', feed.posts.length ? 'Nothing in this category yet. Start it.' : 'Share a win. Small ones count. Especially the small ones.');
@@ -777,7 +903,7 @@ export function initProgramApp() {
     const btn = $<HTMLButtonElement>('#composer button[type="submit"]');
     btn.disabled = true;
     try {
-      await api('POST', { action: 'post', category: composerCat, text, name: state.profile.name, handle: state.profile.handle });
+      await api('POST', { action: 'post', category: composerCat, text, name: state.profile.name, handle: state.profile.handle, signs: mySigns() });
       composerText.value = '';
       $('#composer-count').textContent = '';
       toast(composerCat === 'win' ? 'Posted. Look at you.' : 'Posted');
@@ -1067,6 +1193,107 @@ export function initProgramApp() {
   });
   $('#aff-copy-today').addEventListener('click', () => copy(todaysAffirmation().a));
 
+  // ------------------------------------------------------ profile & chart
+  let circleTimer = 0;
+  const profileUI = initProfile({
+    astro: data.astro,
+    get: () => state,
+    set: (patch) => { Object.assign(state, patch); save(); },
+    toast,
+    copy,
+    renderMe,
+    addAffirmation: (a) => {
+      if (!a || mine().includes(a)) return false;
+      mine().push(a);
+      save();
+      renderAffirmations();
+      return true;
+    },
+    // Several quick edits become one save, after the server's two-second limit.
+    onProfileChange: () => { clearTimeout(circleTimer); circleTimer = window.setTimeout(() => syncCircle(true), 2200); },
+  });
+
+  // ----------------------------------------------------------- creator bank
+  // Ids come from the text itself, so saved items survive new additions.
+  const bankId = (t: string) => { let x = 5381; for (let k = 0; k < t.length; k++) x = ((x << 5) + x + t.charCodeAt(k)) | 0; return (x >>> 0).toString(36); };
+  const bankItems = data.bank.map((b) => ({ ...b, id: bankId(b.s + b.t) }));
+  const saved = () => (state.bankSaved ||= []);
+  const used = () => (state.bankUsed ||= []);
+  let bankTab = 'all';
+  let bankQ = '';
+  const fold = (x: string) => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  function toggleIn(list: string[], id: string) {
+    const k = list.indexOf(id);
+    if (k >= 0) list.splice(k, 1); else list.push(id);
+  }
+  function renderBank() {
+    const q = fold(bankQ.trim());
+    const items = bankItems.filter((b) =>
+      (bankTab === 'all' || (bankTab === 'saved' ? saved().includes(b.id) : b.s === bankTab)) &&
+      (!q || fold([b.title, b.t, b.g, ...(b.steps || [])].join(' ')).includes(q)));
+    const sec = data.bankSections.find((x) => x.id === bankTab);
+    const lead = $('#bank-lead');
+    lead.textContent = sec ? sec.lead : bankTab === 'saved' ? 'Your saved pieces. Tap the bookmark on anything to keep it here.' : '';
+    lead.hidden = !lead.textContent;
+    $('#bank-count').textContent = `${plural(items.length, 'piece')}${q ? ` for "${bankQ.trim()}"` : ''}`;
+    if (!items.length) {
+      const empty = bankTab === 'saved' && !q;
+      $('#bank-list').innerHTML = `<div class="gp-card gp-empty"><p class="font-display text-3xl">${empty ? 'Nothing saved yet' : 'Nothing found'}</p>
+        <p class="mx-auto mt-2 max-w-md text-ink-soft">${empty ? 'Tap the bookmark on any hook, caption or idea to keep it here.' : 'Try another word, or look in Everything.'}</p></div>`;
+      return;
+    }
+    // Grouped by section, then by group, in the order they are written.
+    const out: string[] = [];
+    for (const secDef of data.bankSections) {
+      const inSec = items.filter((b) => b.s === secDef.id);
+      if (!inSec.length) continue;
+      const groups = [...new Set(inSec.map((b) => b.g))];
+      out.push(`<section aria-label="${esc(secDef.title)}">
+        ${bankTab === secDef.id ? '' : `<h3 class="font-display text-[2rem] leading-none">${esc(secDef.title)}</h3>`}
+        ${groups.map((g) => `<div class="mt-5"><p class="gp-eyebrow">${esc(g)}</p><div class="gp-bank-grid mt-3">
+          ${inSec.filter((b) => b.g === g).map((b) => {
+            const sv = saved().includes(b.id), us = used().includes(b.id);
+            return `<article class="gp-bank-item ${sv ? 'is-saved' : ''} ${us ? 'is-used' : ''}" data-s="${b.s}" data-bank="${b.id}">
+              ${b.title ? `<p class="gp-h3 !text-[1.35rem]">${esc(b.title)}</p>` : ''}
+              <p class="gp-bank-text ${b.title ? 'mt-2' : ''}">${fill(b.t, {}, true)}</p>
+              ${b.steps ? `<ol class="gp-bank-steps">${b.steps.map((x) => `<li>${fill(x, {}, true)}</li>`).join('')}</ol>` : ''}
+              <div class="gp-bank-actions">
+                <button type="button" class="gp-act" data-bank-copy aria-label="Copy">${ICON.copy}<span>Copy</span></button>
+                <button type="button" class="gp-act ${sv ? 'is-on' : ''}" data-bank-save aria-pressed="${sv}" aria-label="${sv ? 'Remove from saved' : 'Save'}">${ICON.bookmark}</button>
+                <button type="button" class="gp-act ml-auto ${us ? 'is-on' : ''}" data-bank-used aria-pressed="${us}">${ICON.check}<span>${us ? 'Used' : 'Mark used'}</span></button>
+              </div>
+            </article>`;
+          }).join('')}</div></div>`).join('')}
+      </section>`);
+    }
+    $('#bank-list').innerHTML = out.join('');
+  }
+  $('#bank-tabs').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-bank-tab]');
+    if (!b) return;
+    bankTab = b.dataset.bankTab!;
+    $$('#bank-tabs button').forEach((x) => x.classList.toggle('is-on', x === b));
+    renderBank();
+  });
+  let bankTimer = 0;
+  $<HTMLInputElement>('#bank-q').addEventListener('input', (e) => {
+    clearTimeout(bankTimer);
+    bankTimer = window.setTimeout(() => { bankQ = (e.target as HTMLInputElement).value; renderBank(); }, 120);
+  });
+  $('#bank-list').addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const card = t.closest<HTMLElement>('[data-bank]');
+    if (!card) return;
+    const item = bankItems.find((b) => b.id === card.dataset.bank)!;
+    if (t.closest('[data-bank-copy]')) {
+      const steps = (item.steps || []).map((x, k) => `${k + 1}. ${x}`).join('\n');
+      copy(fill([item.title, item.t, steps].filter(Boolean).join('\n\n')));
+      return;
+    }
+    if (t.closest('[data-bank-save]')) { toggleIn(saved(), item.id); save(); renderBank(); return; }
+    if (t.closest('[data-bank-used]')) { toggleIn(used(), item.id); save(); renderBank(); }
+  });
+
   function renderHome() {
     const c = clock();
     const h = c.now.getHours();
@@ -1188,7 +1415,7 @@ export function initProgramApp() {
 
   // --------------------------------------------------------------- prompts
   const fill = (tpl: string, extra: Record<string, string> = {}, html = false) => {
-    const vals: Record<string, string> = { ...state.brand, ...extra };
+    const vals: Record<string, string> = { ...state.brand, chart: state.chartText || '', ...extra };
     const text = html ? esc(tpl) : tpl;
     return text.replace(/\{\{(\w+)\}\}/g, (_, k) => {
       const v = (vals[k] || '').trim();
@@ -1241,6 +1468,7 @@ export function initProgramApp() {
     save();
     renderPrompts();
     renderTemplate();
+    renderBank();
   });
   $('#brand-form').addEventListener('submit', (e) => e.preventDefault());
 
@@ -1408,6 +1636,8 @@ export function initProgramApp() {
   // ------------------------------------------------------------------ boot
   function renderAll() {
     renderMe();
+    profileUI.render();
+    renderBank();
     renderMoon();
     renderHome();
     renderCheckin();

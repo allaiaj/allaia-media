@@ -12,13 +12,16 @@
 //   gcp:post:<id>      hash: "p" -> post JSON, "h:<member>" -> heart,
 //                      "r:<id>" -> reply JSON
 //   gcp:pinned         the id of the post Allaia pinned
+//   gcp:members        sorted set: member -> last active (ms), for the circle
+//   gcp:profile:<member>  JSON: name, handle, becoming, sun/moon/rising signs
 //   gcp:rl:<action>:<member>  a 3-second lock against double posting
 import { createHash, randomBytes } from 'node:crypto';
 import { who } from '../src/data/goddess-access.js';
 
 const CATEGORIES = ['win', 'intro', 'question', 'accountability', 'gratitude'];
 const FEED = 40;
-const LIMITS = { post: 1200, reply: 500, name: 40 };
+const LIMITS = { post: 1200, reply: 500, name: 40, becoming: 120 };
+const CIRCLE = 80;
 
 const redisUrl = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const redisToken = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
@@ -46,6 +49,12 @@ const fail = (status, error, message) => json({ error, message }, status);
 const memberKey = (id) => createHash('sha256').update('m:' + id).digest('hex').slice(0, 16);
 const newId = () => Date.now().toString(36) + randomBytes(3).toString('hex');
 const clean = (s, max) => String(s ?? '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+// Sun, moon and rising as sign numbers 0-11; rising may be unknown.
+const cleanSigns = (x) => {
+  if (!Array.isArray(x) || x.length < 2) return null;
+  const v = x.slice(0, 3).map((n) => (Number.isInteger(n) && n >= 0 && n < 12 ? n : null));
+  return v[0] == null || v[1] == null ? null : v;
+};
 const cleanHandle = (s) => {
   const h = String(s ?? '').trim().replace(/^@/, '');
   return /^[A-Za-z0-9._]{1,30}$/.test(h) ? h : '';
@@ -76,7 +85,7 @@ function shape(id, hash, me) {
   replies.sort((a, b) => a.at - b.at);
   return {
     id, category: p.category, text: p.text, name: p.name, handle: p.handle || '', host: !!p.host,
-    at: p.at, mine: p.by === me.member, hearts, hearted, replies,
+    signs: p.signs || null, who: p.by, at: p.at, mine: p.by === me.member, hearts, hearted, replies,
   };
 }
 
@@ -91,11 +100,27 @@ export async function GET(request) {
   const me = caller(request);
   if (me instanceof Response) return me;
   try {
-    const [ids, pinned] = await redis([['LRANGE', 'gcp:posts', 0, FEED - 1], ['GET', 'gcp:pinned']]);
+    const [ids, pinned, members, memberCount, postCount] = await redis([
+      ['LRANGE', 'gcp:posts', 0, FEED - 1], ['GET', 'gcp:pinned'],
+      ['ZRANGE', 'gcp:members', 0, CIRCLE - 1, 'REV'], ['ZCARD', 'gcp:members'], ['LLEN', 'gcp:posts'],
+    ]);
     const all = pinned && !ids.includes(pinned) ? [pinned, ...ids] : ids;
-    const hashes = all.length ? await redis(all.map((id) => ['HGETALL', `gcp:post:${id}`])) : [];
+    const [hashes, profiles] = await Promise.all([
+      all.length ? redis(all.map((id) => ['HGETALL', `gcp:post:${id}`])) : [],
+      members.length ? redis([['MGET', ...members.map((m) => `gcp:profile:${m}`)]]).then((r) => r[0]) : [],
+    ]);
     const posts = all.map((id, i) => shape(id, toObj(hashes[i]), me)).filter(Boolean);
-    return json({ posts, pinned: posts.some((p) => p.id === pinned) ? pinned : null, host: me.host });
+    const circle = members
+      .map((m, i) => {
+        if (!profiles[i]) return null;
+        const p = JSON.parse(profiles[i]);
+        return { who: m, name: p.name, handle: p.handle || '', becoming: p.becoming || '', signs: p.signs || null, host: !!p.host, me: m === me.member };
+      })
+      .filter(Boolean);
+    return json({
+      posts, pinned: posts.some((p) => p.id === pinned) ? pinned : null, host: me.host, me: me.member,
+      circle, stats: { members: memberCount, posts: postCount },
+    });
   } catch (e) {
     return fail(502, 'storage', 'The community could not load. Try again in a minute.');
   }
@@ -123,13 +148,35 @@ export async function POST(request) {
       const category = CATEGORIES.includes(body.category) ? body.category : 'win';
       if (!text) return fail(400, 'empty', 'Write something first.');
       const id = newId();
-      const post = { category, text, name, handle: cleanHandle(body.handle), host: me.host, tier: me.tier, by: me.member, at: Date.now() };
+      const post = { category, text, name, handle: cleanHandle(body.handle), signs: cleanSigns(body.signs), host: me.host, tier: me.tier, by: me.member, at: Date.now() };
       await redis([
         ['HSET', key(id), 'p', JSON.stringify(post)],
         ['LPUSH', 'gcp:posts', id],
         ['LTRIM', 'gcp:posts', 0, 499],
+        // Posting keeps her near the top of the circle, if she is in it.
+        ['ZADD', 'gcp:members', 'XX', Date.now(), me.member],
       ]);
       return json({ ok: true, id });
+    }
+
+    // Her card in the circle. circle: false takes her out of it.
+    if (action === 'profile') {
+      const [ok] = await redis([['SET', `gcp:rl:profile:${me.member}`, '1', 'NX', 'EX', 2]]);
+      if (!ok) return fail(429, 'slow', 'Give it a few seconds, then save again.');
+      if (body.circle === false) {
+        await redis([['ZREM', 'gcp:members', me.member], ['DEL', `gcp:profile:${me.member}`]]);
+        return json({ ok: true });
+      }
+      if (!name) return fail(400, 'no_name', 'Add your name first.');
+      const profile = {
+        name, handle: cleanHandle(body.handle), becoming: clean(body.becoming, LIMITS.becoming).replace(/\n/g, ' '),
+        signs: cleanSigns(body.signs), host: me.host,
+      };
+      await redis([
+        ['SET', `gcp:profile:${me.member}`, JSON.stringify(profile)],
+        ['ZADD', 'gcp:members', Date.now(), me.member],
+      ]);
+      return json({ ok: true });
     }
 
     // Everything else acts on a post that must exist.

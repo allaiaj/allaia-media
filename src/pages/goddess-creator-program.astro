@@ -25,6 +25,7 @@ const forHer = [
 const day90 = [
   'A clear picture of who she is, written down, with the standards and morning routine you live by',
   'A 2027 vision and a daily manifestation practice: affirmations, audios and the art of receiving',
+  'Your natal chart, read as your brand blueprint: your essence, your aesthetic, your voice and how money comes to you',
   'A niche, bio and aesthetic that look like a real brand',
   '90 days of posting behind you, with a rhythm you can keep',
   'An AI system that drafts your hooks, captions and content plan in minutes',
@@ -67,6 +68,15 @@ const pillars = [
   },
 ];
 
+const blueprint = [
+  { glyph: '\u2609\uFE0E', planet: 'Your Sun', role: 'Your brand essence', body: 'What you are here to be known for. The thread that runs through every post, so your page feels like one woman, not ten ideas.' },
+  { glyph: 'AC', planet: 'Your Rising', role: 'Your aesthetic', body: 'The first impression. Your colours, your grid, the way you walk into a frame. We turn it into a palette you can use today.' },
+  { glyph: '\u263F\uFE0E', planet: 'Your Mercury', role: 'Your voice', body: 'How you speak when you are most yourself. Your captions stop sounding like everyone else and start sounding like you.' },
+  { glyph: '\u2640\uFE0E', planet: 'Your Venus', role: 'How money comes to you', body: 'What you attract, what you charge for, and how you like to receive. The part most women never look at.' },
+  { glyph: '\u263D\uFE0E', planet: 'Your Moon', role: 'What keeps you soft', body: 'What your body needs to keep showing up. We build your wellness routine around it, so you do not burn out by February.' },
+  { glyph: 'MC', planet: 'Your Midheaven', role: 'What you are known for', body: 'The reputation you are building toward. The woman people will describe when your name comes up in 2027.' },
+];
+
 const bonuses = [
   {
     eyebrow: 'Signature bonus',
@@ -98,6 +108,7 @@ const faqs = [
   { q: 'How much time do I need?', a: 'One 90-minute live call a week, plus the actions that make it real. The program is built around a real life, not on top of one.' },
   { q: 'What if I miss a live call?', a: 'Every call is recorded and ready for you shortly after. Goddess Rising is built entirely on the recordings.' },
   { q: 'What time are the calls?', a: 'Mondays, from 4 January 2027. Day 1 is Tuesday 29 December, when the app, your routine and your first rituals open. The exact time arrives in your welcome email. If it does not suit your time zone, the recording will.' },
+  { q: 'Do I need to know astrology?', a: 'No. You enter your birth date, time and city, and the app draws your chart and reads it for you, in plain words, as a brand. If you do not know your birth time, you still get most of it.' },
   { q: 'I have 0 followers. Is this for me?', a: 'Yes. This is built for women starting from zero or under 5K. Week 3 is literally called Brand From Zero.' },
   { q: 'Is the price for the 6 weeks?', a: 'It is one payment for the whole program: the 6 live weeks with me and the 90-day roadmap that carries you to day 90. There is no monthly fee and nothing renews.' },
   { q: 'Can I pay in instalments?', a: `Yes. Goddess Rising is 2 x $107, Goddess Creator is ${creator.plan}, and the Divine Inner Circle is 3 x $517 at founding prices.` },
@@ -238,6 +249,35 @@ const faqs = [
             </article>
           ))}
         </div>
+      </div>
+    </section>
+
+    <!-- ============================== YOUR CHART ============================== -->
+    <section class="px-6 py-16 sm:py-24 gcp-chart-sec">
+      <div class="mx-auto max-w-6xl">
+        <p class="reveal gcp-eyebrow">Written in your stars</p>
+        <h2 class="reveal mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Your chart is your <span class="gcp-gold italic">brand blueprint.</span></h2>
+        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-ink-soft">The day you join, you enter your birth date, time and city. The app draws your natal chart and reads it the way I read mine: not as a horoscope, as a brand. Who you are, how you look, how you speak and how money finds you, already written down.</p>
+        <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {blueprint.map((b) => (
+            <article class="reveal gcp-card">
+              <div class="flex items-center gap-4">
+                <span class="gcp-glyph" aria-hidden="true">{b.glyph}</span>
+                <div>
+                  <p class="gcp-num">{b.planet}</p>
+                  <h3 class="font-display text-[1.7rem] leading-tight">{b.role}</h3>
+                </div>
+              </div>
+              <p class="mt-4 font-serif text-[1.1rem] leading-relaxed text-ink-soft">{b.body}</p>
+            </article>
+          ))}
+        </div>
+        <div class="reveal mt-10 grid gap-5 md:grid-cols-3">
+          <p class="gcp-chart-note font-serif"><span class="text-[#8A5A2B]">Your colours.</span> A palette pulled from your chart, ready for your grid and your stories.</p>
+          <p class="gcp-chart-note font-serif"><span class="text-[#8A5A2B]">The Moon, every day.</span> Where today's Moon lands in your chart, and what to post, rest or receive.</p>
+          <p class="gcp-chart-note font-serif"><span class="text-[#8A5A2B]">Your sisters' signs.</span> Share your big three in the circle and see who you are building next to.</p>
+        </div>
+        <p class="reveal mt-8 max-w-2xl font-serif text-lg text-ink-soft">You do not need to know any astrology. If you do not know your birth time, you still get your chart, and we tell you which parts to hold lightly.</p>
       </div>
     </section>
 
@@ -552,6 +592,9 @@ const faqs = [
   .gcp-timeline span { display: block; margin-top: 0.75rem; font: 400 1.1rem/1.45 "Cormorant Garamond", Georgia, serif; color: #3A3530; }
   .gcp-year { position: absolute; right: -2vw; top: 3.5rem; z-index: -1; font: 400 clamp(10rem, 26vw, 24rem)/0.8 "Instrument Serif", Georgia, serif; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(184,134,63,0.22); pointer-events: none; user-select: none; }
   .gcp-roman { font-size: 3.2rem; line-height: 1; background: linear-gradient(135deg, #D4AF6C, #B85542); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.1em; }
+  .gcp-glyph { flex: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 999px; border: 1px solid rgba(201,155,91,0.45); background: radial-gradient(circle at 30% 25%, #FFF8EA, #F3E2C2); font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'Apple Symbols', serif; font-size: 1.45rem; color: #8A5A2B; letter-spacing: 0.02em; }
+  .gcp-chart-sec { background: radial-gradient(ellipse 70% 50% at 15% 10%, rgba(238,217,168,0.35), transparent 70%), radial-gradient(ellipse 60% 50% at 90% 90%, rgba(232,180,150,0.25), transparent 70%); }
+  .gcp-chart-note { border-top: 1px solid rgba(201,155,91,0.35); padding-top: 1rem; font-size: 1.08rem; line-height: 1.6; color: #3A3530; }
   .gcp-pill { border-radius: 999px; padding: 0.4rem 0.85rem; background: #F7F1E8; border: 1px solid rgba(201,155,91,0.25); font-size: 0.82rem; color: #3A3530; }
   .gcp-pillar:nth-child(4) { background: radial-gradient(ellipse 90% 70% at 100% 0%, rgba(238,217,168,0.45), transparent 70%), rgba(255,255,255,0.8); }
   .gcp-term { border-radius: 0.9rem; background: #F7F1E8; padding: 0.7rem 0.9rem; font-size: 0.85rem; line-height: 1.45; color: #3A3530; }
