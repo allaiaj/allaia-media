@@ -64,6 +64,6 @@ Before Dec 18:
 
 - Create one Stan Store product per tier, with the payment plan turned on, and paste the links into `sales.checkout`. Until then the Join buttons open your Stan Store home.
 - Change the Stan prices to regular on Jan 1. The page switches by itself; Stan does not.
-- Confirm the refund policy in the FAQ (7 days, before the first live call). It came from the launch plan's example.
+- No refunds: the FAQ says all sales are final. Set the same in your Stan Store product settings so checkout matches the page.
 
 The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
