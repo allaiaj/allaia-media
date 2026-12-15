@@ -634,8 +634,6 @@ export const sales = {
     creator: '',
     inner: '',
   } as Record<Tier, string>,
-  // Update these as seats sell. Rising has no cap.
-  spotsLeft: { creator: 8, inner: 4 },
   tiers: [
     {
       id: 'rising' as Tier,
@@ -644,8 +642,9 @@ export const sales = {
       founding: 197,
       regular: 297,
       plan: '2 x $107',
-      spots: 'Unlimited',
+      spots: 'Open',
       blurb: 'The whole program at your own pace.',
+      term: 'One payment. The full program and the 90-day roadmap, at your own pace.',
       includes: [
         'Every weekly call recording',
         'Goddess Creator workbook and the 90-day brand roadmap',
@@ -664,11 +663,12 @@ export const sales = {
       founding: 697,
       regular: 997,
       plan: '3 x $247',
-      spots: '8 only',
-      blurb: 'Six live weeks with me, in a group of 12 women.',
+      spots: 'Limited spots',
+      blurb: 'Six live weeks with me, in a small group.',
+      term: 'One payment for the 6 live weeks with me and the full 90-day roadmap. No monthly fees.',
       includes: [
         'Everything in Goddess Rising',
-        '6 live calls in a group of 12 women max',
+        '6 live group calls with me, 90 minutes each',
         'Private group chat, with me checking in on weekdays',
         'A live review of your profile',
         'The Brand Outreach System',
@@ -682,8 +682,9 @@ export const sales = {
       founding: 1497,
       regular: 1997,
       plan: '3 x $517',
-      spots: '4 only',
+      spots: 'Very limited',
       blurb: 'Everything, plus me, one to one.',
+      term: 'One payment for the 6 live weeks, your three 1:1 calls and the full 90-day roadmap. No monthly fees.',
       includes: [
         'Everything in Goddess Creator',
         'Three 45-minute 1:1 calls with me',
@@ -697,7 +698,7 @@ export const sales = {
     },
   ],
   valueStack: [
-    ['6 live calls in a group of 12 women max', 1200],
+    ['6 live group calls with me', 1200],
     ['The Brand Outreach System', 497],
     ['90-day brand roadmap', 297],
     ['AI Goddess System: prompt library and templates', 297],
