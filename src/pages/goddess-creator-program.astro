@@ -71,7 +71,7 @@ const faqs = [
 <BaseLayout
   title="Goddess Creator Program — cohort 1, founding spots"
   description="Six live weeks with Allaia. Build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. 12 women only. Starts 11 January 2027."
-  image="/img/portraits/DXv8snOlDS-.jpg"
+  image="/img/portraits/DXdmLBNFHa8.jpg"
   bodyClass="gcp-page"
   showPopups={false}
   showApplyForm={false}
@@ -110,8 +110,8 @@ const faqs = [
         </div>
 
         <figure class="reveal gcp-portrait">
-          <img src="/img/portraits/DXv8snOlDS-.jpg" alt="Allaia at sunset in a white lace dress, Bali" width="1080" height="1350" loading="eager" fetchpriority="high" />
-          <figcaption>Photograph · Allaia, Bali</figcaption>
+          <img src="/img/portraits/DXdmLBNFHa8.jpg" alt="Allaia in a white outfit on warm stone stairs" width="1440" height="1920" style="object-position: 50% 30%" loading="eager" fetchpriority="high" />
+          <figcaption>Photograph · Allaia</figcaption>
         </figure>
       </div>
     </section>
@@ -452,7 +452,8 @@ const faqs = [
 
   .gcp-portrait { position: relative; border-radius: 2rem; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 60px 160px -50px rgba(140,108,200,0.55); }
   .gcp-portrait img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95); }
-  .gcp-portrait figcaption { position: absolute; left: 1.25rem; bottom: 1rem; font: 500 0.625rem/1 Inter, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(242,237,229,0.75); }
+  .gcp-portrait::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(to top, rgba(14,10,30,0.55), transparent); pointer-events: none; }
+  .gcp-portrait figcaption { z-index: 1; position: absolute; left: 1.25rem; bottom: 1rem; font: 500 0.625rem/1 Inter, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(242,237,229,0.75); }
   .gcp-portrait-sm { max-width: 28rem; }
 
   .gcp-stat { border-top: 1px solid rgba(212,175,108,0.35); padding-top: 0.9rem; }
