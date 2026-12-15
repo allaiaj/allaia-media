@@ -44,3 +44,27 @@ You can list several codes for one tier, for example one per member, so you can 
 
 - The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login.
 - Members' progress is saved in their own browser. Different phone or laptop means starting fresh, unless she uses Download backup and Restore in Resources. Clearing browser data erases it.
+
+# Sales page
+
+Live at **allaiamedia.com/goddess-creator-program** (linked in the footer). Share this link in your reels, DMs and the GODDESS keyword reply.
+
+It changes by itself on these dates (Dubai time), all set in `sales` in `src/data/goddess-program.ts`:
+
+| When | What visitors see |
+| --- | --- |
+| Until Dec 18 | "Founding spots open Friday 18 December", a countdown and a waitlist form |
+| Dec 18 to Dec 31 | Founding prices, Join buttons, the 72-hour bonus until Dec 21, the founding bonus |
+| Jan 1 to Jan 8 | Regular prices and a "doors close" countdown |
+| From Jan 9 | "Cohort 1 is full" and a cohort 2 waitlist |
+
+To see any state yourself, add `?preview=pre`, `?preview=founding`, `?preview=regular` or `?preview=closed` to the link.
+
+Before Dec 18:
+
+- Create one Stan Store product per tier, with the payment plan turned on, and paste the links into `sales.checkout`. Until then the Join buttons open your Stan Store home.
+- Change the Stan prices to regular on Jan 1. The page switches by itself; Stan does not.
+- Update `sales.spotsLeft` as seats sell.
+- Confirm the refund policy in the FAQ (7 days, before the first live call). It came from the launch plan's example.
+
+The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.

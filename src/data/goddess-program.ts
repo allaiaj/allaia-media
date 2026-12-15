@@ -617,3 +617,95 @@ export const resources: { group: string; items: { title: string; note: string; u
     ],
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Sales page (/goddess-creator-program). Dates are Dubai time (+04:00).
+// The page switches itself: waitlist before the cart opens, founding prices,
+// regular prices from Jan 1, and "doors closed" after Jan 8.
+// ---------------------------------------------------------------------------
+export const sales = {
+  cartOpens: '2026-12-18T00:00:00+04:00',
+  foundingEnds: '2027-01-01T00:00:00+04:00',
+  cartCloses: '2027-01-09T00:00:00+04:00',
+  fastActionEnds: '2026-12-22T00:00:00+04:00', // first 72 hours, Dec 18 to 21
+  // Paste each Stan Store product link here. Blank falls back to your store.
+  checkout: {
+    rising: '',
+    creator: '',
+    inner: '',
+  } as Record<Tier, string>,
+  // Update these as seats sell. Rising has no cap.
+  spotsLeft: { creator: 8, inner: 4 },
+  tiers: [
+    {
+      id: 'rising' as Tier,
+      name: 'Goddess Rising',
+      label: 'Self-study',
+      founding: 197,
+      regular: 297,
+      plan: '2 x $107',
+      spots: 'Unlimited',
+      blurb: 'The whole program at your own pace.',
+      includes: [
+        'Every weekly call recording',
+        'Goddess Creator workbook and the 90-day brand roadmap',
+        'The AI Goddess System prompts',
+        'The Goddess Aesthetic photo module',
+        'The Goddess Confidence Code',
+        'Morning ritual and evening subliminal audios',
+        'A 5-minute recorded audio audit from me of exactly what I would change in your current brand, within 7 days (if you have already started one)',
+        'Your $197 counts toward Goddess Creator if you upgrade within 14 days',
+      ],
+    },
+    {
+      id: 'creator' as Tier,
+      name: 'Goddess Creator',
+      label: 'Most popular',
+      founding: 697,
+      regular: 997,
+      plan: '3 x $247',
+      spots: '8 only',
+      blurb: 'Six live weeks with me, in a group of 12 women.',
+      includes: [
+        'Everything in Goddess Rising',
+        '6 live calls in a group of 12 women max',
+        'Private group chat, with me checking in on weekdays',
+        'A live review of your profile',
+        'The Brand Outreach System',
+        'The Hot Girl Sales Playbook and Build From Zero ebooks',
+      ],
+    },
+    {
+      id: 'inner' as Tier,
+      name: 'Divine Inner Circle',
+      label: 'VIP',
+      founding: 1497,
+      regular: 1997,
+      plan: '3 x $517',
+      spots: '4 only',
+      blurb: 'Everything, plus me, one to one.',
+      includes: [
+        'Everything in Goddess Creator',
+        'Three 45-minute 1:1 calls with me',
+        'Your 90-day content plan, built with me',
+        'A personal profile audit',
+        'My review of your first 10 brand pitches',
+        'Weekday voice-note access for 6 weeks',
+        'A free seat in cohort 2',
+        'A story feature on @allaia.power when your page is ready',
+      ],
+    },
+  ],
+  valueStack: [
+    ['6 live calls in a group of 12 women max', 1200],
+    ['The Brand Outreach System', 497],
+    ['90-day brand roadmap', 297],
+    ['AI Goddess System: prompt library and templates', 297],
+    ['Live profile review', 297],
+    ['The Goddess Confidence Code', 197],
+    ['The Goddess Aesthetic photo module', 197],
+    ['Audio audit of your current brand', 97],
+    ['Goddess Creator workbook', 97],
+    ['Morning ritual and subliminal audios', 97],
+  ] as [string, number][],
+};
