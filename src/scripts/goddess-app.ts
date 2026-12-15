@@ -1,24 +1,38 @@
 // Goddess Creator Program — member app behaviour.
-// Everything a member does is saved to localStorage under one key, so a
-// backup is a single JSON file and nothing ever leaves her device.
+// A member's own work is saved to localStorage under one key, so a backup is
+// a single JSON file. The community wall is the one shared part: it talks to
+// /api/community with her access code and a private device id.
+import { moonNow, upcomingMoons, moonPath, type MoonEvent } from './moon';
 
 type Tier = 'rising' | 'creator' | 'inner';
+type Slot = 'morning' | 'midday' | 'evening';
 type Deal = { id: string; brand: string; contact: string; sent: string; status: string; value: number; notes: string };
+type CheckIn = { water?: number; sleep?: number; move?: number; mood?: string };
 type State = {
   v: 1;
   tier?: Tier;
+  host?: boolean;
+  code?: string;
+  memberId?: string;
+  profile: { name: string; handle: string };
   checks: Record<string, boolean>;
   notes: Record<string, string>;
   brand: Record<string, string>;
-  routine: string[];
+  routine: string[]; // legacy: the first version's morning routine
+  routines?: Record<Slot, string[]>;
   daily: Record<string, Record<string, boolean>>; // yyyy-mm-dd -> item -> done
+  checkin: Record<string, CheckIn>;
+  ritualLog: { id: string; date: string }[];
   deals: Deal[];
 };
+
+type Ritual = { id: string; title: string; kind: string; when: string; minutes: number; intro: string; need: string[]; steps: string[]; prompts: string[]; close: string };
+type Post = { id: string; category: string; text: string; name: string; handle: string; host: boolean; at: number; mine: boolean; hearts: number; hearted: boolean; replies: { id: string; text: string; name: string; host: boolean; at: number; mine: boolean }[] };
 
 type AppData = {
   program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; links: Record<string, string> };
   tiers: Record<Tier, { name: string; short: string; rank: number }>;
-  weeks: { n: number; title: string; walkAway: string; callDate: string }[];
+  weeks: { n: number; title: string; part: string; walkAway: string; callDate: string }[];
   roadmap: { week: number; theme: string; tasks: string[] }[];
   prompts: { id: string; category: string; title: string; use: string; prompt: string; tier?: Tier }[];
   defaultMorningRoutine: string[];
@@ -28,25 +42,50 @@ type AppData = {
   followUpDays: number[];
   pitchTemplates: { id: string; title: string; subject?: string; body: string }[];
   accessHashes: Record<string, Tier>;
+  hostHashes: string[];
+  rituals: Ritual[];
+  ritualKinds: Record<string, string>;
+  slots: { id: Slot; label: string; hint: string }[];
+  pillars: { id: string; title: string; habits: { text: string; slot: Slot }[] }[];
+  routineTemplates: { id: string; title: string; routine: Record<Slot, string[]> }[];
+  moods: string[];
+  postCategories: { id: string; label: string; placeholder: string }[];
+  communityPrompts: string[];
 };
 
 const KEY = 'gcp:v1';
 const DAY = 86_400_000;
+const SLOTS: Slot[] = ['morning', 'midday', 'evening'];
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T;
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => [...root.querySelectorAll(sel)] as T[];
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 // Local calendar dates, so "today" flips at her midnight, not UTC's.
 const isoLocal = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const parseLocal = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
 const daysBetween = (a: Date, b: Date) => Math.round((parseLocal(isoLocal(b)).getTime() - parseLocal(isoLocal(a)).getTime()) / DAY);
 const fmt = (d: Date, opts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' }) => d.toLocaleDateString('en-GB', opts);
+const today = () => isoLocal(new Date());
+const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+
+const svg = (paths: string, cls = '') =>
+  `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const ICON = {
+  heart: svg('<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>'),
+  reply: svg('<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'),
+  trash: svg('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>'),
+  pin: svg('<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>'),
+  drop: svg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>'),
+};
 
 function load(): State {
-  const blank: State = { v: 1, checks: {}, notes: {}, brand: {}, routine: [], daily: {}, deals: [] };
+  const blank: State = {
+    v: 1, profile: { name: '', handle: '' }, checks: {}, notes: {}, brand: {}, routine: [], daily: {},
+    checkin: {}, ritualLog: [], deals: [],
+  };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
-    return raw && raw.v === 1 ? { ...blank, ...raw } : blank;
+    return raw && raw.v === 1 ? { ...blank, ...raw, profile: { ...blank.profile, ...(raw.profile || {}) } } : blank;
   } catch {
     return blank;
   }
@@ -55,7 +94,17 @@ function load(): State {
 export function initProgramApp() {
   const data: AppData = JSON.parse($('#gp-data').textContent || '{}');
   let state = load();
-  if (!state.routine.length) state.routine = [...data.defaultMorningRoutine];
+
+  // First run, or moving up from the first version (one morning list).
+  if (!state.routines) {
+    state.routines = {
+      morning: state.routine.length ? [...state.routine] : [...data.defaultMorningRoutine],
+      midday: ['20-minute walk', 'Two litres of water'],
+      evening: ['Skincare, morning and night', 'Phone out of the bedroom'],
+    };
+  }
+  if (!state.memberId) state.memberId = crypto.randomUUID();
+  const routines = () => state.routines!;
 
   let saveTimer = 0;
   const save = () => {
@@ -65,6 +114,7 @@ export function initProgramApp() {
       catch { toast('Could not save. Download a backup in Resources.'); }
     }, 150);
   };
+  save();
 
   const toastEl = $('#toast');
   let toastTimer = 0;
@@ -72,7 +122,7 @@ export function initProgramApp() {
     toastEl.textContent = msg;
     toastEl.classList.add('is-on');
     clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toastEl.classList.remove('is-on'), 2200);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove('is-on'), 2600);
   }
 
   async function copy(text: string) {
@@ -93,46 +143,108 @@ export function initProgramApp() {
   // ------------------------------------------------------------------ gate
   const gate = $('#gate');
   const app = $('#app');
+  const gateForm = $<HTMLFormElement>('#gate-form');
+  const profileForm = $<HTMLFormElement>('#profile-form');
 
   async function hash(code: string) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code.trim().toUpperCase()));
     return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
   }
+  async function access(code: string): Promise<{ tier: Tier; host: boolean } | null> {
+    const h = await hash(code);
+    if (data.hostHashes.includes(h)) return { tier: 'inner', host: true };
+    const tier = data.accessHashes[h];
+    return tier ? { tier, host: false } : null;
+  }
 
-  $('#gate-form').addEventListener('submit', async (e) => {
+  gateForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = $<HTMLInputElement>('#gate-code');
-    const tier = data.accessHashes[await hash(input.value)];
-    if (!tier) {
+    const who = await access(input.value);
+    if (!who) {
       $('#gate-err').textContent = 'That code does not match. Check your welcome email, or email Allaia.';
       input.select();
       return;
     }
-    state.tier = tier;
+    state.tier = who.tier;
+    state.host = who.host;
+    state.code = input.value.trim().toUpperCase();
+    if (who.host && !state.profile.name) state.profile.name = 'Allaia';
     save();
-    enter();
+    if (!state.profile.name) showProfile();
+    else enter();
   });
 
-  function enter() {
+  function showProfile(fromApp = false) {
+    gate.hidden = false;
+    gate.style.display = '';
+    gateForm.hidden = true;
+    profileForm.hidden = false;
+    $<HTMLInputElement>('#profile-name').value = state.profile.name;
+    $<HTMLInputElement>('#profile-handle').value = state.profile.handle ? '@' + state.profile.handle : '';
+    profileForm.dataset.fromApp = fromApp ? '1' : '';
+    $<HTMLInputElement>('#profile-name').focus();
+  }
+  profileForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $<HTMLInputElement>('#profile-name').value.trim().slice(0, 40);
+    if (!name) return;
+    const handle = $<HTMLInputElement>('#profile-handle').value.trim().replace(/^@/, '');
+    state.profile = { name, handle: /^[A-Za-z0-9._]{1,30}$/.test(handle) ? handle : '' };
+    save();
+    if (profileForm.dataset.fromApp) { hideGate(); renderMe(); toast('Saved'); }
+    else enter();
+  });
+
+  function hideGate() {
     gate.hidden = true;
     gate.style.display = 'none';
-    app.hidden = false;
-    document.body.dataset.tier = state.tier!;
-    $('#tier-chip').innerHTML = `<span style="width:6px;height:6px;border-radius:50%;background:#D4AF6C"></span>${esc(data.tiers[state.tier!].name)}`;
-    renderAll();
-    route();
   }
 
-  // ----------------------------------------------------------------- tabs
-  const tabIds = $$<HTMLAnchorElement>('[data-tab]').map((a) => a.dataset.tab!);
+  function enter() {
+    hideGate();
+    app.hidden = false;
+    document.body.dataset.tier = state.tier!;
+    renderAll();
+    route();
+    loadFeed();
+  }
+
+  function renderMe() {
+    const initial = (state.profile.name || '?').trim().charAt(0).toUpperCase();
+    $$('[data-me-avatar]').forEach((a) => { a.textContent = initial; a.classList.toggle('is-host', !!state.host); });
+    $$('[data-me-name]').forEach((n) => (n.textContent = state.profile.name || 'You'));
+    $$('[data-me-tier]').forEach((n) => (n.textContent = data.tiers[state.tier!].name + (state.host ? ' · Host' : '')));
+  }
+
+  // ---------------------------------------------------------------- routes
+  const tabIds = [...new Set($$<HTMLAnchorElement>('[data-tab]').map((a) => a.dataset.tab!))];
+  let current = 'home';
   function route() {
     let id = location.hash.slice(1);
-    if (!tabIds.includes(id) || (id === 'vip' && state.tier !== 'inner')) id = 'today';
+    if (id === 'today') id = 'home';
+    if (!tabIds.includes(id) || (id === 'vip' && state.tier !== 'inner')) id = 'home';
+    const changed = id !== current;
+    current = id;
     $$<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
-    $$<HTMLAnchorElement>('[data-tab]').forEach((a) => a.setAttribute('aria-selected', String(a.dataset.tab === id)));
-    $(`[data-tab="${id}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    $$<HTMLAnchorElement>('[data-tab]').forEach((a) => {
+      if (a.dataset.tab === id) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
+    if (id === 'home') renderHome();
+    return changed;
   }
   window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
+
+  // The "More" sheet on phones.
+  const sheet = $('#more-sheet');
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-open-more]')) { sheet.hidden = false; return; }
+    if (t.closest('[data-close-more]')) sheet.hidden = true;
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') sheet.hidden = true; });
 
   // ------------------------------------------------------- program clock
   const start = parseLocal(data.program.startDate);
@@ -152,10 +264,10 @@ export function initProgramApp() {
     const el = e.target as HTMLInputElement;
     if (el.dataset?.check) {
       state.checks[el.dataset.check] = el.checked;
-      // The same roadmap task can show on Today and on Roadmap.
       $$<HTMLInputElement>(`input[data-check="${el.dataset.check}"]`).forEach((c) => (c.checked = el.checked));
       save();
       renderProgress();
+      renderStats();
       if (el.checked && el.dataset.check.endsWith('-done')) toast('Beautiful. That one is yours.');
     }
   });
@@ -168,128 +280,670 @@ export function initProgramApp() {
     })
   );
 
-  // ---------------------------------------------------------------- today
-  function renderToday() {
+  // ------------------------------------------------------ routine (daily)
+  const habitKey = (slot: Slot, text: string) => `w:${slot}:${text}`;
+  const allHabits = () => SLOTS.flatMap((s) => routines()[s].map((t) => habitKey(s, t)));
+  function completion(iso: string) {
+    const keys = allHabits();
+    const d = state.daily[iso] || {};
+    const done = keys.filter((k) => d[k]).length;
+    return { done, total: keys.length, pct: keys.length ? done / keys.length : 0 };
+  }
+  // A day counts when at least three quarters of the routine is kept.
+  const kept = (iso: string) => { const c = completion(iso); return c.total > 0 && c.pct >= 0.75; };
+  function streak() {
+    let n = 0;
+    const cursor = new Date();
+    if (!kept(today())) cursor.setDate(cursor.getDate() - 1); // today still in progress
+    while (kept(isoLocal(cursor))) { n++; cursor.setDate(cursor.getDate() - 1); }
+    return n;
+  }
+
+  let slot: Slot = (() => { const h = new Date().getHours(); return h < 11 ? 'morning' : h < 17 ? 'midday' : 'evening'; })();
+  function renderDay() {
+    const done = state.daily[today()] || {};
+    $$<HTMLButtonElement>('#day-slots [data-slot]').forEach((b) => {
+      const s = b.dataset.slot as Slot;
+      const items = routines()[s];
+      const n = items.filter((t) => done[habitKey(s, t)]).length;
+      b.classList.toggle('is-on', s === slot);
+      b.setAttribute('aria-pressed', String(s === slot));
+      b.textContent = `${data.slots.find((x) => x.id === s)!.label} ${n}/${items.length}`;
+    });
+    const items = routines()[slot];
+    $('#day-list').innerHTML = items.length
+      ? items.map((t) => `<li><label><input type="checkbox" data-daily="${esc(habitKey(slot, t))}" ${done[habitKey(slot, t)] ? 'checked' : ''} /><span>${esc(t)}</span></label></li>`).join('')
+      : `<li class="py-3 text-sm text-ink-mute">Nothing here yet. <a class="gp-link" href="#wellness">Add a habit</a></li>`;
+    $('#ritual-list').innerHTML = data.confidenceRitual
+      .map((t, i) => `<li><label><input type="checkbox" data-daily="c${i}" ${done['c' + i] ? 'checked' : ''} /><span>${esc(t)}</span></label></li>`)
+      .join('');
+    const s = streak();
+    $('#routine-streak').textContent = s
+      ? `${plural(s, 'day')} in a row. Keep your standards.`
+      : 'Keep three quarters of your routine today to start your streak.';
+  }
+  $('#day-slots').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-slot]');
+    if (!b) return;
+    slot = b.dataset.slot as Slot;
+    renderDay();
+  });
+  document.addEventListener('change', (e) => {
+    const el = e.target as HTMLInputElement;
+    if (!el.dataset?.daily) return;
+    const before = kept(today());
+    const d = (state.daily[today()] ||= {});
+    d[el.dataset.daily] = el.checked;
+    save();
+    renderDay();
+    renderStats();
+    renderWeek7();
+    if (!before && kept(today())) toast('Routine kept. She would be proud.');
+  });
+
+  // Builder (wellness tab)
+  function renderBuilder() {
+    SLOTS.forEach((s) => {
+      $(`[data-slot-list="${s}"]`).innerHTML = routines()[s].length
+        ? routines()[s].map((t, i) => `<li><span>${esc(t)}</span><button type="button" class="gp-remove" data-slot-remove="${s}:${i}" aria-label="Remove ${esc(t)}">×</button></li>`).join('')
+        : `<li class="text-ink-mute"><span>Nothing yet</span></li>`;
+    });
+    const all = new Set(SLOTS.flatMap((s) => routines()[s]));
+    $$<HTMLElement>('[data-add-habit]').forEach((b) => b.classList.toggle('is-added', all.has(b.dataset.addHabit!)));
+  }
+  function routineChanged() { save(); renderBuilder(); renderDay(); renderStats(); renderWeek7(); }
+  $('#routine-builder').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-slot-remove]');
+    if (!b) return;
+    const [s, i] = b.dataset.slotRemove!.split(':');
+    routines()[s as Slot].splice(Number(i), 1);
+    routineChanged();
+  });
+  $$<HTMLFormElement>('[data-slot-add]').forEach((f) =>
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $<HTMLInputElement>('input', f);
+      const v = input.value.trim();
+      const s = f.dataset.slotAdd as Slot;
+      if (!v) return;
+      if (routines()[s].includes(v)) { toast('Already in your routine'); return; }
+      routines()[s].push(v);
+      input.value = '';
+      routineChanged();
+    })
+  );
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-add-habit]');
+    if (!b) return;
+    const text = b.dataset.addHabit!, s = b.dataset.habitSlot as Slot;
+    if (SLOTS.some((x) => routines()[x].includes(text))) { toast('Already in your routine'); return; }
+    routines()[s].push(text);
+    routineChanged();
+    toast(`Added to your ${s}`);
+  });
+  $$<HTMLButtonElement>('[data-template]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const t = data.routineTemplates.find((x) => x.id === b.dataset.template)!;
+      if (!confirm(`Replace your routine with ${t.title}?`)) return;
+      state.routines = { morning: [...t.routine.morning], midday: [...t.routine.midday], evening: [...t.routine.evening] };
+      routineChanged();
+      toast(`${t.title} is your routine now`);
+    })
+  );
+
+  // ------------------------------------------------------------ check-in
+  const ci = (): CheckIn => (state.checkin[today()] ||= {});
+  function renderCheckin() {
+    const c = state.checkin[today()] || {};
+    const water = c.water || 0;
+    const html = `
+      <div class="gp-ci-row">
+        <p class="gp-label">Water · ${water} of 8 glasses</p>
+        <div class="gp-drops">${Array.from({ length: 8 }, (_, i) =>
+          `<button type="button" class="${i < water ? 'is-on' : ''}" data-ci-water="${i + 1}" aria-label="${i + 1} ${i ? 'glasses' : 'glass'}" aria-pressed="${i < water}">${ICON.drop}</button>`).join('')}</div>
+      </div>
+      <div class="gp-ci-row grid-cols-2 sm:grid-cols-2" style="grid-template-columns:1fr 1fr">
+        <div><p class="gp-label">Sleep</p>
+          <div class="gp-step mt-2"><button type="button" data-ci-sleep="-0.5" aria-label="Less sleep">−</button><output>${c.sleep != null ? c.sleep + ' h' : '—'}</output><button type="button" data-ci-sleep="0.5" aria-label="More sleep">+</button></div>
+        </div>
+        <div><p class="gp-label">Movement</p>
+          <div class="gp-step mt-2"><button type="button" data-ci-move="-10" aria-label="Less movement">−</button><output>${c.move != null ? c.move + ' min' : '—'}</output><button type="button" data-ci-move="10" aria-label="More movement">+</button></div>
+        </div>
+      </div>
+      <div class="gp-ci-row">
+        <p class="gp-label">How I feel</p>
+        <div class="gp-filters">${data.moods.map((m) => `<button type="button" class="${c.mood === m ? 'is-on' : ''}" data-ci-mood="${m}" aria-pressed="${c.mood === m}">${m}</button>`).join('')}</div>
+      </div>`;
+    $$('[data-checkin]').forEach((el) => (el.innerHTML = html));
+  }
+  document.addEventListener('click', (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-ci-water],[data-ci-sleep],[data-ci-move],[data-ci-mood]');
+    if (!t) return;
+    const c = ci();
+    if (t.dataset.ciWater) { const n = Number(t.dataset.ciWater); c.water = c.water === n ? n - 1 : n; }
+    if (t.dataset.ciSleep) c.sleep = Math.max(0, Math.min(12, (c.sleep ?? 7) + (c.sleep == null ? 0 : Number(t.dataset.ciSleep))));
+    if (t.dataset.ciMove) c.move = Math.max(0, Math.min(240, (c.move ?? 0) + Number(t.dataset.ciMove)));
+    if (t.dataset.ciMood) c.mood = c.mood === t.dataset.ciMood ? undefined : t.dataset.ciMood;
+    save();
+    renderCheckin();
+    renderWeek7();
+    if (t.dataset.ciWater && c.water === 8) toast('Eight glasses. Glowing.');
+  });
+
+  function renderWeek7() {
+    const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return d; });
+    $('#week7').innerHTML = days.map((d) => {
+      const iso = isoLocal(d);
+      const c = completion(iso);
+      const k = state.checkin[iso] || {};
+      const pct = Math.round(c.pct * 100);
+      const label = `${fmt(d, { weekday: 'long', day: 'numeric', month: 'short' })}: ${pct}% of your routine${k.water ? `, ${k.water} glasses of water` : ''}${k.sleep != null ? `, ${k.sleep} hours of sleep` : ''}${k.mood ? `, feeling ${k.mood.toLowerCase()}` : ''}`;
+      return `<div class="gp-day ${iso === today() ? 'is-today' : ''}" role="img" aria-label="${esc(label)}" title="${esc(label)}">
+        <b>${pct}%</b>
+        <div class="gp-day-bar"><span style="height:${pct}%"></span></div>
+        <span>${fmt(d, { weekday: 'short' })}</span>
+        <span>${k.water ? k.water + '/8' : '·'}</span>
+      </div>`;
+    }).join('') + (() => {
+      const vals = days.map((d) => state.checkin[isoLocal(d)]).filter(Boolean) as CheckIn[];
+      const avg = (f: (c: CheckIn) => number | undefined) => {
+        const xs = vals.map(f).filter((x): x is number => typeof x === 'number');
+        return xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null;
+      };
+      const moods = vals.map((v) => v.mood).filter(Boolean) as string[];
+      const top = moods.sort((a, b) => moods.filter((m) => m === b).length - moods.filter((m) => m === a).length)[0];
+      const parts = [
+        avg((v) => v.sleep) != null ? `Sleep ${avg((v) => v.sleep)} h a night` : '',
+        avg((v) => v.water) != null ? `water ${avg((v) => v.water)} glasses a day` : '',
+        avg((v) => v.move) != null ? `movement ${avg((v) => v.move)} min a day` : '',
+        top ? `mostly ${top.toLowerCase()}` : '',
+      ].filter(Boolean);
+      return `<p class="col-span-7 mt-3 text-sm text-ink-soft">${parts.length ? 'This week, on average: ' + esc(parts.join(' · ')) + '.' : 'Check in each day and your averages show here.'}</p>`;
+    })();
+  }
+
+  // ------------------------------------------------------------------ moon
+  const nice = (d: Date) => fmt(d, { weekday: 'long', day: 'numeric', month: 'long' });
+  const inDays = (d: Date) => {
+    const n = daysBetween(new Date(), d);
+    return n === 0 ? 'tonight' : n === 1 ? 'tomorrow' : `in ${n} days`;
+  };
+  const moonLabel = (e: MoonEvent) => `${e.type === 'full' ? 'Full' : 'New'} moon in ${e.sign}${e.name ? ' · ' + e.name : ''}`;
+  const advice: Record<string, string> = {
+    'New moon': 'Set your intentions tonight. The new moon ritual is ready for you.',
+    'Waxing crescent': 'The moon is building. Take the first action on your new moon intentions.',
+    'First quarter': 'Halfway to full. Push through the resistance and do the brave thing.',
+    'Waxing gibbous': 'Refine and prepare. The full moon is close.',
+    'Full moon': 'Release tonight. The full moon ritual is ready for you.',
+    'Waning gibbous': 'Gratitude and sharing. Post a win in the community.',
+    'Last quarter': 'Let go and clear out. A good week for a Sunday reset.',
+    'Waning crescent': 'Rest and reflect before the next new moon.',
+  };
+  function suggestedRitual(phase: string) {
+    if (phase === 'Full moon') return 'full-moon';
+    if (phase === 'New moon') return 'new-moon';
+    const dow = new Date().getDay();
+    if (dow === 5) return 'venus';
+    if (dow === 0) return 'sunday';
+    return new Date().getHours() >= 18 ? 'evening' : 'morning';
+  }
+  function renderMoon() {
+    const m = moonNow();
+    $$('[data-moon-lit]').forEach((p) => p.setAttribute('d', moonPath(m.fraction)));
+    $$('[data-moon-phase]').forEach((p) => (p.textContent = m.phase));
+    const lum = `${Math.round(m.illumination * 100)}% lit · ${m.fraction < 0.5 ? 'waxing' : 'waning'}`;
+    $$('[data-moon-lum]').forEach((p) => (p.textContent = lum));
+    $$('[data-moon-advice]').forEach((p) => (p.textContent = advice[m.phase]));
+    const next = m.nextFull.date < m.nextNew.date ? m.nextFull : m.nextNew;
+    $$('[data-moon-next]').forEach((p) => (p.textContent = `${moonLabel(next)}, ${nice(next.date)}. ${inDays(next.date).replace(/^./, (c) => c.toUpperCase())}.`));
+    $$('[data-moon-cta]').forEach((p) => (p.textContent = 'Open the rituals'));
+    $('#moon-chip').textContent = m.phase;
+
+    const rid = suggestedRitual(m.phase);
+    const r = data.rituals.find((x) => x.id === rid)!;
+    const cta = $('#dash-ritual-cta');
+    cta.textContent = `Today's ritual: ${r.title}`;
+    cta.dataset.openRitual = rid;
+
+    const card = (e: MoonEvent) => {
+      const rit = e.type === 'full' ? 'full-moon' : 'new-moon';
+      return `<div class="gp-next">
+        <div class="flex items-center gap-4">
+          <svg viewBox="0 0 100 100" class="gp-moon-svg" style="width:3.25rem;height:3.25rem" aria-hidden="true"><circle cx="50" cy="50" r="50" class="gp-moon-dark"/><path class="gp-moon-lit" d="${moonPath(e.type === 'full' ? 0.5 : 0.001)}"/></svg>
+          <div class="min-w-0"><p class="gp-eyebrow">Next ${e.type} moon · ${inDays(e.date)}</p>
+          <p class="mt-1 font-display text-2xl leading-tight">${esc(e.sign)}${e.name ? ` <span class="text-ink-mute">· ${esc(e.name)}</span>` : ''}</p>
+          <p class="text-sm text-ink-soft">${nice(e.date)}, ${e.date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</p></div>
+        </div>
+        <button type="button" class="gp-link mt-3" data-open-ritual="${rit}">${e.type === 'full' ? 'Full moon release' : 'New moon intentions'}</button>
+      </div>`;
+    };
+    $('#moon-next-cards').innerHTML = card(m.nextNew.date < m.nextFull.date ? m.nextNew : m.nextFull) + card(m.nextNew.date < m.nextFull.date ? m.nextFull : m.nextNew);
+    $('#moon-list').innerHTML = upcomingMoons(new Date(), 8).map((e) => `
+      <li>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" class="gp-moon-dark"/><path class="gp-moon-lit" d="${moonPath(e.type === 'full' ? 0.5 : 0.001)}"/></svg>
+        <div class="min-w-0"><p class="font-medium">${esc(moonLabel(e))}</p><p class="text-sm text-ink-mute">${fmt(e.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}, ${e.date.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</p></div>
+        <button type="button" class="gp-link" data-open-ritual="${e.type === 'full' ? 'full-moon' : 'new-moon'}">${inDays(e.date)}</button>
+      </li>`).join('');
+  }
+
+  // --------------------------------------------------------------- rituals
+  const dialog = $<HTMLDialogElement>('#rit-dialog');
+  let openRitual = '';
+  function ritualHistory(id: string) {
+    const log = state.ritualLog.filter((l) => l.id === id);
+    if (!log.length) return '';
+    return `Completed ${plural(log.length, 'time')} · last ${fmt(parseLocal(log[log.length - 1].date))}`;
+  }
+  function showRitual(id: string) {
+    const r = data.rituals.find((x) => x.id === id);
+    if (!r) return;
+    openRitual = id;
+    $('#rit-meta').textContent = `${data.ritualKinds[r.kind]} · ${r.minutes} minutes`;
+    $('#rit-title').textContent = r.title;
+    $('#rit-when').textContent = r.when;
+    $('#rit-intro').textContent = r.intro;
+    $('#rit-need').innerHTML = r.need.map((n) => `<li>${esc(n)}</li>`).join('');
+    $('#rit-need-wrap').hidden = !r.need.length;
+    $('#rit-steps').innerHTML = r.steps.map((s) => `<li><label><input type="checkbox" /><span>${esc(s)}</span></label></li>`).join('');
+    $('#rit-prompts-wrap').hidden = !r.prompts.length;
+    $('#rit-prompts').innerHTML = r.prompts.map((p, i) => {
+      const k = `rit-${r.id}-${i}`;
+      return `<div><label for="${k}" class="block font-serif text-lg text-ink-soft">${esc(p)}</label>
+        <textarea id="${k}" class="gp-textarea mt-2" rows="3" data-note="${k}">${esc(state.notes[k] || '')}</textarea></div>`;
+    }).join('');
+    $('#rit-close').textContent = r.close;
+    $('#rit-history').textContent = ritualHistory(id);
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    $('.gp-dialog-body').scrollTop = 0;
+  }
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-open-ritual]');
+    if (!b) return;
+    e.preventDefault();
+    showRitual(b.dataset.openRitual!);
+  });
+  $('[data-close-ritual]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  $('#rit-complete').addEventListener('click', () => {
+    state.ritualLog.push({ id: openRitual, date: today() });
+    save();
+    renderRituals();
+    renderStats();
+    $('#rit-history').textContent = ritualHistory(openRitual);
+    toast('Logged. She keeps her promises.');
+    setTimeout(() => dialog.close(), 700);
+  });
+
+  let ritFilter = 'all';
+  $('#rit-filters').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-rit-filter]');
+    if (!b) return;
+    ritFilter = b.dataset.ritFilter!;
+    $$('#rit-filters button').forEach((x) => x.classList.toggle('is-on', x === b));
+    $$<HTMLElement>('[data-rit-kind]').forEach((c) => (c.hidden = ritFilter !== 'all' && c.dataset.ritKind !== ritFilter));
+  });
+
+  const thisMonth = () => state.ritualLog.filter((l) => l.date.slice(0, 7) === today().slice(0, 7));
+  function renderRituals() {
+    const n = thisMonth().length;
+    $('#rit-count').textContent = String(n);
+    $('#rit-count-label').textContent = `${n === 1 ? 'ritual' : 'rituals'} in ${fmt(new Date(), { month: 'long' })}`;
+    const recent = [...state.ritualLog].reverse().slice(0, 6);
+    $('#rit-log').innerHTML = recent.length
+      ? recent.map((l) => `<li><span>${esc(data.rituals.find((r) => r.id === l.id)?.title || '')}</span><span class="text-ink-mute">${fmt(parseLocal(l.date))}</span></li>`).join('')
+      : '<li class="text-ink-mute">Your completed rituals show here.</li>';
+    $$<HTMLElement>('[data-rit-done]').forEach((el) => {
+      const c = state.ritualLog.filter((l) => l.id === el.dataset.ritDone).length;
+      el.textContent = c ? `Done ${c}×` : '';
+    });
+  }
+
+  // -------------------------------------------------------------- community
+  const feed: { status: 'idle' | 'loading' | 'ok' | 'off' | 'error' | 'nocode'; posts: Post[]; pinned: string | null; loadedAt: number; message: string } =
+    { status: 'idle', posts: [], pinned: null, loadedAt: 0, message: '' };
+  let feedFilter = 'all';
+  let composerCat = 'win';
+  const openReplies = new Set<string>();
+
+  async function api(method: 'GET' | 'POST', body?: unknown) {
+    const r = await fetch('/api/community', {
+      method,
+      headers: { 'x-gcp-code': state.code || '', 'x-gcp-member': state.memberId!, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    let json: any = {};
+    try { json = await r.json(); } catch { /* not JSON: treated as an error below */ }
+    if (!r.ok) throw Object.assign(new Error(json.message || 'Something went wrong. Try again.'), { status: r.status, code: json.error });
+    return json;
+  }
+
+  async function loadFeed() {
+    if (!state.code) { feed.status = 'nocode'; renderFeed(); return; }
+    if (feed.status !== 'ok') { feed.status = 'loading'; renderFeed(); }
+    try {
+      const res = await api('GET');
+      feed.posts = res.posts;
+      feed.pinned = res.pinned;
+      feed.status = 'ok';
+    } catch (e: any) {
+      feed.status = e.status === 503 ? 'off' : e.status === 401 ? 'nocode' : 'error';
+      feed.message = e.message;
+      if (e.status === 401) delete state.code;
+    }
+    feed.loadedAt = Date.now();
+    renderFeed();
+  }
+  $('#feed-refresh').addEventListener('click', loadFeed);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && current === 'community' && Date.now() - feed.loadedAt > 30_000) loadFeed();
+  });
+
+  const ago = (t: number) => {
+    const s = Math.max(0, (Date.now() - t) / 1000);
+    if (s < 60) return 'just now';
+    if (s < 3600) return `${Math.floor(s / 60)}m`;
+    if (s < 86400) return `${Math.floor(s / 3600)}h`;
+    if (s < 7 * 86400) return `${Math.floor(s / 86400)}d`;
+    return fmt(new Date(t));
+  };
+  const catLabel = (id: string) => data.postCategories.find((c) => c.id === id)?.label || 'Post';
+  const avatar = (name: string, host: boolean, small = false) =>
+    `<span class="gp-avatar ${small ? 'gp-avatar-sm' : ''} ${host ? 'is-host' : ''}" aria-hidden="true">${esc((name || '?').charAt(0).toUpperCase())}</span>`;
+
+  function postHTML(p: Post) {
+    const pinned = p.id === feed.pinned;
+    const canDelete = p.mine || state.host;
+    const showReplies = openReplies.has(p.id);
+    return `<article class="gp-card gp-post ${pinned ? 'is-pinned' : ''}" data-post="${p.id}">
+      <header class="flex items-center gap-3">
+        ${avatar(p.name, p.host)}
+        <div class="min-w-0 flex-1">
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1"><b class="font-medium">${esc(p.name)}</b>${p.host ? '<span class="gp-badge">Host</span>' : ''}
+          ${p.handle ? `<a class="text-sm text-ink-mute hover:text-ink" href="https://instagram.com/${encodeURIComponent(p.handle)}" target="_blank" rel="noopener">@${esc(p.handle)}</a>` : ''}</p>
+          <p class="text-xs text-ink-mute">${ago(p.at)} · ${esc(catLabel(p.category))}${pinned ? ' · Pinned' : ''}</p>
+        </div>
+      </header>
+      <p class="gp-post-text mt-4">${esc(p.text)}</p>
+      <div class="gp-post-actions">
+        <button type="button" class="gp-act ${p.hearted ? 'is-on' : ''}" data-heart aria-pressed="${p.hearted}" aria-label="${p.hearted ? 'Remove your heart' : 'Send a heart'}">${ICON.heart}<span>${p.hearts || ''}</span></button>
+        <button type="button" class="gp-act" data-toggle-replies aria-expanded="${showReplies}">${ICON.reply}<span>${p.replies.length ? plural(p.replies.length, 'reply', 'replies') : 'Reply'}</span></button>
+        ${state.host ? `<button type="button" class="gp-act ${pinned ? 'is-on' : ''}" data-pin aria-pressed="${pinned}">${ICON.pin}<span>${pinned ? 'Unpin' : 'Pin'}</span></button>` : ''}
+        ${canDelete ? `<button type="button" class="gp-act ml-auto" data-delete aria-label="Remove this post">${ICON.trash}</button>` : ''}
+      </div>
+      ${showReplies ? `<div class="gp-replies">
+        ${p.replies.map((r) => `<div class="flex gap-3" data-reply="${r.id}">${avatar(r.name, r.host, true)}<div class="min-w-0 flex-1">
+          <p class="text-sm"><b class="font-medium">${esc(r.name)}</b>${r.host ? ' <span class="gp-badge">Host</span>' : ''} <span class="text-xs text-ink-mute">${ago(r.at)}</span>
+          ${r.mine || state.host ? `<button type="button" class="ml-1 text-xs text-ink-mute underline underline-offset-2" data-delete-reply>Remove</button>` : ''}</p>
+          <p class="gp-reply-text mt-1">${esc(r.text)}</p></div></div>`).join('')}
+        <form class="flex gap-2" data-reply-form>
+          <label class="sr-only" for="reply-${p.id}">Your reply</label>
+          <input id="reply-${p.id}" class="gp-input" maxlength="500" placeholder="Write a reply" />
+          <button class="gp-btn gp-btn-dark px-5" type="submit">Send</button>
+        </form>
+      </div>` : ''}
+    </article>`;
+  }
+
+  function sortedPosts() {
+    const pinned = feed.posts.find((p) => p.id === feed.pinned);
+    const rest = feed.posts.filter((p) => p.id !== feed.pinned);
+    return pinned ? [pinned, ...rest] : rest;
+  }
+
+  function renderFeed() {
+    const el = $('#feed');
+    const dash = $('#dash-feed');
+    const msgCard = (title: string, body: string, extra = '') =>
+      `<div class="gp-card gp-empty"><p class="font-display text-3xl">${title}</p><p class="mx-auto mt-2 max-w-md text-ink-soft">${body}</p>${extra}</div>`;
+    const dashMsg = (body: string) => `<p class="text-ink-soft md:col-span-3">${body}</p>`;
+
+    $('#composer').hidden = feed.status === 'off' || feed.status === 'nocode';
+    if (feed.status === 'loading' || feed.status === 'idle') {
+      el.innerHTML = '<div class="gp-skel"></div><div class="gp-skel"></div>';
+      dash.innerHTML = '<div class="gp-skel"></div><div class="gp-skel"></div><div class="gp-skel"></div>';
+      return;
+    }
+    if (feed.status === 'off') {
+      el.innerHTML = msgCard('Opening soon', state.host
+        ? 'Connect Upstash Redis to this project in Vercel, under Storage, then redeploy. The steps are in docs/GODDESS-APP.md.'
+        : 'Allaia is getting the community ready. Your wins are worth waiting for.');
+      dash.innerHTML = dashMsg('The community opens soon. Start collecting your wins.');
+      return;
+    }
+    if (feed.status === 'nocode') {
+      el.innerHTML = msgCard('Join the conversation', 'Enter your access code once more to post in the community.',
+        `<form class="mx-auto mt-5 flex max-w-sm gap-2" id="recode"><label class="sr-only" for="recode-in">Access code</label>
+        <input id="recode-in" class="gp-input text-center uppercase tracking-[0.14em]" placeholder="CREATOR-XXXX-XXXX" autocapitalize="characters" spellcheck="false" />
+        <button class="gp-btn gp-btn-dark" type="submit">Join</button></form>`);
+      dash.innerHTML = dashMsg('Open the community to join the conversation.');
+      return;
+    }
+    if (feed.status === 'error') {
+      el.innerHTML = msgCard('Not right now', esc(feed.message), '<button type="button" class="gp-btn gp-btn-ghost mt-5" data-retry>Try again</button>');
+      dash.innerHTML = dashMsg('The community could not load. Try again in a minute.');
+      return;
+    }
+    const posts = sortedPosts().filter((p) => feedFilter === 'all' || p.category === feedFilter);
+    el.innerHTML = posts.length
+      ? posts.map(postHTML).join('')
+      : msgCard(feed.posts.length ? 'Nothing here yet' : 'Be the first', feed.posts.length ? 'Nothing in this category yet. Start it.' : 'Share a win. Small ones count. Especially the small ones.');
+
+    const top = [...feed.posts].sort((a, b) => (b.category === 'win' ? 1 : 0) - (a.category === 'win' ? 1 : 0) || b.at - a.at).slice(0, 3);
+    dash.innerHTML = top.length
+      ? top.map((p) => `<a href="#community" class="block rounded-[1.3rem] border border-[rgba(107,79,61,0.11)] bg-white/70 p-4 transition hover:bg-white">
+          <div class="flex items-center gap-2">${avatar(p.name, p.host, true)}<b class="text-sm font-medium">${esc(p.name)}</b><span class="text-xs text-ink-mute">· ${esc(catLabel(p.category))}</span></div>
+          <p class="mt-2 line-clamp-3 font-serif text-lg leading-snug">${esc(p.text)}</p>
+          <p class="mt-2 text-xs text-ink-mute">${p.hearts ? plural(p.hearts, 'heart') + ' · ' : ''}${ago(p.at)}</p></a>`).join('')
+      : dashMsg('No posts yet. Be the first to share a win.');
+    renderStats();
+  }
+
+  // Composer
+  const composerText = $<HTMLTextAreaElement>('#composer-text');
+  function setCat(id: string, placeholder?: string) {
+    composerCat = id;
+    $$<HTMLElement>('#composer-cats [data-cat]').forEach((b) => {
+      b.classList.toggle('is-on', b.dataset.cat === id);
+      if (b.dataset.cat === id) composerText.placeholder = placeholder || b.dataset.ph || '';
+    });
+  }
+  $('#composer-cats').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-cat]');
+    if (b) setCat(b.dataset.cat!);
+  });
+  composerText.addEventListener('input', () => {
+    const n = composerText.value.length;
+    $('#composer-count').textContent = n > 900 ? `${1200 - n} characters left` : '';
+  });
+  $<HTMLFormElement>('#composer').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = composerText.value.trim();
+    if (!text) { composerText.focus(); return; }
+    const btn = $<HTMLButtonElement>('#composer button[type="submit"]');
+    btn.disabled = true;
+    try {
+      await api('POST', { action: 'post', category: composerCat, text, name: state.profile.name, handle: state.profile.handle });
+      composerText.value = '';
+      $('#composer-count').textContent = '';
+      toast(composerCat === 'win' ? 'Posted. Look at you.' : 'Posted');
+      await loadFeed();
+    } catch (err: any) {
+      toast(err.message);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  $('#feed-filters').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-feed]');
+    if (!b) return;
+    feedFilter = b.dataset.feed!;
+    $$('#feed-filters button').forEach((x) => x.classList.toggle('is-on', x === b));
+    renderFeed();
+  });
+
+  $('#feed').addEventListener('click', async (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-retry]')) { loadFeed(); return; }
+    const card = t.closest<HTMLElement>('[data-post]');
+    if (!card) return;
+    const p = feed.posts.find((x) => x.id === card.dataset.post)!;
+    try {
+      if (t.closest('[data-heart]')) {
+        p.hearted = !p.hearted;
+        p.hearts += p.hearted ? 1 : -1;
+        renderFeed();
+        await api('POST', { action: 'heart', id: p.id, on: p.hearted });
+      } else if (t.closest('[data-toggle-replies]')) {
+        if (openReplies.has(p.id)) openReplies.delete(p.id); else openReplies.add(p.id);
+        renderFeed();
+        if (openReplies.has(p.id)) $<HTMLInputElement>(`#reply-${p.id}`)?.focus();
+      } else if (t.closest('[data-pin]')) {
+        const on = feed.pinned !== p.id;
+        await api('POST', { action: 'pin', id: p.id, on });
+        feed.pinned = on ? p.id : null;
+        renderFeed();
+        toast(on ? 'Pinned to the top' : 'Unpinned');
+      } else if (t.closest('[data-delete-reply]')) {
+        if (!confirm('Remove this reply?')) return;
+        await api('POST', { action: 'delete', id: p.id, reply: t.closest<HTMLElement>('[data-reply]')!.dataset.reply });
+        await loadFeed();
+      } else if (t.closest('[data-delete]')) {
+        if (!confirm('Remove this post for everyone?')) return;
+        await api('POST', { action: 'delete', id: p.id });
+        await loadFeed();
+        toast('Removed');
+      }
+    } catch (err: any) {
+      toast(err.message);
+      loadFeed();
+    }
+  });
+  $('#feed').addEventListener('submit', async (e) => {
+    const f = e.target as HTMLFormElement;
+    e.preventDefault();
+    if (f.id === 'recode') {
+      const v = $<HTMLInputElement>('#recode-in', f).value;
+      const who = await access(v);
+      if (!who) { toast('That code does not match. Check your welcome email.'); return; }
+      state.code = v.trim().toUpperCase();
+      save();
+      loadFeed();
+      return;
+    }
+    if (!f.matches('[data-reply-form]')) return;
+    const input = $<HTMLInputElement>('input', f);
+    const text = input.value.trim();
+    if (!text) return;
+    const id = f.closest<HTMLElement>('[data-post]')!.dataset.post!;
+    try {
+      await api('POST', { action: 'reply', id, text, name: state.profile.name });
+      openReplies.add(id);
+      await loadFeed();
+    } catch (err: any) { toast(err.message); }
+  });
+
+  $$('[data-edit-profile]').forEach((b) => b.addEventListener('click', () => showProfile(true)));
+
+  // The share prompt for this week, and "share a win" from home.
+  function renderSharePrompt() {
     const c = clock();
+    const i = c.before ? 0 : Math.min(c.week, data.communityPrompts.length) - 1;
+    $('#share-week').textContent = c.before ? 'Before day 1' : `Week ${i + 1} · share this`;
+    $('#share-prompt').textContent = data.communityPrompts[i];
+  }
+  const focusComposer = (cat: string, placeholder?: string) => {
+    setCat(cat, placeholder);
+    setTimeout(() => { composerText.focus(); composerText.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 80);
+  };
+  $('#share-answer').addEventListener('click', () => {
+    const c = clock();
+    focusComposer(c.before || c.week === 1 ? 'intro' : 'win', $('#share-prompt').textContent || undefined);
+  });
+  $$('[data-share-win]').forEach((a) => a.addEventListener('click', () => focusComposer('win')));
+
+  // ------------------------------------------------------------------ home
+  function renderStats() {
+    const c = completion(today());
+    let total = 0, done = 0;
+    data.roadmap.forEach((r) => r.tasks.forEach((_, i) => { total++; if (state.checks[`rm-${r.week}-${i}`]) done++; }));
+    const myPosts = feed.posts.filter((p) => p.mine).length;
+    const tiles: [string, string][] = [
+      [String(streak()), 'Days in a row'],
+      [`${c.done}/${c.total}`, 'Routine today'],
+      [String(thisMonth().length), 'Rituals this month'],
+      [feed.status === 'ok' ? String(myPosts) : `${Math.round((done / total) * 100)}%`, feed.status === 'ok' ? 'Posts you shared' : 'Roadmap done'],
+    ];
+    $('#dash-stats').innerHTML = tiles.map(([n, l]) => `<div class="gp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
+  }
+
+  function renderHome() {
+    const c = clock();
+    const h = c.now.getHours();
+    const hello = h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+    const first = (state.profile.name || '').split(' ')[0];
+    $('#dash-date').textContent = fmt(c.now, { weekday: 'long', day: 'numeric', month: 'long' });
+    $('#dash-greet').innerHTML = `${hello}${first ? ',' : ''} <span class="italic gp-accent">${esc(first || 'goddess')}.</span>`;
+
     const w = data.weeks[Math.min(c.week, data.weeks.length) - 1];
     const live = c.week <= data.program.liveWeeks;
+    let num: string, of: string, frac: number, sub: string;
     if (c.before) {
       const n = 1 - c.dayIndex;
-      $('#today-eyebrow').textContent = `${data.program.name} · begins ${fmt(start, { weekday: 'long', day: 'numeric', month: 'long' })}`;
-      $('#today-title').innerHTML = `Day 1 is in <span class="italic gp-accent">${n} ${n === 1 ? 'day' : 'days'}</span>`;
-      $('#today-sub').textContent = 'Start now. Build your morning routine, fill in My brand in the AI prompts tab, and read week 1 before the first call.';
+      num = String(n); of = n === 1 ? 'day to day 1' : 'days to day 1';
+      frac = Math.max(0.03, 1 - n / 30);
+      sub = `Day 1 is ${fmt(start, { weekday: 'long', day: 'numeric', month: 'long' })}. Start now: set your routine, choose a ritual, and introduce yourself in the community.`;
     } else if (c.after) {
-      $('#today-eyebrow').textContent = `${data.program.name} · complete`;
-      $('#today-title').innerHTML = `Day 90. <span class="italic gp-accent">You became her.</span>`;
-      $('#today-sub').textContent = 'Write your day 90 reflection in the workbook, then set your next 90 days.';
+      num = '90'; of = 'days complete'; frac = 1;
+      sub = 'Day 90. You became her. Write your reflection in the workbook, then set your next 90 days.';
     } else {
-      $('#today-eyebrow').textContent = `Week ${c.week} · ${live ? w.title : data.roadmap[c.week - 1].theme}`;
-      $('#today-title').innerHTML = `Day <span class="italic gp-accent">${c.day}</span> of ${data.program.totalDays}`;
-      $('#today-sub').textContent = live
-        ? `This week you walk away with: ${w.walkAway.toLowerCase()}.`
-        : 'The live weeks are done. This is where your rhythm becomes your life.';
+      num = String(c.day); of = `of ${data.program.totalDays} days`; frac = c.day / data.program.totalDays;
+      sub = live
+        ? `Week ${c.week} · ${w.part}. This week you walk away with ${w.walkAway.charAt(0).toLowerCase() + w.walkAway.slice(1)}.`
+        : `Week ${c.week} · ${data.roadmap[c.week - 1].theme}. The live weeks are done. This is where your rhythm becomes your life.`;
     }
+    $('#dash-sub').textContent = sub;
+    $('#dash-ring-num').textContent = num;
+    $('#dash-ring-of').textContent = of;
+    $('#dash-ring-sr').textContent = `${num} ${of}`;
+    requestAnimationFrame(() => ($<SVGCircleElement>('#dash-ring').style.strokeDashoffset = String(326.73 * (1 - frac))));
     $('#day-chip').textContent = c.before ? `Begins ${fmt(start)}` : c.after ? 'Day 90 complete' : `Day ${c.day} of ${data.program.totalDays}`;
 
     const aff = data.affirmations;
-    $('#today-affirmation').textContent = aff[(Math.max(c.dayIndex, 1) - 1) % aff.length];
+    $('#today-affirmation').textContent = aff[(Math.max(c.dayIndex, 1) - 1 + (c.before ? daysBetween(new Date(2026, 0, 1), c.now) : 0)) % aff.length];
 
     // Next live call
     const next = data.weeks.find((wk) => daysBetween(c.now, parseLocal(wk.callDate)) >= 0);
     const nc = $('#next-call');
     if (next) {
       const d = parseLocal(next.callDate);
-      const inDays = daysBetween(c.now, d);
-      const when = inDays === 0 ? 'Today' : inDays === 1 ? 'Tomorrow' : fmt(d, { weekday: 'long', day: 'numeric', month: 'short' });
-      const live = state.tier !== 'rising';
+      const n = daysBetween(c.now, d);
+      const when = n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : fmt(d, { weekday: 'long', day: 'numeric', month: 'short' });
+      const isLive = state.tier !== 'rising';
       const link = data.program.links.liveCall;
       nc.innerHTML = `
-        <p class="text-eyebrow uppercase text-ink-mute">${live ? 'Next live call' : 'Next call recording'}</p>
-        <p class="mt-2 font-display text-2xl">Week ${next.n} · ${esc(next.title)}</p>
-        <p class="mt-1 text-ink-soft">${when}${data.program.callTime ? ' · ' + esc(data.program.callTime) : ''}${live ? '' : ' · recording shortly after'}</p>
-        ${live && link && inDays === 0 ? `<a class="gp-btn gp-btn-dark mt-4" href="${esc(link)}" target="_blank" rel="noopener">Join the live call</a>` : ''}`;
+        <p class="gp-eyebrow">${isLive ? 'Next live call' : 'Next call recording'}${n > 1 ? ` · in ${n} days` : ''}</p>
+        <p class="mt-2 font-display text-[1.9rem] leading-tight">Week ${next.n} · ${esc(next.title)}</p>
+        <p class="mt-1 text-ink-soft">${when}${data.program.callTime ? ' · ' + esc(data.program.callTime) : ''}${isLive ? '' : ' · recording shortly after'}</p>
+        ${isLive && link && n === 0 ? `<a class="gp-btn gp-btn-dark mt-4" href="${esc(link)}" target="_blank" rel="noopener">Join the live call</a>` : ''}`;
     } else {
-      nc.innerHTML = `<p class="text-eyebrow uppercase text-ink-mute">Live calls</p><p class="mt-2 text-ink-soft">All six calls are done. Every recording is in <a class="gp-link" href="#weeks">The 6 weeks</a>.</p>`;
+      nc.innerHTML = `<p class="gp-eyebrow">Live calls</p><p class="mt-2 text-ink-soft">All six calls are done. Every recording is in <a class="gp-link" href="#weeks">The 6 weeks</a>.</p>`;
     }
 
-    // This week's roadmap tasks
     const rm = data.roadmap[c.week - 1];
     $('#week-theme').textContent = `Week ${rm.week} · ${rm.theme}`;
     $('#week-tasks').innerHTML = rm.tasks
-      .map((t, i) => `<li><label><input type="checkbox" data-check="rm-${rm.week}-${i}" /><span>${esc(t)}</span></label></li>`)
+      .map((t, i) => `<li><label><input type="checkbox" data-check="rm-${rm.week}-${i}" ${state.checks[`rm-${rm.week}-${i}`] ? 'checked' : ''} /><span>${esc(t)}</span></label></li>`)
       .join('');
 
-    renderDaily();
+    renderDay();
+    renderStats();
   }
-
-  // Daily lists reset each morning: stored per date.
-  const today = () => isoLocal(new Date());
-  function dailyList(el: HTMLElement, prefix: string, items: string[], editable: boolean) {
-    const done = state.daily[today()] || {};
-    el.innerHTML = items
-      .map((t, i) => `<li><label><input type="checkbox" data-daily="${prefix}${i}" ${done[prefix + i] ? 'checked' : ''} /><span>${esc(t)}</span></label>${
-        editable && editing ? `<button type="button" class="gp-remove" data-remove="${i}" aria-label="Remove ${esc(t)}">×</button>` : ''
-      }</li>`)
-      .join('');
-  }
-
-  let editing = false;
-  function renderDaily() {
-    dailyList($('#routine-list'), 'r', state.routine, true);
-    dailyList($('#ritual-list'), 'c', data.confidenceRitual, false);
-    // Streak: consecutive days with the whole morning routine done.
-    const complete = (iso: string) => {
-      const d = state.daily[iso];
-      return !!d && state.routine.every((_, i) => d['r' + i]);
-    };
-    let streak = 0;
-    const cursor = new Date();
-    if (!complete(today())) cursor.setDate(cursor.getDate() - 1); // today still in progress
-    while (complete(isoLocal(cursor))) { streak++; cursor.setDate(cursor.getDate() - 1); }
-    $('#routine-streak').textContent = streak
-      ? `${streak} ${streak === 1 ? 'day' : 'days'} in a row. Keep your standards.`
-      : 'Finish your whole routine to start your streak.';
-  }
-
-  document.addEventListener('change', (e) => {
-    const el = e.target as HTMLInputElement;
-    if (!el.dataset?.daily) return;
-    const d = (state.daily[today()] ||= {});
-    d[el.dataset.daily] = el.checked;
-    save();
-    renderDaily();
-    if (el.dataset.daily.startsWith('r') && state.routine.every((_, i) => d['r' + i])) toast('Morning routine done. She would be proud.');
-  });
-
-  $('#routine-edit').addEventListener('click', () => {
-    editing = !editing;
-    $('#routine-edit').textContent = editing ? 'Done' : 'Edit';
-    $('#routine-form').classList.toggle('hidden', !editing);
-    renderDaily();
-    if (editing) $<HTMLInputElement>('#routine-new').focus();
-  });
-  $('#routine-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = $<HTMLInputElement>('#routine-new');
-    const v = input.value.trim();
-    if (!v) return;
-    state.routine.push(v);
-    input.value = '';
-    save(); renderDaily();
-  });
-  $('#routine-list').addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-remove]');
-    if (!b) return;
-    state.routine.splice(Number(b.dataset.remove), 1);
-    // Re-key today's ticks so they stay on the right items.
-    state.daily[today()] = {};
-    save(); renderDaily();
-  });
 
   // ------------------------------------------------- weeks + roadmap meta
   function renderProgress() {
     const c = clock();
-    // Roadmap
     let total = 0, done = 0;
     data.roadmap.forEach((r) => {
       const wkDone = r.tasks.filter((_, i) => state.checks[`rm-${r.week}-${i}`]).length;
@@ -305,12 +959,6 @@ export function initProgramApp() {
     $('#roadmap-bar').style.width = pct + '%';
     $('#roadmap-progress').textContent = `${done} of ${total} done · ${pct}%`;
 
-    // Today bar: how far through the 90 days
-    const dayPct = Math.round((c.day / data.program.totalDays) * 100);
-    $('#today-bar').style.width = dayPct + '%';
-    $('#today-progress').textContent = `${dayPct}% of the 90 days · ${pct}% of your roadmap done`;
-
-    // Weeks: status on each summary row
     data.weeks.forEach((w) => {
       const meta = $(`[data-week-meta="${w.n}"]`);
       const d = parseLocal(w.callDate);
@@ -337,10 +985,15 @@ export function initProgramApp() {
   $('#wb-download').addEventListener('click', () => {
     let out = `${data.program.name} · My workbook\nDownloaded ${fmt(new Date(), { day: 'numeric', month: 'long', year: 'numeric' })}\n`;
     let section = '';
-    $$<HTMLTextAreaElement>('textarea[data-note]').forEach((t) => {
+    $$<HTMLTextAreaElement>('#panel-workbook textarea[data-note]').forEach((t) => {
       if (t.dataset.section !== section) { section = t.dataset.section!; out += `\n\n=== ${section} ===\n`; }
       out += `\n${t.dataset.q}\n${(state.notes[t.dataset.note!] || '').trim() || '—'}\n`;
     });
+    const ritualNotes = data.rituals.flatMap((r) => r.prompts.map((p, i) => [r.title, p, state.notes[`rit-${r.id}-${i}`]]).filter(([, , v]) => v?.trim()));
+    if (ritualNotes.length) {
+      out += `\n\n=== Rituals ===\n`;
+      ritualNotes.forEach(([t, p, v]) => (out += `\n${t}: ${p}\n${v!.trim()}\n`));
+    }
     download('goddess-creator-workbook.txt', out);
   });
   $('#wb-print').addEventListener('click', () => window.print());
@@ -408,7 +1061,6 @@ export function initProgramApp() {
     if (!d.sent || !['Pitched', 'Followed up'].includes(d.status)) return null;
     const sent = parseLocal(d.sent);
     const age = daysBetween(sent, new Date());
-    // Pitched: follow up on day 4. Followed up: last nudge on day 10.
     const target = d.status === 'Pitched' ? data.followUpDays[0] : data.followUpDays[1];
     const left = target - age;
     const date = new Date(sent.getTime() + target * DAY);
@@ -531,9 +1183,11 @@ export function initProgramApp() {
   });
 
   // ---------------------------------------------------------- backup/reset
-  $('#backup-download').addEventListener('click', () =>
-    download(`goddess-creator-backup-${today()}.json`, JSON.stringify(state, null, 2), 'application/json')
-  );
+  $('#backup-download').addEventListener('click', () => {
+    // The backup is her work, not her keys.
+    const { code, host, ...work } = state;
+    download(`goddess-creator-backup-${today()}.json`, JSON.stringify(work, null, 2), 'application/json');
+  });
   $<HTMLInputElement>('#backup-restore').addEventListener('change', async (e) => {
     const file = (e.target as HTMLInputElement).files?.[0];
     if (!file) return;
@@ -541,8 +1195,9 @@ export function initProgramApp() {
       const next = JSON.parse(await file.text());
       if (next?.v !== 1) throw new Error('bad file');
       if (!confirm('Replace what is saved on this device with this backup?')) return;
-      // Keep the tier unlocked on this device rather than trusting the file.
-      state = { ...load(), ...next, tier: state.tier };
+      // Keep this device's access rather than trusting the file.
+      state = { ...load(), ...next, tier: state.tier, host: state.host, code: state.code };
+      if (!state.routines) state.routines = { morning: [...(state.routine || [])], midday: [], evening: [] };
       localStorage.setItem(KEY, JSON.stringify(state));
       renderAll();
       toast('Backup restored');
@@ -552,17 +1207,26 @@ export function initProgramApp() {
       (e.target as HTMLInputElement).value = '';
     }
   });
-  $('#sign-out').addEventListener('click', () => {
+  const signOut = () => {
     if (!confirm('Sign out on this device? Your saved work stays here for next time.')) return;
-    delete state.tier;
+    delete state.tier; delete state.code; delete state.host;
     localStorage.setItem(KEY, JSON.stringify(state));
     location.hash = '';
     location.reload();
-  });
+  };
+  $('#sign-out').addEventListener('click', signOut);
+  $$('[data-sign-out]').forEach((b) => b.addEventListener('click', signOut));
 
   // ------------------------------------------------------------------ boot
   function renderAll() {
-    renderToday();
+    renderMe();
+    renderMoon();
+    renderHome();
+    renderCheckin();
+    renderWeek7();
+    renderBuilder();
+    renderRituals();
+    renderSharePrompt();
     renderPrompts();
     renderBrand();
     renderNotes();
@@ -576,10 +1240,12 @@ export function initProgramApp() {
   // Refresh "today" if the app is left open past midnight.
   let lastDay = today();
   setInterval(() => {
-    if (today() !== lastDay && state.tier) { lastDay = today(); renderToday(); syncChecks(); renderProgress(); }
+    if (today() !== lastDay && state.tier) { lastDay = today(); renderAll(); }
   }, 60_000);
 
   // Validate a remembered tier against the current codes' tiers.
-  if (state.tier && Object.values(data.accessHashes).includes(state.tier)) enter();
+  const remembered = state.tier && (state.host || Object.values(data.accessHashes).includes(state.tier));
+  if (remembered && state.profile.name) enter();
+  else if (remembered) showProfile();
   else $<HTMLInputElement>('#gate-code').focus();
 }

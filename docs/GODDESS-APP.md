@@ -8,19 +8,38 @@ One-time setup in Vercel: Project → Settings → Domains → add `goddess.alla
 
 ## What members get
 
-| Tab | What it does |
+A sidebar on desktop and a bottom bar on phones (Home, Community, Rituals, Wellness, More).
+
+| Section | What it does |
 | --- | --- |
-| Today | Day X of 90 (or a countdown before Jan 11), affirmation of the day, next live call, a morning routine she can edit (resets daily, with a streak), the 5-minute confidence ritual, this week's roadmap tasks |
+| Home | Her dashboard: greeting by name, day X of 90 (or the countdown), the moon today, her streak and stats, her routine for the morning, midday and evening, a daily check-in (water, sleep, movement, mood), the affirmation and confidence ritual, the next live call, this week's tasks and the latest wins from the community |
+| Community | The shared wall. Wins, introductions, questions, accountability and gratitude posts, with hearts and replies. A share prompt for each of the 13 weeks. Members can remove their own posts. You can pin and remove anything |
+| Rituals | The moon today and the next new and full moons with their signs and names, an 8-moon calendar, 11 rituals (full moon, new moon, morning, evening, mirror work, before the camera, self-love bath, Friday Venus, script her day, Sunday reset, New Year's Eve) with steps to tick, journal prompts and a practice log |
+| Wellness | Her routine builder (morning, midday, evening, three starter templates), her last 7 days, how to build a routine that lasts, and the six pillars with habits she can add in one tap |
 | The 6 weeks | Each week's live call, lessons, actions and walk-away, with the recording link once it exists |
-| Roadmap | All 13 weeks of the 90-day roadmap as checklists, with dates and progress |
-| Workbook | Every reflection prompt, saved as she types. Download or print |
+| 90-day roadmap | All 13 weeks of the roadmap as checklists, with dates and progress |
+| Workbook | Every reflection prompt, saved as she types. Download (ritual journal answers included) or print |
 | AI prompts | "My brand" form fills every prompt in automatically. Copy button on each |
 | Brand deals | Outreach tracker with day 4 and day 10 follow-up reminders, deal totals, CSV export, 5 pitch templates that fill themselves in, negotiation script |
 | Bonuses | The Goddess Aesthetic (with a content day shot list) and The Goddess Confidence Code (with the 7-day camera challenge) |
 | Resources | Audios, PDFs, ebooks, templates, program links, backup and restore |
 | Inner Circle | VIP only: 1:1 calls, what's included, pitch review |
 
-Tiers unlock automatically from the code she enters. Goddess Rising sees an upgrade note instead of Brand deals and the three brand-deal prompts.
+Tiers unlock automatically from the code she enters. Goddess Rising sees an upgrade note instead of Brand deals and the three brand-deal prompts. The first time she signs in she gives her first name (and her Instagram, if she wants); it shows on her posts.
+
+Rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
+
+## The community: switching it on
+
+The wall needs somewhere to keep the posts. Until it is connected, members see "Opening soon" and everything else works.
+
+1. Vercel → the **allaia-media** project → **Storage** → **Create Database** → **Upstash for Redis** (from the Marketplace) → the **Free** plan.
+2. Connect it to the project for all environments. Vercel adds the connection settings itself.
+3. **Deployments** → the latest one → **Redeploy**.
+
+The free plan covers a cohort comfortably. The wall is `api/community.js`.
+
+**Your host code** opens every tier, posts as Allaia with a Host badge, and lets you pin a post to the top and remove any post or reply. It is not in this repo; Claude gave it to you in chat. To change it, set `GODDESS_HOST_CODE` in Vercel's environment variables and redeploy.
 
 ## Your weekly to-do in the app
 
@@ -42,8 +61,8 @@ You can list several codes for one tier, for example one per member, so you can 
 
 ## Honest limits
 
-- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login.
-- Members' progress is saved in their own browser. Different phone or laptop means starting fresh, unless she uses Download backup and Restore in Resources. Clearing browser data erases it.
+- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login. Anyone with a member code can post, so give each member her own code if a code is ever shared outside the group.
+- Members' own progress (ticks, notes, routine, check-ins, rituals, deals) is saved in their own browser. Community posts are the exception: they live on the server. Different phone or laptop means starting fresh, unless she uses Download backup and Restore in Resources. Clearing browser data erases it.
 
 # Sales page
 
