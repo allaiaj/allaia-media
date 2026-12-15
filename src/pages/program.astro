@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, BookOpen, Sparkles, Handshake,
-  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark,
+  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -23,6 +23,7 @@ import {
 } from '@data/goddess-rituals';
 import { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes } from '@data/goddess-astro';
 import { bank, bankSections } from '@data/goddess-bank';
+import { schoolSteps, schoolBible } from '@data/goddess-brand-school';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
@@ -40,6 +41,7 @@ const appData = {
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
   rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
   astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
+  school: { steps: schoolSteps, bible: schoolBible },
 };
 
 const nav = [
@@ -52,6 +54,7 @@ const nav = [
     { id: 'profile', label: 'My profile & chart', icon: Orbit },
   ] },
   { group: 'The program', items: [
+    { id: 'brand', label: 'Build your brand', icon: Gem },
     { id: 'weeks', label: 'The 6 weeks', icon: CalendarDays },
     { id: 'roadmap', label: '90-day roadmap', icon: Map },
     { id: 'workbook', label: 'Workbook', icon: BookOpen },
@@ -264,6 +267,7 @@ const upgradeHref =
                   <p class="mt-1 text-sm text-ink-mute" id="week-theme"></p>
                   <ul class="gp-checks mt-3" id="week-tasks"></ul>
                 </div>
+                <div class="mt-6 border-t border-ink/10 pt-5" id="home-brand"></div>
               </div>
 
               <div class="gp-card col-span-12">
@@ -679,6 +683,23 @@ const upgradeHref =
           </section>
 
           <!-- ======================= 6 WEEKS ======================= -->
+          <!-- ======================= BUILD YOUR BRAND ======================= -->
+          <section id="panel-brand" class="gp-panel" data-panel="brand" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">Story · niche · audience · positioning · voice · pillars · aesthetic · bio · offer</p>
+              <h2 class="gp-h2">Build your <span class="italic gp-accent">brand</span></h2>
+              <p class="gp-lead">Nine steps, about fifteen minutes each. A short lesson, the questions that find your answer, what your chart says, and one line you keep. Every line fills My brand, your AI prompts and the creator bank. At the end, your brand bible.</p>
+            </header>
+            <div class="gp-school-top">
+              <div class="flex items-baseline justify-between gap-3">
+                <p class="gp-label" id="school-count"></p>
+              </div>
+              <div class="gp-school-track mt-2" aria-hidden="true"><span id="school-bar"></span></div>
+              <nav class="gp-school-nav mt-4" id="school-nav" aria-label="Steps"></nav>
+            </div>
+            <div class="mt-8" id="school"></div>
+          </section>
+
           <section id="panel-weeks" class="gp-panel" data-panel="weeks" hidden>
             <header class="gp-panel-head">
               <p class="text-eyebrow uppercase text-ink-mute">6 live weeks · {program.callLength} each · recorded</p>
@@ -805,11 +826,14 @@ const upgradeHref =
             <div class="grid gap-6 lg:grid-cols-[22rem_1fr] lg:items-start">
               <form class="gp-card lg:sticky lg:top-6" id="brand-form">
                 <h3 class="gp-h3">My brand</h3>
+                <p class="mt-1 text-sm text-ink-mute">Not sure yet? <a href="#brand" class="underline underline-offset-4">Build your brand</a> walks you through every line.</p>
                 <div class="mt-4 grid gap-4">
                   {brandFields.map((f) => (
                     <div>
                       <label for={`brand-${f.id}`} class="gp-label">{f.label}</label>
-                      <input id={`brand-${f.id}`} class="gp-input mt-1" data-brand={f.id} placeholder={f.placeholder} />
+                      {f.long
+                        ? <textarea id={`brand-${f.id}`} class="gp-textarea mt-1" rows="3" data-brand={f.id} placeholder={f.placeholder} />
+                        : <input id={`brand-${f.id}`} class="gp-input mt-1" data-brand={f.id} placeholder={f.placeholder} />}
                     </div>
                   ))}
                 </div>
@@ -1484,6 +1508,43 @@ const upgradeHref =
   .gp-reps { display: flex; justify-content: center; gap: 0.7rem; }
   .gp-reps span { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid rgba(184,85,66,0.45); transition: background 240ms, transform 240ms; }
   .gp-reps span.is-on { background: linear-gradient(135deg, #D9A963, #B85542); border-color: transparent; transform: scale(1.15); }
+
+  /* Build your brand */
+  .gp-school-top { padding-top: 0.25rem; }
+  .gp-school-track { height: 6px; border-radius: 999px; background: rgba(26,26,26,0.07); overflow: hidden; }
+  .gp-school-track span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #D4AF6C, #B85542); transition: width 500ms ease; }
+  .gp-school-nav { scroll-margin-top: 7.5rem; display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .gp-school-nav::-webkit-scrollbar { display: none; }
+  .gp-school-pill { flex: none; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0 0.95rem 0 0.4rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.7); font: 500 0.78rem/1 Inter, sans-serif; color: #3A3530; transition: background 200ms, border-color 200ms; }
+  .gp-school-pill:hover { border-color: rgba(26,26,26,0.3); }
+  .gp-school-num { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 999px; background: rgba(212,175,108,0.18); color: #6B4F3D; font-size: 0.75rem; }
+  .gp-school-pill.is-done .gp-school-num { background: #6B4F3D; color: #FAF6EE; }
+  .gp-school-pill.is-on { background: #1A1A1A; border-color: #1A1A1A; color: #FAF6EE; }
+  .gp-school-pill.is-on .gp-school-num { background: rgba(250,246,238,0.16); color: #FAF6EE; }
+  .gp-school-pill-bible .gp-school-num { background: linear-gradient(135deg, #EED9A8, #E8B496); color: #6B4F3D; }
+  .gp-school-grid { display: grid; gap: 2rem; }
+  @media (min-width: 1100px) { .gp-school-grid { grid-template-columns: minmax(0, 1fr) 26rem; align-items: start; } }
+  .gp-school-lesson { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.75rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.14rem; line-height: 1.6; color: #3A3530; }
+  .gp-school-lesson .gp-h3 { font-family: inherit; }
+  .gp-school-lnum { font: italic 400 1.6rem/1.1 'Cormorant Garamond', Georgia, serif; color: #B85542; }
+  .gp-school-ex { display: grid; grid-template-columns: 1fr auto 1.6fr; gap: 0.75rem; align-items: baseline; font-size: 0.95rem; }
+  .gp-school-bad { color: #7A6F62; text-decoration: line-through; text-decoration-color: rgba(184,85,66,0.5); }
+  .gp-school-arrow { color: #B85542; }
+  .gp-school-good { color: #1A1A1A; font-weight: 500; }
+  @media (max-width: 560px) { .gp-school-ex { grid-template-columns: 1fr; gap: 0.15rem; } .gp-school-arrow { display: none; } .gp-school-good::before { content: "→ "; color: #B85542; } }
+  .gp-school-chart { border-radius: 1.4rem; padding: 1.2rem 1.3rem; background: radial-gradient(ellipse 80% 70% at 100% 0%, rgba(238,217,168,0.45), transparent 70%), #FFFDF8; border: 1px solid rgba(201,155,91,0.3); font-size: 0.98rem; line-height: 1.55; color: #3A3530; }
+  .gp-school-chart-empty { background: rgba(255,255,255,0.6); border-style: dashed; }
+  .gp-school-swatch { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 34px; padding: 0 0.75rem 0 0.35rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: 0.78rem; }
+  .gp-school-swatch span { width: 22px; height: 22px; border-radius: 999px; border: 1px solid rgba(26,26,26,0.1); }
+  .gp-school-q { display: block; font: 500 0.92rem/1.4 Inter, sans-serif; color: #1A1A1A; }
+  .gp-school-hint { margin-top: 0.15rem; font-size: 0.8rem; line-height: 1.45; color: #7A6F62; }
+  .gp-school-out { border-radius: 1.3rem; padding: 1.1rem; background: linear-gradient(160deg, rgba(238,217,168,0.4), rgba(232,180,150,0.22)); border: 1px solid rgba(201,155,91,0.35); }
+  .gp-school-formula { margin-top: 0.35rem; font: italic 400 1.05rem/1.4 'Cormorant Garamond', Georgia, serif; color: #6B4F3D; }
+  .gp-bible { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .gp-bible-row { display: grid; gap: 0.4rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 768px) { .gp-bible-row { grid-template-columns: 14rem 1fr; gap: 1.5rem; align-items: baseline; } .gp-bible-row > div { grid-column: 2; } }
+  .gp-bible-val { font: 400 1.3rem/1.45 'Cormorant Garamond', Georgia, serif; color: #1A1A1A; }
+  .gp-bible-empty { justify-self: start; font-size: 0.88rem; color: #B85542; text-decoration: underline; text-underline-offset: 4px; }
 
   /* Rituals */
   .gp-rit { display: flex; flex-direction: column; }

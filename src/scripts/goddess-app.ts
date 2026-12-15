@@ -5,6 +5,8 @@
 import { moonNow, upcomingMoons, moonPath, type MoonEvent } from './moon';
 import { initProfile, signsLine, type Big3, type Profile } from './goddess-profile';
 import type { Birth } from './natal';
+import { initBrandSchool, type School } from './goddess-brand';
+import type { SchoolStep } from '../data/goddess-brand-school';
 
 type Tier = 'rising' | 'creator' | 'inner';
 type Slot = 'morning' | 'midday' | 'evening';
@@ -33,6 +35,7 @@ type State = {
   bankSaved?: string[];
   chartText?: string;
   bankUsed?: string[];
+  school?: School;
   deals: Deal[];
 };
 
@@ -41,6 +44,7 @@ type Member = { who: string; name: string; handle: string; becoming: string; sig
 type Post = { id: string; category: string; text: string; name: string; handle: string; host: boolean; signs?: (number | null)[] | null; who?: string; at: number; mine: boolean; hearts: number; hearted: boolean; replies: { id: string; text: string; name: string; host: boolean; at: number; mine: boolean }[] };
 
 type AppData = {
+  school: { steps: SchoolStep[]; bible: { title: string; accent: string; intro: string; ai: string } };
   program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; links: Record<string, string> };
   tiers: Record<Tier, { name: string; short: string; rank: number }>;
   weeks: { n: number; title: string; part: string; walkAway: string; callDate: string }[];
@@ -261,6 +265,7 @@ export function initProgramApp() {
     });
     if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
     if (id === 'home') renderHome();
+    if (id === 'brand' && changed) brandUI.render();
     return changed;
   }
   window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
@@ -1460,7 +1465,7 @@ export function initProgramApp() {
     copy(fill(p.prompt));
   });
   function renderBrand() {
-    $$<HTMLInputElement>('input[data-brand]').forEach((i) => (i.value = state.brand[i.dataset.brand!] || ''));
+    $$<HTMLInputElement>('[data-brand]').forEach((i) => (i.value = state.brand[i.dataset.brand!] || ''));
   }
   $('#brand-form').addEventListener('input', (e) => {
     const i = e.target as HTMLInputElement;
@@ -1469,8 +1474,23 @@ export function initProgramApp() {
     renderPrompts();
     renderTemplate();
     renderBank();
+    brandUI.renderHome();
   });
   $('#brand-form').addEventListener('submit', (e) => e.preventDefault());
+
+  // ------------------------------------------------------- build your brand
+  const brandUI = initBrandSchool({
+    steps: data.school.steps,
+    bible: data.school.bible,
+    signReads: data.astro.signReads,
+    get: () => state,
+    save,
+    copy,
+    toast,
+    fill: (tpl, extra) => fill(tpl, extra),
+    download: (name, text) => download(name, text),
+    onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
+  });
 
   // ----------------------------------------------------------- brand deals
   const followUp = (d: Deal): { label: string; due: boolean } | null => {
@@ -1638,6 +1658,7 @@ export function initProgramApp() {
     renderMe();
     profileUI.render();
     renderBank();
+    brandUI.render();
     renderMoon();
     renderHome();
     renderCheckin();

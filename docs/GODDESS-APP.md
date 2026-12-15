@@ -20,6 +20,7 @@ A sidebar on desktop and a bottom bar on phones (Home, Affirmations, Community, 
 | Community | A dashboard on top: members, wins this week, members posting this week, hearts on her posts, the win of the week, and the circle (every member who chose to share, with her big three and becoming line, and the circle's element mix). Tap a member to see only her posts. Below it, the shared wall. Wins, introductions, questions, accountability and gratitude posts, with hearts and replies. A share prompt for each of the 13 weeks. Members can remove their own posts. You can pin and remove anything |
 | Rituals | The moon today and the next new and full moons with their signs and names, an 8-moon calendar, 11 rituals (full moon, new moon, morning, evening, mirror work, before the camera, self-love bath, Friday Venus, script her day, Sunday reset, New Year's Eve) with steps to tick, journal prompts and a practice log |
 | Wellness | Her routine builder (morning, midday, evening, three starter templates), her last 7 days, how to build a routine that lasts, and the six pillars with habits she can add in one tap |
+| Build your brand | Nine guided steps, about 15 minutes each: her story, niche, audience, positioning, voice, content pillars, aesthetic, bio and offer. Each step has a short lesson, examples, the questions that find her answer, what her chart says about it (Sun and Midheaven for the niche, Mercury for the voice, Rising and its palette for the aesthetic, Venus for the offer, and more), a self-test, a "Draft it with AI" button that copies a prompt with her answers in it, and the one line she keeps. Those lines fill My brand, so every AI prompt and the creator bank use them. The last page is her brand bible, to copy, download or send to AI for a review. Her progress shows on the home screen |
 | The 6 weeks | Each week's live call, lessons, actions and walk-away, with the recording link once it exists |
 | 90-day roadmap | All 13 weeks of the roadmap as checklists, with dates and progress |
 | Workbook | Every reflection prompt, saved as she types. Download (ritual journal answers included) or print |
@@ -31,6 +32,8 @@ A sidebar on desktop and a bottom bar on phones (Home, Affirmations, Community, 
 | Inner Circle | VIP only: 1:1 calls, what's included, pitch review |
 
 Tiers unlock automatically from the code she enters. Goddess Rising sees an upgrade note instead of Brand deals and the three brand-deal prompts. The first time she signs in she gives her first name (and her Instagram, if she wants); it shows on her posts.
+
+The Build your brand course lives in `src/data/goddess-brand-school.ts`: change a lesson, a question or an example there.
 
 Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for each part of the blueprint) and the creator bank in `src/data/goddess-bank.ts`. The chart is calculated in her browser (`src/scripts/natal.ts`, using astronomy-engine: tropical zodiac, whole sign houses), so it costs nothing to run and her birth details never leave her phone. The only signs that leave it are her big three, and only if she ticks "share my signs in the circle". The city list is `public/data/goddess-cities.json` (7,284 cities with time zones, from the city-timezones package, Natural Earth data).
 
