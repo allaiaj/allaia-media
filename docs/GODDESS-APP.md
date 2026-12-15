@@ -1,0 +1,42 @@
+# Goddess Creator Program — member app
+
+Live at **allaiamedia.com/program**. Private: noindex, out of the sitemap, not linked from the site. Send the link in the welcome email with the member's access code.
+
+## What members get
+
+| Tab | What it does |
+| --- | --- |
+| Today | Day X of 90 (or a countdown before Jan 11), affirmation of the day, next live call, a morning routine she can edit (resets daily, with a streak), the 5-minute confidence ritual, this week's roadmap tasks |
+| The 6 weeks | Each week's live call, lessons, actions and walk-away, with the recording link once it exists |
+| Roadmap | All 13 weeks of the 90-day roadmap as checklists, with dates and progress |
+| Workbook | Every reflection prompt, saved as she types. Download or print |
+| AI prompts | "My brand" form fills every prompt in automatically. Copy button on each |
+| Brand deals | Outreach tracker with day 4 and day 10 follow-up reminders, deal totals, CSV export, 5 pitch templates that fill themselves in, negotiation script |
+| Bonuses | The Goddess Aesthetic (with a content day shot list) and The Goddess Confidence Code (with the 7-day camera challenge) |
+| Resources | Audios, PDFs, ebooks, templates, program links, backup and restore |
+| Inner Circle | VIP only: 1:1 calls, what's included, pitch review |
+
+Tiers unlock automatically from the code she enters. Goddess Rising sees an upgrade note instead of Brand deals and the three brand-deal prompts.
+
+## Your weekly to-do in the app
+
+Everything you edit lives in `src/data/goddess-program.ts`:
+
+- **Before Jan 11:** fill in `program.callTime`, and the links in `program.links` (live call room, group chat, Drive folder, Calendly, workbook PDF).
+- **Resources:** paste each file's link into its `url` in `resources`. Blank links show as "arriving soon".
+- **After each call:** paste the recording link into that week's `recording`.
+
+## Access codes
+
+The codes are not stored in this repo (it is public). Only one-way hashes are. To set your own codes, add an environment variable in Vercel (Project → Settings → Environment Variables) and redeploy:
+
+```
+GODDESS_ACCESS_CODES = rising:YOUR-CODE,creator:YOUR-CODE,inner:YOUR-CODE
+```
+
+You can list several codes for one tier, for example one per member, so you can retire a code without affecting anyone else.
+
+## Honest limits
+
+- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login.
+- Members' progress is saved in their own browser. Different phone or laptop means starting fresh, unless she uses Download backup and Restore in Resources. Clearing browser data erases it.
