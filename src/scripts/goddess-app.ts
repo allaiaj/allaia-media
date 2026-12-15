@@ -23,6 +23,9 @@ type State = {
   daily: Record<string, Record<string, boolean>>; // yyyy-mm-dd -> item -> done
   checkin: Record<string, CheckIn>;
   ritualLog: { id: string; date: string }[];
+  favs?: string[];
+  myAffirmations?: string[];
+  affirmLog?: string[]; // yyyy-mm-dd of each mirror practice
   deals: Deal[];
 };
 
@@ -38,6 +41,7 @@ type AppData = {
   defaultMorningRoutine: string[];
   confidenceRitual: string[];
   affirmations: string[];
+  affirmationThemes: { id: string; title: string; line: string; items: string[] }[];
   outreachStatuses: string[];
   followUpDays: number[];
   pitchTemplates: { id: string; title: string; subject?: string; body: string }[];
@@ -110,10 +114,20 @@ export function initProgramApp() {
   const save = () => {
     clearTimeout(saveTimer);
     saveTimer = window.setTimeout(() => {
+      saveTimer = 0;
       try { localStorage.setItem(KEY, JSON.stringify(state)); }
       catch { toast('Could not save. Download a backup in Resources.'); }
     }, 150);
   };
+  // Never lose the last tap: write at once when she leaves or locks her phone.
+  const flush = () => {
+    if (!saveTimer) return;
+    clearTimeout(saveTimer);
+    saveTimer = 0;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* backup prompt already shown */ }
+  };
+  addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   save();
 
   const toastEl = $('#toast');
@@ -865,18 +879,193 @@ export function initProgramApp() {
 
   // ------------------------------------------------------------------ home
   function renderStats() {
-    const c = completion(today());
     let total = 0, done = 0;
     data.roadmap.forEach((r) => r.tasks.forEach((_, i) => { total++; if (state.checks[`rm-${r.week}-${i}`]) done++; }));
     const myPosts = feed.posts.filter((p) => p.mine).length;
     const tiles: [string, string][] = [
-      [String(streak()), 'Days in a row'],
-      [`${c.done}/${c.total}`, 'Routine today'],
+      [String(streak()), 'Routine days in a row'],
+      [String(affStreak()), 'Affirmation days in a row'],
       [String(thisMonth().length), 'Rituals this month'],
       [feed.status === 'ok' ? String(myPosts) : `${Math.round((done / total) * 100)}%`, feed.status === 'ok' ? 'Posts you shared' : 'Roadmap done'],
     ];
     $('#dash-stats').innerHTML = tiles.map(([n, l]) => `<div class="gp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
   }
+
+  // ----------------------------------------------------------- affirmations
+  // The heart of the program. A new one every day, drawn from the whole
+  // library, plus her favourites, her own words and a daily mirror practice.
+  const favs = () => (state.favs ||= []);
+  const mine = () => (state.myAffirmations ||= []);
+  const affLog = () => (state.affirmLog ||= []);
+  const affPool = data.affirmationThemes.flatMap((t) => t.items.map((a) => ({ a, theme: t })));
+  function todaysAffirmation() {
+    const n = daysBetween(new Date(2026, 0, 1), new Date());
+    // Step through the library in a fixed spread so neighbouring days change theme.
+    return affPool[(((n * 9) % affPool.length) + affPool.length) % affPool.length];
+  }
+  function affStreak() {
+    const days = new Set(affLog());
+    let n = 0;
+    const d = new Date();
+    if (!days.has(isoLocal(d))) d.setDate(d.getDate() - 1); // not practised yet today: keep yesterday's run
+    while (days.has(isoLocal(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function renderAffirmations() {
+    const t = todaysAffirmation();
+    const isFav = favs().includes(t.a);
+    $('#today-affirmation').textContent = t.a;
+    $('#today-aff-theme').textContent = `${t.theme.title} · ${t.theme.line}`;
+    $('#aff-today').textContent = t.a;
+    const done = affLog().includes(today());
+    $('#aff-today-meta').textContent = `Today's affirmation · ${t.theme.title}${done ? ' · practised today' : ''}`;
+    $$<HTMLElement>('[data-fav-today]').forEach((b) => {
+      b.classList.toggle('is-on', isFav);
+      b.setAttribute('aria-pressed', String(isFav));
+      b.setAttribute('aria-label', isFav ? 'Remove from my favourites' : 'Save to my favourites');
+    });
+    $('#aff-streak').textContent = String(affStreak());
+    $('#aff-days').textContent = String(new Set(affLog()).size);
+    $$<HTMLElement>('[data-fav]').forEach((b) => {
+      const on = favs().includes(b.dataset.fav!);
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', String(on));
+      b.closest('.gp-aff-tile')?.classList.toggle('is-fav', on);
+    });
+    $('#aff-mine').innerHTML = mine().length
+      ? mine().map((a, i) => `<li><span>${esc(a)}</span>
+          <button type="button" class="gp-act" data-practice-one="${esc(a)}">Practise</button>
+          <button type="button" class="gp-act" data-aff-remove="${i}" aria-label="Remove">${ICON.trash}</button></li>`).join('')
+      : '<li class="gp-aff-empty">Write the sentence the woman you are becoming would say about herself. Start with I am, I have or I receive.</li>';
+    applyAffFilter();
+  }
+  function toggleFav(a: string) {
+    const f = favs();
+    const i = f.indexOf(a);
+    if (i >= 0) f.splice(i, 1); else f.push(a);
+    save();
+    renderAffirmations();
+    toast(i >= 0 ? 'Removed from favourites' : 'Saved to your favourites');
+  }
+
+  let affFilter = 'all';
+  function applyAffFilter() {
+    const favOnly = affFilter === 'fav';
+    $$<HTMLElement>('[data-aff-theme]').forEach((g) => {
+      if (favOnly) {
+        let any = false;
+        $$<HTMLElement>('[data-aff]', g).forEach((tile) => {
+          const on = favs().includes(tile.dataset.aff!);
+          tile.hidden = !on;
+          any ||= on;
+        });
+        g.hidden = !any;
+      } else {
+        $$<HTMLElement>('[data-aff]', g).forEach((tile) => (tile.hidden = false));
+        g.hidden = affFilter !== 'all' && g.dataset.affTheme !== affFilter;
+      }
+    });
+    $('#aff-fav-empty').classList.toggle('hidden', !(favOnly && !favs().length));
+  }
+  $('#aff-filters').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-aff-filter]');
+    if (!b) return;
+    affFilter = b.dataset.affFilter!;
+    $$('#aff-filters button').forEach((x) => x.classList.toggle('is-on', x === b));
+    applyAffFilter();
+  });
+
+  $('#aff-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const input = $<HTMLInputElement>('#aff-new');
+    const v = input.value.trim().replace(/\s+/g, ' ');
+    const hint = $('#aff-hint');
+    if (!v) return;
+    if (/^i\s+(will|want|hope|wish|need|should|am going to)\b|^i'll\b/i.test(v)) {
+      hint.textContent = 'Say it as if it is already true. Try "I am", "I have" or "I receive" instead.';
+      return;
+    }
+    if (mine().includes(v)) { hint.textContent = 'That one is already yours.'; return; }
+    hint.textContent = '';
+    mine().push(v);
+    input.value = '';
+    save();
+    renderAffirmations();
+    toast('Added. Say it in the mirror tonight.');
+  });
+
+  // Mirror practice: each affirmation three times, out loud.
+  const affDialog = $<HTMLDialogElement>('#aff-dialog');
+  let practice: string[] = [];
+  let pIndex = 0;
+  let pReps = 0;
+  let pSaid = 0;
+  function practiceSet(only?: string) {
+    if (only) return [only];
+    const t = todaysAffirmation();
+    const set = [...new Set([t.a, ...mine(), ...favs()])].slice(0, 7);
+    // Fill to five from today's theme, so a first practice is never one line.
+    for (const a of t.theme.items) { if (set.length >= 5) break; if (!set.includes(a)) set.push(a); }
+    return set;
+  }
+  function showStep() {
+    const run = pIndex < practice.length;
+    $('#aff-p-run').hidden = !run;
+    $('#aff-p-done').hidden = run;
+    if (!run) {
+      const s = affStreak();
+      $('#aff-p-count').textContent = 'Mirror practice';
+      $('#aff-p-summary').textContent = `${plural(pSaid, 'affirmation')}, three times each. ${s > 1 ? `${s} days in a row.` : 'Come back tomorrow and keep the promise.'}`;
+      return;
+    }
+    $('#aff-p-count').textContent = `${pIndex + 1} of ${practice.length}`;
+    $('#aff-p-text').textContent = practice[pIndex];
+    $$('#aff-dialog .gp-reps span').forEach((d, i) => d.classList.toggle('is-on', i < pReps));
+    $('#aff-p-reps').textContent = `Said ${pReps} of 3 times`;
+    $('#aff-p-said').textContent = pReps === 2 ? 'Third time. Mean it.' : pReps === 1 ? 'Again' : 'I said it';
+  }
+  function finishPractice() {
+    if (!affLog().includes(today())) affLog().push(today());
+    save();
+    renderAffirmations();
+    renderStats();
+  }
+  function startPractice(only?: string) {
+    practice = practiceSet(only);
+    pIndex = 0; pReps = 0; pSaid = 0;
+    showStep();
+    if (!affDialog.open) affDialog.showModal();
+  }
+  $('#aff-p-said').addEventListener('click', () => {
+    pReps++;
+    if (pReps >= 3) {
+      pSaid++; pIndex++; pReps = 0;
+      if (pIndex >= practice.length) finishPractice();
+    }
+    showStep();
+  });
+  $('#aff-p-skip').addEventListener('click', () => {
+    pIndex++; pReps = 0;
+    if (pIndex >= practice.length && pSaid) finishPractice();
+    showStep();
+  });
+  $$('[data-close-aff]').forEach((b) => b.addEventListener('click', () => affDialog.close()));
+  affDialog.addEventListener('click', (e) => { if (e.target === affDialog) affDialog.close(); });
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-practice]')) { startPractice(); return; }
+    const one = t.closest<HTMLElement>('[data-practice-one]');
+    if (one) { startPractice(one.dataset.practiceOne); return; }
+    const fv = t.closest<HTMLElement>('[data-fav]');
+    if (fv) { toggleFav(fv.dataset.fav!); return; }
+    if (t.closest('[data-fav-today]')) { toggleFav(todaysAffirmation().a); return; }
+    const cp = t.closest<HTMLElement>('[data-copy-aff]');
+    if (cp) { copy(cp.dataset.copyAff!); return; }
+    const rm = t.closest<HTMLElement>('[data-aff-remove]');
+    if (rm) { mine().splice(Number(rm.dataset.affRemove), 1); save(); renderAffirmations(); }
+  });
+  $('#aff-copy-today').addEventListener('click', () => copy(todaysAffirmation().a));
 
   function renderHome() {
     const c = clock();
@@ -910,8 +1099,7 @@ export function initProgramApp() {
     requestAnimationFrame(() => ($<SVGCircleElement>('#dash-ring').style.strokeDashoffset = String(326.73 * (1 - frac))));
     $('#day-chip').textContent = c.before ? `Begins ${fmt(start)}` : c.after ? 'Day 90 complete' : `Day ${c.day} of ${data.program.totalDays}`;
 
-    const aff = data.affirmations;
-    $('#today-affirmation').textContent = aff[(Math.max(c.dayIndex, 1) - 1 + (c.before ? daysBetween(new Date(2026, 0, 1), c.now) : 0)) % aff.length];
+    renderAffirmations();
 
     // Next live call
     const next = data.weeks.find((wk) => daysBetween(c.now, parseLocal(wk.callDate)) >= 0);

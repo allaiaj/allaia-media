@@ -8,11 +8,14 @@ One-time setup in Vercel: Project → Settings → Domains → add `goddess.alla
 
 ## What members get
 
-A sidebar on desktop and a bottom bar on phones (Home, Community, Rituals, Wellness, More).
+A sidebar on desktop and a bottom bar on phones (Home, Affirmations, Community, Rituals, More). Wellness and everything else sit under More on phones.
+
+**Standing rule: goddess affirmations are core.** Every version of this program, and anything built for it, keeps affirmations front and centre: their own tab second in the menu, today's affirmation on the home screen, and the mirror practice in the daily routine. Never remove or bury them.
 
 | Section | What it does |
 | --- | --- |
-| Home | Her dashboard: greeting by name, day X of 90 (or the countdown), the moon today, her streak and stats, her routine for the morning, midday and evening, a daily check-in (water, sleep, movement, mood), the affirmation and confidence ritual, the next live call, this week's tasks and the latest wins from the community |
+| Home | Her dashboard: greeting by name, day X of 90 (or the countdown), the moon today, her streak and stats, her routine for the morning, midday and evening, a daily check-in (water, sleep, movement, mood), today's affirmation with mirror practice and a heart to save it, the confidence ritual, the next live call, this week's tasks and the latest wins from the community |
+| Affirmations | A new affirmation every day, drawn from 64 across 8 themes (becoming her, self-worth, money and receiving, beauty and body, confidence and being seen, love, brand and business, calm and trust). Mirror practice walks her through each one three times out loud and keeps her streak. She saves favourites, writes her own (the app nudges "I will" into "I am"), filters by theme and copies any of them for her stories |
 | Community | The shared wall. Wins, introductions, questions, accountability and gratitude posts, with hearts and replies. A share prompt for each of the 13 weeks. Members can remove their own posts. You can pin and remove anything |
 | Rituals | The moon today and the next new and full moons with their signs and names, an 8-moon calendar, 11 rituals (full moon, new moon, morning, evening, mirror work, before the camera, self-love bath, Friday Venus, script her day, Sunday reset, New Year's Eve) with steps to tick, journal prompts and a practice log |
 | Wellness | Her routine builder (morning, midday, evening, three starter templates), her last 7 days, how to build a routine that lasts, and the six pillars with habits she can add in one tap |
@@ -27,7 +30,7 @@ A sidebar on desktop and a bottom bar on phones (Home, Community, Rituals, Welln
 
 Tiers unlock automatically from the code she enters. Goddess Rising sees an upgrade note instead of Brand deals and the three brand-deal prompts. The first time she signs in she gives her first name (and her Instagram, if she wants); it shows on her posts.
 
-Rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
+Affirmations, rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. To add an affirmation, add a line to a theme in `affirmationThemes`; it joins the daily rotation by itself. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
 
 ## The community: switching it on
 
