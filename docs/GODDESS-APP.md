@@ -2,7 +2,7 @@
 
 Lives on its own subdomain: **goddess.allaiamedia.com**. It is not part of the main site: noindex, out of the sitemap, not linked anywhere. Send the link in the welcome email with the member's access code.
 
-How it is wired (`vercel.json`): the subdomain's home page shows the app (the page file is `src/pages/program.astro`). `allaiamedia.com/program` redirects to the subdomain, and any other page opened on the subdomain goes back to allaiamedia.com, so the two never mix.
+How it is wired (`vercel.json`): goddess.allaiamedia.com opens the app at goddess.allaiamedia.com/program (the page file is `src/pages/program.astro`). `allaiamedia.com/program` redirects there too, and any other page opened on the subdomain goes back to allaiamedia.com, so the two never mix.
 
 One-time setup in Vercel: Project → Settings → Domains → add `goddess.allaiamedia.com`. If your DNS is not managed by Vercel, add the CNAME record Vercel shows you (`goddess` → `cname.vercel-dns.com`) at your domain provider. To use a different subdomain, change it in Vercel and in the four `goddess.allaiamedia.com` lines in `vercel.json`.
 

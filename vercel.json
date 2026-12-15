@@ -2,15 +2,59 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/coven", "destination": "/goddess-creator-circle", "permanent": true },
-    { "source": "/coven/(.*)", "destination": "/goddess-creator-circle", "permanent": true },
-
-    { "source": "/program", "has": [{ "type": "host", "value": "allaiamedia.com" }], "destination": "https://goddess.allaiamedia.com/", "permanent": false },
-    { "source": "/program", "has": [{ "type": "host", "value": "www.allaiamedia.com" }], "destination": "https://goddess.allaiamedia.com/", "permanent": false },
-    { "source": "/program", "has": [{ "type": "host", "value": "goddess.allaiamedia.com" }], "destination": "/", "permanent": false },
-    { "source": "/((?!_astro/|fonts/|favicon|program).+)", "has": [{ "type": "host", "value": "goddess.allaiamedia.com" }], "destination": "https://allaiamedia.com/$1", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/", "has": [{ "type": "host", "value": "goddess.allaiamedia.com" }], "destination": "/program" }
+    {
+      "source": "/coven",
+      "destination": "/goddess-creator-circle",
+      "permanent": true
+    },
+    {
+      "source": "/coven/(.*)",
+      "destination": "/goddess-creator-circle",
+      "permanent": true
+    },
+    {
+      "source": "/program",
+      "has": [
+        {
+          "type": "host",
+          "value": "allaiamedia.com"
+        }
+      ],
+      "destination": "https://goddess.allaiamedia.com/program",
+      "permanent": false
+    },
+    {
+      "source": "/program",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.allaiamedia.com"
+        }
+      ],
+      "destination": "https://goddess.allaiamedia.com/program",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "goddess.allaiamedia.com"
+        }
+      ],
+      "destination": "/program",
+      "permanent": false
+    },
+    {
+      "source": "/((?!_astro/|fonts/|favicon|program).+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "goddess.allaiamedia.com"
+        }
+      ],
+      "destination": "https://allaiamedia.com/$1",
+      "permanent": false
+    }
   ]
 }
