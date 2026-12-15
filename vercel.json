@@ -46,7 +46,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!_astro/|fonts/|favicon|program).+)",
+      "source": "/((?!_astro/|fonts/|img/|api/|favicon|program).+)",
       "has": [
         {
           "type": "host",

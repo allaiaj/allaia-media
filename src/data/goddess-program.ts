@@ -73,13 +73,13 @@ export const weeks: Week[] = [
       },
       {
         title: 'The morning that makes her',
-        body: 'Your morning is the first proof of who you are. Build a routine of five to seven steps that takes under an hour. Write it down. Do it tomorrow. Tick it off in the Today tab every day for the next 90.',
+        body: 'Your morning is the first proof of who you are. Build a routine of five to seven steps that takes under an hour. Write it down. Do it tomorrow. Tick it off on your home screen every day for the next 90.',
       },
     ],
     actions: [
       'Write a one-page description of her: her day, her home, her income, her standards',
       'Choose your 3 to 5 non-negotiables',
-      'Build your morning routine in the Today tab',
+      'Build your morning routine in the Wellness tab',
       'Do your morning routine 5 days this week',
       'Introduce yourself in the group chat',
     ],
@@ -257,7 +257,7 @@ export const roadmap: { week: number; theme: string; tasks: string[] }[] = [
 ];
 
 // ---------------------------------------------------------------------------
-// Daily practices (Today tab)
+// Daily practices (home screen)
 // ---------------------------------------------------------------------------
 export const defaultMorningRoutine = [
   'Water and sunlight before my phone',
