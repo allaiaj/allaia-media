@@ -126,7 +126,7 @@ export const weeks: Week[] = [
     lessons: [
       {
         title: 'Your niche is your life, edited',
-        body: 'You do not need a new personality to build a brand. You need to choose which parts of your real life you show, and say them with intention. A niche is a decision about who you are speaking to.',
+        body: 'You do not need a new personality to build a brand. You need to choose which parts of your real life you show, and say them with intention. A niche is a decision about who you are speaking to. Work through Build your brand, step by step, before the call.',
       },
       {
         title: 'Three to four pillars',
@@ -134,12 +134,12 @@ export const weeks: Week[] = [
       },
       {
         title: 'A bio that does a job',
-        body: 'Your bio answers three questions in under five seconds: who you are, who it is for, and what to do next. Fill in My brand in the Prompts tab and let the AI draft ten options.',
+        body: 'Your bio answers three questions in under five seconds: who you are, who it is for, and what to do next. Step 8 of Build your brand walks you through it line by line.',
       },
     ],
     actions: [
-      'Fill in My brand in the Prompts tab',
-      'Choose your niche and write your positioning sentence',
+      'Finish Build your brand, steps 1 to 4: story, niche, audience, positioning',
+      'Finish steps 5 to 8: voice, pillars, aesthetic, bio',
       'Pick 3 to 4 content pillars',
       'Rewrite your bio, name and highlight covers',
       'Generate and save 30 content ideas',
@@ -349,13 +349,17 @@ export const workbook: { section: string; prompts: { id: string; q: string }[] }
 // ---------------------------------------------------------------------------
 // AI prompt library. {{tokens}} are filled from "My brand".
 // ---------------------------------------------------------------------------
-export const brandFields: { id: string; label: string; placeholder: string }[] = [
+export const brandFields: { id: string; label: string; placeholder: string; long?: boolean }[] = [
   { id: 'name', label: 'Your name', placeholder: 'Sofia' },
   { id: 'handle', label: 'Instagram handle', placeholder: '@sofia.becoming' },
+  { id: 'story', label: 'Your story in one line', placeholder: 'From a 9-to-5 in Bucharest to a slow life in Bali, built online' },
   { id: 'niche', label: 'Your niche', placeholder: 'slow living and wellness in Bali' },
   { id: 'audience', label: 'Who you speak to', placeholder: 'women in their 20s who want a softer, richer life' },
+  { id: 'positioning', label: 'Your positioning', placeholder: 'I am the slow-living creator for women who want a beautiful life, without hustling for it' },
   { id: 'pillars', label: 'Content pillars', placeholder: 'morning rituals, travel, self-image, building my brand' },
   { id: 'voice', label: 'How you sound', placeholder: 'calm, direct, warm, a little cheeky' },
+  { id: 'aesthetic', label: 'Your aesthetic', placeholder: 'Soft, golden, slow. Cream, sand and terracotta. Golden hour' },
+  { id: 'bio', label: 'Your bio', placeholder: 'Slow living and soft wellness in Bali', long: true },
   { id: 'offer', label: 'Your offer (if you have one)', placeholder: 'a 30-day morning ritual guide' },
 ];
 
