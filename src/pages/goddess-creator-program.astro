@@ -61,6 +61,7 @@ const faqs = [
   { q: 'What if I miss a live call?', a: 'Every call is recorded and ready for you shortly after. Goddess Rising is built entirely on the recordings.' },
   { q: 'What time are the calls?', a: 'Mondays, starting 11 January 2027. The exact time arrives in your welcome email. If it does not suit your time zone, the recording will.' },
   { q: 'I have 0 followers. Is this for me?', a: 'Yes. This is built for women starting from zero or under 5K. Week 3 is literally called Brand From Zero.' },
+  { q: 'Is the price for the 6 weeks?', a: 'It is one payment for the whole program: the 6 live weeks with me and the 90-day roadmap that carries you to day 90. There is no monthly fee and nothing renews.' },
   { q: 'Can I pay in instalments?', a: `Yes. Goddess Rising is 2 x $107, Goddess Creator is ${creator.plan}, and the Divine Inner Circle is 3 x $517 at founding prices.` },
   { q: 'Which tier is right for me?', a: 'If you want me and a small group of women with you every week, Goddess Creator. If you want me one to one as well, the Divine Inner Circle. If price is the only thing in the way, Goddess Rising, and your $197 counts toward Goddess Creator if you upgrade within 14 days.' },
   { q: 'What is the refund policy?', a: 'If you change your mind within 7 days of joining and before you attend a live call, email me for a full refund.' },
@@ -70,14 +71,14 @@ const faqs = [
 
 <BaseLayout
   title="Goddess Creator Program — cohort 1, founding spots"
-  description="Six live weeks with Allaia. Build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. 12 women only. Starts 11 January 2027."
+  description="Six live weeks with Allaia. Build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Starts 11 January 2027."
   image="/img/portraits/DXdmLBNFHa8.jpg"
   bodyClass="gcp-page"
   showPopups={false}
   showApplyForm={false}
-  navCta={{ label: 'Join the program', href: '#join', note: 'Cohort 1 · 12 women' }}
+  navCta={{ label: 'Join the program', href: '#join', note: 'Cohort 1 · small group' }}
 >
-  <div class="gcp relative overflow-hidden text-cream" data-sales={JSON.stringify({ cartOpens: sales.cartOpens, foundingEnds: sales.foundingEnds, cartCloses: sales.cartCloses, fastActionEnds: sales.fastActionEnds })}>
+  <div class="gcp relative overflow-hidden text-ink" data-sales={JSON.stringify({ cartOpens: sales.cartOpens, foundingEnds: sales.foundingEnds, cartCloses: sales.cartCloses, fastActionEnds: sales.fastActionEnds })}>
     <div class="gcp-cosmos pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <!-- ============================== HERO ============================== -->
@@ -85,13 +86,13 @@ const faqs = [
       <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div>
           <p class="reveal gcp-eyebrow flex items-center gap-3">
-            <span class="h-1.5 w-1.5 rounded-full bg-[#D4AF6C]"></span>
+            <span class="h-1.5 w-1.5 rounded-full bg-[#C99B5B]"></span>
             {program.cohort} · 6 live weeks · Starts 11 January
           </p>
           <h1 class="reveal mt-8 font-display text-[clamp(2.9rem,7vw,5.6rem)] leading-[0.98] tracking-tight">
             Build the brand. Live the <span class="gcp-gold italic">vacation life.</span> Become the woman who already has&nbsp;it.
           </h1>
-          <p class="reveal mt-8 max-w-xl font-serif text-[clamp(1.2rem,2vw,1.45rem)] leading-[1.5] text-cream/75">
+          <p class="reveal mt-8 max-w-xl font-serif text-[clamp(1.2rem,2vw,1.45rem)] leading-[1.5] text-ink-soft">
             The Goddess Creator Program is where you stop waiting to become her and start living as her. In six live weeks you build a personal brand from zero, set up AI systems that do the heavy lifting, and design a life that feels like a vacation.
           </p>
 
@@ -104,9 +105,9 @@ const faqs = [
               <span data-when="pre">Get early access</span><span data-when="closed">Join the cohort 2 waitlist</span>
               <ArrowUpRight size={12} />
             </a>
-            <p class="text-sm text-cream/60" data-countdown></p>
+            <p class="text-sm text-ink-soft" data-countdown></p>
           </div>
-          <p class="reveal mt-6 text-sm text-cream/50">12 women only · from {money(sales.tiers[0].founding)} · payment plans available</p>
+          <p class="reveal mt-6 text-sm text-ink-mute">A small group · from {money(sales.tiers[0].founding)} · one payment for the whole program, or a payment plan</p>
         </div>
 
         <figure class="reveal gcp-portrait">
@@ -121,7 +122,7 @@ const faqs = [
       <blockquote class="reveal mx-auto max-w-4xl text-center font-display italic text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.12]">
         "The life you see is not sponsored by a sugar daddy. It is sponsored by my <span class="gcp-gold">personal brand."</span>
       </blockquote>
-      <p class="reveal mt-8 text-center font-serif text-xl text-cream/65">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. In January I am teaching 12 women to build theirs.</p>
+      <p class="reveal mt-8 text-center font-serif text-xl text-ink-soft">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. In January I am teaching a small group of women to build theirs.</p>
     </section>
 
     <!-- ============================== FOR HER ============================== -->
@@ -131,18 +132,18 @@ const faqs = [
           <p class="reveal gcp-eyebrow">This is for you if</p>
           <ul class="mt-8 space-y-6">
             {forHer.map((l) => (
-              <li class="reveal flex gap-4 font-display italic text-[clamp(1.3rem,2.3vw,1.7rem)] leading-snug text-cream/90">
+              <li class="reveal flex gap-4 font-display italic text-[clamp(1.3rem,2.3vw,1.7rem)] leading-snug text-ink-soft">
                 <span class="gcp-star" aria-hidden="true">✦</span><span>{l}</span>
               </li>
             ))}
           </ul>
-          <p class="reveal mt-10 font-serif text-lg text-cream/55">It is not for you if you want guaranteed income or follower numbers, or if you are in a crisis that needs professional support first.</p>
+          <p class="reveal mt-10 font-serif text-lg text-ink-mute">It is not for you if you want guaranteed income or follower numbers, or if you are in a crisis that needs professional support first.</p>
         </div>
         <div class="gcp-card reveal">
           <p class="gcp-eyebrow">By day 90 you have</p>
           <ol class="mt-6 space-y-5">
             {day90.map((d, i) => (
-              <li class="flex gap-4 font-serif text-[1.2rem] leading-snug text-cream/85">
+              <li class="flex gap-4 font-serif text-[1.2rem] leading-snug text-ink-soft">
                 <span class="gcp-num">{String(i + 1).padStart(2, '0')}</span><span>{d}</span>
               </li>
             ))}
@@ -156,14 +157,14 @@ const faqs = [
       <div class="mx-auto max-w-6xl">
         <p class="reveal gcp-eyebrow">What changes, week by week</p>
         <h2 class="reveal mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Six weeks. One <span class="gcp-gold italic">becoming.</span></h2>
-        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-cream/65">One 90-minute live call every Monday from 11 January, recorded. Then a self-paced roadmap that carries you to day 90.</p>
+        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-ink-soft">One 90-minute live call every Monday from 11 January, recorded. Then a self-paced roadmap that carries you to day 90.</p>
         <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {weeks.map((w) => (
             <article class="reveal gcp-card">
               <p class="gcp-num">Week {w.n}</p>
               <h3 class="mt-3 font-display text-[1.9rem] leading-tight">{w.title}</h3>
-              <p class="mt-3 font-serif text-[1.1rem] leading-relaxed text-cream/65">{w.focus}</p>
-              <p class="mt-5 border-t border-cream/10 pt-4 text-sm text-cream/80"><span class="text-[#D4AF6C]">You walk away with</span> {w.walkAway.charAt(0).toLowerCase() + w.walkAway.slice(1)}.</p>
+              <p class="mt-3 font-serif text-[1.1rem] leading-relaxed text-ink-soft">{w.focus}</p>
+              <p class="mt-5 border-t border-ink/10 pt-4 text-sm text-ink-soft"><span class="text-[#8A5A2B]">You walk away with</span> {w.walkAway.charAt(0).toLowerCase() + w.walkAway.slice(1)}.</p>
             </article>
           ))}
         </div>
@@ -185,12 +186,12 @@ const faqs = [
             <div class="gcp-stat"><b>8</b><span>months to get there</span></div>
             <div class="gcp-stat"><b>8.6M</b><span>views in the last 90 days</span></div>
           </div>
-          <div class="reveal mt-8 space-y-5 font-serif text-[1.2rem] leading-relaxed text-cream/75">
+          <div class="reveal mt-8 space-y-5 font-serif text-[1.2rem] leading-relaxed text-ink-soft">
             <p>I was a licensed real estate agent at 21 and the top agent in my company. I walked away from multi-million dollar deals because freedom mattered more than the cheques.</p>
             <p>I built two marketing agencies, then my own brand. Today I work with brands like Dior Beauty and stay in hotels in exchange for content, all from a phone and a system. The Goddess Creator Program is that system, taught.</p>
           </div>
-          <p class="reveal mt-6 text-sm text-cream/45">These are my results, not a promise of yours. What you build depends on your work and your circumstances.</p>
-          <a href="/brand-collabs" class="reveal mt-6 inline-flex items-center gap-2 text-sm text-[#D4AF6C] hover:text-cream">See my brand work <ArrowUpRight size={11} /></a>
+          <p class="reveal mt-6 text-sm text-ink-mute">These are my results, not a promise of yours. What you build depends on your work and your circumstances.</p>
+          <a href="/brand-collabs" class="reveal mt-6 inline-flex items-center gap-2 text-sm text-[#8A5A2B] hover:text-ink">See my brand work <ArrowUpRight size={11} /></a>
         </div>
       </div>
     </section>
@@ -205,8 +206,8 @@ const faqs = [
             <article class="reveal gcp-card">
               <p class="gcp-num">{b.eyebrow}</p>
               <h3 class="mt-3 font-display text-[2rem] leading-tight">{b.title}</h3>
-              <p class="mt-4 font-serif text-[1.12rem] leading-relaxed text-cream/70">{b.body}</p>
-              <p class="mt-5 text-xs uppercase tracking-[0.18em] text-cream/45">{b.note}</p>
+              <p class="mt-4 font-serif text-[1.12rem] leading-relaxed text-ink-soft">{b.body}</p>
+              <p class="mt-5 text-xs uppercase tracking-[0.18em] text-ink-mute">{b.note}</p>
             </article>
           ))}
         </div>
@@ -215,12 +216,12 @@ const faqs = [
           <div>
             <p class="gcp-num">Goddess Creator · value</p>
             <h3 class="mt-3 font-display text-[2.2rem] leading-tight">Everything in the live cohort</h3>
-            <p class="mt-4 font-serif text-lg text-cream/65">Plus both bonus ebooks, The Hot Girl Sales Playbook and Build From Zero, and the private group chat.</p>
+            <p class="mt-4 font-serif text-lg text-ink-soft">Plus both bonus ebooks, The Hot Girl Sales Playbook and Build From Zero, and the private group chat.</p>
             <p class="mt-8 font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none">
-              <span class="gcp-strike text-cream/40">{money(totalValue)}+</span>
+              <span class="gcp-strike text-ink-mute">{money(totalValue)}+</span>
               <span class="gcp-gold" data-when="pre founding">{money(creator.founding)}</span><span class="gcp-gold" data-when="regular closed">{money(creator.regular)}</span>
             </p>
-            <p class="mt-2 text-sm text-cream/55" data-when="pre founding">Founding price until 31 December</p>
+            <p class="mt-2 text-sm text-ink-mute" data-when="pre founding">Founding price until 31 December</p>
           </div>
           <table class="gcp-value">
             <tbody>
@@ -244,7 +245,8 @@ const faqs = [
             <span data-when="closed">Cohort 1 is full</span>
           </p>
           <h2 class="reveal mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Choose how you <span class="gcp-gold italic">become her.</span></h2>
-          <p class="reveal mt-4 font-serif text-xl text-cream/65" data-countdown></p>
+          <p class="reveal mx-auto mt-4 max-w-2xl font-serif text-xl text-ink-soft">Every price is one payment for the whole program: the 6 live weeks and the 90-day roadmap that follows. No monthly fees.</p>
+          <p class="reveal mt-3 font-serif text-lg text-ink-mute" data-countdown></p>
         </div>
 
         <div class="mt-12 grid gap-5 lg:grid-cols-3 lg:items-stretch">
@@ -252,17 +254,18 @@ const faqs = [
             <article class={`reveal gcp-tier ${t.id === 'creator' ? 'is-featured' : ''}`}>
               <div class="flex items-center justify-between gap-3">
                 <p class="gcp-num">{t.label}</p>
-                <p class="text-xs uppercase tracking-[0.16em] text-cream/55" data-spots={t.id}>{t.spots}</p>
+                <p class="text-xs uppercase tracking-[0.16em] text-ink-mute" data-spots={t.id}>{t.spots}</p>
               </div>
               <h3 class="mt-4 font-display text-[2.1rem] leading-tight">{t.name}</h3>
-              <p class="mt-2 font-serif text-lg text-cream/65">{t.blurb}</p>
+              <p class="mt-2 font-serif text-lg text-ink-soft">{t.blurb}</p>
               <p class="mt-6 font-display text-[3.4rem] leading-none">
                 <span data-when="pre founding">{money(t.founding)}</span><span data-when="regular closed">{money(t.regular)}</span>
-                <span class="ml-2 align-middle text-lg text-cream/40 line-through" data-when="pre founding">{money(t.regular)}</span>
+                <span class="ml-2 align-middle text-lg text-ink-mute line-through" data-when="pre founding">{money(t.regular)}</span>
               </p>
-              <p class="mt-2 text-sm text-cream/55"><span data-when="pre founding">Founding price · or {t.plan}</span><span data-when="regular closed">Or a payment plan at checkout</span></p>
+              <p class="mt-2 text-sm text-ink-mute"><span data-when="pre founding">Founding price · or {t.plan}</span><span data-when="regular closed">Or a payment plan at checkout</span></p>
+              <p class="gcp-term mt-4">{t.term}</p>
               <ul class="mt-7 flex-1 space-y-3">
-                {t.includes.map((i) => (<li class="flex gap-3 text-[0.95rem] leading-snug text-cream/80"><span class="gcp-tick" aria-hidden="true">✦</span><span>{i}</span></li>))}
+                {t.includes.map((i) => (<li class="flex gap-3 text-[0.95rem] leading-snug text-ink-soft"><span class="gcp-tick" aria-hidden="true">✦</span><span>{i}</span></li>))}
               </ul>
               <a href={checkout(t.id)} target="_blank" rel="noopener" class={`mt-8 ${t.id === 'creator' ? 'gcp-cta' : 'gcp-cta-ghost'} justify-center`} data-when="founding regular" data-buy={t.id}>
                 Join {t.name} <ArrowUpRight size={11} />
@@ -278,7 +281,7 @@ const faqs = [
           {fastAction.map((f) => (
             <div class="reveal gcp-bonus" data-bonus={f.key}>
               <p class="gcp-num">{f.when}</p>
-              <p class="mt-3 font-serif text-[1.12rem] leading-snug text-cream/80">{f.what}</p>
+              <p class="mt-3 font-serif text-[1.12rem] leading-snug text-ink-soft">{f.what}</p>
             </div>
           ))}
         </div>
@@ -291,7 +294,7 @@ const faqs = [
         <h2 class="font-display text-[clamp(2rem,4vw,2.8rem)] leading-tight">
           <span data-when="pre">Hear the moment doors open.</span><span data-when="closed">Cohort 2 opens in March.</span>
         </h2>
-        <p class="mx-auto mt-4 max-w-md font-serif text-lg text-cream/65">
+        <p class="mx-auto mt-4 max-w-md font-serif text-lg text-ink-soft">
           <span data-when="pre">The waitlist gets the founding spots first, before I announce anything publicly.</span>
           <span data-when="closed">The waitlist hears first, with testimonials from cohort 1 and the dates.</span>
         </p>
@@ -318,7 +321,7 @@ const faqs = [
             </details>
           ))}
         </div>
-        <p class="reveal mt-8 font-serif text-lg text-cream/60">Something else? <a class="underline underline-offset-4 hover:text-cream" href={site.instagram} target="_blank" rel="noopener">DM me GODDESS on Instagram</a> or <a class="underline underline-offset-4 hover:text-cream" href={`mailto:${site.email}?subject=Goddess%20Creator%20Program`}>email me</a>.</p>
+        <p class="reveal mt-8 font-serif text-lg text-ink-soft">Something else? <a class="underline underline-offset-4 hover:text-ink" href={site.instagram} target="_blank" rel="noopener">DM me GODDESS on Instagram</a> or <a class="underline underline-offset-4 hover:text-ink" href={`mailto:${site.email}?subject=Goddess%20Creator%20Program`}>email me</a>.</p>
       </div>
     </section>
 
@@ -330,7 +333,7 @@ const faqs = [
           <a href="#join" class="gcp-cta" data-when="founding regular">See the tiers <ArrowUpRight size={12} /></a>
           <a href="#waitlist" class="gcp-cta" data-when="pre closed">Join the waitlist <ArrowUpRight size={12} /></a>
         </div>
-        <p class="reveal mx-auto mt-16 max-w-2xl text-xs leading-relaxed text-cream/40">
+        <p class="reveal mx-auto mt-16 max-w-2xl text-xs leading-relaxed text-ink-mute">
           The Goddess Creator Program is an educational and coaching program. It is not therapy, medical advice, or financial advice, and results vary. Your income, growth, and outcomes depend on your own effort and circumstances.
         </p>
       </div>
@@ -404,7 +407,7 @@ const faqs = [
 </script>
 
 <style>
-  :global(body.gcp-page) { background: #07060A; color: #F2EDE5; }
+  :global(body.gcp-page) { background: #F7F1E8; color: #1A1A1A; }
   :global(body.gcp-page main) { background: transparent; }
 
   /* Show each block only in its sales state. Before the script runs,
@@ -415,56 +418,60 @@ const faqs = [
   :global(body[data-sale="regular"]) [data-when]:not([data-when~="regular"]),
   :global(body[data-sale="closed"]) [data-when]:not([data-when~="closed"]) { display: none !important; }
 
+  /* Bright, warm light: cream base with soft gold, peach and blush glows. */
   .gcp-cosmos {
     background:
-      radial-gradient(ellipse 70% 40% at 85% 0%, rgba(184,85,66,0.22), transparent 60%),
-      radial-gradient(ellipse 60% 30% at 0% 35%, rgba(94,68,124,0.28), transparent 60%),
-      radial-gradient(ellipse 70% 30% at 100% 70%, rgba(140,108,200,0.16), transparent 60%),
-      radial-gradient(ellipse 60% 30% at 20% 100%, rgba(212,175,108,0.12), transparent 60%),
-      linear-gradient(#0E0A1E, #07060A 60%, #0E0A1E);
+      radial-gradient(ellipse 60% 35% at 88% 2%, rgba(238,205,160,0.55), transparent 65%),
+      radial-gradient(ellipse 55% 30% at 0% 30%, rgba(244,206,190,0.45), transparent 65%),
+      radial-gradient(ellipse 60% 28% at 100% 62%, rgba(238,217,168,0.45), transparent 65%),
+      radial-gradient(ellipse 60% 30% at 15% 95%, rgba(244,206,190,0.4), transparent 65%),
+      linear-gradient(#FBF7F0, #F7F1E8 50%, #F9F3EA);
   }
-  .gcp-eyebrow { font: 500 0.6875rem/1.6 Inter, sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: #D4AF6C; }
-  .gcp-num { font: 500 0.6875rem/1.4 Inter, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #D4AF6C; }
+  .gcp-eyebrow { font: 500 0.6875rem/1.6 Inter, sans-serif; letter-spacing: 0.32em; text-transform: uppercase; color: #8A5A2B; }
+  .gcp-num { font: 500 0.6875rem/1.4 Inter, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #8A5A2B; }
   .gcp-gold {
-    background: linear-gradient(120deg, #F3D9A4 0%, #D4AF6C 45%, #B85542 100%);
+    background: linear-gradient(120deg, #A8742F 0%, #B85542 55%, #8E3D2F 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
     padding: 0 0.06em 0.12em 0; box-decoration-break: clone; -webkit-box-decoration-break: clone;
   }
-  .gcp-star { color: #D4AF6C; font-style: normal; font-size: 0.8em; padding-top: 0.25em; }
-  .gcp-tick { color: #D4AF6C; font-size: 0.7rem; padding-top: 0.3em; }
+  .gcp-star { color: #C99B5B; font-style: normal; font-size: 0.8em; padding-top: 0.25em; }
+  .gcp-tick { color: #C99B5B; font-size: 0.7rem; padding-top: 0.3em; }
 
   .gcp-card, .gcp-tier, .gcp-bonus {
     border-radius: 1.75rem;
-    background: linear-gradient(160deg, rgba(242,237,229,0.07), rgba(242,237,229,0.02));
-    border: 1px solid rgba(212,175,108,0.2);
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(201,155,91,0.28);
     padding: 2rem 1.75rem;
+    box-shadow: 0 30px 80px -50px rgba(107,79,61,0.35);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   }
   @media (min-width: 768px) { .gcp-card, .gcp-tier { padding: 2.5rem 2.25rem; } }
   .gcp-tier { display: flex; flex-direction: column; }
   .gcp-tier.is-featured {
-    border-color: rgba(212,175,108,0.6);
-    background: radial-gradient(ellipse 90% 60% at 50% 0%, rgba(212,175,108,0.16), transparent 70%), linear-gradient(160deg, rgba(242,237,229,0.09), rgba(242,237,229,0.03));
-    box-shadow: 0 40px 120px -40px rgba(212,175,108,0.35);
+    border-color: rgba(201,155,91,0.7);
+    background: radial-gradient(ellipse 90% 55% at 50% 0%, rgba(238,217,168,0.55), transparent 70%), #FFFDF9;
+    box-shadow: 0 40px 110px -40px rgba(201,155,91,0.55);
   }
   @media (min-width: 1024px) { .gcp-tier.is-featured { transform: translateY(-12px); } }
-  .gcp-bonus { padding: 1.5rem; border-style: dashed; }
+  .gcp-bonus { padding: 1.5rem; border-style: dashed; background: rgba(255,255,255,0.45); box-shadow: none; }
+  .gcp-term { border-radius: 0.9rem; background: #F7F1E8; padding: 0.7rem 0.9rem; font-size: 0.85rem; line-height: 1.45; color: #3A3530; }
+  .gcp-tier.is-featured .gcp-term { background: rgba(238,217,168,0.35); }
 
-  .gcp-portrait { position: relative; border-radius: 2rem; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 60px 160px -50px rgba(140,108,200,0.55); }
-  .gcp-portrait img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.95); }
-  .gcp-portrait::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(to top, rgba(14,10,30,0.55), transparent); pointer-events: none; }
-  .gcp-portrait figcaption { z-index: 1; position: absolute; left: 1.25rem; bottom: 1rem; font: 500 0.625rem/1 Inter, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(242,237,229,0.75); }
+  .gcp-portrait { position: relative; border-radius: 2rem; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 60px 140px -50px rgba(184,85,66,0.45); }
+  .gcp-portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .gcp-portrait::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(to top, rgba(26,26,26,0.45), transparent); pointer-events: none; }
+  .gcp-portrait figcaption { z-index: 1; position: absolute; left: 1.25rem; bottom: 1rem; font: 500 0.625rem/1 Inter, sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.9); }
   .gcp-portrait-sm { max-width: 28rem; }
 
-  .gcp-stat { border-top: 1px solid rgba(212,175,108,0.35); padding-top: 0.9rem; }
-  .gcp-stat b { display: block; font: 400 clamp(2.2rem, 4vw, 3rem)/1 "Instrument Serif", Georgia, serif; color: #F2EDE5; }
-  .gcp-stat span { display: block; margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.4; color: rgba(242,237,229,0.6); }
+  .gcp-stat { border-top: 1px solid rgba(201,155,91,0.5); padding-top: 0.9rem; }
+  .gcp-stat b { display: block; font: 400 clamp(2.2rem, 4vw, 3rem)/1 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .gcp-stat span { display: block; margin-top: 0.4rem; font-size: 0.8rem; line-height: 1.4; color: #7A6F62; }
 
   .gcp-strike { text-decoration: line-through; text-decoration-thickness: 2px; margin-right: 0.6rem; font-size: 0.6em; vertical-align: middle; }
   .gcp-value { width: 100%; border-collapse: collapse; align-self: center; }
-  .gcp-value td { padding: 0.7rem 0; border-bottom: 1px solid rgba(242,237,229,0.08); font-size: 0.95rem; color: rgba(242,237,229,0.8); }
-  .gcp-value td:last-child { text-align: right; white-space: nowrap; padding-left: 1rem; color: rgba(242,237,229,0.6); }
-  .gcp-value .is-total td { border-bottom: 0; padding-top: 1rem; font: 400 1.6rem/1.1 "Instrument Serif", Georgia, serif; color: #F2EDE5; }
+  .gcp-value td { padding: 0.7rem 0; border-bottom: 1px solid rgba(26,26,26,0.08); font-size: 0.95rem; color: #3A3530; }
+  .gcp-value td:last-child { text-align: right; white-space: nowrap; padding-left: 1rem; color: #7A6F62; }
+  .gcp-value .is-total td { border-bottom: 0; padding-top: 1rem; font: 400 1.6rem/1.1 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
 
   .gcp-cta, .gcp-cta-ghost {
     display: inline-flex; align-items: center; gap: 0.625rem; min-height: 48px;
@@ -472,38 +479,39 @@ const faqs = [
     transition: transform 320ms cubic-bezier(0.22,0.61,0.36,1), box-shadow 320ms, background 320ms;
   }
   .gcp-cta {
-    background: linear-gradient(135deg, #EED9A8 0%, #C99B5B 60%, #8C5E3A 100%); color: #0A0612;
-    box-shadow: 0 12px 30px rgba(201,155,91,0.4), inset 0 1px 0 rgba(255,255,255,0.4);
+    background: linear-gradient(135deg, #EED9A8 0%, #D4AF6C 55%, #B8863F 100%); color: #1A1A1A;
+    box-shadow: 0 14px 32px -10px rgba(184,134,63,0.55), inset 0 1px 0 rgba(255,255,255,0.5);
   }
-  .gcp-cta:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(201,155,91,0.5), inset 0 1px 0 rgba(255,255,255,0.5); }
-  .gcp-cta-ghost { border: 1px solid rgba(242,237,229,0.25); color: #F2EDE5; }
-  .gcp-cta-ghost:hover { background: rgba(242,237,229,0.06); border-color: rgba(242,237,229,0.5); }
-  .gcp-cta:focus-visible, .gcp-cta-ghost:focus-visible, .gcp-faq summary:focus-visible { outline: 2px solid #D4AF6C; outline-offset: 4px; }
+  .gcp-cta:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -12px rgba(184,134,63,0.65), inset 0 1px 0 rgba(255,255,255,0.6); }
+  .gcp-cta-ghost { border: 1px solid rgba(26,26,26,0.2); color: #1A1A1A; background: rgba(255,255,255,0.6); }
+  .gcp-cta-ghost:hover { background: #fff; border-color: rgba(26,26,26,0.45); }
+  .gcp-cta:focus-visible, .gcp-cta-ghost:focus-visible, .gcp-faq summary:focus-visible { outline: 2px solid #B85542; outline-offset: 4px; }
 
-  .gcp-input { width: 100%; min-height: 48px; padding: 0 1.25rem; border-radius: 9999px; background: rgba(242,237,229,0.06); border: 1px solid rgba(242,237,229,0.22); color: #F2EDE5; font: 400 1.05rem/1 "Cormorant Garamond", Georgia, serif; }
-  .gcp-input::placeholder { color: rgba(242,237,229,0.4); }
-  .gcp-input:focus { outline: 2px solid #D4AF6C; outline-offset: 3px; }
+  .gcp-input { width: 100%; min-height: 48px; padding: 0 1.25rem; border-radius: 9999px; background: #fff; border: 1px solid rgba(26,26,26,0.16); color: #1A1A1A; font: 400 1.05rem/1 "Cormorant Garamond", Georgia, serif; }
+  .gcp-input::placeholder { color: #A89B8A; }
+  .gcp-input:focus { outline: 2px solid #B85542; outline-offset: 3px; }
 
-  .gcp-faq { border-bottom: 1px solid rgba(242,237,229,0.12); }
-  .gcp-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; font: 400 clamp(1.3rem, 2.4vw, 1.6rem)/1.25 "Instrument Serif", Georgia, serif; }
+  .gcp-faq { border-bottom: 1px solid rgba(26,26,26,0.1); }
+  .gcp-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; font: 400 clamp(1.3rem, 2.4vw, 1.6rem)/1.25 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
   .gcp-faq summary::-webkit-details-marker { display: none; }
-  .gcp-faq summary::after { content: "+"; color: #D4AF6C; font-family: Inter, sans-serif; transition: transform 240ms; }
+  .gcp-faq summary::after { content: "+"; color: #B85542; font-family: Inter, sans-serif; transition: transform 240ms; }
   .gcp-faq[open] summary::after { transform: rotate(45deg); }
-  .gcp-faq p { padding: 0 0 1.5rem; max-width: 40rem; font: 400 1.15rem/1.6 "Cormorant Garamond", Georgia, serif; color: rgba(242,237,229,0.72); }
+  .gcp-faq p { padding: 0 0 1.5rem; max-width: 40rem; font: 400 1.15rem/1.6 "Cormorant Garamond", Georgia, serif; color: #3A3530; }
 
   .gcp-sticky {
     position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 40;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     padding: 0.6rem 0.6rem 0.6rem 1.25rem; border-radius: 9999px;
-    background: rgba(14,10,30,0.88); border: 1px solid rgba(212,175,108,0.35);
+    background: rgba(255,253,249,0.92); border: 1px solid rgba(201,155,91,0.45);
+    box-shadow: 0 18px 40px -18px rgba(107,79,61,0.45);
     backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-    font-size: 0.9rem; color: #F2EDE5;
+    font-size: 0.9rem; color: #1A1A1A;
     opacity: 0; transform: translateY(140%); pointer-events: none;
     transition: opacity 320ms, transform 320ms cubic-bezier(0.22,0.61,0.36,1);
   }
   .gcp-sticky.is-on { opacity: 1; transform: none; pointer-events: auto; }
-  .gcp-sticky small { color: rgba(242,237,229,0.55); font-size: 0.78rem; }
-  .gcp-sticky-btn { padding: 0.7rem 1.4rem; border-radius: 9999px; background: linear-gradient(135deg, #EED9A8, #C99B5B 60%, #8C5E3A); color: #0A0612; font-weight: 500; }
+  .gcp-sticky small { color: #7A6F62; font-size: 0.78rem; }
+  .gcp-sticky-btn { padding: 0.7rem 1.4rem; border-radius: 9999px; background: linear-gradient(135deg, #EED9A8, #D4AF6C 55%, #B8863F); color: #1A1A1A; font-weight: 500; }
   @media (min-width: 768px) { .gcp-sticky { display: none !important; } }
 
   @media (prefers-reduced-motion: reduce) {
