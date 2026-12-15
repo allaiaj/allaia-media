@@ -174,7 +174,7 @@ const upgradeHref =
           <header class="gp-panel-head">
             <p class="text-eyebrow uppercase text-ink-mute">6 live weeks · {program.callLength} each · recorded</p>
             <h2 class="gp-h2">The <span class="italic gp-accent">six</span> weeks</h2>
-            <p class="gp-lead">One live call a week, then the actions that make it real. Every call is recorded, so you can catch up whenever you need to.</p>
+            <p class="gp-lead">The foundation, the manifestation, the confidence, then the building. One live call a week, then the actions that make it real. Every call is recorded, so you can catch up whenever you need to.</p>
           </header>
           <div class="grid gap-4">
             {weeks.map((w) => (
@@ -182,6 +182,7 @@ const upgradeHref =
                 <summary>
                   <span class="gp-num">{String(w.n).padStart(2, '0')}</span>
                   <span class="min-w-0">
+                    <span class="block text-byline uppercase text-ink-mute">{w.part}</span>
                     <span class="block font-display text-[1.9rem] leading-tight">{w.title}</span>
                     <span class="block text-sm text-ink-mute">{w.focus}</span>
                   </span>

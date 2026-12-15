@@ -43,6 +43,7 @@ export const program = {
 // ---------------------------------------------------------------------------
 export type Week = {
   n: number;
+  part: string; // which of the four parts of becoming her
   title: string;
   focus: string;
   walkAway: string;
@@ -55,6 +56,7 @@ export type Week = {
 export const weeks: Week[] = [
   {
     n: 1,
+    part: 'The foundation',
     title: 'Become Her',
     focus: 'Identity, confidence, standards, and embodying the woman who already has it.',
     walkAway: 'Your morning routine and non-negotiables',
@@ -84,6 +86,7 @@ export const weeks: Week[] = [
   },
   {
     n: 2,
+    part: 'The manifestation',
     title: 'Manifest Like She Already Has It',
     focus: 'Your manifestation method, affirmations, subliminals.',
     walkAway: 'A written 2027 vision and manifestation plan',
@@ -113,6 +116,7 @@ export const weeks: Week[] = [
   },
   {
     n: 3,
+    part: 'The building',
     title: 'Brand From Zero',
     focus: 'Niche, positioning, bio, content pillars, aesthetic.',
     walkAway: 'A profile that looks like a brand, plus 30 content ideas',
@@ -143,6 +147,7 @@ export const weeks: Week[] = [
   },
   {
     n: 4,
+    part: 'The building',
     title: 'Content That Grows',
     focus: 'Hooks, reels, carousels, posting rhythm.',
     walkAway: '10 posts filmed or scheduled',
@@ -172,6 +177,7 @@ export const weeks: Week[] = [
   },
   {
     n: 5,
+    part: 'The building',
     title: 'The AI Goddess System',
     focus: 'Prompts for captions, scripts, and planning, plus keyword DM automations.',
     walkAway: 'Your AI content system, set up and working',
@@ -201,6 +207,7 @@ export const weeks: Week[] = [
   },
   {
     n: 6,
+    part: 'The building',
     title: 'The Vacation Life',
     focus: 'Receiving, first offer, pricing, brand deals, working on her own schedule.',
     walkAway: 'Your first offer or media kit',
