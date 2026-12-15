@@ -455,6 +455,7 @@ export const footerNav = {
     { label: 'Book', href: '/book' },
     { label: 'Brand Collabs', href: '/brand-collabs' },
     { label: 'Goddess Creator Circle', href: '/goddess-creator-circle' },
+    { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
   ],
   work: [
     { label: 'Watch', href: '/watch' },

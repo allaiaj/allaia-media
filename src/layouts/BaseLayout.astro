@@ -15,6 +15,12 @@ interface Props {
   noindex?: boolean;
   bodyClass?: string;
   showNewsletter?: boolean;
+  /** Timed Instagram and book popups. Off on sales pages. */
+  showPopups?: boolean;
+  /** The Architecture application section above the footer. */
+  showApplyForm?: boolean;
+  /** The dark button in the nav. Defaults to the Architecture application. */
+  navCta?: { label: string; href: string; note?: string };
 }
 
 const {
@@ -24,6 +30,9 @@ const {
   noindex = false,
   bodyClass = '',
   showNewsletter = true,
+  showPopups = true,
+  showApplyForm = true,
+  navCta,
 } = Astro.props;
 
 const fullTitle = title ? `${title} — ${site.brand}` : site.og.title;
@@ -70,14 +79,14 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
   <body class={`bg-cream text-ink antialiased ${bodyClass}`}>
     <a href="#main" class="skip-link">Skip to content</a>
     <AtmosphericBackdrop />
-    <GlassPillNav />
+    <GlassPillNav cta={navCta} />
     <main id="main" class="main-clip">
       <slot />
     </main>
-    <ApplyForm />
+    {showApplyForm && <ApplyForm />}
     <EditorialFooter showNewsletter={showNewsletter} />
-    <InstagramModal />
-    <BookModal />
+    {showPopups && <InstagramModal />}
+    {showPopups && <BookModal />}
 
     <!-- Disable browser scroll-restoration BEFORE first paint.
          iOS Safari otherwise auto-adjusts scrollY when content above

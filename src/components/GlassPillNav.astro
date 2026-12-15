@@ -1,6 +1,9 @@
 ---
 import { site, navItems } from '@data/site';
 import ArrowUpRight from './icons/ArrowUpRight.astro';
+
+interface Props { cta?: { label: string; href: string; note?: string } }
+const { cta = { label: 'Apply now', href: '#apply', note: '1:1 coaching · by selection' } } = Astro.props;
 ---
 
 <header class="fixed top-4 left-0 right-0 z-50 pointer-events-none">
@@ -29,23 +32,23 @@ import ArrowUpRight from './icons/ArrowUpRight.astro';
       </ul>
 
       <div class="hidden lg:flex items-center gap-2 pr-1">
-        <span class="hidden xl:inline text-micro text-ink-mute pr-2 border-r border-ink/10 mr-1">
-          1:1 coaching · by selection
-        </span>
+        {cta.note && <span class="hidden xl:inline text-micro text-ink-mute pr-2 border-r border-ink/10 mr-1">
+          {cta.note}
+        </span>}
         <a
-          href="#apply"
+          href={cta.href}
           class="cta-dark !py-2 !px-4 !text-[0.75rem]"
         >
-          <span>Apply now</span>
+          <span>{cta.label}</span>
           <ArrowUpRight size={11} />
         </a>
       </div>
 
       <a
-        href="#apply"
+        href={cta.href}
         class="lg:hidden cta-dark !py-2 !px-4 !text-[0.75rem] ml-auto"
       >
-        <span>Apply now</span>
+        <span>{cta.label}</span>
         <ArrowUpRight size={11} />
       </a>
 
