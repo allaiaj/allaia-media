@@ -20,8 +20,9 @@ export const tiers: Record<Tier, { name: string; short: string; rank: number }> 
 export const program = {
   name: 'Goddess Creator Program',
   cohort: 'Cohort 1',
-  // Day 1 of the 90 days. Live weeks run Jan 11 to Feb 19, 2027.
-  startDate: '2027-01-11',
+  // Day 1 of the 90 days: Tuesday 29 December 2026. Live calls are on
+  // Mondays, 4 January to 8 February 2027. Day 90 is 28 March 2027.
+  startDate: '2026-12-29',
   liveWeeks: 6,
   totalDays: 90,
   // Shown next to every live call. e.g. '7pm Dubai (GST)'.
@@ -60,7 +61,7 @@ export const weeks: Week[] = [
     title: 'Become Her',
     focus: 'Identity, confidence, standards, and embodying the woman who already has it.',
     walkAway: 'Your morning routine and non-negotiables',
-    callDate: '2027-01-11',
+    callDate: '2027-01-04',
     recording: '',
     lessons: [
       {
@@ -90,7 +91,7 @@ export const weeks: Week[] = [
     title: 'Manifest Like She Already Has It',
     focus: 'Your manifestation method, affirmations, subliminals.',
     walkAway: 'A written 2027 vision and manifestation plan',
-    callDate: '2027-01-18',
+    callDate: '2027-01-11',
     recording: '',
     lessons: [
       {
@@ -120,7 +121,7 @@ export const weeks: Week[] = [
     title: 'Brand From Zero',
     focus: 'Niche, positioning, bio, content pillars, aesthetic.',
     walkAway: 'A profile that looks like a brand, plus 30 content ideas',
-    callDate: '2027-01-25',
+    callDate: '2027-01-18',
     recording: '',
     lessons: [
       {
@@ -151,7 +152,7 @@ export const weeks: Week[] = [
     title: 'Content That Grows',
     focus: 'Hooks, reels, carousels, posting rhythm.',
     walkAway: '10 posts filmed or scheduled',
-    callDate: '2027-02-01',
+    callDate: '2027-01-25',
     recording: '',
     lessons: [
       {
@@ -181,7 +182,7 @@ export const weeks: Week[] = [
     title: 'The AI Goddess System',
     focus: 'Prompts for captions, scripts, and planning, plus keyword DM automations.',
     walkAway: 'Your AI content system, set up and working',
-    callDate: '2027-02-08',
+    callDate: '2027-02-01',
     recording: '',
     lessons: [
       {
@@ -211,7 +212,7 @@ export const weeks: Week[] = [
     title: 'The Vacation Life',
     focus: 'Receiving, first offer, pricing, brand deals, working on her own schedule.',
     walkAway: 'Your first offer or media kit',
-    callDate: '2027-02-15',
+    callDate: '2027-02-08',
     recording: '',
     lessons: [
       {
@@ -627,13 +628,14 @@ export const resources: { group: string; items: { title: string; note: string; u
 
 // ---------------------------------------------------------------------------
 // Sales page (/goddess-creator-program). Dates are Dubai time (+04:00).
-// The page switches itself: waitlist before the cart opens, founding prices,
-// regular prices from Jan 1, and "doors closed" after Jan 8.
+// The page switches itself: waitlist before the cart opens, founding prices
+// while doors are open, and "doors closed" from day 1 (29 December).
 // ---------------------------------------------------------------------------
 export const sales = {
   cartOpens: '2026-12-18T00:00:00+04:00',
-  foundingEnds: '2027-01-01T00:00:00+04:00',
-  cartCloses: '2027-01-09T00:00:00+04:00',
+  // Doors close as day 1 begins, so every seat is a founding seat.
+  foundingEnds: '2026-12-29T00:00:00+04:00',
+  cartCloses: '2026-12-29T00:00:00+04:00',
   fastActionEnds: '2026-12-22T00:00:00+04:00', // first 72 hours, Dec 18 to 21
   // Paste each Stan Store product link here. Blank falls back to your store.
   checkout: {
