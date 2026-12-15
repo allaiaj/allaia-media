@@ -15,6 +15,7 @@ const totalValue = sales.valueStack.reduce((s, [, v]) => s + v, 0);
 const creator = sales.tiers.find((t) => t.id === 'creator')!;
 
 const forHer = [
+  'You have made the same New Year\'s resolution more than once, and this year you want it to stick.',
   'You are in the 9 to 5, and you can feel the life you are meant to have from where you sit.',
   'You have been "about to start a page" for a year. Maybe longer.',
   'You want to be paid for the life you love living, not for hours at a desk.',
@@ -52,7 +53,7 @@ const bonuses = [
 
 const fastAction = [
   { when: 'First 72 hours · Dec 18 to 21', what: 'A recorded 10-minute audit of your Instagram profile, for every live-group seat booked in the first 72 hours.', key: 'fast' },
-  { when: 'Founding women · until Dec 31', what: 'A private New Year\'s Eve ritual, live with me.', key: 'founding' },
+  { when: 'Join before the year ends', what: 'My private New Year\'s Eve ritual, live with me. We close 2026 and write down who you are in 2027.', key: 'founding' },
   { when: 'Bring a friend', what: 'Join with a friend and you both get a bonus 20-minute 1:1 strategy call.', key: 'always' },
 ];
 
@@ -70,8 +71,8 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="Goddess Creator Program — cohort 1, founding spots"
-  description="Six live weeks with Allaia. Build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Starts 11 January 2027."
+  title="Goddess Creator Program — make 2027 the year you become her"
+  description="Make 2027 the year you become her. Six live weeks with Allaia: build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Starts 11 January 2027."
   image="/img/portraits/DXdmLBNFHa8.jpg"
   bodyClass="gcp-page"
   showPopups={false}
@@ -83,16 +84,22 @@ const faqs = [
 
     <!-- ============================== HERO ============================== -->
     <section class="relative px-6 pb-20 pt-32 sm:pt-40" data-hero>
+      <span class="gcp-year" aria-hidden="true">2027</span>
       <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div>
           <p class="reveal gcp-eyebrow flex items-center gap-3">
             <span class="h-1.5 w-1.5 rounded-full bg-[#C99B5B]"></span>
-            {program.cohort} · 6 live weeks · Starts 11 January
+            <span data-when="pre founding">Your new year starts here · 6 live weeks from 11 January</span>
+            <span data-when="regular">New year, new identity · doors close 8 January</span>
+            <span data-when="closed">Cohort 1 began 11 January</span>
           </p>
-          <h1 class="reveal mt-8 font-display text-[clamp(2.9rem,7vw,5.6rem)] leading-[0.98] tracking-tight">
-            Build the brand. Live the <span class="gcp-gold italic">vacation life.</span> Become the woman who already has&nbsp;it.
+          <h1 class="reveal mt-8 font-display text-[clamp(3rem,7.4vw,6rem)] leading-[0.96] tracking-tight">
+            2027 is the year you <span class="gcp-gold italic">become&nbsp;her.</span>
           </h1>
-          <p class="reveal mt-8 max-w-xl font-serif text-[clamp(1.2rem,2vw,1.45rem)] leading-[1.5] text-ink-soft">
+          <p class="reveal mt-6 font-display text-[clamp(1.6rem,3vw,2.3rem)] leading-[1.15] text-ink-soft">
+            Build the brand. Live the vacation life. Be the woman who already has&nbsp;it.
+          </p>
+          <p class="reveal mt-6 max-w-xl font-serif text-[clamp(1.2rem,2vw,1.45rem)] leading-[1.5] text-ink-soft">
             The Goddess Creator Program is where you stop waiting to become her and start living as her. In six live weeks you build a personal brand from zero, set up AI systems that do the heavy lifting, and design a life that feels like a vacation.
           </p>
 
@@ -123,6 +130,25 @@ const faqs = [
         "The life you see is not sponsored by a sugar daddy. It is sponsored by my <span class="gcp-gold">personal brand."</span>
       </blockquote>
       <p class="reveal mt-8 text-center font-serif text-xl text-ink-soft">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. In January I am teaching a small group of women to build theirs.</p>
+    </section>
+
+    <!-- ============================== NEW YEAR ============================== -->
+    <section class="px-6 py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl">
+        <div class="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-end">
+          <div>
+            <p class="reveal gcp-eyebrow">Not another resolution</p>
+            <h2 class="reveal mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Most resolutions are gone by <span class="gcp-gold italic">February.</span></h2>
+          </div>
+          <p class="reveal font-serif text-[clamp(1.2rem,2vw,1.4rem)] leading-[1.5] text-ink-soft">This one has a start date, women beside you, a live call with me every week, and a plan for every one of the first 90 days. You do not need more motivation. You need a structure that holds you when the motivation is gone.</p>
+        </div>
+        <ol class="gcp-timeline mt-14">
+          <li class="reveal"><b>31 Dec</b><span>New Year's Eve ritual, live with me. Founding prices end at midnight.</span></li>
+          <li class="reveal"><b>11 Jan</b><span>Week 1, Become Her. Your first live call.</span></li>
+          <li class="reveal"><b>19 Feb</b><span>The six live weeks end. Your brand is posting, your first offer or media kit is ready.</span></li>
+          <li class="reveal"><b>10 Apr</b><span>Day 90. You are not starting in 2027. You are already her.</span></li>
+        </ol>
+      </div>
     </section>
 
     <!-- ============================== FOR HER ============================== -->
@@ -240,8 +266,8 @@ const faqs = [
         <div class="text-center">
           <p class="reveal gcp-eyebrow">
             <span data-when="pre">Founding spots open Friday 18 December</span>
-            <span data-when="founding">Founding prices · until 31 December</span>
-            <span data-when="regular">Doors close Friday 8 January</span>
+            <span data-when="founding">Founding prices · until New Year's Eve</span>
+            <span data-when="regular">New year prices · doors close Friday 8 January</span>
             <span data-when="closed">Cohort 1 is full</span>
           </p>
           <h2 class="reveal mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Choose how you <span class="gcp-gold italic">become her.</span></h2>
@@ -329,6 +355,7 @@ const faqs = [
     <section class="px-6 pb-24 pt-10 sm:pb-32">
       <div class="mx-auto max-w-3xl text-center">
         <h2 class="reveal font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02]">She is a set of decisions you have not made <span class="gcp-gold italic">yet.</span></h2>
+        <p class="reveal mt-6 font-serif text-[clamp(1.25rem,2.2vw,1.6rem)] text-ink-soft"><span data-when="pre founding">Make them before 2027 begins.</span><span data-when="regular">Make them this January.</span><span data-when="closed">Cohort 2 opens in March.</span></p>
         <div class="reveal mt-10 flex justify-center">
           <a href="#join" class="gcp-cta" data-when="founding regular">See the tiers <ArrowUpRight size={12} /></a>
           <a href="#waitlist" class="gcp-cta" data-when="pre closed">Join the waitlist <ArrowUpRight size={12} /></a>
@@ -376,7 +403,7 @@ const faqs = [
       const s = state();
       document.body.dataset.sale = s;
       const target = s === 'pre' ? d.cartOpens : s === 'founding' ? d.foundingEnds : s === 'regular' ? d.cartCloses : '';
-      const label = s === 'pre' ? 'Founding spots open in' : s === 'founding' ? 'Founding price ends in' : s === 'regular' ? 'Doors close in' : '';
+      const label = s === 'pre' ? 'Founding spots open in' : s === 'founding' ? 'Founding price ends on New Year\'s Eve · in' : s === 'regular' ? 'Doors close in' : '';
       document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
         el.textContent = target && !preview ? `${label} ${left(t(target))}` : '';
       });
@@ -454,6 +481,13 @@ const faqs = [
   }
   @media (min-width: 1024px) { .gcp-tier.is-featured { transform: translateY(-12px); } }
   .gcp-bonus { padding: 1.5rem; border-style: dashed; background: rgba(255,255,255,0.45); box-shadow: none; }
+  .gcp-timeline { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); counter-reset: t; }
+  .gcp-timeline li { position: relative; padding: 1.75rem 1.5rem 1.5rem; border-radius: 1.5rem; background: rgba(255,255,255,0.7); border: 1px solid rgba(201,155,91,0.28); }
+  .gcp-timeline li::before { content: ""; position: absolute; top: -5px; left: 1.5rem; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #EED9A8, #B8863F); box-shadow: 0 0 0 4px #F7F1E8; }
+  .gcp-timeline li:last-child { background: radial-gradient(ellipse 90% 80% at 100% 0%, rgba(238,217,168,0.55), transparent 70%), #FFFDF9; border-color: rgba(201,155,91,0.6); }
+  .gcp-timeline b { display: block; font: 400 2.2rem/1 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .gcp-timeline span { display: block; margin-top: 0.75rem; font: 400 1.1rem/1.45 "Cormorant Garamond", Georgia, serif; color: #3A3530; }
+  .gcp-year { position: absolute; right: -2vw; top: 3.5rem; z-index: -1; font: 400 clamp(10rem, 26vw, 24rem)/0.8 "Instrument Serif", Georgia, serif; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(184,134,63,0.22); pointer-events: none; user-select: none; }
   .gcp-term { border-radius: 0.9rem; background: #F7F1E8; padding: 0.7rem 0.9rem; font-size: 0.85rem; line-height: 1.45; color: #3A3530; }
   .gcp-tier.is-featured .gcp-term { background: rgba(238,217,168,0.35); }
 
