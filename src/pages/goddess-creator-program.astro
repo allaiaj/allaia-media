@@ -1,7 +1,7 @@
 ---
 // Goddess Creator Program — sales page.
 // The page switches itself by date (Dubai time): waitlist before the cart
-// opens, founding prices, regular prices from Jan 1, doors closed after Jan 8.
+// opens, founding prices until doors close on Dec 28 (day 1 is Dec 29).
 // Add ?preview=pre|founding|regular|closed to the URL to see each state.
 // Dates, prices, checkout links and spots left: src/data/goddess-program.ts.
 import BaseLayout from '@layouts/BaseLayout.astro';
@@ -90,14 +90,14 @@ const bonuses = [
 
 const fastAction = [
   { when: 'First 72 hours · Dec 18 to 21', what: 'A recorded 10-minute audit of your Instagram profile, for every live-group seat booked in the first 72 hours.', key: 'fast' },
-  { when: 'Join before the year ends', what: 'My private New Year\'s Eve ritual, live with me. We close 2026 and write down who you are in 2027.', key: 'founding' },
+  { when: 'Every founding member', what: 'My private New Year\'s Eve ritual, live with me. We close 2026 and write down who you are in 2027.', key: 'founding' },
   { when: 'Bring a friend', what: 'Join with a friend and you both get a bonus 20-minute 1:1 strategy call.', key: 'always' },
 ];
 
 const faqs = [
   { q: 'How much time do I need?', a: 'One 90-minute live call a week, plus the actions that make it real. The program is built around a real life, not on top of one.' },
   { q: 'What if I miss a live call?', a: 'Every call is recorded and ready for you shortly after. Goddess Rising is built entirely on the recordings.' },
-  { q: 'What time are the calls?', a: 'Mondays, starting 11 January 2027. The exact time arrives in your welcome email. If it does not suit your time zone, the recording will.' },
+  { q: 'What time are the calls?', a: 'Mondays, from 4 January 2027. Day 1 is Tuesday 29 December, when the app, your routine and your first rituals open. The exact time arrives in your welcome email. If it does not suit your time zone, the recording will.' },
   { q: 'I have 0 followers. Is this for me?', a: 'Yes. This is built for women starting from zero or under 5K. Week 3 is literally called Brand From Zero.' },
   { q: 'Is the price for the 6 weeks?', a: 'It is one payment for the whole program: the 6 live weeks with me and the 90-day roadmap that carries you to day 90. There is no monthly fee and nothing renews.' },
   { q: 'Can I pay in instalments?', a: `Yes. Goddess Rising is 2 x $107, Goddess Creator is ${creator.plan}, and the Divine Inner Circle is 3 x $517 at founding prices.` },
@@ -109,7 +109,7 @@ const faqs = [
 
 <BaseLayout
   title="Goddess Creator Program — make 2027 the year you become her"
-  description="Make 2027 the year you become her. Six live weeks with Allaia: build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Starts 11 January 2027."
+  description="Make 2027 the year you become her. Six live weeks with Allaia: build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Starts 29 December 2026."
   image="/img/portraits/DXdmLBNFHa8.jpg"
   bodyClass="gcp-page"
   showPopups={false}
@@ -126,9 +126,9 @@ const faqs = [
         <div>
           <p class="reveal gcp-eyebrow flex items-center gap-3">
             <span class="h-1.5 w-1.5 rounded-full bg-[#C99B5B]"></span>
-            <span data-when="pre founding">Your new year starts here · 6 live weeks from 11 January</span>
-            <span data-when="regular">New year, new identity · doors close 8 January</span>
-            <span data-when="closed">Cohort 1 began 11 January</span>
+            <span data-when="pre founding">Your new year starts here · day 1 is 29 December</span>
+            <span data-when="regular">Doors close 28 December</span>
+            <span data-when="closed">Cohort 1 began 29 December</span>
           </p>
           <h1 class="reveal mt-8 font-display text-[clamp(3rem,7.4vw,6rem)] leading-[0.96] tracking-tight">
             2027 is the year you <span class="gcp-gold italic">become&nbsp;her.</span>
@@ -166,7 +166,7 @@ const faqs = [
       <blockquote class="reveal mx-auto max-w-4xl text-center font-display italic text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.12]">
         "The life you see is not sponsored by a sugar daddy. It is sponsored by my <span class="gcp-gold">personal brand."</span>
       </blockquote>
-      <p class="reveal mt-8 text-center font-serif text-xl text-ink-soft">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. In January I am teaching a small group of women to build theirs.</p>
+      <p class="reveal mt-8 text-center font-serif text-xl text-ink-soft">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. From 29 December I am teaching a small group of women to build theirs.</p>
     </section>
 
     <!-- ============================== NEW YEAR ============================== -->
@@ -180,10 +180,11 @@ const faqs = [
           <p class="reveal font-serif text-[clamp(1.2rem,2vw,1.4rem)] leading-[1.5] text-ink-soft">This one has a start date, women beside you, a live call with me every week, and a plan for every one of the first 90 days. You do not need more motivation. You need a structure that holds you when the motivation is gone.</p>
         </div>
         <ol class="gcp-timeline mt-14">
-          <li class="reveal"><b>31 Dec</b><span>New Year's Eve ritual, live with me. Founding prices end at midnight.</span></li>
-          <li class="reveal"><b>11 Jan</b><span>Week 1, Become Her. Your first live call.</span></li>
-          <li class="reveal"><b>19 Feb</b><span>The six live weeks end. Your brand is posting, your first offer or media kit is ready.</span></li>
-          <li class="reveal"><b>10 Apr</b><span>Day 90. You are not starting in 2027. You are already her.</span></li>
+          <li class="reveal"><b>29 Dec</b><span>Day 1. Your routine, your first rituals and the women beside you, before the year even turns.</span></li>
+          <li class="reveal"><b>31 Dec</b><span>New Year's Eve ritual, live with me. You close 2026 already inside the work.</span></li>
+          <li class="reveal"><b>4 Jan</b><span>Week 1, Become Her. Your first live call.</span></li>
+          <li class="reveal"><b>8 Feb</b><span>The sixth live call. Your brand is posting, your first offer or media kit is ready.</span></li>
+          <li class="reveal"><b>28 Mar</b><span>Day 90. You are not starting in 2027. You are already her.</span></li>
         </ol>
       </div>
     </section>
@@ -245,7 +246,7 @@ const faqs = [
       <div class="mx-auto max-w-6xl">
         <p class="reveal gcp-eyebrow">What changes, week by week</p>
         <h2 class="reveal mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Six weeks. One <span class="gcp-gold italic">becoming.</span></h2>
-        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-ink-soft">One 90-minute live call every Monday from 11 January, recorded. Then a self-paced roadmap that carries you to day 90.</p>
+        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-ink-soft">Day 1 is 29 December. Then one 90-minute live call every Monday from 4 January, recorded. Then a self-paced roadmap that carries you to day 90.</p>
         <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {weeks.map((w) => (
             <article class="reveal gcp-card">
@@ -309,7 +310,7 @@ const faqs = [
               <span class="gcp-strike text-ink-mute">{money(totalValue)}+</span>
               <span class="gcp-gold" data-when="pre founding">{money(creator.founding)}</span><span class="gcp-gold" data-when="regular closed">{money(creator.regular)}</span>
             </p>
-            <p class="mt-2 text-sm text-ink-mute" data-when="pre founding">Founding price until 31 December</p>
+            <p class="mt-2 text-sm text-ink-mute" data-when="pre founding">Founding price until 28 December</p>
           </div>
           <table class="gcp-value">
             <tbody>
@@ -328,8 +329,8 @@ const faqs = [
         <div class="text-center">
           <p class="reveal gcp-eyebrow">
             <span data-when="pre">Founding spots open Friday 18 December</span>
-            <span data-when="founding">Founding prices · until New Year's Eve</span>
-            <span data-when="regular">New year prices · doors close Friday 8 January</span>
+            <span data-when="founding">Founding prices · doors close 28 December</span>
+            <span data-when="regular">Doors close 28 December</span>
             <span data-when="closed">Cohort 1 is full</span>
           </p>
           <h2 class="reveal mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Choose how you <span class="gcp-gold italic">become her.</span></h2>
@@ -465,7 +466,7 @@ const faqs = [
       const s = state();
       document.body.dataset.sale = s;
       const target = s === 'pre' ? d.cartOpens : s === 'founding' ? d.foundingEnds : s === 'regular' ? d.cartCloses : '';
-      const label = s === 'pre' ? 'Founding spots open in' : s === 'founding' ? 'Founding price ends on New Year\'s Eve · in' : s === 'regular' ? 'Doors close in' : '';
+      const label = s === 'pre' ? 'Founding spots open in' : s === 'founding' ? 'Doors close 28 December · in' : s === 'regular' ? 'Doors close in' : '';
       document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
         el.textContent = target && !preview ? `${label} ${left(t(target))}` : '';
       });

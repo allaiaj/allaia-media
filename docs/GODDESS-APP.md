@@ -45,7 +45,7 @@ The free plan covers a cohort comfortably. The wall is `api/community.js`.
 
 Everything you edit lives in `src/data/goddess-program.ts`:
 
-- **Before Jan 11:** fill in `program.callTime`, and the links in `program.links` (live call room, group chat, Drive folder, Calendly, workbook PDF).
+- **Before day 1 (29 December):** fill in `program.callTime`, and the links in `program.links` (live call room, group chat, Drive folder, Calendly, workbook PDF).
 - **Resources:** paste each file's link into its `url` in `resources`. Blank links show as "arriving soon".
 - **After each call:** paste the recording link into that week's `recording`.
 
@@ -73,16 +73,15 @@ It changes by itself on these dates (Dubai time), all set in `sales` in `src/dat
 | When | What visitors see |
 | --- | --- |
 | Until Dec 18 | "Founding spots open Friday 18 December", a countdown and a waitlist form |
-| Dec 18 to Dec 31 | Founding prices, Join buttons, the 72-hour bonus until Dec 21, the founding bonus |
-| Jan 1 to Jan 8 | Regular prices and a "doors close" countdown |
-| From Jan 9 | "Cohort 1 is full" and a cohort 2 waitlist |
+| Dec 18 to Dec 28 | Founding prices, Join buttons, a "doors close 28 December" countdown, the 72-hour bonus until Dec 21, the New Year's Eve ritual bonus |
+| From Dec 29 (day 1) | "Cohort 1 began 29 December" and a cohort 2 waitlist |
 
-To see any state yourself, add `?preview=pre`, `?preview=founding`, `?preview=regular` or `?preview=closed` to the link.
+To see any state yourself, add `?preview=pre`, `?preview=founding` or `?preview=closed` to the link.
 
 Before Dec 18:
 
 - Create one Stan Store product per tier, with the payment plan turned on, and paste the links into `sales.checkout`. Until then the Join buttons open your Stan Store home.
-- Change the Stan prices to regular on Jan 1. The page switches by itself; Stan does not.
+- Close the Stan products at the end of 28 December. The page closes by itself; Stan does not.
 - No refunds: the FAQ says all sales are final. Set the same in your Stan Store product settings so checkout matches the page.
 
 The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
