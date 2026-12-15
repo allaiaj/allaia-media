@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, BookOpen, Sparkles, Handshake,
-  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw,
+  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -19,7 +19,7 @@ import {
 } from '@data/goddess-program';
 import {
   rituals, ritualKinds, slots, wellnessMethod, pillars, routineTemplates, moods,
-  postCategories, communityPrompts, communityGuidelines,
+  postCategories, communityPrompts, communityGuidelines, affirmationThemes, affirmationPractice,
 } from '@data/goddess-rituals';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 
@@ -36,12 +36,13 @@ const appData = {
   program, tiers, weeks: weeks.map(({ n, title, part, walkAway, callDate }) => ({ n, title, part, walkAway, callDate })),
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
-  rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts,
+  rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
 };
 
 const nav = [
   { group: 'Daily', items: [
     { id: 'home', label: 'Home', icon: House },
+    { id: 'affirmations', label: 'Affirmations', icon: Flower2 },
     { id: 'community', label: 'Community', icon: Users },
     { id: 'rituals', label: 'Rituals', icon: Moon },
     { id: 'wellness', label: 'Wellness', icon: Leaf },
@@ -61,7 +62,8 @@ const nav = [
     { id: 'vip', label: 'Inner Circle', icon: Crown, tier: 'inner' },
   ] },
 ];
-const bottomNav = nav[0].items;
+// Phones: Home, Affirmations, Community, Rituals, then More.
+const bottomNav = nav[0].items.slice(0, 4);
 
 const upgradeHref =
   'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent('Upgrade to Goddess Creator') +
@@ -232,7 +234,12 @@ const upgradeHref =
               <div class="gp-card gp-affirm col-span-12 md:col-span-6 lg:col-span-5">
                 <p class="gp-eyebrow">Affirmation for today</p>
                 <blockquote class="gp-quote mt-4" id="today-affirmation"></blockquote>
-                <p class="mt-4 text-sm text-ink-mute">Say it three times in the mirror. Out loud.</p>
+                <p class="mt-2 text-sm text-ink-mute" id="today-aff-theme"></p>
+                <div class="mt-5 flex flex-wrap items-center gap-2">
+                  <button type="button" class="gp-btn gp-btn-dark" data-practice>Mirror practice</button>
+                  <button type="button" class="gp-icon-btn" data-fav-today aria-label="Save to my favourites"><Heart size={18} stroke-width={1.6} aria-hidden="true" /></button>
+                  <a href="#affirmations" class="gp-link ml-1">All affirmations</a>
+                </div>
                 <div class="mt-6 border-t border-ink/10 pt-5">
                   <h3 class="gp-h3">Confidence ritual</h3>
                   <p class="mt-1 text-sm text-ink-mute">Five minutes. Resets every morning.</p>
@@ -259,6 +266,81 @@ const upgradeHref =
                 </div>
                 <div class="mt-5 grid gap-4 md:grid-cols-3" id="dash-feed"></div>
               </div>
+            </div>
+          </section>
+
+          <!-- ======================= AFFIRMATIONS ======================= -->
+          <section id="panel-affirmations" class="gp-panel" data-panel="affirmations" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">Say it until your body believes it</p>
+              <h2 class="gp-h2">Goddess <span class="italic gp-accent">affirmations</span></h2>
+              <p class="gp-lead">An affirmation works when your body believes it. Say it in the present tense, out loud, in the mirror, every day. The woman you are becoming is listening.</p>
+            </header>
+
+            <div class="gp-grid">
+              <div class="gp-card gp-aff-hero col-span-12 lg:col-span-8">
+                <p class="gp-eyebrow" id="aff-today-meta"></p>
+                <p class="gp-aff-big mt-5" id="aff-today"></p>
+                <div class="mt-8 flex flex-wrap items-center gap-2">
+                  <button type="button" class="gp-btn gp-btn-dark" data-practice>Begin mirror practice</button>
+                  <button type="button" class="gp-icon-btn" data-fav-today aria-label="Save to my favourites"><Heart size={18} stroke-width={1.6} aria-hidden="true" /></button>
+                  <button type="button" class="gp-icon-btn" id="aff-copy-today" aria-label="Copy"><Copy size={18} stroke-width={1.6} aria-hidden="true" /></button>
+                </div>
+              </div>
+              <div class="gp-card col-span-12 lg:col-span-4">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="gp-stat"><b id="aff-streak">0</b><span>Days in a row</span></div>
+                  <div class="gp-stat"><b id="aff-days">0</b><span>Days practised</span></div>
+                </div>
+                <h3 class="gp-h3 mt-6">How to practise</h3>
+                <ol class="gp-aff-how mt-3">{affirmationPractice.map((t) => <li>{t}</li>)}</ol>
+              </div>
+
+              <div class="gp-card col-span-12">
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <h3 class="gp-h3">My affirmations</h3>
+                  <p class="text-sm text-ink-mute">Your own words are the strongest ones. They join your mirror practice.</p>
+                </div>
+                <form class="mt-4 flex gap-2" id="aff-form">
+                  <label class="sr-only" for="aff-new">Write an affirmation</label>
+                  <input id="aff-new" class="gp-input" maxlength="140" placeholder="I am… I have… I receive…" />
+                  <button class="gp-btn gp-btn-dark" type="submit">Add</button>
+                </form>
+                <p class="mt-2 min-h-[1.25rem] text-sm text-terracotta-deep" id="aff-hint" aria-live="polite"></p>
+                <ul class="gp-aff-mine mt-2" id="aff-mine"></ul>
+              </div>
+            </div>
+
+            <div class="mt-10 flex flex-wrap items-end gap-4">
+              <h3 class="font-display text-[2.2rem] leading-none">The library</h3>
+              <div class="gp-filters ml-auto" role="group" aria-label="Choose a theme" id="aff-filters">
+                <button type="button" class="is-on" data-aff-filter="all">All</button>
+                <button type="button" data-aff-filter="fav">My favourites</button>
+                {affirmationThemes.map((t) => <button type="button" data-aff-filter={t.id}>{t.title}</button>)}
+              </div>
+            </div>
+            <div class="mt-5 grid gap-6" id="aff-library">
+              {affirmationThemes.map((t) => (
+                <div data-aff-theme={t.id}>
+                  <div class="flex flex-wrap items-baseline gap-x-3">
+                    <h4 class="font-display text-[1.7rem]">{t.title}</h4>
+                    <p class="font-serif text-lg italic text-brown">{t.line}</p>
+                  </div>
+                  <ul class="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    {t.items.map((a) => (
+                      <li class="gp-aff-tile" data-aff={a}>
+                        <p>{a}</p>
+                        <div class="mt-3 flex items-center gap-1">
+                          <button type="button" class="gp-act" data-fav={a} aria-pressed="false" aria-label="Save to my favourites"><Heart size={17} stroke-width={1.7} aria-hidden="true" /></button>
+                          <button type="button" class="gp-act" data-copy-aff={a} aria-label="Copy"><Copy size={17} stroke-width={1.7} aria-hidden="true" /></button>
+                          <button type="button" class="gp-act ml-auto" data-practice-one={a}>Practise</button>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              <p class="gp-card gp-empty hidden" id="aff-fav-empty">Tap the heart on any affirmation to keep it here. Your favourites join your mirror practice.</p>
             </div>
           </section>
 
@@ -876,6 +958,30 @@ const upgradeHref =
         </div>
       </div>
 
+      <dialog id="aff-dialog" class="gp-dialog gp-aff-dialog" aria-labelledby="aff-p-text">
+        <div class="gp-dialog-body text-center">
+          <div class="flex items-center">
+            <p class="gp-eyebrow" id="aff-p-count"></p>
+            <button type="button" class="gp-icon-btn ml-auto" data-close-aff aria-label="Close"><X size={20} stroke-width={1.6} aria-hidden="true" /></button>
+          </div>
+          <div id="aff-p-run">
+            <p class="mt-6 text-sm text-ink-mute">Eyes on yours. Out loud. Three times.</p>
+            <p class="gp-aff-big mx-auto mt-6 max-w-xl" id="aff-p-text"></p>
+            <div class="gp-reps mt-8" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="sr-only" id="aff-p-reps" aria-live="polite"></p>
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
+              <button type="button" class="gp-btn gp-btn-dark min-w-[11rem]" id="aff-p-said">I said it</button>
+              <button type="button" class="gp-btn gp-btn-ghost" id="aff-p-skip">Next</button>
+            </div>
+          </div>
+          <div id="aff-p-done" hidden>
+            <p class="gp-aff-big mx-auto mt-10 max-w-xl">Done. <span class="gp-accent">She heard you.</span></p>
+            <p class="mt-4 text-ink-soft" id="aff-p-summary"></p>
+            <button type="button" class="gp-btn gp-btn-dark mt-8" data-close-aff>Close</button>
+          </div>
+        </div>
+      </dialog>
+
       <dialog id="rit-dialog" class="gp-dialog" aria-labelledby="rit-title">
         <div class="gp-dialog-body">
           <div class="flex items-start gap-3">
@@ -1047,6 +1153,7 @@ const upgradeHref =
   .gp-btn-ghost { border: 1px solid rgba(26,26,26,0.16); color: #1A1A1A; background: rgba(255,255,255,0.6); }
   .gp-btn-ghost:hover { border-color: rgba(26,26,26,0.4); background: #fff; }
   .gp-link { font: 500 0.8125rem/1 Inter, sans-serif; color: var(--terra-deep); text-decoration: underline; text-underline-offset: 4px; min-height: 32px; }
+  a.gp-link { display: inline-flex; align-items: center; }
   .gp-label { font: 500 0.6875rem/1.4 Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #7A6F62; }
   .gp-input, .gp-textarea { width: 100%; min-height: 46px; border-radius: 0.95rem; border: 1px solid rgba(26,26,26,0.13); background: #fff; padding: 0.6rem 0.9rem; font: 400 0.95rem/1.4 Inter, sans-serif; color: #1A1A1A; }
   .gp-textarea { font: 400 1.15rem/1.55 "Cormorant Garamond", Georgia, serif; resize: vertical; }
@@ -1113,6 +1220,28 @@ const upgradeHref =
   .gp-empty { text-align: center; padding: 2.5rem 1.5rem; }
   .gp-skel { height: 8.5rem; border-radius: 1.6rem; background: linear-gradient(90deg, rgba(255,252,247,0.7), rgba(255,255,255,1), rgba(255,252,247,0.7)); background-size: 200% 100%; animation: gp-shimmer 1.4s infinite linear; border: 1px solid var(--line); }
   @keyframes gp-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  /* Affirmations */
+  .gp-aff-hero { background: radial-gradient(ellipse 70% 100% at 100% 0%, rgba(240,196,170,0.55), transparent 65%), radial-gradient(ellipse 60% 80% at 0% 100%, rgba(232,207,150,0.4), transparent 70%), var(--bone); }
+  .gp-aff-big { font: italic 400 clamp(2.1rem, 5vw, 3.6rem)/1.08 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .gp-aff-how { counter-reset: s; display: grid; gap: 0.6rem; }
+  .gp-aff-how li { counter-increment: s; display: grid; grid-template-columns: 1.75rem 1fr; font-size: 0.93rem; line-height: 1.5; color: #3A3530; }
+  .gp-aff-how li::before { content: counter(s, decimal-leading-zero); font: 500 0.72rem/1.9 Inter, sans-serif; color: var(--terra); }
+  .gp-aff-tile { display: flex; flex-direction: column; justify-content: space-between; border-radius: 1.3rem; padding: 1.1rem 1.1rem 0.6rem; background: var(--bone); border: 1px solid var(--line); }
+  .gp-aff-tile p { font: italic 400 1.45rem/1.2 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .gp-aff-tile.is-fav { border-color: rgba(212,175,108,0.7); background: radial-gradient(ellipse 90% 90% at 100% 0%, rgba(232,207,150,0.3), transparent 65%), var(--bone); }
+  .gp-aff-mine { display: grid; gap: 0.5rem; }
+  .gp-aff-mine li { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.5rem 0.6rem 1rem; border-radius: 1rem; background: rgba(246,239,230,0.75); font: italic 400 1.3rem/1.25 "Instrument Serif", Georgia, serif; }
+  .gp-aff-mine li span { flex: 1; }
+  .gp-aff-mine li.gp-aff-empty { font: 400 0.92rem/1.5 Inter, sans-serif; color: #7A7068; background: none; padding-left: 0; }
+  [data-fav-today].is-on, [data-fav-today].is-on:hover { color: var(--terra); }
+  [data-fav-today].is-on svg, .gp-act.is-on svg { fill: currentColor; }
+  .gp-aff-dialog { width: min(48rem, calc(100vw - 1rem)); }
+  .gp-aff-dialog .gp-dialog-body { background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(240,196,170,0.45), transparent 70%); min-height: min(30rem, calc(100vh - 3rem)); display: flex; flex-direction: column; }
+  .gp-aff-dialog #aff-p-run:not([hidden]), .gp-aff-dialog #aff-p-done:not([hidden]) { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2.5rem; }
+  .gp-reps { display: flex; justify-content: center; gap: 0.7rem; }
+  .gp-reps span { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid rgba(184,85,66,0.45); transition: background 240ms, transform 240ms; }
+  .gp-reps span.is-on { background: linear-gradient(135deg, #D9A963, #B85542); border-color: transparent; transform: scale(1.15); }
 
   /* Rituals */
   .gp-rit { display: flex; flex-direction: column; }

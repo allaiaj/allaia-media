@@ -434,3 +434,138 @@ export const communityGuidelines = [
   'What is shared here stays here. No screenshots outside the group.',
   'No selling to each other unless someone asks.',
 ];
+
+// ---------------------------------------------------------------------------
+// Goddess affirmations. A core of the program: on the home screen every day,
+// in their own section, and in the mirror practice. Present tense, as if it
+// is already true.
+// ---------------------------------------------------------------------------
+export const affirmationThemes: { id: string; title: string; line: string; items: string[] }[] = [
+  {
+    id: 'becoming',
+    title: 'Becoming her',
+    line: 'Identity first. The life follows.',
+    items: [
+      'I am already her.',
+      'I am the woman I used to pray to become.',
+      'I make decisions as the woman I am becoming.',
+      'Every day I look more like the life I want.',
+      'I keep my promises to myself.',
+      'My standards are not up for negotiation.',
+      'I am allowed to outgrow who I was.',
+      'She is not my future. She is my now.',
+    ],
+  },
+  {
+    id: 'worth',
+    title: 'Self-worth',
+    line: 'Know your worth. Then charge it.',
+    items: [
+      'I know my worth. Then I charge it.',
+      'I am enough exactly as I am, and I am still rising.',
+      'I do not shrink to make anyone comfortable.',
+      'My needs matter, and I meet them.',
+      'I am worthy of the life I am building.',
+      'Rest does not have to be earned.',
+      'I choose myself, every time.',
+      'I speak to myself like someone I love.',
+    ],
+  },
+  {
+    id: 'money',
+    title: 'Money and receiving',
+    line: 'Receiving is a skill. Practise it.',
+    items: [
+      'I receive with ease.',
+      'Money, brands and opportunities find me.',
+      'Money comes to me from expected and unexpected places.',
+      'I am a magnet for paid opportunities.',
+      'I say yes to what I deserve without apologising.',
+      'My income grows while I live my life.',
+      'It is safe for me to have more than enough.',
+      'I am calm and confident with money.',
+    ],
+  },
+  {
+    id: 'beauty',
+    title: 'Beauty and body',
+    line: 'Your body is your home. Treat it like a palace.',
+    items: [
+      'I love the woman in the mirror.',
+      'My body is my home, and I treat it like a palace.',
+      'I glow because I take care of myself.',
+      'My beauty is in how I carry myself.',
+      'I am soft, strong and magnetic at the same time.',
+      'I nourish my body because I love it.',
+      'I am comfortable in my own skin.',
+      'The more I care for myself, the more I shine.',
+    ],
+  },
+  {
+    id: 'confidence',
+    title: 'Confidence and being seen',
+    line: 'Confidence comes after the action. Never before.',
+    items: [
+      'I am allowed to be seen.',
+      'I am the woman they are waiting to hear from.',
+      'My voice deserves space.',
+      'I show up before I feel ready.',
+      'Being visible is safe for me.',
+      'The right people are looking for exactly me.',
+      'I trust myself to figure it out.',
+      'Confidence follows my action. So I act.',
+    ],
+  },
+  {
+    id: 'love',
+    title: 'Love',
+    line: 'The way you love yourself teaches everyone else.',
+    items: [
+      'I attract love that feels safe and expansive.',
+      'I give love from a full cup.',
+      'I am adored, cherished and chosen.',
+      'I only accept love that matches my standards.',
+      'Soulmates are not similarity. They are resonance.',
+      'I let myself be taken care of.',
+      'Love comes easily to me.',
+      'The way I love myself teaches others how to love me.',
+    ],
+  },
+  {
+    id: 'brand',
+    title: 'Brand and business',
+    line: 'Your brand pays for your life.',
+    items: [
+      'My brand pays for my life.',
+      'My life feels like a vacation and I still get paid.',
+      'Brands want to work with me.',
+      'My content reaches the women who need it.',
+      'I create with ease and post with confidence.',
+      'My work is valuable, and I price it that way.',
+      'Every post builds the life I want.',
+      'I am building something that lasts.',
+    ],
+  },
+  {
+    id: 'calm',
+    title: 'Calm and trust',
+    line: 'She does not chase. She attracts.',
+    items: [
+      'I keep my standards on the days I do not feel like it.',
+      'What is meant for me cannot miss me.',
+      'I am exactly where I need to be.',
+      'I release what I cannot control.',
+      'I move slowly and still arrive first.',
+      'Everything is working out for me.',
+      'I trust the timing of my life.',
+      'Peace is my priority.',
+    ],
+  },
+];
+
+export const affirmationPractice = [
+  'Stand at the mirror. Eyes open, on yours.',
+  'Say each one out loud, three times, slowly.',
+  'Feel it as already true. Notice where it lands in your body.',
+  'If one makes you flinch, soften it until it does not. Then build back up.',
+];
