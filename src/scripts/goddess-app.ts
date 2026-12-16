@@ -7,6 +7,7 @@ import { initProfile, signsLine, type Big3, type Profile } from './goddess-profi
 import type { Birth } from './natal';
 import { initBrandSchool, type School } from './goddess-brand';
 import type { SchoolStep } from '../data/goddess-brand-school';
+import type { AssessData } from './goddess-assess';
 
 type Tier = 'rising' | 'creator' | 'inner';
 type Slot = 'morning' | 'midday' | 'evening';
@@ -45,6 +46,7 @@ type Post = { id: string; category: string; text: string; name: string; handle: 
 
 type AppData = {
   school: { steps: SchoolStep[]; bible: { title: string; accent: string; intro: string; ai: string } };
+  assess: AssessData & { hobbyGroups: string[]; intro: { title: string; accent: string; lead: string; privacy: string } };
   program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; links: Record<string, string> };
   tiers: Record<Tier, { name: string; short: string; rank: number }>;
   weeks: { n: number; title: string; part: string; walkAway: string; callDate: string }[];
@@ -1483,6 +1485,7 @@ export function initProgramApp() {
     steps: data.school.steps,
     bible: data.school.bible,
     signReads: data.astro.signReads,
+    assess: data.assess,
     get: () => state,
     save,
     copy,

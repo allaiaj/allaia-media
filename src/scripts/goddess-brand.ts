@@ -3,14 +3,17 @@
 // line she keeps. The lines live in state.brand, so they fill "My brand", every
 // AI prompt and the creator bank. The last page is her brand bible.
 import type { SchoolStep } from '../data/goddess-brand-school';
+import type { AssessData, Quiz } from './goddess-assess';
+import { initAssessment } from './goddess-assess-ui';
 
 type SignRead = Record<string, any> & { palette: [string, string][] };
-export type School = { step: number; a: Record<string, string>; checks: Record<string, number[]>; seen?: number[] };
+export type School = { step: number; a: Record<string, string>; checks: Record<string, number[]>; seen?: number[]; quiz?: Quiz };
 
 type Ctx = {
   steps: SchoolStep[];
   bible: { title: string; accent: string; intro: string; ai: string };
   signReads: SignRead[];
+  assess: AssessData & { hobbyGroups: string[]; intro: { title: string; accent: string; lead: string; privacy: string } };
   get: () => {
     brand: Record<string, string>;
     school?: School;
@@ -46,10 +49,23 @@ export function initBrandSchool(ctx: Ctx) {
   const root = $('#school');
   const school = (): School => {
     const s = ctx.get();
-    if (!s.school) s.school = { step: 0, a: {}, checks: {} };
+    if (!s.school) s.school = { step: ASSESS, a: {}, checks: {} };
     s.school.checks ||= {};
     return s.school;
   };
+  const ASSESS = -1; // the assessment comes before step 1
+  const assessUI = initAssessment({
+    data: ctx.assess,
+    quiz: () => school().quiz,
+    setQuiz: (q) => { school().quiz = q; },
+    signs: () => chartSigns(ctx.get().chartText),
+    brand: () => ctx.get().brand,
+    writtenText: () => [...Object.values(school().a), ctx.get().profile.becoming || '', ...Object.values(ctx.get().brand)].join(' \n '),
+    save: ctx.save,
+    copy: ctx.copy,
+    toast: ctx.toast,
+    onBrandChange: () => { renderProgress(); ctx.onBrandChange(); },
+  });
   const brand = () => ctx.get().brand;
   const done = (st: SchoolStep) => !!(brand()[st.output.field] || '').trim();
   const doneCount = () => ctx.steps.filter(done).length;
@@ -79,6 +95,7 @@ export function initBrandSchool(ctx: Ctx) {
     $('#school-count').textContent = `${n} of ${ctx.steps.length} decided`;
     $<HTMLElement>('#school-bar').style.width = `${(n / ctx.steps.length) * 100}%`;
     $('#school-nav').innerHTML =
+      `<button type="button" class="gp-school-pill gp-school-pill-bible${cur === ASSESS ? ' is-on' : ''}${assessUI.isDone() ? ' is-done' : ''}" data-school-go="${ASSESS}"${cur === ASSESS ? ' aria-current="step"' : ''}><span class="gp-school-num" aria-hidden="true">${assessUI.isDone() ? '✓' : '✧'}</span><span class="gp-school-name">Assessment</span></button>` +
       ctx.steps
         .map(
           (st, i) => `<button type="button" class="gp-school-pill${i === cur ? ' is-on' : ''}${done(st) ? ' is-done' : ''}" data-school-go="${i}" aria-label="Step ${st.n}: ${esc(st.title)} ${esc(st.accent)}${done(st) ? ' (decided)' : ''}"${i === cur ? ' aria-current="step"' : ''}>
@@ -100,7 +117,9 @@ export function initBrandSchool(ctx: Ctx) {
         <a href="#brand" class="gp-link ml-auto">${n ? 'Continue' : 'Start'}</a>
       </div>
       <p class="mt-1 text-sm text-ink-mute">${
-        next ? `${n} of ${ctx.steps.length} decided · next: ${esc(next.title)} ${esc(next.accent)}` : 'All nine decided. Your brand bible is ready.'
+        !n && !assessUI.isDone()
+          ? 'Start with your 3-minute brand assessment: your niche and your content, suggested from what you love.'
+          : next ? `${n} of ${ctx.steps.length} decided · next: ${esc(next.title)} ${esc(next.accent)}` : 'All nine decided. Your brand bible is ready.'
       }</p>
       <div class="gp-school-track mt-3" aria-hidden="true"><span style="width:${(n / ctx.steps.length) * 100}%"></span></div>`;
   }
@@ -171,6 +190,7 @@ export function initBrandSchool(ctx: Ctx) {
           <p class="gp-eyebrow">Step ${st.n} of ${ctx.steps.length} · about ${st.minutes} minutes</p>
           <h2 class="gp-h2 mt-2" id="school-title" tabindex="-1">${esc(st.title)} <span class="italic gp-accent">${esc(st.accent)}</span></h2>
           <p class="gp-lead">${esc(st.intro)}</p>
+          ${assessUI.cardFor(st.id)}
           <div class="mt-6 grid gap-5">
             ${st.lesson.map((l, k) => `<section class="gp-school-lesson"><span class="gp-school-lnum" aria-hidden="true">${String(k + 1).padStart(2, '0')}</span><div><h3 class="gp-h3">${esc(l.h)}</h3><p class="mt-1">${esc(l.p)}</p></div></section>`).join('')}
           </div>
@@ -280,8 +300,9 @@ export function initBrandSchool(ctx: Ctx) {
 
   function render(focus = false) {
     const s = school();
-    if (s.step < 0 || s.step > BIBLE) s.step = 0;
-    if (s.step === BIBLE) renderBible();
+    if (s.step < ASSESS || s.step > BIBLE) s.step = ASSESS;
+    if (s.step === ASSESS) assessUI.render(root);
+    else if (s.step === BIBLE) renderBible();
     else renderStep(s.step);
     renderProgress();
     if (focus) {
@@ -295,6 +316,7 @@ export function initBrandSchool(ctx: Ctx) {
   let outTimer: number | undefined;
   root.addEventListener('input', (e) => {
     const t = e.target as HTMLInputElement;
+    if (assessUI.input(t)) return;
     if (t.dataset.sq) {
       school().a[t.dataset.sq] = t.value;
       ctx.save();
@@ -330,9 +352,11 @@ export function initBrandSchool(ctx: Ctx) {
       return;
     }
     if (!t.closest('#panel-brand')) return;
+    if (assessUI.click(t, () => render(false))) return;
     const hex = t.closest<HTMLElement>('[data-school-hex]');
     if (hex) return ctx.copy(hex.dataset.schoolHex!);
     const st = ctx.steps[school().step];
+    if (!st) return;
     if (t.closest('[data-school-compose]')) {
       const v = compose(st);
       if (!v) return ctx.toast('Answer the questions above first.');

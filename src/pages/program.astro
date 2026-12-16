@@ -24,6 +24,7 @@ import {
 import { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes } from '@data/goddess-astro';
 import { bank, bankSections } from '@data/goddess-bank';
 import { schoolSteps, schoolBible } from '@data/goddess-brand-school';
+import * as assessment from '@data/goddess-assessment';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
@@ -42,6 +43,12 @@ const appData = {
   rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
   astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
   school: { steps: schoolSteps, bible: schoolBible },
+  assess: {
+    hobbies: assessment.hobbies, hobbyGroups: assessment.hobbyGroups, directions: assessment.directions,
+    lifeStages: assessment.lifeStages, settings: assessment.settings, cameraStyles: assessment.cameraStyles,
+    timeOptions: assessment.timeOptions, goals: assessment.goals, energies: assessment.energies,
+    blendIdeas: assessment.blendIdeas, intro: assessment.assessmentIntro,
+  },
 };
 
 const nav = [
@@ -688,7 +695,7 @@ const upgradeHref =
             <header class="gp-panel-head">
               <p class="gp-eyebrow">Story · niche · audience · positioning · voice · pillars · aesthetic · bio · offer</p>
               <h2 class="gp-h2">Build your <span class="italic gp-accent">brand</span></h2>
-              <p class="gp-lead">Nine steps, about fifteen minutes each. A short lesson, the questions that find your answer, what your chart says, and one line you keep. Every line fills My brand, your AI prompts and the creator bank. At the end, your brand bible.</p>
+              <p class="gp-lead">Start with a 3-minute assessment: your suggested niche and the content to make from what you already love. Then nine steps, about fifteen minutes each. A short lesson, the questions that find your answer, what your chart says, and one line you keep. Every line fills My brand, your AI prompts and the creator bank. At the end, your brand bible.</p>
             </header>
             <div class="gp-school-top">
               <div class="flex items-baseline justify-between gap-3">
@@ -1508,6 +1515,45 @@ const upgradeHref =
   .gp-reps { display: flex; justify-content: center; gap: 0.7rem; }
   .gp-reps span { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid rgba(184,85,66,0.45); transition: background 240ms, transform 240ms; }
   .gp-reps span.is-on { background: linear-gradient(135deg, #D9A963, #B85542); border-color: transparent; transform: scale(1.15); }
+
+  /* Brand assessment */
+  .gp-qz-sec { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem; }
+  #qz-form > * + * { margin-top: 2.4rem; }
+  #qz-form > .gp-qz-sec + .gp-qz-sec { padding-top: 2rem; border-top: 1px solid var(--line); margin-top: 2rem; }
+  .gp-qz-n { font: italic 400 1.5rem/1.2 'Cormorant Garamond', Georgia, serif; color: #B85542; }
+  .gp-qz-group + .gp-qz-group { margin-top: 1rem; }
+  .gp-qz-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .gp-qz-chip { position: relative; display: inline-flex; align-items: center; gap: 0.4rem; min-height: 40px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14); background: #fff; font: 400 0.88rem/1.2 Inter, sans-serif; color: #1A1A1A; transition: background 180ms, border-color 180ms, color 180ms; }
+  .gp-qz-chip:hover { border-color: rgba(26,26,26,0.35); }
+  .gp-qz-chip.is-on { background: #1A1A1A; border-color: #1A1A1A; color: #FAF6EE; }
+  .gp-qz-seen { width: 7px; height: 7px; border-radius: 999px; background: #D4AF6C; }
+  .gp-qz-rank { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 999px; background: #D4AF6C; color: #1A1A1A; font-size: 0.7rem; font-weight: 600; }
+  .gp-qz-range { display: grid; grid-template-columns: 6.5rem 1fr 6.5rem; align-items: center; gap: 0.75rem; font-size: 0.85rem; color: #3A3530; }
+  .gp-qz-range + .gp-qz-range { margin-top: 0.75rem; }
+  .gp-qz-range span:last-child { text-align: right; }
+  .gp-qz-range input { accent-color: #B85542; width: 100%; }
+  .gp-qz-hero { border-radius: 1.8rem; padding: 1.6rem; background: radial-gradient(ellipse 80% 70% at 100% 0%, rgba(238,217,168,0.55), transparent 70%), radial-gradient(ellipse 60% 60% at 0% 100%, rgba(232,180,150,0.3), transparent 70%), #FFFDF8; border: 1px solid rgba(201,155,91,0.35); box-shadow: 0 22px 50px -38px rgba(107,79,61,0.5); }
+  .gp-qz-niche { font: 400 clamp(1.7rem, 3.4vw, 2.5rem)/1.12 'Cormorant Garamond', Georgia, serif; color: #1A1A1A; }
+  .gp-qz-angle { border-top: 1px solid rgba(201,155,91,0.35); padding-top: 1.2rem; }
+  .gp-qz-why { display: grid; gap: 0.45rem; }
+  .gp-qz-why li { position: relative; padding-left: 1.2rem; line-height: 1.5; }
+  .gp-qz-why li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 999px; background: #B85542; }
+  .gp-qz-used { display: inline-flex; align-items: center; min-height: 46px; font-size: 0.85rem; color: #6B4F3D; }
+  .gp-qz-idea { display: grid; grid-template-columns: 1fr auto; gap: 0.35rem 0.75rem; align-items: start; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+  .gp-qz-idea:last-child { border-bottom: 0; padding-bottom: 0; }
+  .gp-qz-idea .gp-tag { grid-column: 1; justify-self: start; }
+  .gp-qz-idea .gp-qz-copy { grid-column: 2; grid-row: 1 / span 2; }
+  .gp-qz-copy { min-height: 36px; padding: 0 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.7); font: 500 0.75rem/1 Inter, sans-serif; color: #3A3530; }
+  .gp-qz-copy:hover { border-color: rgba(26,26,26,0.35); }
+  .gp-qz-week { display: grid; gap: 0.75rem; }
+  .gp-qz-week li { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0.9rem; align-items: center; padding: 0.9rem 1rem; border-radius: 1.2rem; background: var(--bone); border: 1px solid var(--line); }
+  .gp-qz-day { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: linear-gradient(135deg, #EED9A8, #E8B496); font: italic 500 1.15rem/1 'Cormorant Garamond', Georgia, serif; color: #6B4F3D; }
+  .gp-qz-nudge { border-radius: 1.3rem; padding: 1.1rem 1.2rem; background: linear-gradient(160deg, rgba(238,217,168,0.4), rgba(232,180,150,0.2)); border: 1px solid rgba(201,155,91,0.35); }
+  .gp-qz-pick { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(201,155,91,0.25); }
+  .gp-qz-pick:last-child { border-bottom: 0; padding-bottom: 0; }
+  .gp-qz-pick .gp-btn { flex: none; min-height: 38px; padding: 0 1rem; }
+  .gp-qz-link { font-size: 0.85rem; color: #8E3D2F; text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 560px) { .gp-qz-sec { grid-template-columns: 1fr; } .gp-qz-n { font-size: 1.2rem; } .gp-qz-range { grid-template-columns: 4.5rem 1fr 4.5rem; font-size: 0.78rem; } .gp-qz-hero { padding: 1.2rem; } }
 
   /* Build your brand */
   .gp-school-top { padding-top: 0.25rem; }
