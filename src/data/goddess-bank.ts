@@ -3,6 +3,7 @@
 // exclamation marks, no forbidden words. {{niche}}, {{audience}}, {{offer}}
 // and the other brand fields fill in from the member's "My brand" form.
 
+import { spoilIdeas } from './goddess-spoiled';
 export type BankItem = { s: string; g: string; t: string; title?: string; steps?: string[] };
 
 export const bankSections: { id: string; title: string; lead: string }[] = [
@@ -142,6 +143,7 @@ export const bank: BankItem[] = [
     'Read your journal entry from your hardest month (only what you are ready to share)',
     'The compliment you finally learned to accept',
   ]),
+  ...i('Spoiled by the universe', spoilIdeas),
   ...i('Lifestyle and travel', [
     'A full day in your city, from coffee to sunset',
     'Five places you go to feel like her, ranked',

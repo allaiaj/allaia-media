@@ -18,7 +18,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { who } from '../src/data/goddess-access.js';
 
-const CATEGORIES = ['win', 'intro', 'question', 'accountability', 'gratitude'];
+const CATEGORIES = ['win', 'intro', 'question', 'accountability', 'gratitude', 'spoiled'];
 const FEED = 40;
 const LIMITS = { post: 1200, reply: 500, name: 40, becoming: 120 };
 const CIRCLE = 80;

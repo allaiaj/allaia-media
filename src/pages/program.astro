@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, BookOpen, Sparkles, Handshake,
-  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem,
+  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -25,6 +25,7 @@ import { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes
 import { bank, bankSections } from '@data/goddess-bank';
 import { schoolSteps, schoolBible } from '@data/goddess-brand-school';
 import * as assessment from '@data/goddess-assessment';
+import { spoiledIntro, spoilKinds, spoilQuestions, spoilPrinciples, spoilRitual } from '@data/goddess-spoiled';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
@@ -43,6 +44,7 @@ const appData = {
   rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
   astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
   school: { steps: schoolSteps, bible: schoolBible },
+  spoiled: { intro: spoiledIntro, kinds: spoilKinds, questions: spoilQuestions, principles: spoilPrinciples, ritualId: spoilRitual.id },
   assess: {
     hobbies: assessment.hobbies, hobbyGroups: assessment.hobbyGroups, directions: assessment.directions,
     lifeStages: assessment.lifeStages, settings: assessment.settings, cameraStyles: assessment.cameraStyles,
@@ -57,6 +59,7 @@ const nav = [
     { id: 'affirmations', label: 'Affirmations', icon: Flower2 },
     { id: 'community', label: 'Community', icon: Users },
     { id: 'rituals', label: 'Rituals', icon: Moon },
+    { id: 'spoiled', label: 'Spoiled by the universe', icon: WandSparkles },
     { id: 'wellness', label: 'Wellness', icon: Leaf },
     { id: 'profile', label: 'My profile & chart', icon: Orbit },
   ] },
@@ -277,6 +280,8 @@ const upgradeHref =
                 <div class="mt-6 border-t border-ink/10 pt-5" id="home-brand"></div>
               </div>
 
+              <div class="gp-card gp-sp-home col-span-12" id="home-spoiled"></div>
+
               <div class="gp-card col-span-12">
                 <div class="flex flex-wrap items-baseline gap-3">
                   <h3 class="gp-h3">From the community</h3>
@@ -285,6 +290,16 @@ const upgradeHref =
                 <div class="mt-5 grid gap-4 md:grid-cols-3" id="dash-feed"></div>
               </div>
             </div>
+          </section>
+
+          <!-- ======================= SPOILED BY THE UNIVERSE ======================= -->
+          <section id="panel-spoiled" class="gp-panel" data-panel="spoiled" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{spoiledIntro.eyebrow}</p>
+              <h2 class="gp-h2">{spoiledIntro.title} <span class="italic gp-accent">{spoiledIntro.accent}</span></h2>
+              <p class="gp-lead">{spoiledIntro.lead}</p>
+            </header>
+            <div id="spoiled"></div>
           </section>
 
           <!-- ======================= AFFIRMATIONS ======================= -->
@@ -1515,6 +1530,20 @@ const upgradeHref =
   .gp-reps { display: flex; justify-content: center; gap: 0.7rem; }
   .gp-reps span { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid rgba(184,85,66,0.45); transition: background 240ms, transform 240ms; }
   .gp-reps span.is-on { background: linear-gradient(135deg, #D9A963, #B85542); border-color: transparent; transform: scale(1.15); }
+
+  /* Spoiled by the universe */
+  .gp-sp-today { background: radial-gradient(ellipse 80% 70% at 100% 0%, rgba(238,217,168,0.55), transparent 70%), radial-gradient(ellipse 60% 60% at 0% 100%, rgba(232,180,150,0.28), transparent 70%), var(--bone); border-color: rgba(201,155,91,0.35); }
+  .gp-sp-home { background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(238,217,168,0.45), transparent 70%), var(--bone); }
+  .gp-sp-num { font: 400 2.4rem/1 'Cormorant Garamond', Georgia, serif; color: #1A1A1A; }
+  .gp-sp-pn { font: italic 400 1.5rem/1 'Cormorant Garamond', Georgia, serif; color: #B85542; }
+  .gp-sp-entry { display: grid; grid-template-columns: 2.2rem 1fr auto; gap: 0.75rem; align-items: center; padding: 0.7rem 0.8rem; border-radius: 1rem; background: rgba(255,255,255,0.65); border: 1px solid var(--line); }
+  .gp-sp-glyph { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 999px; background: linear-gradient(135deg, #EED9A8, #E8B496); color: #6B4F3D; font-size: 0.95rem; }
+  .gp-sp-actions { display: flex; align-items: center; gap: 0.25rem; }
+  .gp-sp-x { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: #7A6F62; font-size: 1.2rem; }
+  .gp-sp-x:hover { background: rgba(26,26,26,0.06); color: #1A1A1A; }
+  .gp-sp-wish { display: grid; grid-template-columns: 1fr auto auto; gap: 0.5rem; align-items: center; padding: 0.6rem 0 0.6rem 0.9rem; border-left: 2px solid #D4AF6C; }
+  .gp-sp-arrived { min-height: 38px; padding: 0 0.9rem; font-size: 0.75rem; }
+  @media (max-width: 560px) { .gp-sp-entry { grid-template-columns: 2rem 1fr; } .gp-sp-actions { grid-column: 2; } .gp-sp-wish { grid-template-columns: 1fr auto; } .gp-sp-wish .gp-sp-arrived { grid-column: 1; justify-self: start; } }
 
   /* Brand assessment */
   .gp-qz-sec { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.5rem; }
