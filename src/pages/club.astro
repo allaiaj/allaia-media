@@ -93,6 +93,21 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
           </div>
         </section>
 
+        <!-- From / to -->
+        <section class="gc-shift" aria-labelledby="gc-shift-h">
+          <h2 id="gc-shift-h" class="font-display gc-h2">{club.shiftTitle}</h2>
+          <div class="gc-shift-grid">
+            <div class="gc-shift-col gc-out">
+              <p class="gc-eyebrow">What you are leaving</p>
+              <ul>{club.leaving.map((x) => <li class="font-serif">{x}</li>)}</ul>
+            </div>
+            <div class="gc-shift-col gc-in">
+              <p class="gc-eyebrow">What you are calling in</p>
+              <ul>{club.callingIn.map((x) => <li class="font-serif">{x}</li>)}</ul>
+            </div>
+          </div>
+        </section>
+
         <!-- What I teach -->
         <section class="gc-inside" aria-labelledby="gc-teach-h">
           <p class="gc-eyebrow gc-eyebrow-dark">The practice</p>
@@ -298,6 +313,19 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc-body { padding: 1.8rem 1.25rem 3rem; display: grid; gap: 1.8rem; }
       .gc-lead { font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.1; color: #1A1A1A; }
       .gc-body-p { margin-top: 0.9rem; font-size: clamp(1.15rem, 4.2vw, 1.3rem); line-height: 1.5; color: #3A3530; }
+      .gc-shift-grid { margin-top: 1.2rem; display: grid; gap: 0.9rem; }
+      .gc-shift-col { border-radius: 1.5rem; padding: 1.3rem 1.25rem; }
+      .gc-shift-col ul { margin-top: 0.8rem; display: grid; gap: 0.6rem; }
+      .gc-shift-col li { font-size: 1.12rem; line-height: 1.4; padding-left: 1.4rem; position: relative; }
+      .gc-out { background: rgba(26,26,26,0.04); color: #7A6F62; }
+      .gc-out .gc-eyebrow { color: #7A6F62; }
+      .gc-out li { text-decoration: line-through; text-decoration-color: rgba(184,85,66,0.55); text-decoration-thickness: 1.5px; }
+      .gc-out li::before { content: '×'; position: absolute; left: 0; color: #B85542; text-decoration: none; }
+      .gc-in { background: linear-gradient(135deg, #F3E2C2, #EDC9AE); color: #1A1A1A; }
+      .gc-in .gc-eyebrow { color: #8A5A2B; }
+      .gc-in li::before { content: '✦'; position: absolute; left: 0; color: #8A5A2B; }
+      .gc-in li:last-child, .gc-out li:last-child { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.5rem; }
+      @media (min-width: 600px) { .gc-shift-grid { grid-template-columns: 1fr 1fr; } }
       .gc-for ul { margin-top: 1rem; display: grid; gap: 0.8rem; }
       .gc-for li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; font-size: 1.15rem; line-height: 1.45; }
       .gc-for li span { color: #B88A50; }
