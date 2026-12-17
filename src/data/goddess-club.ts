@@ -57,6 +57,16 @@ export const club = {
     'You believe the universe is on your side, and you are ready for the proof.',
   ],
   whyMe: 'I did not wait for permission. I built a life that feels like a vacation, 72K+ followers in eight months and paid work with luxury hotels and clothing brands, by becoming her first and letting everything else catch up. The club is exactly how I did it, and I am taking you with me.',
+  // Small proof row under the headline. Facts only.
+  proof: [
+    { big: '72K+', small: 'followers in eight months' },
+    { big: 'Paid', small: 'by luxury hotels and clothing brands' },
+    { big: 'First', small: 'the waitlist gets in before anyone' },
+  ],
+  // What joining the waitlist gives her, shown above the form.
+  perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
+  // What happens after she joins.
+  next: ['Watch your inbox. My first letter is on its way.', 'Follow me on Instagram, where I share it as it happens.', 'Send this to the friend you want beside you.'],
   formTitle: 'Claim your place',
   formLead: 'The waitlist hears first and gets in first. Entry is by application.',
   consent: 'I will email you when doors open, and now and then before. Unsubscribe any time.',
