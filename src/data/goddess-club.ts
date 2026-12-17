@@ -63,7 +63,7 @@ export const club = {
     'You want friends who talk about dreams, not about other people.',
     'You believe the universe is on your side, and you are ready for the proof.',
   ],
-  whyMe: 'I did not wait for permission. I built a life that feels like a vacation, 72K+ followers in eight months and paid work with luxury hotels and clothing brands, by becoming her first and letting everything else catch up. The club is exactly how I did it, and how I keep it. I am taking you with me.',
+  whyMe: 'I did not wait for permission. I built a life that feels like a vacation, 72K+ followers in eight months, and I get paid just by existing. I did it by becoming her first and letting everything else catch up. The club is exactly how I did it, and how I keep it. I am taking you with me.',
   // What joining the waitlist gives her, shown above the form.
   perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
   // What happens after she joins.
