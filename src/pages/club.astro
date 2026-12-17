@@ -48,7 +48,10 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
       </header>
 
       <div class="gc-body">
-        <p class="gc-lead font-serif">{club.lead}</p>
+        <div>
+          <p class="gc-lead font-display italic">{club.lead}</p>
+          <p class="gc-body-p font-serif">{club.body}</p>
+        </div>
 
         <!-- The form -->
         <section class="gc-card" aria-labelledby="gc-form-h">
@@ -90,6 +93,23 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
           </div>
         </section>
 
+        <!-- What I teach -->
+        <section class="gc-inside" aria-labelledby="gc-teach-h">
+          <p class="gc-eyebrow gc-eyebrow-dark">What I teach</p>
+          <h2 id="gc-teach-h" class="font-display gc-h2 mt-3">{club.teachTitle}</h2>
+          <ul>
+            {club.teach.map((x) => (
+              <li>
+                <span class="gc-glyph font-display italic" aria-hidden="true">{x.n}</span>
+                <div>
+                  <h3 class="font-display">{x.h}</h3>
+                  <p class="font-serif">{x.p}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <!-- What it is -->
         <section class="gc-inside" aria-labelledby="gc-inside-h">
           <h2 id="gc-inside-h" class="gc-eyebrow gc-eyebrow-dark">Inside the club</h2>
@@ -106,11 +126,22 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
           </ul>
         </section>
 
+        <section class="gc-card gc-for" aria-labelledby="gc-for-h">
+          <h2 id="gc-for-h" class="gc-eyebrow gc-eyebrow-dark">It is for you if</h2>
+          <ul>{club.forYou.map((x) => <li class="font-serif"><span aria-hidden="true">✦</span>{x}</li>)}</ul>
+        </section>
+
+        <section class="gc-why" aria-labelledby="gc-why-h">
+          <h2 id="gc-why-h" class="gc-eyebrow gc-eyebrow-dark">Why me</h2>
+          <p class="font-serif">{club.whyMe}</p>
+        </section>
+
         <p class="gc-closing font-display italic">{club.closing}</p>
         <button type="button" class="gc-btn gc-again" data-scroll-form>{club.button}</button>
 
         <footer class="gc-foot">
           {club.instagram && <a href={`https://instagram.com/${club.instagram}`} rel="noopener">@{club.instagram}</a>}
+          <a href={`https://instagram.com/${club.allaia}`} rel="noopener">@{club.allaia}</a>
           <a href="https://allaiamedia.com">allaiamedia.com</a>
         </footer>
       </div>
@@ -264,7 +295,13 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
       .gc-by { margin-top: 0.7rem; font: italic 400 1.15rem/1 'Instrument Serif', serif; opacity: 0.9; }
       .gc-accent { color: #B85542; }
       .gc-body { padding: 1.8rem 1.25rem 3rem; display: grid; gap: 1.8rem; }
-      .gc-lead { font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.45; color: #3A3530; }
+      .gc-lead { font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.1; color: #1A1A1A; }
+      .gc-body-p { margin-top: 0.9rem; font-size: clamp(1.15rem, 4.2vw, 1.3rem); line-height: 1.5; color: #3A3530; }
+      .gc-for ul { margin-top: 1rem; display: grid; gap: 0.8rem; }
+      .gc-for li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; font-size: 1.15rem; line-height: 1.45; }
+      .gc-for li span { color: #B88A50; }
+      .gc-why p { margin-top: 0.8rem; font-size: 1.12rem; line-height: 1.55; color: #3A3530; }
+      .gc-foot { flex-wrap: wrap; }
       .gc-card { background: #FFFCF7; border: 1px solid rgba(184,138,80,0.22); border-radius: 1.75rem; padding: 1.6rem 1.35rem; box-shadow: 0 24px 60px -30px rgba(107,79,61,0.35); }
       .gc-h2 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.02; }
       .gc-sub { margin-top: 0.5rem; font-size: 1.15rem; color: #7A6F62; }
@@ -296,7 +333,7 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
       .gc-inside li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
       .gc-glyph { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 999px; background: #FFFCF7; border: 1px solid rgba(184,138,80,0.3); color: #8A5A2B; font-size: 1.1rem; }
       .gc-inside h3 { font-size: 1.55rem; line-height: 1.1; }
-      .gc-inside p { margin-top: 0.3rem; font-size: 1.08rem; line-height: 1.5; color: #3A3530; }
+      .gc-inside li p { margin-top: 0.3rem; font-size: 1.08rem; line-height: 1.5; color: #3A3530; }
       .gc-closing { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.2; color: #8A5A2B; }
       .gc-again { justify-self: start; }
       .gc-foot { display: flex; gap: 1.2rem; font: 500 0.78rem/1 Inter, sans-serif; letter-spacing: 0.08em; color: #7A6F62; padding-top: 1rem; border-top: 1px solid rgba(26,26,26,0.08); }

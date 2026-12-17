@@ -257,15 +257,15 @@ export const architecture = {
   },
 };
 
-// Goddess Creator Circle — community waitlist (no launch date — opening by application)
+// Goddess Creator Club — community waitlist (no launch date — opening by application)
 export const circle = {
   eyebrow: 'COMMUNITY · WAITLIST OPEN · BY APPLICATION',
-  heading: 'Goddess Creator Circle.',
+  heading: 'Goddess Creator Club.',
   lead:
     'For the woman who wants to live as her divine feminine — and get paid for it.',
   body:
-    'A circle where I teach you to embody your goddess, create content as her, and turn that into income: brand deals, partnerships, paid work. Not by performing. By existing as her, on camera.',
-  cta: { label: 'Join the waitlist', href: '/goddess-creator-circle' },
+    'A club where I teach you to embody your goddess, create content as her, and turn that into income: brand deals, partnerships, paid work. Not by performing. By existing as her, on camera.',
+  cta: { label: 'Join the waitlist', href: 'https://goddess.allaiamedia.com/club' },
 };
 
 // The Operator — anthracite section, COO at Blacklyne
@@ -454,7 +454,7 @@ export const footerNav = {
     { label: 'The Studio', href: '/the-studio' },
     { label: 'Book', href: '/book' },
     { label: 'Brand Collabs', href: '/brand-collabs' },
-    { label: 'Goddess Creator Circle', href: '/goddess-creator-circle' },
+    { label: 'Goddess Creator Club', href: 'https://goddess.allaiamedia.com/club' },
     { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
   ],
   work: [
