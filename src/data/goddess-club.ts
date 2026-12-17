@@ -13,7 +13,7 @@ export const club = {
   title: 'Goddess Creator',
   accent: 'Club.',
   lead: 'This is not just manifesting. This is becoming her.',
-  body: 'The woman with the brand, the fame, the career, the relationship, the friends and the money is not luckier than you. She became someone first. Here we become her together: who she is, how she lives, the brand she builds and the life she calls in. And if you can manifest but what you call in never stays, becoming her is how you keep it.',
+  body: 'The woman with the brand, the fame, the opportunities, the relationship, the friends and the money is not luckier than you. She became someone first. Here we become her together: who she is, how she lives, the brand she builds and the life she calls in. And if you can manifest but what you call in never stays, becoming her is how you keep it.',
   // Allaia's own Instagram, linked in the footer.
   allaia: 'allaia.power',
   // Small proof row under the headline. Facts only.
@@ -49,7 +49,7 @@ export const club = {
   inside: [
     { glyph: '◇', h: 'Your personal brand', p: 'A page that grows, a name people know, and brand deals with the places you dream of.' },
     { glyph: '✦', h: 'The fame', p: 'Being seen and known for exactly who you are. Your name, your face, your work, everywhere.' },
-    { glyph: '◆', h: 'The career', p: 'Work you are proud of, on your terms, wherever you are building it.' },
+    { glyph: '◆', h: 'The opportunities', p: 'Doors that open for you. The invitations, the offers and the yes you did not have to chase.' },
     { glyph: '♥', h: 'The relationship', p: 'A love that chooses you, adores you, spoils you and stays. Flowers, trips and surprises because he wants to, not because you asked.' },
     { glyph: '◈', h: 'The money', p: 'Enough to stop checking prices, and the self-worth to keep it. We talk about it openly.' },
     { glyph: '♡', h: 'The right friends', p: 'Women who clap for you, want more for you and never compete with you.' },
