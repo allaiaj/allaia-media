@@ -259,12 +259,12 @@ export const architecture = {
 
 // Goddess Creator Club — community waitlist (no launch date — opening by application)
 export const circle = {
-  eyebrow: 'COMMUNITY · WAITLIST OPEN · BY APPLICATION',
+  eyebrow: 'COMMUNITY · WAITLIST OPEN',
   heading: 'Goddess Creator Club.',
   lead:
-    'For the woman who wants to live as her divine feminine — and get paid for it.',
+    'For the woman calling in her dream life, and the friends to share it with.',
   body:
-    'A club where I teach you to embody your goddess, create content as her, and turn that into income: brand deals, partnerships, paid work. Not by performing. By existing as her, on camera.',
+    'The money. The fame. A life that feels like a vacation. The right women around you, and the random days the universe spoils you. A club where we practise it, together.',
   cta: { label: 'Join the waitlist', href: 'https://goddess.allaiamedia.com/club' },
 };
 
