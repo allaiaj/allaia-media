@@ -1,4 +1,5 @@
-// Every signup form marked data-mail="<subject>" is emailed to Allaia
+// Every signup form marked data-mail="<form id>" (newsletter, program-waitlist)
+// is emailed to Allaia through /api/forms
 // (through FormSubmit, the same service as the application form), and still
 // added to the newsletter at the form's action. Loaded by BaseLayout.
 export const INBOX = 'allaiapower@gmail.com';
@@ -32,11 +33,11 @@ function wire(form: HTMLFormElement) {
 
     const fields: Record<string, string> = {};
     fd.forEach((v, k) => { if (!k.startsWith('_') && typeof v === 'string' && v.trim()) fields[k[0].toUpperCase() + k.slice(1)] = v.trim(); });
-    const ok = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
+    const ok = await fetch('/api/forms', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ _subject: form.dataset.mail, _template: 'table', _captcha: 'false', ...fields, Page: location.origin + location.pathname }),
-    }).then(async (r) => r.ok && String((await r.json().catch(() => ({}))).success) === 'true').catch(() => false);
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ form: form.dataset.mail, fields, page: location.origin + location.pathname }),
+    }).then(async (r) => r.ok && (await r.json().catch(() => ({}))).ok === true).catch(() => false);
 
     // Keep the newsletter list growing too.
     if (form.action && /beehiiv\.com/.test(form.action)) {
