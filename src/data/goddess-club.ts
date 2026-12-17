@@ -19,7 +19,7 @@ export const club = {
   // Small proof row under the headline. Facts only.
   proof: [
     { big: '72K+', small: 'followers in eight months' },
-    { big: 'Paid', small: 'by luxury hotels and clothing brands' },
+    { big: 'Paid', small: 'just by existing' },
     { big: 'First', small: 'the waitlist gets in before anyone' },
   ],
   shiftTitle: 'From wanting it to keeping it.',
