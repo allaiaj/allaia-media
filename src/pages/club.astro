@@ -154,9 +154,14 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
           <ul>{club.forYou.map((x) => <li class="font-serif"><span aria-hidden="true">✦</span>{x}</li>)}</ul>
         </section>
 
-        <section class="gc-why gc-reveal" aria-labelledby="gc-why-h">
-          <h2 id="gc-why-h" class="gc-eyebrow gc-eyebrow-dark">Why me</h2>
-          <p class="font-serif">{club.whyMe}</p>
+        <section class="gc-story gc-reveal" aria-labelledby="gc-story-h">
+          <p class="gc-eyebrow gc-eyebrow-dark">My story</p>
+          <h2 id="gc-story-h" class="font-display gc-h2 mt-3">{club.story.title}</h2>
+          {club.story.paras.map((x) => <p class="font-serif">{x}</p>)}
+          <blockquote class="font-display italic">{club.story.quote}</blockquote>
+          {club.story.after.map((x) => <p class="font-serif">{x}</p>)}
+          <p class="font-serif gc-story-close">{club.story.close}</p>
+          <p class="gc-sign font-display italic">Allaia</p>
         </section>
 
         <div class="gc-end gc-reveal">
@@ -390,7 +395,10 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc-for ul { margin-top: 1rem; display: grid; gap: 0.8rem; }
       .gc-for li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; font-size: 1.15rem; line-height: 1.45; }
       .gc-for li span { color: #B88A50; }
-      .gc-why p { margin-top: 0.8rem; font-size: 1.12rem; line-height: 1.55; color: #3A3530; }
+      .gc-story > p.font-serif { margin-top: 0.9rem; font-size: 1.15rem; line-height: 1.6; color: #3A3530; }
+      .gc-story blockquote { margin: 1.6rem 0 0.6rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 2px solid #B88A50; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; color: #8A5A2B; }
+      .gc-story-close { color: #1A1A1A !important; }
+      .gc-sign { margin-top: 1rem; font-size: 1.8rem; color: #B85542; }
       .gc-foot { flex-wrap: wrap; }
       .gc-card { background: #FFFCF7; border: 1px solid rgba(184,138,80,0.22); border-radius: 1.75rem; padding: 1.6rem 1.35rem; box-shadow: 0 24px 60px -30px rgba(107,79,61,0.35); }
       .gc-h2 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.02; }

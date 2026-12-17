@@ -64,7 +64,23 @@ export const club = {
     'You can manifest, but what you call in does not stay. You want to learn to keep it.',
     'You want women around you who see the goddess in you, and never compete with her.',
   ],
-  whyMe: 'I embodied her first: my rituals, my body, my standards, and the way I let myself be loved and spoiled. Then everything caught up. A life that feels like a vacation, 72K+ followers in eight months, and I get paid just by existing. The club is exactly how I did it, and how I keep it. I am taking you with me.',
+  // Allaia's story, in her words. Shown as "My story" near the end.
+  story: {
+    title: 'A year ago, I said goodbye to a life that looked perfect.',
+    paras: [
+      'I was working in real estate. I had a job, I had a business, and I had security. On paper, I had everything. But it was not the life I wanted anymore.',
+      'I kept seeing women on Instagram living a life that felt like a vacation. And I kept asking myself why I had to wait for a holiday to feel good, then go back to working for most of my year.',
+      'I have started over before, from the very bottom. And every time I called in a new life, I had to let go of the old one and become someone new.',
+    ],
+    quote: 'You cannot manifest a new life by staying the same person. You have to become the woman who already lives it.',
+    after: [
+      'When you do, the universe starts handing you everything you need, and it all comes together without you pushing so hard.',
+      'So when I decided to build a personal brand, I did not start with the content. I started with her. I became the woman who has a personal brand: new habits, new standards, new goals, new taste, a new identity.',
+      'I had never made a video of myself before. Within months I had built this account, found 72K+ of you, and started attracting the opportunities I used to only dream about. Now I get paid just by existing.',
+      'I always knew part of my purpose was to show women there is a life beyond the ordinary. But I needed the proof first, that I could do it myself, so I could show you how. Now I have it.',
+    ],
+    close: 'That is why I created the Goddess Creator Club. To show you the way to your dream life, by becoming the woman who can hold it.',
+  },
   // What joining the waitlist gives her, shown above the form.
   perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
   // What happens after she joins.
