@@ -99,6 +99,13 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
       }
     </script>
 
+    <!-- Signup forms: emailed to Allaia -->
+    <script>
+      import { initMailForms } from '../scripts/mail-forms';
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMailForms);
+      else initMailForms();
+    </script>
+
     <!-- Scroll reveal observer -->
     <script>
       const reveal = () => {

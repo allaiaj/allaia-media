@@ -6,7 +6,7 @@ export const club = {
   // The club's Instagram handle, without the @. When it is set, the page
   // links to it and the thank-you screen asks her to follow it.
   instagram: '',
-  // Where every signup is also emailed to you, as a backup to the list.
+  // Where every signup is emailed. Same inbox as every form on the site.
   notifyEmail: 'allaiapower@gmail.com',
   // Your newsletter, so you can email the whole waitlist when doors open.
   newsletter: 'https://allaia.beehiiv.com/subscribe?utm_source=instagram&utm_campaign=goddess-creator-club',

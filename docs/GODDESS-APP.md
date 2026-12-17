@@ -110,3 +110,7 @@ The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
 - The first FormSubmit email asks you to confirm the address once. Click the link in it.
 - Signing up again with the same email updates her name and handle, it does not add her twice.
 - **See the list:** open goddess.allaiamedia.com/club#list, enter your host code, and download it as a spreadsheet.
+
+## Where forms go
+
+Every form on the site emails **allaiapower@gmail.com** through FormSubmit: the newsletter signup (footer and /newsletter), the Goddess Creator Circle waitlist, the Goddess Creator Program waitlist, the Goddess Creator Club waitlist and The Architecture application. Newsletter and waitlist signups are still added to Beehiiv too. To mark a new form, add `data-mail="Subject line"` (and optionally `data-thanks="…"`) to it; `src/scripts/mail-forms.ts` does the rest.
