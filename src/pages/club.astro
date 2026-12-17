@@ -10,7 +10,7 @@ const photo = '/img/collabs/DWdaXwVDP97.jpg';
 const title = `${club.name} — join the waitlist`;
 const description = club.lead;
 const url = 'https://goddess.allaiamedia.com/club';
-const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instagram: club.instagram };
+const cfg = { newsletter: club.newsletter, instagram: club.instagram };
 ---
 
 <!doctype html>
@@ -210,10 +210,10 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
         const api = fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
           .then(async (r) => ({ ok: r.ok, body: await r.json().catch(() => ({})) }))
           .catch(() => ({ ok: false, body: {} as any }));
-        const mail = payload.website ? Promise.resolve(false) : fetch(`https://formsubmit.co/ajax/${cfg.notifyEmail}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ _subject: `Goddess Creator Club waitlist: ${name}`, _template: 'table', _captcha: 'false', Name: name, Email: email, Instagram: '@' + instagram, Source: source || 'direct' }),
-        }).then(async (r) => r.ok && String((await r.json().catch(() => ({}))).success) === 'true').catch(() => false);
+        const mail = payload.website ? Promise.resolve(false) : fetch('/api/forms', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ form: 'club', page: location.origin + location.pathname, fields: { Name: name, Email: email, Instagram: '@' + instagram, Profile: `https://instagram.com/${instagram}`, Source: source || 'direct' } }),
+        }).then(async (r) => r.ok && (await r.json().catch(() => ({}))).ok === true).catch(() => false);
         if (!payload.website && cfg.newsletter) {
           const nf = new FormData(); nf.append('email', email);
           fetch(cfg.newsletter, { method: 'POST', mode: 'no-cors', body: nf }).catch(() => {});

@@ -88,5 +88,10 @@
       "destination": "https://allaiamedia.com/$1",
       "permanent": false
     }
-  ]
+  ],
+  "functions": {
+    "api/forms.js": {
+      "maxDuration": 60
+    }
+  }
 }
