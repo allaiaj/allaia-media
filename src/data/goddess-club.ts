@@ -66,20 +66,21 @@ export const club = {
   ],
   // Allaia's story, in her words. Shown as "My story" near the end.
   story: {
-    title: 'A year ago, I said goodbye to a life that looked perfect.',
+    title: 'A year ago, I said goodbye to my old life.',
     paras: [
-      'I was working in real estate. I had a job, I had a business, and I had security. On paper, I had everything. But it was not the life I wanted anymore.',
-      'I kept seeing women on Instagram living a life that felt like a vacation. And I kept asking myself why I had to wait for a holiday to feel good, then go back to working for most of my year.',
-      'I have started over before, from the very bottom. And every time I called in a new life, I had to let go of the old one and become someone new.',
+      "It was a stable life. I was working in real estate. I had a job, I had a business, I was focused on my career. I had security. I had everything.",
+      "But that life didn't fit the life I wanted anymore. I'd see the girl on Instagram living a life that feels like a vacation, and I'd ask myself: why do I need to go on vacation to feel good, and then work for most of my year?",
+      "I've had a lot of transformations in my life. I started from literally the bottom. And every time I manifested a new life, a new reality, I had to let go of the old one. I had to build a new identity.",
     ],
-    quote: 'You cannot manifest a new life by staying the same person. You have to become the woman who already lives it.',
+    quote: "Because you can't manifest a new life by staying the same person. You have to become the woman who lives that life.",
     after: [
-      'When you do, the universe starts handing you everything you need, and it all comes together without you pushing so hard.',
-      'So when I decided to build a personal brand, I did not start with the content. I started with her. I became the woman who has a personal brand: new habits, new standards, new goals, new taste, a new identity.',
-      'I had never made a video of myself before. Within months I had built this account, found 72K+ of you, and started attracting the opportunities I used to only dream about. Now I get paid just by existing.',
-      'I always knew part of my purpose was to show women there is a life beyond the ordinary. But I needed the proof first, that I could do it myself, so I could show you how. Now I have it.',
+      "And when you do, the universe starts giving you everything you need to have it. Everything comes together without you even trying hard.",
+      "A little less than a year ago, I decided I wanted to build a personal brand. I was sick of the corporate life, the hustle life. And I knew all the possibilities a personal brand can give you, all the ways you can make income from it.",
+      "So what did I do? I became the woman who can have a personal brand. New habits, new standards, new goals, new taste, new identity.",
+      "I had never made videos of myself before. And within a few months, I built this account and found all of you guys. Now I attract everything I want in terms of opportunities.",
+      "Deep down, I always knew it was part of my path, my life purpose, to inspire women. To show you there's a life that's not just the ordinary or the usual. But I needed the proof first. Proof that I could do it, so I can show you how.",
     ],
-    close: 'That is why I created the Goddess Creator Club. To show you the way to your dream life, by becoming the woman who can hold it.',
+    close: "And I'm finally there. That's why I created the Goddess Creator Club. To show you the way to your dream life, by becoming the woman who can hold it.",
   },
   // What joining the waitlist gives her, shown above the form.
   perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
