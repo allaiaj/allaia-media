@@ -103,14 +103,14 @@ The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
 
 ## Goddess Creator Club waitlist
 
-**goddess.allaiamedia.com/club** (allaiamedia.com/club sends people there too). Made for the club's Instagram bio.
+**allaiamedia.com/club** (goddess.allaiamedia.com/club sends people there too). Made for the club's Instagram bio.
 
 - She gives her first name, email and Instagram. Words live in `src/data/goddess-club.ts`; set `instagram` there to the club's handle and the page links to it.
 - Each signup goes three ways: your list (`/api/waitlist`, the same Upstash storage as the community), an email to `notifyEmail` through FormSubmit, and your Beehiiv newsletter so you can email everyone when doors open. Until the storage is connected the email copy is the record, so nothing is lost.
 - The first FormSubmit email asks you to confirm the address once. Click the link in it.
 - Signing up again with the same email updates her name and handle, it does not add her twice.
-- **See the list:** open goddess.allaiamedia.com/club#list, enter your host code, and download it as a spreadsheet.
+- **See the list:** open allaiamedia.com/club#list, enter your host code, and download it as a spreadsheet.
 
 ## Where forms go
 
-Every form on the site (newsletter, Goddess Creator Program waitlist, Goddess Creator Club waitlist, The Architecture application) posts to `/api/forms`, which emails it through FormSubmit **to allaiaj.luise@gmail.com with a copy to allaiapower@gmail.com**. FormSubmit only delivers for an inbox and site it has activated; allaiaj.luise@gmail.com is activated for allaiamedia.com, so the function sends every form as that one known form, whichever page or subdomain it came from. Change the inboxes with `FORMS_TO` and `FORMS_CC` in Vercel. Each submission is also written to the Vercel function logs (search "form:"), as a backup. Newsletter and waitlist signups are still added to Beehiiv. To add a form, give it `data-mail="newsletter"` (or another id listed in `api/forms.js`).
+Every form on the site (newsletter, Goddess Creator Program waitlist, Goddess Creator Club waitlist, The Architecture application) is sent from the visitor's browser through FormSubmit **to allaiaj.luise@gmail.com with a copy to allaiapower@gmail.com** (`src/scripts/send-to-inbox.ts`). FormSubmit only delivers for an inbox it has activated for the site the form is on, and allaiaj.luise@gmail.com is activated for www.allaiamedia.com. That is why every form lives on www.allaiamedia.com, the Club page included: a form on goddess.allaiamedia.com would need a new activation. FormSubmit also refuses requests from servers, so the sending cannot move into a Vercel function. Newsletter and waitlist signups are still added to Beehiiv. To add a form, give it `data-mail="<id>"` and a subject in `src/scripts/mail-forms.ts`.

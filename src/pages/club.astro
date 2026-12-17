@@ -1,5 +1,5 @@
 ---
-// Goddess Creator Club — the waitlist. Lives at goddess.allaiamedia.com/club,
+// Goddess Creator Club — the waitlist. Lives at allaiamedia.com/club,
 // for the club's Instagram bio. Signups go to /api/waitlist, with an email
 // backup to you and your newsletter. Words live in src/data/goddess-club.ts.
 // Allaia can download the list at /club#list with her host code.
@@ -9,7 +9,7 @@ import { club } from '@data/goddess-club';
 const photo = '/img/collabs/DWdaXwVDP97.jpg';
 const title = `${club.name} — join the waitlist`;
 const description = club.lead;
-const url = 'https://goddess.allaiamedia.com/club';
+const url = 'https://www.allaiamedia.com/club';
 const cfg = { newsletter: club.newsletter, instagram: club.instagram };
 ---
 
@@ -26,7 +26,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
     <meta property="og:url" content={url} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={'https://goddess.allaiamedia.com' + photo} />
+    <meta property="og:image" content={'https://www.allaiamedia.com' + photo} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
@@ -159,6 +159,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
     </main>
 
     <script>
+      import { sendToInbox } from '../scripts/send-to-inbox';
       const cfg = JSON.parse(document.getElementById('gc-cfg')!.textContent || '{}');
       const form = document.getElementById('gc-form') as HTMLFormElement;
       const err = document.getElementById('gc-error')!;
@@ -210,10 +211,9 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         const api = fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
           .then(async (r) => ({ ok: r.ok, body: await r.json().catch(() => ({})) }))
           .catch(() => ({ ok: false, body: {} as any }));
-        const mail = payload.website ? Promise.resolve(false) : fetch('/api/forms', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ form: 'club', page: location.origin + location.pathname, fields: { Name: name, Email: email, Instagram: '@' + instagram, Profile: `https://instagram.com/${instagram}`, Source: source || 'direct' } }),
-        }).then(async (r) => r.ok && (await r.json().catch(() => ({}))).ok === true).catch(() => false);
+        const mail = payload.website ? Promise.resolve(false) : sendToInbox(`Goddess Creator Club waitlist: ${name}`, {
+          Name: name, Email: email, Instagram: '@' + instagram, Profile: `https://instagram.com/${instagram}`, Source: source || 'direct', Page: location.origin + location.pathname,
+        }).then((r) => r !== 'fail');
         if (!payload.website && cfg.newsletter) {
           const nf = new FormData(); nf.append('email', email);
           fetch(cfg.newsletter, { method: 'POST', mode: 'no-cors', body: nf }).catch(() => {});

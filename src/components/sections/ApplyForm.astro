@@ -129,6 +129,7 @@ const applyQuestions: ApplyQuestion[] = [
   </style>
 
   <script>
+    import { sendToInbox } from '../../scripts/send-to-inbox';
     const form = document.querySelector<HTMLFormElement>('[data-apply-form]');
     if (form) {
       const steps = Array.from(form.querySelectorAll<HTMLElement>('[data-quiz-step]'));
@@ -175,14 +176,11 @@ const applyQuestions: ApplyQuestion[] = [
         if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
         try {
           const fields: Record<string, string> = {};
-          new FormData(form).forEach((v, k) => { if (typeof v === 'string') fields[k] = v; });
-          const res = await fetch('/api/forms', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ form: 'application', fields, page: location.origin + location.pathname }),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok || data.ok !== true) throw new Error(data.message || 'not delivered');
+          new FormData(form).forEach((v, k) => { if (typeof v === 'string' && !k.startsWith('_') && v.trim()) fields[k[0].toUpperCase() + k.slice(1)] = v.trim(); });
+          if (new FormData(form).get('_honey')) return;
+          fields.Page = location.origin + location.pathname;
+          const sent = await sendToInbox(`Application — The Architecture: ${fields.Name || ''}`.trim(), fields);
+          if (sent === 'fail') throw new Error('not delivered');
           form.style.display = 'none';
           if (doneEl) { doneEl.hidden = false; doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
         } catch {
