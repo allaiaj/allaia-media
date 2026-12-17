@@ -6,6 +6,7 @@ import { moonNow, upcomingMoons, moonPath, type MoonEvent } from './moon';
 import { initProfile, signsLine, type Big3, type Profile } from './goddess-profile';
 import type { Birth } from './natal';
 import { initBrandSchool, type School } from './goddess-brand';
+import { initSpoiled, type Spoil, type Wish } from './goddess-spoiled';
 import type { SchoolStep } from '../data/goddess-brand-school';
 import type { AssessData } from './goddess-assess';
 
@@ -37,6 +38,8 @@ type State = {
   chartText?: string;
   bankUsed?: string[];
   school?: School;
+  spoils?: Spoil[];
+  wishes?: Wish[];
   deals: Deal[];
 };
 
@@ -45,6 +48,7 @@ type Member = { who: string; name: string; handle: string; becoming: string; sig
 type Post = { id: string; category: string; text: string; name: string; handle: string; host: boolean; signs?: (number | null)[] | null; who?: string; at: number; mine: boolean; hearts: number; hearted: boolean; replies: { id: string; text: string; name: string; host: boolean; at: number; mine: boolean }[] };
 
 type AppData = {
+  spoiled: { intro: { eyebrow: string; title: string; accent: string; lead: string }; kinds: { id: string; label: string; glyph: string }[]; questions: string[]; principles: { h: string; p: string }[]; ritualId: string };
   school: { steps: SchoolStep[]; bible: { title: string; accent: string; intro: string; ai: string } };
   assess: AssessData & { hobbyGroups: string[]; intro: { title: string; accent: string; lead: string; privacy: string } };
   program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; links: Record<string, string> };
@@ -268,6 +272,7 @@ export function initProgramApp() {
     if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
     if (id === 'home') renderHome();
     if (id === 'brand' && changed) brandUI.render();
+    if (id === 'spoiled' && changed) spoiledUI.render();
     return changed;
   }
   window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
@@ -1302,6 +1307,7 @@ export function initProgramApp() {
   });
 
   function renderHome() {
+    spoiledUI.renderHome();
     const c = clock();
     const h = c.now.getHours();
     const hello = h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
@@ -1479,6 +1485,24 @@ export function initProgramApp() {
     brandUI.renderHome();
   });
   $('#brand-form').addEventListener('submit', (e) => e.preventDefault());
+
+  // ------------------------------------------------ spoiled by the universe
+  const spoiledUI = initSpoiled({
+    data: data.spoiled,
+    get: () => state,
+    save,
+    toast,
+    share: (text) => {
+      location.hash = '#community';
+      setTimeout(() => {
+        $<HTMLElement>('#composer-cats [data-cat="spoiled"]')?.click();
+        const ta = $<HTMLTextAreaElement>('#composer-text');
+        ta.value = text;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        ta.focus();
+      }, 60);
+    },
+  });
 
   // ------------------------------------------------------- build your brand
   const brandUI = initBrandSchool({
@@ -1662,6 +1686,8 @@ export function initProgramApp() {
     profileUI.render();
     renderBank();
     brandUI.render();
+    spoiledUI.render();
+    spoiledUI.renderHome();
     renderMoon();
     renderHome();
     renderCheckin();

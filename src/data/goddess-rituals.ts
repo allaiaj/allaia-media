@@ -2,6 +2,8 @@
 // Voice: Allaia's. Sentence case, period-stopped, no exclamation marks.
 // Never: journey, vibes, manifest (as a verb), queen, sis, bestie.
 
+import { spoilRitual, spoilAffirmations, spoilCategory } from './goddess-spoiled';
+
 export type Ritual = {
   id: string;
   title: string;
@@ -192,6 +194,7 @@ export const rituals: Ritual[] = [
     ],
     close: 'Know your worth. Then charge it.',
   },
+  spoilRitual,
   {
     id: 'script',
     title: 'Script her day',
@@ -409,6 +412,7 @@ export const postCategories: { id: string; label: string; placeholder: string }[
   { id: 'question', label: 'Question', placeholder: 'Ask the group anything. Someone has been where you are.' },
   { id: 'accountability', label: 'Accountability', placeholder: 'Tell us what you will do this week. We will ask you about it.' },
   { id: 'gratitude', label: 'Gratitude', placeholder: 'What are you grateful for today?' },
+  spoilCategory,
 ];
 
 // The share prompt for each of the 13 weeks, shown at the top of the wall.
@@ -561,6 +565,7 @@ export const affirmationThemes: { id: string; title: string; line: string; items
       'Peace is my priority.',
     ],
   },
+  spoilAffirmations,
 ];
 
 export const affirmationPractice = [
