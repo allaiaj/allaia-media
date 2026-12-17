@@ -77,7 +77,7 @@ export const club = {
       "Because if you want a new reality, you cannot be the same person, with the same thoughts, the same self-beliefs and the same habits.",
       "I manifested this account and all of you here in a span of a few months, without ever posting videos before in my life.",
       "I was a shy, private woman, afraid to be seen. But I always knew it was my life purpose to be seen, and to inspire other women.",
-      "A year ago, I said goodbye to my old life. It was a stable life. I was working in real estate. I had a job, I had a business, I had security. I had everything. But that life didn't fit the life I wanted anymore. I'd see the girl on Instagram living a life that feels like a vacation, and I'd ask myself: why do I need to go on vacation to feel good, and then work for most of my year?",
+      "A year ago, I said goodbye to my old life. It was a stable life. I had a job, I had a business, I had security. I had everything. But that life didn't fit the life I wanted anymore. I'd see the girl on Instagram living a life that feels like a vacation, and I'd ask myself: why do I need to go on vacation to feel good, and then work for most of my year?",
       "So what did I do? I became the woman who can have a personal brand. New habits, new standards, new goals, new taste, new identity. And the universe started giving me everything I needed. Everything came together without me even trying hard.",
       "But I needed the proof first. Proof that I could do it, so I can show you how.",
     ],
