@@ -100,3 +100,13 @@ Before Dec 18:
 - No refunds: the FAQ says all sales are final. Set the same in your Stan Store product settings so checkout matches the page.
 
 The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
+
+## Goddess Creator Club waitlist
+
+**goddess.allaiamedia.com/club** (allaiamedia.com/club sends people there too). Made for the club's Instagram bio.
+
+- She gives her first name, email and Instagram. Words live in `src/data/goddess-club.ts`; set `instagram` there to the club's handle and the page links to it.
+- Each signup goes three ways: your list (`/api/waitlist`, the same Upstash storage as the community), an email to `notifyEmail` through FormSubmit, and your Beehiiv newsletter so you can email everyone when doors open. Until the storage is connected the email copy is the record, so nothing is lost.
+- The first FormSubmit email asks you to confirm the address once. Click the link in it.
+- Signing up again with the same email updates her name and handle, it does not add her twice.
+- **See the list:** open goddess.allaiamedia.com/club#list, enter your host code, and download it as a spreadsheet.

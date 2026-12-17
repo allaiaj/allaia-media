@@ -13,6 +13,28 @@
       "permanent": true
     },
     {
+      "source": "/club",
+      "has": [
+        {
+          "type": "host",
+          "value": "allaiamedia.com"
+        }
+      ],
+      "destination": "https://goddess.allaiamedia.com/club",
+      "permanent": false
+    },
+    {
+      "source": "/club",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.allaiamedia.com"
+        }
+      ],
+      "destination": "https://goddess.allaiamedia.com/club",
+      "permanent": false
+    },
+    {
       "source": "/program",
       "has": [
         {
@@ -46,7 +68,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!_astro/|fonts/|img/|data/|api/|favicon|program).+)",
+      "source": "/((?!_astro/|fonts/|img/|data/|api/|favicon|program|club).+)",
       "has": [
         {
           "type": "host",
