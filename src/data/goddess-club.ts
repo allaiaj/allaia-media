@@ -49,7 +49,7 @@ export const club = {
   inside: [
     { glyph: '✧', h: 'Your goddess', p: 'Radiant, soft, magnetic and at home in your body. Everything else starts here.' },
     { glyph: '◇', h: 'Your personal brand', p: 'Your goddess, made visible. A page that grows, a name people know, and brand deals with the places you dream of.' },
-    { glyph: '✦', h: 'The fame', p: 'Being seen and known for exactly who you are. Your name, your face, your work, everywhere.' },
+    { glyph: '✦', h: 'Being seen', p: 'Recognised, admired and remembered for exactly who you are. Your name, your face, your work, known.' },
     { glyph: '◆', h: 'The opportunities', p: 'Doors that open for you. The invitations, the offers and the yes you did not have to chase.' },
     { glyph: '♥', h: 'The relationship', p: 'A love that chooses you, adores you, spoils you and stays. Flowers, trips and surprises because he wants to, not because you asked.' },
     { glyph: '◈', h: 'The money', p: 'Enough to stop checking prices, and the self-worth to keep it. We talk about it openly.' },

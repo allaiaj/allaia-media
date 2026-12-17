@@ -264,7 +264,7 @@ export const circle = {
   lead:
     'For the woman embodying her goddess, and the life that comes to meet her.',
   body:
-    'A personal brand that pays you. The money, the fame and a life that feels like a vacation. The right women around you, and the random days the universe spoils you. A club where we build it, together.',
+    'A personal brand that pays you. The money, being seen and a life that feels like a vacation. The right women around you, and the random days the universe spoils you. A club where we build it, together.',
   cta: { label: 'Join the waitlist', href: '/club' },
 };
 
