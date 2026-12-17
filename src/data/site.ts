@@ -262,9 +262,9 @@ export const circle = {
   eyebrow: 'COMMUNITY · WAITLIST OPEN',
   heading: 'Goddess Creator Club.',
   lead:
-    'For the woman calling in her dream life, and the friends to share it with.',
+    'For the woman building her personal brand and calling in her dream life, with the friends to share it with.',
   body:
-    'The money. The fame. A life that feels like a vacation. The right women around you, and the random days the universe spoils you. A club where we practise it, together.',
+    'A personal brand that pays you. The money, the fame and a life that feels like a vacation. The right women around you, and the random days the universe spoils you. A club where we build it, together.',
   cta: { label: 'Join the waitlist', href: '/club' },
 };
 
