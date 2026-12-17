@@ -213,14 +213,15 @@ const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instag
         const mail = payload.website ? Promise.resolve(false) : fetch(`https://formsubmit.co/ajax/${cfg.notifyEmail}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ _subject: `Goddess Creator Club waitlist: ${name}`, _template: 'table', _captcha: 'false', Name: name, Email: email, Instagram: '@' + instagram, Source: source || 'direct' }),
-        }).then((r) => r.ok).catch(() => false);
+        }).then(async (r) => r.ok && String((await r.json().catch(() => ({}))).success) === 'true').catch(() => false);
         if (!payload.website && cfg.newsletter) {
           const nf = new FormData(); nf.append('email', email);
           fetch(cfg.newsletter, { method: 'POST', mode: 'no-cors', body: nf }).catch(() => {});
         }
 
         const [a, m] = await Promise.all([api, mail]);
-        if (a.ok || m) {
+        // Only thank her once her details really landed: in your inbox, or in the list.
+        if (m || (a.ok && a.body.stored)) {
           try { localStorage.setItem(KEY, JSON.stringify({ name, at: Date.now() })); } catch {}
           thanks(name).focus();
           return;

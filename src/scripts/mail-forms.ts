@@ -36,7 +36,7 @@ function wire(form: HTMLFormElement) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ _subject: form.dataset.mail, _template: 'table', _captcha: 'false', ...fields, Page: location.origin + location.pathname }),
-    }).then((r) => r.ok).catch(() => false);
+    }).then(async (r) => r.ok && String((await r.json().catch(() => ({}))).success) === 'true').catch(() => false);
 
     // Keep the newsletter list growing too.
     if (form.action && /beehiiv\.com/.test(form.action)) {
