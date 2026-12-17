@@ -38,7 +38,7 @@ export const club = {
     'You want friends who talk about dreams, not about other people.',
     'You believe the universe is on your side, and you want the proof.',
   ],
-  whyMe: 'I built a life that feels like a vacation, 72K+ followers in eight months and brands like Dior Beauty in my work by becoming her first and letting everything else catch up. The club is how I did it, shared with the women who want it too.',
+  whyMe: 'I built a life that feels like a vacation, 72K+ followers in eight months, and paid work with luxury hotels and clothing brands, by becoming her first and letting everything else catch up. The club is how I did it, shared with the women who want it too.',
   formTitle: 'Join the waitlist',
   formLead: 'The waitlist hears first, and gets in first. Entry is by application.',
   consent: 'I will email you when doors open, and now and then before. Unsubscribe any time.',
