@@ -33,6 +33,8 @@ const json = (body, status = 200) =>
 
 const label = (k) => k.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase()).slice(0, 40);
 
+let lastDetail = '';
+
 function send(subject, fields) {
   return fetch(`https://formsubmit.co/ajax/${TO()}`, {
     method: 'POST',
@@ -48,9 +50,10 @@ function send(subject, fields) {
       const body = await r.json().catch(() => ({}));
       const ok = r.ok && String(body.success) === 'true';
       if (!ok) console.error('form: not delivered', r.status, body.message || '');
+      lastDetail = ok ? '' : `${r.status} ${String(body.message || '').slice(0, 160)}`;
       return ok;
     })
-    .catch((e) => { console.error('form: send failed', e.message); return false; });
+    .catch((e) => { console.error('form: send failed', e.message); lastDetail = 'network ' + e.message; return false; });
 }
 
 export async function POST(request) {
@@ -79,6 +82,6 @@ export async function POST(request) {
   const answer = await Promise.race([sending, new Promise((r) => setTimeout(() => r('later'), 8000))]);
   if (answer === 'later') { waitUntil(sending); return json({ ok: true, queued: true }); }
   if (answer) return json({ ok: true });
-  return json({ ok: false, message: 'That did not go through. Try again in a moment.' }, 502);
+  return json({ ok: false, message: 'That did not go through. Try again in a moment.', detail: lastDetail }, 502);
 }
 
