@@ -395,6 +395,8 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc-for ul { margin-top: 1rem; display: grid; gap: 0.8rem; }
       .gc-for li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; font-size: 1.15rem; line-height: 1.45; }
       .gc-for li span { color: #B88A50; }
+      /* Allaia's story is written all in lowercase, like her captions. */
+      .gc-story h2, .gc-story p.font-serif, .gc-story blockquote { text-transform: lowercase; }
       .gc-story > p.font-serif { margin-top: 0.9rem; font-size: 1.15rem; line-height: 1.6; color: #3A3530; }
       .gc-story blockquote { margin: 1.6rem 0 0.6rem; padding: 0.2rem 0 0.2rem 1.1rem; border-left: 2px solid #B88A50; font-size: clamp(1.6rem, 6vw, 2.1rem); line-height: 1.15; color: #8A5A2B; }
       .gc-story-close { color: #1A1A1A !important; }
