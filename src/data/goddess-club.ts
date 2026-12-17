@@ -66,22 +66,19 @@ export const club = {
   ],
   // Allaia's story, in her words. Shown as "My story" near the end.
   story: {
-    title: 'I had to be reborn, over and over.',
+    title: 'Manifestation is deeper than it looks.',
     paras: [
       "I'm so happy to be a student again, and lately I feel more in tune with the divine cosmic energy than ever.",
       "I share a lot about manifestation with you guys, and it looks all cute and girly and aspirational. But manifestation is actually rooted in spirituality and deep inner work.",
-      "Before I manifested the woman I am now, and all the previous chapters I've lived, starting from literally the bottom, I literally had to let all my old selves die and be reborn. Over and over.",
+      "Before I manifested the woman I am now, I had to let go of my old selves and be reborn. More than once.",
     ],
     quote: "The biggest block to manifesting your dream reality is always your attachment to your old self.",
     after: [
       "Because if you want a new reality, you cannot be the same person, with the same thoughts, the same self-beliefs and the same habits.",
       "I manifested this account and all of you here in a span of a few months, without ever posting videos before in my life.",
       "I was a shy, private woman, afraid to be seen. But I always knew it was my life purpose to be seen, and to inspire other women.",
-      "A year ago, I said goodbye to my old life. It was a stable life. I had a job, I had a business, I had security. I had everything. But that life didn't fit the life I wanted anymore. I'd see the girl on Instagram living a life that feels like a vacation, and I'd ask myself: why do I need to go on vacation to feel good, and then work for most of my year?",
-      "So what did I do? I became the woman who can have a personal brand. New habits, new standards, new goals, new taste, new identity. And the universe started giving me everything I needed. Everything came together without me even trying hard.",
-      "But I needed the proof first. Proof that I could do it, so I can show you how.",
     ],
-    close: "And I'm finally there. That's why I created the Goddess Creator Club. To show you the way to your dream life, by becoming the woman who can hold it.",
+    close: "There's so much more to my story, and I'll share it soon. The waitlist hears it first. That's why I created the Goddess Creator Club: to show you the way to your dream life, by becoming the woman who can hold it.",
   },
   // What joining the waitlist gives her, shown above the form.
   perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
