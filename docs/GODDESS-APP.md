@@ -113,4 +113,6 @@ The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
 
 ## Where forms go
 
-Every form on the site emails **allaiapower@gmail.com** through FormSubmit: the newsletter signup (footer and /newsletter), the Goddess Creator Circle waitlist, the Goddess Creator Program waitlist, the Goddess Creator Club waitlist and The Architecture application. Newsletter and waitlist signups are still added to Beehiiv too. To mark a new form, add `data-mail="Subject line"` (and optionally `data-thanks="…"`) to it; `src/scripts/mail-forms.ts` does the rest.
+Every form on the site emails **allaiapower@gmail.com** through FormSubmit: the newsletter signup (footer and /newsletter), the Goddess Creator Program waitlist, the Goddess Creator Club waitlist and The Architecture application. Newsletter and waitlist signups are still added to Beehiiv too. To mark a new form, add `data-mail="Subject line"` (and optionally `data-thanks="…"`) to it; `src/scripts/mail-forms.ts` does the rest.
+
+The Goddess Creator Circle is now the Goddess Creator Club. The old Circle page was removed; /goddess-creator-circle and /coven send people to goddess.allaiamedia.com/club, and the homepage section and footer link point there.

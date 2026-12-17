@@ -4,12 +4,22 @@
   "redirects": [
     {
       "source": "/coven",
-      "destination": "/goddess-creator-circle",
+      "destination": "https://goddess.allaiamedia.com/club",
       "permanent": true
     },
     {
       "source": "/coven/(.*)",
-      "destination": "/goddess-creator-circle",
+      "destination": "https://goddess.allaiamedia.com/club",
+      "permanent": true
+    },
+    {
+      "source": "/goddess-creator-circle",
+      "destination": "https://goddess.allaiamedia.com/club",
+      "permanent": true
+    },
+    {
+      "source": "/goddess-creator-circle/(.*)",
+      "destination": "https://goddess.allaiamedia.com/club",
       "permanent": true
     },
     {

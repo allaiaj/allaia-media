@@ -23,34 +23,14 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
       {circle.body}
     </p>
 
-    <form
-      action="https://allaia.beehiiv.com/subscribe?utm_source=site&utm_campaign=goddess-creator-circle"
-      data-mail="Goddess Creator Circle waitlist"
-      data-thanks="You are on the waitlist. You will hear first."
-      method="post"
-      class="reveal flex flex-col sm:flex-row gap-3 max-w-md mx-auto"
-    >
-      <label class="flex-1">
-        <span class="sr-only">Email address for the Goddess Creator Circle waitlist</span>
-        <input
-          type="email"
-          name="email"
-          required
-          placeholder="your email address"
-          class="w-full px-5 py-3.5 rounded-full bg-cream border border-ink/12 text-ink placeholder:text-ink-mute focus:border-terracotta focus:outline-none transition-colors duration-300 ease-editorial font-serif text-[1.05rem]"
-        />
-      </label>
-      <button type="submit" class="cta-dark whitespace-nowrap">
-        {circle.cta.label}
-        <ArrowUpRight size={11} />
-      </button>
-    </form>
+    <a href={circle.cta.href} class="reveal cta-dark">
+      {circle.cta.label}
+      <ArrowUpRight size={11} />
+    </a>
 
     <p class="reveal byline text-ink-mute mt-6">
       Embody her · create as her · get paid as her
     </p>
-    <a href={circle.cta.href} class="reveal byline text-terracotta hover:text-ink transition-colors inline-flex items-center gap-2 mt-4">
-      See what the Circle is <ArrowUpRight size={11} />
-    </a>
+
   </div>
 </section>
