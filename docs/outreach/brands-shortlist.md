@@ -74,13 +74,13 @@ These ratings come from what I already know. Each one is verified on the brand's
 | Tatcha | Japanese-inspired prestige |
 | Omorovicza | Hungarian luxury |
 | Aesop | Has Indonesian stores |
-| Dior Beauty (skincare) | You've worked with Dior before (carousel), a warm lead |
+| Dior Beauty (skincare) | Cold lead. No past work with Dior |
 | Guerlain | LVMH |
 
 ## Make-up (luxury)
 | Brand | Notes |
 |---|---|
-| Dior Beauty | Warm lead (past Dior carousel) |
+| Dior Beauty | Cold lead. No past work with Dior |
 | Chanel Beauty | Prestige house |
 | YSL Beauty | L'Oréal Luxe |
 | Armani Beauty | L'Oréal Luxe |
