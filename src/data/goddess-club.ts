@@ -70,7 +70,8 @@ export const club = {
     paras: [
       "It was a stable life. I was working in real estate. I had a job, I had a business, I was focused on my career. I had security. I had everything.",
       "But that life didn't fit the life I wanted anymore. I'd see the girl on Instagram living a life that feels like a vacation, and I'd ask myself: why do I need to go on vacation to feel good, and then work for most of my year?",
-      "I've had a lot of transformations in my life. I started from literally the bottom. And every time I manifested a new life, a new reality, I had to let go of the old one. I had to build a new identity.",
+      "I share a lot about manifestation, and on here it looks cute and girly and aspirational. But manifestation is actually rooted in spirituality and deep inner work.",
+      "I've had a lot of transformations in my life. I started from literally the bottom. And before I manifested the woman I am now, and every chapter I lived before her, I literally had to let all my old selves die and be reborn. Over and over.",
     ],
     quote: "Because you can't manifest a new life by staying the same person. You have to become the woman who lives that life.",
     after: [
