@@ -1,0 +1,322 @@
+---
+// Goddess Creator Club — the waitlist. Lives at goddess.allaiamedia.com/club,
+// for the club's Instagram bio. Signups go to /api/waitlist, with an email
+// backup to you and your newsletter. Words live in src/data/goddess-club.ts.
+// Allaia can download the list at /club#list with her host code.
+import '@styles/global.css';
+import { club } from '@data/goddess-club';
+
+const photo = '/img/portraits/DW5oFrOGIv_.jpg';
+const title = `${club.name} — join the waitlist`;
+const description = club.lead;
+const url = 'https://goddess.allaiamedia.com/club';
+const cfg = { notifyEmail: club.notifyEmail, newsletter: club.newsletter, instagram: club.instagram };
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6EFE6" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={'https://goddess.allaiamedia.com' + photo} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={photo} />
+  </head>
+  <body class="gc text-ink antialiased">
+    <script is:inline id="gc-cfg" type="application/json" set:html={JSON.stringify(cfg)} />
+
+    <main class="gc-wrap">
+      <!-- Photo and title -->
+      <header class="gc-hero">
+        <img src={photo} alt="Allaia in a white dress under the palms" class="gc-photo" width="1440" height="1920" fetchpriority="high" />
+        <div class="gc-hero-shade" aria-hidden="true"></div>
+        <div class="gc-hero-text">
+          <p class="gc-eyebrow"><span class="gc-dot" aria-hidden="true"></span>{club.eyebrow}</p>
+          <h1 class="font-display gc-h1">{club.title} <span class="italic gc-accent">{club.accent}</span></h1>
+          <p class="gc-by">with Allaia</p>
+        </div>
+      </header>
+
+      <div class="gc-body">
+        <p class="gc-lead font-serif">{club.lead}</p>
+
+        <!-- The form -->
+        <section class="gc-card" aria-labelledby="gc-form-h">
+          <div id="gc-join">
+            <h2 id="gc-form-h" class="font-display gc-h2">{club.formTitle}</h2>
+            <p class="gc-sub font-serif">{club.formLead}</p>
+            <form id="gc-form" class="gc-form" novalidate>
+              <label class="gc-field">
+                <span>First name</span>
+                <input name="name" type="text" autocomplete="given-name" maxlength="60" required placeholder="Sofia" />
+              </label>
+              <label class="gc-field">
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="you@email.com" />
+              </label>
+              <label class="gc-field">
+                <span>Instagram</span>
+                <div class="gc-at">
+                  <span aria-hidden="true">@</span>
+                  <input name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" required placeholder="yourname" />
+                </div>
+              </label>
+              <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="gc-honey" />
+              <p id="gc-error" class="gc-error" role="alert" hidden></p>
+              <button type="submit" class="gc-btn">{club.button}</button>
+              <p class="gc-consent">{club.consent} <a href="https://allaiamedia.com/privacy">Privacy</a></p>
+            </form>
+          </div>
+
+          <div id="gc-thanks" class="gc-thanks" hidden tabindex="-1">
+            <span class="gc-seal font-display italic" aria-hidden="true">✦</span>
+            <h2 class="font-display gc-h2"><span id="gc-thanks-h">{club.thanksTitle}</span><span class="italic gc-accent">.</span></h2>
+            <p class="gc-sub font-serif">{club.thanksLead}</p>
+            {club.instagram && (
+              <a class="gc-btn gc-btn-light" href={`https://instagram.com/${club.instagram}`} rel="noopener">Follow @{club.instagram}</a>
+            )}
+            <button type="button" id="gc-share" class="gc-link">Send it to a friend who is becoming her</button>
+            <button type="button" id="gc-another" class="gc-link gc-link-quiet">Add another name</button>
+          </div>
+        </section>
+
+        <!-- What it is -->
+        <section class="gc-inside" aria-labelledby="gc-inside-h">
+          <h2 id="gc-inside-h" class="gc-eyebrow gc-eyebrow-dark">Inside the club</h2>
+          <ul>
+            {club.inside.map((x) => (
+              <li>
+                <span class="gc-glyph font-display italic" aria-hidden="true">{x.glyph}</span>
+                <div>
+                  <h3 class="font-display">{x.h}</h3>
+                  <p class="font-serif">{x.p}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <p class="gc-closing font-display italic">{club.closing}</p>
+        <button type="button" class="gc-btn gc-again" data-scroll-form>{club.button}</button>
+
+        <footer class="gc-foot">
+          {club.instagram && <a href={`https://instagram.com/${club.instagram}`} rel="noopener">@{club.instagram}</a>}
+          <a href="https://allaiamedia.com">allaiamedia.com</a>
+        </footer>
+      </div>
+
+      <!-- Allaia only: /club#list -->
+      <section id="gc-admin" class="gc-card gc-admin" hidden aria-labelledby="gc-admin-h">
+        <h2 id="gc-admin-h" class="font-display gc-h2">Your waitlist</h2>
+        <form id="gc-admin-form" class="gc-form">
+          <label class="gc-field"><span>Your host code</span><input name="code" type="password" autocomplete="off" required /></label>
+          <button type="submit" class="gc-btn">Show the list</button>
+        </form>
+        <p id="gc-admin-out" class="gc-sub font-serif" role="status"></p>
+        <div id="gc-admin-list"></div>
+      </section>
+    </main>
+
+    <script>
+      const cfg = JSON.parse(document.getElementById('gc-cfg')!.textContent || '{}');
+      const form = document.getElementById('gc-form') as HTMLFormElement;
+      const err = document.getElementById('gc-error')!;
+      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+      const KEY = 'gcc:joined';
+
+      const handle = (s: string) => {
+        let h = s.trim();
+        const m = h.match(/instagram\.com\/([^/?#\s]+)/i);
+        if (m) h = m[1];
+        return h.replace(/^@+/, '').replace(/\/+$/, '');
+      };
+      const showError = (msg: string, field?: string) => {
+        err.textContent = msg; err.hidden = false;
+        form.querySelectorAll('input').forEach((i) => i.removeAttribute('aria-invalid'));
+        if (field) { const i = form.elements.namedItem(field) as HTMLInputElement | null; if (i) { i.setAttribute('aria-invalid', 'true'); i.focus(); } }
+      };
+      const thanks = (name: string) => {
+        document.getElementById('gc-join')!.hidden = true;
+        const t = document.getElementById('gc-thanks')!;
+        document.getElementById('gc-thanks-h')!.textContent = name ? `You are on the list, ${name}` : 'You are on the list';
+        t.hidden = false;
+        document.querySelectorAll<HTMLElement>('[data-scroll-form]').forEach((b) => (b.hidden = true));
+        return t;
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (saved && location.hash !== '#again') thanks(saved.name || '');
+      } catch {}
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        err.hidden = true;
+        const fd = new FormData(form);
+        const name = String(fd.get('name') || '').replace(/\s+/g, ' ').trim();
+        const email = String(fd.get('email') || '').trim();
+        const instagram = handle(String(fd.get('instagram') || ''));
+        if (!name) return showError('Add your first name.', 'name');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError('Check your email address.', 'email');
+        if (!/^[A-Za-z0-9._]{1,30}$/.test(instagram)) return showError('Add your Instagram handle, like @yourname.', 'instagram');
+
+        btn.disabled = true; btn.textContent = 'Adding you…';
+        const source = new URLSearchParams(location.search).get('utm_source') || (document.referrer.includes('instagram') ? 'instagram' : '');
+        const payload = { name, email, instagram, website: String(fd.get('website') || ''), source };
+
+        // 1. Your list. 2. An email to you, so nothing is lost while the list
+        // storage is not connected. 3. Your newsletter, so you can email them.
+        const api = fetch('/api/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+          .then(async (r) => ({ ok: r.ok, body: await r.json().catch(() => ({})) }))
+          .catch(() => ({ ok: false, body: {} as any }));
+        const mail = payload.website ? Promise.resolve(false) : fetch(`https://formsubmit.co/ajax/${cfg.notifyEmail}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: `Goddess Creator Club waitlist: ${name}`, _template: 'table', _captcha: 'false', Name: name, Email: email, Instagram: '@' + instagram, Source: source || 'direct' }),
+        }).then((r) => r.ok).catch(() => false);
+        if (!payload.website && cfg.newsletter) {
+          const nf = new FormData(); nf.append('email', email);
+          fetch(cfg.newsletter, { method: 'POST', mode: 'no-cors', body: nf }).catch(() => {});
+        }
+
+        const [a, m] = await Promise.all([api, mail]);
+        if (a.ok || m) {
+          try { localStorage.setItem(KEY, JSON.stringify({ name, at: Date.now() })); } catch {}
+          thanks(name).focus();
+          return;
+        }
+        btn.disabled = false; btn.textContent = form.dataset.label || 'Join the waitlist';
+        const b = a.body || {};
+        showError(b.message || 'That did not go through. Check your connection and try again.', ['name', 'email', 'instagram'].includes(b.error) ? b.error : undefined);
+      });
+      form.dataset.label = btn.textContent || '';
+
+      document.querySelectorAll<HTMLElement>('[data-scroll-form]').forEach((b) => b.addEventListener('click', () => {
+        document.getElementById('gc-form-h')!.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => (form.elements.namedItem('name') as HTMLInputElement).focus({ preventScroll: true }), 500);
+      }));
+
+      document.getElementById('gc-another')!.addEventListener('click', () => {
+        try { localStorage.removeItem(KEY); } catch {}
+        form.reset(); btn.disabled = false; btn.textContent = form.dataset.label || 'Join the waitlist';
+        document.getElementById('gc-thanks')!.hidden = true; document.getElementById('gc-join')!.hidden = false;
+        document.querySelectorAll<HTMLElement>('[data-scroll-form]').forEach((b) => (b.hidden = false));
+        (form.elements.namedItem('name') as HTMLInputElement).focus();
+      });
+
+      document.getElementById('gc-share')!.addEventListener('click', async (e) => {
+        const b = e.currentTarget as HTMLButtonElement;
+        const data = { title: 'Goddess Creator Club', text: 'The Goddess Creator Club waitlist is open. Put your name down with me.', url: location.origin + location.pathname };
+        try {
+          if (navigator.share) await navigator.share(data);
+          else { await navigator.clipboard.writeText(`${data.text} ${data.url}`); b.textContent = 'Link copied'; }
+        } catch {}
+      });
+
+      // Allaia's view of the list.
+      const admin = document.getElementById('gc-admin')!;
+      const openAdmin = () => { if (location.hash === '#list') { admin.hidden = false; admin.scrollIntoView(); } };
+      openAdmin(); addEventListener('hashchange', openAdmin);
+      const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+      document.getElementById('gc-admin-form')!.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const code = String(new FormData(e.currentTarget as HTMLFormElement).get('code') || '');
+        const out = document.getElementById('gc-admin-out')!; const list = document.getElementById('gc-admin-list')!;
+        out.textContent = 'Opening…'; list.innerHTML = '';
+        const r = await fetch('/api/waitlist', { headers: { 'x-gcp-code': code } }).catch(() => null);
+        const body = r ? await r.json().catch(() => ({})) : {};
+        if (!r || !r.ok) { out.textContent = body.message || 'That did not work. Try again.'; return; }
+        out.textContent = `${body.count} ${body.count === 1 ? 'woman' : 'women'} on the waitlist.`;
+        const csv = document.createElement('button'); csv.type = 'button'; csv.className = 'gc-btn gc-btn-light'; csv.textContent = 'Download as a spreadsheet';
+        csv.onclick = async () => {
+          const c = await fetch('/api/waitlist?format=csv', { headers: { 'x-gcp-code': code } });
+          const a = document.createElement('a'); a.href = URL.createObjectURL(await c.blob()); a.download = 'goddess-creator-club-waitlist.csv'; a.click();
+        };
+        list.append(csv);
+        const ul = document.createElement('ol'); ul.className = 'gc-admin-list';
+        ul.innerHTML = body.people.slice().reverse().map((p: any) => `<li><b>${esc(p.name)}</b> · ${esc(p.email)} · <a href="https://instagram.com/${esc(p.instagram)}" rel="noopener">@${esc(p.instagram)}</a><span>${new Date(p.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span></li>`).join('');
+        list.append(ul);
+      });
+    </script>
+
+    <style is:global>
+      .gc [hidden] { display: none !important; }
+      .gc { background: #F6EFE6; min-height: 100svh; }
+      .gc-wrap { max-width: 1180px; margin: 0 auto; }
+      .gc-hero { position: relative; height: min(68svh, 640px); overflow: hidden; border-radius: 0 0 2rem 2rem; }
+      .gc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+      .gc-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,20,14,0.05) 35%, rgba(26,20,14,0.62) 100%); }
+      .gc-hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 1.5rem 1.8rem; color: #FAF6EE; }
+      .gc-eyebrow { display: inline-flex; align-items: center; gap: 0.55rem; font: 500 0.7rem/1 Inter, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; }
+      .gc-dot { width: 7px; height: 7px; border-radius: 999px; background: #EED9A8; box-shadow: 0 0 0 4px rgba(238,217,168,0.3); animation: gc-pulse 2.4s ease-in-out infinite; }
+      @keyframes gc-pulse { 50% { box-shadow: 0 0 0 8px rgba(238,217,168,0); } }
+      .gc-h1 { margin-top: 0.8rem; font-size: clamp(3rem, 13vw, 5.6rem); line-height: 0.92; letter-spacing: -0.01em; }
+      .gc-hero .gc-accent { color: #F3DDB0; }
+      .gc-by { margin-top: 0.7rem; font: italic 400 1.15rem/1 'Instrument Serif', serif; opacity: 0.9; }
+      .gc-accent { color: #B85542; }
+      .gc-body { padding: 1.8rem 1.25rem 3rem; display: grid; gap: 1.8rem; }
+      .gc-lead { font-size: clamp(1.3rem, 4.6vw, 1.6rem); line-height: 1.45; color: #3A3530; }
+      .gc-card { background: #FFFCF7; border: 1px solid rgba(184,138,80,0.22); border-radius: 1.75rem; padding: 1.6rem 1.35rem; box-shadow: 0 24px 60px -30px rgba(107,79,61,0.35); }
+      .gc-h2 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.02; }
+      .gc-sub { margin-top: 0.5rem; font-size: 1.15rem; color: #7A6F62; }
+      .gc-form { margin-top: 1.3rem; display: grid; gap: 0.95rem; }
+      .gc-field { display: grid; gap: 0.4rem; }
+      .gc-field > span { font: 500 0.72rem/1 Inter, sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: #8A5A2B; }
+      .gc-field input { width: 100%; min-height: 52px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(26,26,26,0.14); background: #FFF; font: 400 1.1rem/1.2 'Instrument Serif', Georgia, serif; color: #1A1A1A; transition: border-color 200ms, box-shadow 200ms; }
+      .gc-field input:focus { outline: none; border-color: #B85542; box-shadow: 0 0 0 4px rgba(184,85,66,0.12); }
+      .gc-field input[aria-invalid=true] { border-color: #B85542; }
+      .gc-at { position: relative; }
+      .gc-at > span { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-52%); font: 400 1.1rem/1 'Instrument Serif', serif; color: #7A6F62; }
+      .gc-at input { padding-left: 2.05rem; }
+      .gc-honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+      .gc-error { color: #8E3D2F; font: 500 0.9rem/1.4 Inter, sans-serif; }
+      .gc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 1.6rem; border-radius: 999px; background: #1A1A1A; color: #FAF6EE; font: 500 0.85rem/1 Inter, sans-serif; letter-spacing: 0.06em; transition: transform 200ms, opacity 200ms, background 200ms; text-decoration: none; }
+      .gc-btn:hover { background: #3A3530; }
+      .gc-btn:active { transform: scale(0.98); }
+      .gc-btn:disabled { opacity: 0.6; }
+      .gc-btn-light { background: linear-gradient(135deg, #F3E2C2, #E8B496); color: #3A2A1C; }
+      .gc-btn-light:hover { background: linear-gradient(135deg, #F6E8CD, #EDBFA3); }
+      .gc-consent { font: 400 0.8rem/1.5 Inter, sans-serif; color: #7A6F62; }
+      .gc-consent a, .gc-link { color: #8E3D2F; text-decoration: underline; text-underline-offset: 3px; }
+      .gc-link { font: 500 0.85rem/1.4 Inter, sans-serif; background: none; border: 0; padding: 0; cursor: pointer; justify-self: start; }
+      .gc-link-quiet { color: #7A6F62; }
+      .gc-thanks { display: grid; gap: 0.9rem; justify-items: start; outline: none; }
+      .gc-seal { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border-radius: 999px; background: linear-gradient(135deg, #F3E2C2, #E8B496); color: #8A5A2B; font-size: 1.4rem; }
+      .gc-inside ul { margin-top: 1rem; display: grid; gap: 1.1rem; }
+      .gc-eyebrow-dark { color: #8A5A2B; }
+      .gc-inside li { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+      .gc-glyph { display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 999px; background: #FFFCF7; border: 1px solid rgba(184,138,80,0.3); color: #8A5A2B; font-size: 1.1rem; }
+      .gc-inside h3 { font-size: 1.55rem; line-height: 1.1; }
+      .gc-inside p { margin-top: 0.3rem; font-size: 1.08rem; line-height: 1.5; color: #3A3530; }
+      .gc-closing { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.2; color: #8A5A2B; }
+      .gc-again { justify-self: start; }
+      .gc-foot { display: flex; gap: 1.2rem; font: 500 0.78rem/1 Inter, sans-serif; letter-spacing: 0.08em; color: #7A6F62; padding-top: 1rem; border-top: 1px solid rgba(26,26,26,0.08); }
+      .gc-foot a { color: inherit; text-decoration: none; }
+      .gc-admin { margin: 0 1.25rem 3rem; }
+      .gc-admin-list { margin-top: 1rem; display: grid; gap: 0.5rem; font: 400 0.92rem/1.4 Inter, sans-serif; }
+      .gc-admin-list li { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(26,26,26,0.08); overflow-wrap: anywhere; }
+      .gc-admin-list span { margin-left: auto; color: #7A6F62; }
+      .gc-admin-list a { color: #8E3D2F; }
+      #gc-admin-list { display: grid; gap: 0.6rem; margin-top: 1rem; justify-items: start; }
+      @media (prefers-reduced-motion: reduce) { .gc-dot { animation: none; } }
+
+      @media (min-width: 900px) {
+        .gc-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.5rem; padding: 2rem 2.5rem 0; align-items: start; }
+        .gc-hero { position: sticky; top: 2rem; height: calc(100svh - 4rem); border-radius: 2rem; }
+        .gc-hero-text { padding: 0 2.2rem 2.4rem; }
+        .gc-body { padding: 2.5rem 0 3rem; gap: 2.2rem; }
+        .gc-card { padding: 2.2rem 2rem; }
+        .gc-admin { grid-column: 1 / -1; margin: 0 0 3rem; }
+      }
+    </style>
+  </body>
+</html>
