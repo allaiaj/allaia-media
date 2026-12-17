@@ -48,9 +48,13 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       </header>
 
       <div class="gc-body">
-        <div>
+        <div class="gc-reveal">
           <p class="gc-lead font-display italic">{club.lead}</p>
-          <p class="gc-body-p font-serif">{club.body}</p>
+          <ul class="gc-proof">
+            {club.proof.map((x) => (
+              <li><b class="font-display">{x.big}</b><span>{x.small}</span></li>
+            ))}
+          </ul>
         </div>
 
         <!-- The form -->
@@ -58,6 +62,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
           <div id="gc-join">
             <h2 id="gc-form-h" class="font-display gc-h2">{club.formTitle}</h2>
             <p class="gc-sub font-serif">{club.formLead}</p>
+            <ul class="gc-perks">{club.perks.map((x) => <li><span aria-hidden="true">✦</span>{x}</li>)}</ul>
             <form id="gc-form" class="gc-form" novalidate>
               <label class="gc-field">
                 <span>First name</span>
@@ -85,17 +90,20 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
             <span class="gc-seal font-display italic" aria-hidden="true">✦</span>
             <h2 class="font-display gc-h2"><span id="gc-thanks-h">{club.thanksTitle}</span><span class="italic gc-accent">.</span></h2>
             <p class="gc-sub font-serif">{club.thanksLead}</p>
-            {club.instagram && (
-              <a class="gc-btn gc-btn-light" href={`https://instagram.com/${club.instagram}`} rel="noopener">Follow @{club.instagram}</a>
-            )}
-            <button type="button" id="gc-share" class="gc-link">Send it to a friend who is becoming her</button>
+            <p class="gc-eyebrow gc-eyebrow-dark gc-next-h">What happens now</p>
+            <ol class="gc-next">{club.next.map((x, i) => <li><span class="font-display italic" aria-hidden="true">{i + 1}</span><p class="font-serif">{x}</p></li>)}</ol>
+            <div class="gc-thanks-actions">
+              <a class="gc-btn" href={`https://instagram.com/${club.instagram || club.allaia}`} rel="noopener">Follow @{club.instagram || club.allaia}</a>
+              <button type="button" id="gc-share" class="gc-btn gc-btn-light">Send it to a friend</button>
+            </div>
             <button type="button" id="gc-another" class="gc-link gc-link-quiet">Add another name</button>
           </div>
         </section>
 
         <!-- From / to -->
-        <section class="gc-shift" aria-labelledby="gc-shift-h">
+        <section class="gc-shift gc-reveal" aria-labelledby="gc-shift-h">
           <h2 id="gc-shift-h" class="font-display gc-h2">{club.shiftTitle}</h2>
+          <p class="gc-body-p font-serif">{club.body}</p>
           <div class="gc-shift-grid">
             <div class="gc-shift-col gc-out">
               <p class="gc-eyebrow">What you are leaving</p>
@@ -109,7 +117,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         </section>
 
         <!-- What I teach -->
-        <section class="gc-inside" aria-labelledby="gc-teach-h">
+        <section class="gc-inside gc-reveal" aria-labelledby="gc-teach-h">
           <p class="gc-eyebrow gc-eyebrow-dark">The practice</p>
           <h2 id="gc-teach-h" class="font-display gc-h2 mt-3">{club.teachTitle}</h2>
           <ul>
@@ -126,7 +134,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         </section>
 
         <!-- What it is -->
-        <section class="gc-inside" aria-labelledby="gc-inside-h">
+        <section class="gc-inside gc-grid gc-reveal" aria-labelledby="gc-inside-h">
           <h2 id="gc-inside-h" class="gc-eyebrow gc-eyebrow-dark">{club.insideTitle}</h2>
           <ul>
             {club.inside.map((x) => (
@@ -141,24 +149,32 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
           </ul>
         </section>
 
-        <section class="gc-card gc-for" aria-labelledby="gc-for-h">
+        <section class="gc-card gc-for gc-reveal" aria-labelledby="gc-for-h">
           <h2 id="gc-for-h" class="gc-eyebrow gc-eyebrow-dark">It is for you if</h2>
           <ul>{club.forYou.map((x) => <li class="font-serif"><span aria-hidden="true">✦</span>{x}</li>)}</ul>
         </section>
 
-        <section class="gc-why" aria-labelledby="gc-why-h">
+        <section class="gc-why gc-reveal" aria-labelledby="gc-why-h">
           <h2 id="gc-why-h" class="gc-eyebrow gc-eyebrow-dark">Why me</h2>
           <p class="font-serif">{club.whyMe}</p>
         </section>
 
-        <p class="gc-closing font-display italic">{club.closing}</p>
-        <button type="button" class="gc-btn gc-again" data-scroll-form>{club.button}</button>
+        <div class="gc-end gc-reveal">
+          <p class="gc-closing font-display italic">{club.closing}</p>
+          <button type="button" class="gc-btn gc-again" data-scroll-form>{club.button}</button>
+        </div>
 
         <footer class="gc-foot">
           {club.instagram && <a href={`https://instagram.com/${club.instagram}`} rel="noopener">@{club.instagram}</a>}
           <a href={`https://instagram.com/${club.allaia}`} rel="noopener">@{club.allaia}</a>
           <a href="https://allaiamedia.com">allaiamedia.com</a>
         </footer>
+      </div>
+
+      <!-- Phone: a bar that keeps the button in reach -->
+      <div id="gc-bar" class="gc-bar" aria-hidden="true">
+        <span class="font-display italic">Goddess Creator Club</span>
+        <button type="button" class="gc-btn" tabindex="-1" data-scroll-form>{club.button}</button>
       </div>
 
       <!-- Allaia only: /club#list -->
@@ -269,6 +285,26 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         } catch {}
       });
 
+      // The phone bar shows once the photo has scrolled away, and hides
+      // while the form is on screen or once she has joined.
+      const bar = document.getElementById('gc-bar')!;
+      const seen = { hero: true, form: false };
+      const setBar = () => {
+        const joined = !document.getElementById('gc-thanks')!.hidden;
+        bar.classList.toggle('is-on', !seen.hero && !seen.form && !joined);
+      };
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => {
+          es.forEach((x) => { if (x.target.classList.contains('gc-hero')) seen.hero = x.isIntersecting; else seen.form = x.isIntersecting; });
+          setBar();
+        });
+        io.observe(document.querySelector('.gc-hero')!); io.observe(document.querySelector('.gc-card')!);
+        const rv = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('is-in'); rv.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.gc-reveal').forEach((el) => rv.observe(el));
+        document.documentElement.classList.add('gc-js');
+      }
+      document.getElementById('gc-form')!.addEventListener('submit', () => setTimeout(setBar, 1500));
+
       // Allaia's view of the list.
       const admin = document.getElementById('gc-admin')!;
       const openAdmin = () => { if (location.hash === '#list') { admin.hidden = false; admin.scrollIntoView(); } };
@@ -300,6 +336,31 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc { background: #F6EFE6; min-height: 100svh; }
       .gc-wrap { max-width: 1180px; margin: 0 auto; }
       .gc-hero { position: relative; height: min(68svh, 640px); overflow: hidden; border-radius: 0 0 2rem 2rem; }
+      .gc-proof { margin-top: 1.4rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+      .gc-proof li { display: grid; gap: 0.3rem; align-content: start; padding: 0.9rem 0.75rem; border-radius: 1.1rem; background: rgba(255,252,247,0.7); border: 1px solid rgba(184,138,80,0.2); }
+      .gc-proof b { font-weight: 400; font-size: 1.7rem; line-height: 1; color: #1A1A1A; }
+      .gc-proof span { font: 400 0.72rem/1.35 Inter, sans-serif; color: #7A6F62; }
+      .gc-perks { margin-top: 1rem; display: grid; gap: 0.45rem; }
+      .gc-perks li { display: flex; gap: 0.55rem; align-items: baseline; font: 400 0.92rem/1.4 Inter, sans-serif; color: #3A3530; }
+      .gc-perks span { color: #B88A50; }
+      .gc-next-h { margin-top: 0.4rem; }
+      .gc-next { display: grid; gap: 0.7rem; width: 100%; }
+      .gc-next li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.7rem; align-items: start; }
+      .gc-next li span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: #F3E2C2; color: #8A5A2B; font-size: 1.05rem; }
+      .gc-next li p { font-size: 1.08rem; line-height: 1.4; color: #3A3530; padding-top: 0.2rem; }
+      .gc-thanks-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.3rem; }
+      .gc-grid ul { gap: 0.8rem; }
+      .gc-grid li { background: #FFFCF7; border: 1px solid rgba(184,138,80,0.18); border-radius: 1.4rem; padding: 1.1rem 1.1rem 1.2rem; }
+      .gc-grid .gc-glyph { background: linear-gradient(135deg, #F3E2C2, #EDC9AE); border: 0; }
+      @media (min-width: 600px) { .gc-grid ul { grid-template-columns: 1fr 1fr; } .gc-grid li { grid-template-columns: 1fr; gap: 0.7rem; } .gc-grid li:first-child { grid-column: 1 / -1; grid-template-columns: auto 1fr; } }
+      .gc-end { display: grid; gap: 1.2rem; }
+      .gc-bar { position: fixed; left: 0.75rem; right: 0.75rem; bottom: calc(0.75rem + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.5rem 0.5rem 0.5rem 1.2rem; border-radius: 999px; background: rgba(255,252,247,0.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(184,138,80,0.25); box-shadow: 0 18px 40px -18px rgba(60,40,25,0.45); transform: translateY(160%); transition: transform 350ms cubic-bezier(.2,.8,.2,1); }
+      .gc-bar.is-on { transform: none; }
+      .gc-bar span { font-size: 1.1rem; color: #1A1A1A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .gc-bar .gc-btn { min-height: 46px; padding: 0 1.2rem; flex: none; }
+      .gc-js .gc-reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
+      .gc-js .gc-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) { .gc-js .gc-reveal { opacity: 1; transform: none; transition: none; } .gc-bar { transition: none; } }
       .gc-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
       .gc-hero-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(26,20,14,0.05) 35%, rgba(26,20,14,0.62) 100%); }
       .gc-hero-text { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 1.5rem 1.8rem; color: #FAF6EE; }
@@ -310,7 +371,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc-hero .gc-accent { color: #F3DDB0; }
       .gc-by { margin-top: 0.7rem; font: italic 400 1.15rem/1 'Instrument Serif', serif; opacity: 0.9; }
       .gc-accent { color: #B85542; }
-      .gc-body { padding: 1.8rem 1.25rem 3rem; display: grid; gap: 1.8rem; }
+      .gc-body { padding: 1.8rem 1.25rem 6rem; display: grid; gap: 1.8rem; }
       .gc-lead { font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.1; color: #1A1A1A; }
       .gc-body-p { margin-top: 0.9rem; font-size: clamp(1.15rem, 4.2vw, 1.3rem); line-height: 1.5; color: #3A3530; }
       .gc-shift-grid { margin-top: 1.2rem; display: grid; gap: 0.9rem; }
@@ -382,6 +443,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         .gc-body { padding: 2.5rem 0 3rem; gap: 2.2rem; }
         .gc-card { padding: 2.2rem 2rem; }
         .gc-admin { grid-column: 1 / -1; margin: 0 0 3rem; }
+        .gc-bar { display: none; }
       }
     </style>
   </body>
