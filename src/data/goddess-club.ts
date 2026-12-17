@@ -1,5 +1,5 @@
-// Goddess Creator Club — the waitlist page at goddess.allaiamedia.com/club
-// (allaiamedia.com/club sends people there too). Edit the words here.
+// Goddess Creator Club — the waitlist page at allaiamedia.com/club
+// (goddess.allaiamedia.com/club sends people here too). Edit the words here.
 
 export const club = {
   name: 'Goddess Creator Club',

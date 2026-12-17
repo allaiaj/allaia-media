@@ -4,45 +4,23 @@
   "redirects": [
     {
       "source": "/coven",
-      "destination": "https://goddess.allaiamedia.com/club",
+      "destination": "/club",
       "permanent": true
     },
     {
       "source": "/coven/(.*)",
-      "destination": "https://goddess.allaiamedia.com/club",
+      "destination": "/club",
       "permanent": true
     },
     {
       "source": "/goddess-creator-circle",
-      "destination": "https://goddess.allaiamedia.com/club",
+      "destination": "/club",
       "permanent": true
     },
     {
       "source": "/goddess-creator-circle/(.*)",
-      "destination": "https://goddess.allaiamedia.com/club",
+      "destination": "/club",
       "permanent": true
-    },
-    {
-      "source": "/club",
-      "has": [
-        {
-          "type": "host",
-          "value": "allaiamedia.com"
-        }
-      ],
-      "destination": "https://goddess.allaiamedia.com/club",
-      "permanent": false
-    },
-    {
-      "source": "/club",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.allaiamedia.com"
-        }
-      ],
-      "destination": "https://goddess.allaiamedia.com/club",
-      "permanent": false
     },
     {
       "source": "/program",
@@ -78,7 +56,7 @@
       "permanent": false
     },
     {
-      "source": "/((?!_astro/|fonts/|img/|data/|api/|favicon|program|club).+)",
+      "source": "/((?!_astro/|fonts/|img/|data/|api/|favicon|program).+)",
       "has": [
         {
           "type": "host",
@@ -88,10 +66,5 @@
       "destination": "https://allaiamedia.com/$1",
       "permanent": false
     }
-  ],
-  "functions": {
-    "api/forms.js": {
-      "maxDuration": 60
-    }
-  }
+  ]
 }

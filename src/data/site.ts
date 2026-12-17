@@ -265,7 +265,7 @@ export const circle = {
     'For the woman calling in her dream life, and the friends to share it with.',
   body:
     'The money. The fame. A life that feels like a vacation. The right women around you, and the random days the universe spoils you. A club where we practise it, together.',
-  cta: { label: 'Join the waitlist', href: 'https://goddess.allaiamedia.com/club' },
+  cta: { label: 'Join the waitlist', href: '/club' },
 };
 
 // The Operator — anthracite section, COO at Blacklyne
@@ -454,7 +454,7 @@ export const footerNav = {
     { label: 'The Studio', href: '/the-studio' },
     { label: 'Book', href: '/book' },
     { label: 'Brand Collabs', href: '/brand-collabs' },
-    { label: 'Goddess Creator Club', href: 'https://goddess.allaiamedia.com/club' },
+    { label: 'Goddess Creator Club', href: '/club' },
     { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
   ],
   work: [
