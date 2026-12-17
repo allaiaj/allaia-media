@@ -77,6 +77,8 @@ export const club = {
       "Because if you want a new reality, you cannot be the same person, with the same thoughts, the same self-beliefs and the same habits.",
       "I manifested this account and all of you here in a span of a few months, without ever posting videos before in my life.",
       "I was a shy, private woman, afraid to be seen. But I always knew it was my life purpose to be seen, and to inspire other women.",
+      "This is about embodying the goddess in you, finding your power, and manifesting the beautiful life you've been dreaming about.",
+      "And no, it's never about resources. The universe always provides for those who are ready to receive.",
     ],
     close: "There's so much more to my story, and I'll share it soon. The waitlist hears it first. That's why I created the Goddess Creator Club: to show you the way to your dream life, by becoming the woman who can hold it.",
   },
