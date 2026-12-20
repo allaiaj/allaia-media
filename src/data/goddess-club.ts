@@ -69,6 +69,20 @@ export const club = {
   perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
   // What happens after she joins.
   next: ['Watch your inbox. My first letter is on its way.', 'Follow me on Instagram, where I share it as it happens.', 'Send this to the friend you want beside you.'],
+  // Group travel. Dates and places go to the waitlist first.
+  retreats: {
+    eyebrow: 'Goddess retreats',
+    title: 'And we travel together.',
+    lead: 'A few times a year, the club leaves the screen. Goddess retreats with the women you have been becoming her beside, in places like Bali and Dubai. The life we are calling in, lived together for a few days.',
+    items: [
+      { h: 'Rituals', p: 'Sunrise practice, full moon ceremonies and affirmations by the water.' },
+      { h: 'Content days', p: 'We shoot together, so you come home with photos and videos of her.' },
+      { h: 'Slow luxury', p: 'Spa mornings, beach days, and long dinners that feel like a dream.' },
+      { h: 'Sisterhood', p: 'The women you meet there become your friends for life.' },
+    ],
+    note: 'Dates and places go to the waitlist first.',
+    optIn: 'Tell me first about goddess retreats',
+  },
   formTitle: 'Claim your place',
   formLead: 'The waitlist hears first and gets in first. Entry is by application.',
   consent: 'I will email you when doors open, and now and then before. Unsubscribe any time.',

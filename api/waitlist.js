@@ -64,8 +64,8 @@ export async function GET(request) {
   const rows = emails.length ? (await redis([['HMGET', 'gcc:waitlist', ...emails]]))[0] : [];
   const people = rows.filter(Boolean).map((r) => JSON.parse(r));
   if (new URL(request.url).searchParams.get('format') === 'csv') {
-    const lines = [['Joined', 'Name', 'Email', 'Instagram', 'Profile'].join(',')].concat(
-      people.map((p) => [new Date(p.at).toISOString().slice(0, 16).replace('T', ' '), p.name, p.email, p.instagram, p.instagram ? `https://instagram.com/${p.instagram}` : ''].map(csvCell).join(',')),
+    const lines = [['Joined', 'Name', 'Email', 'Instagram', 'Profile', 'Retreats'].join(',')].concat(
+      people.map((p) => [new Date(p.at).toISOString().slice(0, 16).replace('T', ' '), p.name, p.email, p.instagram, p.instagram ? `https://instagram.com/${p.instagram}` : '', p.retreats ? 'Yes' : ''].map(csvCell).join(',')),
     );
     return new Response(lines.join('\n') + '\n', {
       headers: {
@@ -93,7 +93,7 @@ export async function POST(request) {
   // Signing up twice with the same email updates her name and handle.
   const [existing] = await redis([['HGET', 'gcc:waitlist', email]]);
   const prev = existing ? JSON.parse(existing) : null;
-  const person = { name, email, instagram, at: prev ? prev.at : Date.now(), source: String(body.source || '').slice(0, 40) };
+  const person = { name, email, instagram, at: prev ? prev.at : Date.now(), source: String(body.source || '').slice(0, 40), retreats: body.retreats === true || (prev ? !!prev.retreats : false) };
   await redis([
     ['HSET', 'gcc:waitlist', email, JSON.stringify(person)],
     ['ZADD', 'gcc:waitlist:order', 'NX', person.at, email],

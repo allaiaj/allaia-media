@@ -80,6 +80,10 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
                   <input name="instagram" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="80" required placeholder="yourname" />
                 </div>
               </label>
+              <label class="gc-check">
+                <input name="retreats" type="checkbox" value="yes" />
+                <span>{club.retreats.optIn}</span>
+              </label>
               <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="gc-honey" />
               <p id="gc-error" class="gc-error" role="alert" hidden></p>
               <button type="submit" class="gc-btn">{club.button}</button>
@@ -147,6 +151,18 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
               </li>
             ))}
           </ul>
+        </section>
+
+        <section class="gc-retreats gc-reveal" aria-labelledby="gc-retreats-h">
+          <p class="gc-eyebrow">{club.retreats.eyebrow}</p>
+          <h2 id="gc-retreats-h" class="font-display gc-h2 mt-3">{club.retreats.title}</h2>
+          <p class="font-serif gc-retreats-lead">{club.retreats.lead}</p>
+          <ul>
+            {club.retreats.items.map((x) => (
+              <li><h3 class="font-display">{x.h}</h3><p class="font-serif">{x.p}</p></li>
+            ))}
+          </ul>
+          <p class="gc-retreats-note"><span aria-hidden="true">✦</span> {club.retreats.note}</p>
         </section>
 
         <section class="gc-card gc-for gc-reveal" aria-labelledby="gc-for-h">
@@ -235,7 +251,8 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
 
         btn.disabled = true; btn.textContent = 'Adding you…';
         const source = new URLSearchParams(location.search).get('utm_source') || (document.referrer.includes('instagram') ? 'instagram' : '');
-        const payload = { name, email, instagram, website: String(fd.get('website') || ''), source };
+        const retreats = fd.get('retreats') === 'yes';
+        const payload = { name, email, instagram, retreats, website: String(fd.get('website') || ''), source };
 
         // 1. Your list. 2. An email to you, so nothing is lost while the list
         // storage is not connected. 3. Your newsletter, so you can email them.
@@ -243,7 +260,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
           .then(async (r) => ({ ok: r.ok, body: await r.json().catch(() => ({})) }))
           .catch(() => ({ ok: false, body: {} as any }));
         const mail = payload.website ? Promise.resolve(false) : sendToInbox(`Goddess Creator Club waitlist: ${name}`, {
-          Name: name, Email: email, Instagram: '@' + instagram, Profile: `https://instagram.com/${instagram}`, Source: source || 'direct', Page: location.origin + location.pathname,
+          Name: name, Email: email, Instagram: '@' + instagram, Profile: `https://instagram.com/${instagram}`, Retreats: retreats ? 'Yes, tell her first' : 'Not asked for', Source: source || 'direct', Page: location.origin + location.pathname,
         }).then((r) => r !== 'fail');
         if (!payload.website && cfg.newsletter) {
           const nf = new FormData(); nf.append('email', email);
@@ -387,6 +404,18 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc-in li::before { content: '✦'; position: absolute; left: 0; color: #8A5A2B; }
       .gc-in li:last-child, .gc-out li:last-child { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 1.5rem; }
       @media (min-width: 600px) { .gc-shift-grid { grid-template-columns: 1fr 1fr; } }
+      .gc-check { display: flex; gap: 0.7rem; align-items: center; font: 400 0.95rem/1.35 Inter, sans-serif; color: #3A3530; cursor: pointer; }
+      .gc-check input { width: 1.25rem; height: 1.25rem; accent-color: #B85542; flex: none; }
+      .gc-retreats { border-radius: 1.75rem; padding: 1.8rem 1.35rem; background: linear-gradient(160deg, #2B211A, #4A3426); color: #FAF6EE; }
+      .gc-retreats .gc-eyebrow { color: #EED9A8; }
+      .gc-retreats-lead { margin-top: 0.9rem; font-size: 1.15rem; line-height: 1.55; color: rgba(250,246,238,0.86); }
+      .gc-retreats ul { margin-top: 1.3rem; display: grid; gap: 0.7rem; }
+      .gc-retreats li { padding: 1rem 1.1rem; border-radius: 1.2rem; background: rgba(250,246,238,0.07); border: 1px solid rgba(238,217,168,0.18); }
+      .gc-retreats h3 { font-size: 1.45rem; line-height: 1.1; color: #F3DDB0; }
+      .gc-retreats li p { margin-top: 0.3rem; font-size: 1.05rem; line-height: 1.45; color: rgba(250,246,238,0.82); }
+      .gc-retreats-note { margin-top: 1.2rem; font: 500 0.85rem/1.4 Inter, sans-serif; color: #EED9A8; }
+      @media (min-width: 600px) { .gc-retreats ul { grid-template-columns: 1fr 1fr; } }
+      @media (min-width: 900px) { .gc-retreats { padding: 2.2rem 2rem; } }
       .gc-for ul { margin-top: 1rem; display: grid; gap: 0.8rem; }
       .gc-for li { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; font-size: 1.15rem; line-height: 1.45; }
       .gc-for li span { color: #B88A50; }
