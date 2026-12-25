@@ -94,7 +94,7 @@ const tools = [
     { id: 'profile', label: 'My profile & chart', icon: Orbit, line: 'Your birth chart, and what it says about you' },
   ] },
   { group: 'Goddess frequency', items: [
-    { id: 'wellness', label: 'My routine', icon: Leaf, line: 'Your weekly calendar, your habits and your check-in' },
+    { id: 'wellness', label: 'My routine', icon: Leaf, line: 'Your habits, your weekly calendar and your check-in' },
     { id: 'rituals', label: 'Rituals', icon: Moon, line: 'The moon today, and a ritual for it' },
     { id: 'spoiled', label: 'Spoiled by the universe', icon: WandSparkles, line: 'Write down what you received today' },
   ] },
@@ -264,6 +264,10 @@ const upgradeHref =
               <p class="gh-dec" id="dash-dec"></p>
             </header>
 
+            <nav class="gh-jump" aria-label="On this page">
+              <a href="#my-week">My week</a><a href="#my-2027">My goals</a><a href="#board">Vision board</a><a href="#my-chart">Natal chart</a><a href="#life-design">Life design</a>
+            </nav>
+
             <div id="home-continue" class="gc-continue"></div>
 
             <h3 class="gh-h">Today</h3>
@@ -293,6 +297,8 @@ const upgradeHref =
               </div>
             </div>
 
+            <div id="home-week" class="gh-spot"></div>
+
             <h3 class="gh-h" id="my-2027">My 2027</h3>
             <section class="gp-card go" id="goals-card" aria-labelledby="goals-h">
               <div class="gb-head"><div><h3 class="gp-h3" id="goals-h">My goals</h3><p>Small ones count too. You can change them any time.</p></div><small id="goals-count"></small></div>
@@ -315,6 +321,21 @@ const upgradeHref =
                 <input id="board-words" class="gp-input mt-1" maxlength="130" placeholder="2027, peace, my own home" autocomplete="off" />
               </div>
               <input id="board-file" type="file" accept="image/*" multiple class="sr-only" tabindex="-1" aria-label="Choose photos" />
+            </section>
+
+            <h3 class="gh-h gh-spot" id="my-chart">My chart</h3>
+            <div class="gp-card gn-empty" id="home-nochart" hidden>
+              <h4>The blueprint of your soul's mission</h4>
+              <p>Your strengths, your weaknesses, how you love, how you handle conflict. Add the day, time and place you were born, and your natal chart and life design chart appear here.</p>
+              <a class="gp-btn gp-btn-dark" href="#profile">Add my birth details</a>
+            </div>
+            <section class="gp-card gn" id="home-natal" aria-labelledby="natal-h" hidden>
+              <div class="gb-head"><div><h3 class="gp-h3" id="natal-h">My natal chart</h3><p>How you are made. Nothing here is a mistake.</p></div><a class="gp-link" href="#profile">Full chart</a></div>
+              <div class="gn-two"><div id="home-wheel" class="gp-wheel-wrap"></div><div id="home-reads" class="gc-areas"></div></div>
+            </section>
+            <section class="gp-card gn gh-spot" id="life-design" aria-labelledby="life-h" hidden>
+              <div class="gb-head"><div><h3 class="gp-h3" id="life-h">My life design chart</h3><p>Tap a part of your life, read it, and write what you are designing there.</p></div><small id="life-count"></small></div>
+              <div class="gn-two"><div id="home-life"></div><div id="life-area" class="gn-area"></div></div>
             </section>
 
             <div class="gp-card gh-session" id="home-session" data-min-tier="inner"></div>
@@ -732,11 +753,12 @@ const upgradeHref =
               <p class="gp-lead">She looks the way she does because of what she does every day, when no one is filming. Build a wellness routine you will actually keep, then let it become who you are.</p>
             </header>
 
-            <section class="gp-card gw mb-6" aria-label="My week">
+            <!-- The one calendar. It moves to the home screen and back (see placeWeek). -->
+            <div id="wellness-week" class="mb-6"><section class="gp-card gw" id="week-card" aria-label="My week">
               <h3 class="gp-h3">My week</h3>
               <p class="mt-1 mb-4 text-ink-soft">Tap an hour to add something. Tap anything in your week to change it.</p>
               <div id="week-cal"></div>
-            </section>
+            </section></div>
 
             <div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4" id="dash-stats"></div>
             <div class="gp-card">
@@ -2214,6 +2236,18 @@ const upgradeHref =
   .gcl-ready { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
   .gcl-ready span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; background: rgba(26,26,26,0.04); color: #6A6056; }
   .gcl-ready .is-on { background: var(--p); color: #1A1A1A; font-weight: 600; }
+
+  /* Home: quick links and charts */
+  .gh-jump { display: flex; gap: 0.5rem; margin: 0 -1rem 1.25rem; padding: 2px 1rem; overflow-x: auto; scrollbar-width: none; } .gh-jump::-webkit-scrollbar { display: none; }
+  .gh-jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.05rem; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 0.95rem; font-weight: 500; } .gh-jump a:hover { background: #FBE6E4; }
+  .gh-spot { scroll-margin-top: 5.5rem; } #board-card { scroll-margin-top: 5.5rem; } #home-week { margin-top: 1.5rem; }
+  #home-week .gw-scroll { max-height: 27rem; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: none; padding-top: 0.5rem; border-block: 1px solid rgba(26,26,26,0.09); } #home-week .gw-scroll::-webkit-scrollbar { display: none; }
+  .gn-empty { background: linear-gradient(140deg, #E9E1F5, #F6DCE6 55%, #FDEBD0); } .gn-empty h4 { font-family: "Instrument Serif", Georgia, serif; font-size: 2rem; line-height: 1.1; } .gn-empty p { max-width: 38rem; margin: 0.75rem 0 1.25rem; line-height: 1.55; }
+  .gn .gb-head .gp-link { white-space: nowrap; align-self: flex-start; } .gn + .gn { margin-top: 1.5rem; } .gn-two { display: grid; gap: 1.5rem; } .gn-two > * { min-width: 0; } .gn .gc-areas { margin-top: 0; align-content: start; } .gn .gc-wheel { margin-bottom: 0; } .gn .gc-wheel path.is-sel { stroke: #1A1A1A; stroke-width: 4; }
+  .gn .gc-areas details { background: linear-gradient(120deg, #F3EDF9, #FBEDEE); }
+  .gn-area { border-radius: 1.3rem; padding: 1.25rem; background: linear-gradient(145deg, #FDF4DF, #FBE6E4); } .gn-area h4 { margin-top: 1.1rem; font-family: "Instrument Serif", Georgia, serif; font-size: 1.9rem; line-height: 1.1; } .gn-area > p { margin-top: 0.6rem; line-height: 1.55; } .gn-area .gc-field { margin-top: 1.1rem; }
+  .gn-pick { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 0.5rem; } .gn-pick .gp-icon-btn { width: 48px; height: 48px; background: #fff; font-size: 1.5rem; }
+  @media (min-width: 1100px) { .gn-two { grid-template-columns: minmax(0, 26rem) minmax(0, 1fr); gap: 2.25rem; align-items: start; } .gh-jump { margin-inline: 0; padding-inline: 0; flex-wrap: wrap; } }
 
   /* Goals */
   #my-2027 { scroll-margin-top: 5.5rem; } .go { margin-top: 0; }

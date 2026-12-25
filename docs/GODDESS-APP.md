@@ -159,3 +159,7 @@ Six essentials guides in `src/data/goddess-guides.ts`, shown under Guides & reso
 ## My 2027
 
 A place on the home screen with its own menu item: her goals (`src/scripts/goddess-goals.ts`, questions in `src/data/goddess-goals.ts`) and her vision board. Goals are part of her saved work (`goals`), and Allaia sees them under "Read her work".
+
+## Home screen
+
+Everything she uses daily is on Home, with quick links at the top: today, My week, My 2027 (goals, vision board), her natal chart and the life design chart. The calendar is one element that moves between Home and My routine (`placeWeek`). What she writes in the life design chart is the same as in module 6 of the course.

@@ -20,9 +20,9 @@ export const tiers: Record<Tier, { name: string; short: string; rank: number }> 
 export const program = {
   name: 'Goddess Creator Program',
   cohort: 'Cohort 1',
-  // Day 1 of the 90 days: Monday 4 January 2027, the first live call. Live
-  // calls are on Mondays, 4 January to 8 February 2027. Day 90 is 3 April 2027.
-  startDate: '2027-01-04',
+  // Day 1 of the 90 days: Tuesday 5 January 2027 (1:1 clients). Day 90 is
+  // 4 April 2027. The group call dates below are from the paused group launch.
+  startDate: '2027-01-05',
   // The group calls are not running yet: 1:1 first. Set to true to show the
   // call dates, the call room and the group chat in the app again.
   groupCalls: false,

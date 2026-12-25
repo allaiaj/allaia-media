@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/goddess-creator-program",
+      "destination": "/goddess-creator-1-1",
+      "permanent": false
+    },
+    {
       "source": "/the-studio",
       "destination": "/",
       "permanent": true

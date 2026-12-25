@@ -61,6 +61,7 @@ export function initWeek(ctx: Ctx) {
   }
 
   function render() {
+    const kept = $('.gw-scroll', root)?.scrollTop || 0;
     const m = monday();
     const week = days.map((_, n) => add(m, n));
     const all = week.flatMap(on);
@@ -77,7 +78,7 @@ export function initWeek(ctx: Ctx) {
       </div>
       ${list().length ? '' : `<div class="gw-start"><p><b>Start with a week that looks like yours.</b> You can change everything after. Or tap any hour to add your own.</p><div>${templates.map((t) => `<button type="button" data-w-template="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.line)}</small></button>`).join('')}</div></div>`}
       <div class="gw-days" role="group" aria-label="Choose a day">${week.map((d, n) => `<button type="button" data-w-day="${n}" aria-pressed="${n === sel}" class="${n === sel ? 'is-on' : ''}${iso(d) === iso(now) ? ' is-today' : ''}" aria-label="${days[n]} ${d.getDate()}, ${on(d).length} planned"><small>${days[n].slice(0, 3)}</small><b>${d.getDate()}</b></button>`).join('')}</div>
-      <div class="gw-grid" style="height:${(last - first) * HOUR}px">
+      <div class="gw-scroll"><div class="gw-grid" style="height:${(last - first) * HOUR}px">
         <div class="gw-hours" aria-hidden="true">${Array.from({ length: last - first }, (_, h) => `<span style="top:${h * HOUR}px">${clock((first + h) * 60)}</span>`).join('')}</div>
         ${week.map((d, n) => `<div class="gw-col${n === sel ? ' is-sel' : ''}${iso(d) === iso(now) ? ' is-today' : ''}" data-w-col="${n}" data-first="${first}">
           ${iso(d) === iso(now) && nowTop > 0 && nowTop < last - first ? `<i class="gw-now" style="top:${nowTop * HOUR}px"></i>` : ''}
@@ -85,9 +86,16 @@ export function initWeek(ctx: Ctx) {
             const top = (mins(i.time) / 60 - first) * HOUR, h = Math.max(28, Math.min(i.mins / 60, last - mins(i.time) / 60) * HOUR - 3);
             return `<button type="button" class="gw-item gw-${i.kind}${h < 44 ? ' is-short' : ''}${done(i, d) ? ' is-done' : ''}" data-w-item="${esc(i.id)}" data-n="${n}" style="top:${top}px;height:${h}px;left:calc(${(lane / of) * 100}% + 2px);width:calc(${100 / of}% - 4px)" aria-label="${esc(`${i.title}, ${days[n]} ${i.time} to ${until(i)}, ${kinds[i.kind]}${done(i, d) ? ', done' : ''}. Change it`)}"><b>${esc(i.title)}</b><small>${i.time}</small></button>`;
           }).join('')}</div>`).join('')}
-      </div>
+      </div></div>
       <ul class="gw-key">${Object.entries(kinds).map(([k, v]) => `<li><i class="gw-${k}"></i>${esc(v)}</li>`).join('')}</ul>
       ${list().length ? `<details class="gcl-more"><summary>Start again from a ready week</summary><div class="gw-start"><div>${templates.map((t) => `<button type="button" data-w-template="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.line)}</small></button>`).join('')}</div></div></details>` : ''}`;
+    $('.gw-scroll', root).scrollTop = kept;
+  }
+  /** On the home screen the hours scroll. Start at the first thing planned that day. */
+  function toFirst() {
+    const box = $('.gw-scroll', root);
+    const tops = $$('.gw-col.is-sel .gw-item, .gw-col.is-sel .gw-now', box).map((e) => e.offsetTop);
+    box.scrollTop = Math.max(0, (tops.length ? Math.min(...tops) : HOUR) - 20);
   }
 
   /** Today's plan, on the home screen. */
@@ -96,7 +104,7 @@ export function initWeek(ctx: Ctx) {
     const items = on(t);
     $('#day-events').innerHTML = items.length
       ? items.map((i) => `<li><label><input type="checkbox" data-w-done="${esc(i.id)}"${done(i, t) ? ' checked' : ''} /><span><small>${i.time}</small> ${esc(i.title)}</span></label></li>`).join('')
-      : `<li class="py-2 text-sm">${list().length ? 'Nothing planned today. Enjoy the space.' : '<a class="gp-link" href="#wellness">Plan my week</a>'}</li>`;
+      : `<li class="py-2 text-sm">${list().length ? 'Nothing planned today. Enjoy the space.' : '<a class="gp-link" href="#my-week">Plan my week</a>'}</li>`;
   }
 
   // ------------------------------------------------------- add and change
@@ -200,5 +208,5 @@ export function initWeek(ctx: Ctx) {
       openForm(null, add(m, Number(col.dataset.wCol)), { time: clock(Math.max(0, Math.min(1410, at))) });
     }
   });
-  return { render, renderToday };
+  return { render, renderToday, toFirst };
 }

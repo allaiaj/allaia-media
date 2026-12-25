@@ -97,9 +97,9 @@ export const identities = [
     key: 'operator',
     label: 'Coach',
     context: 'The goddess archetype',
-    body: 'I coach women to embody the goddess archetype and build a brand that pays them. In the Program, the Club and 1:1.',
-    href: '/goddess-creator-program',
-    cta: 'The Program',
+    body: 'I coach women to embody the goddess archetype and build a brand that pays them. One to one, and in the Club.',
+    href: '/goddess-creator-1-1',
+    cta: 'The 1:1 Program',
     figure: 'FIG. 02',
     image: '/img/portraits/DWlfa4-lOuC.jpg',
     alt: '',
@@ -129,9 +129,8 @@ export const identities = [
 ] as const;
 
 export const navItems = [
-  // The Goddess Creator Club's programs lead the nav: the New Year program,
-  // then the 1:1 program.
-  { label: 'The Program', href: '/goddess-creator-program' },
+  // The 1:1 program leads. The group program is off the website for now
+  // (/goddess-creator-program redirects to the 1:1 page in vercel.json).
   { label: '1:1 Program', href: '/goddess-creator-1-1' },
   { label: 'Book', href: '/book' },
   { label: 'About', href: '/about' },
@@ -184,6 +183,19 @@ export const book = {
 };
 
 // Goddess Creator 1:1 Program — 1:1 practice (identity-led; Allaia's own words, Dec 2026)
+// The New Year 2027 intake. 6 women in total. One place is already taken, so 5
+// are left. Lower `left` by hand each time a place is filled: it must stay true.
+export const intake = {
+  women: 6,
+  left: 5,
+  closes: '3 January',
+  dayOne: '5 January',
+  closedAt: '2027-01-04T00:00:00+04:00', // end of 3 January, Dubai time
+  closedText: 'Applications for 5 January have closed. Apply for the next opening.',
+};
+const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+export const intakeLeft = intake.left === 1 ? 'One place left' : `${NUM[intake.left]} places left`;
+
 export const oneToOne = {
   eyebrow: 'GODDESS CREATOR 1:1 PROGRAM · 12 WEEKS · BY SELECTION',
   heading: {
@@ -238,9 +250,9 @@ export const oneToOne = {
   ],
   format: { label: 'Format', value: 'Weekly 1:1' },
   length: { label: 'Length', value: '12 weeks' },
-  seats: { label: 'Seats', value: '4 / cohort' },
+  seats: { label: 'Seats', value: '6 women' },
   access: { label: 'Access', value: 'By selection' },
-  intake: { label: 'Intake', value: 'Quarterly cohorts' },
+  intake: { label: 'Day 1', value: '5 January 2027' },
   closing:
     'I want this to be the guide for every woman to build herself as the woman she wants to be. Not as me. As the woman she is here to become.',
   // CTA routes to the on-page application quiz (#apply on /goddess-creator-1-1).
@@ -388,13 +400,6 @@ export const closingTiles = [
     external: false,
   },
   {
-    eyebrow: 'COACHING',
-    title: 'Goddess Creator Program',
-    sub: 'Embody her. Create as her. Get paid as her.',
-    href: '/goddess-creator-program',
-    external: false,
-  },
-  {
     eyebrow: 'INSTAGRAM',
     title: '@allaia.power',
     sub: 'The diary, in motion',
@@ -429,7 +434,6 @@ export const footerNav = {
     { label: 'Book', href: '/book' },
     { label: 'Brand Collabs', href: '/brand-collabs' },
     { label: 'Goddess Creator Club', href: '/club' },
-    { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
   ],
   work: [
     { label: 'Watch', href: '/watch' },
@@ -439,7 +443,6 @@ export const footerNav = {
   ],
   channels: [
     { label: 'Newsletter', href: '/newsletter' },
-    { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
     { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1' },
     { label: 'Press inquiries', href: '/press' },
     { label: 'Contact', href: '/contact' },

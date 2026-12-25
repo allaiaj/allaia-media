@@ -6,7 +6,7 @@ import InnerVoice from '@components/home/InnerVoice.astro';
 import Goddesses from '@components/home/Goddesses.astro';
 import TrendVsYou from '@components/home/TrendVsYou.astro';
 import HomeFx from '@components/home/HomeFx.astro';
-import { oneToOne as architecture } from '@data/site';
+import { oneToOne as architecture, intake, intakeLeft } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 ---
@@ -47,6 +47,7 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
           </li>
         ))}
       </ul>
+      <p class="serif-lg text-ink mb-6" data-after-close={intake.closedText}>I am taking {intake.women} women for the New Year. {intakeLeft}. Applications close {intake.closes}, and Day 1 is {intake.dayOne}.</p>
       <a href="#apply" class="cta-dark">
         {architecture.cta.label} <ArrowUpRight size={12} />
       </a>

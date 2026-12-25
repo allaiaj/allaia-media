@@ -519,11 +519,52 @@ export function initCourse(ctx: Ctx) {
     ctx.copy([`${get().profile.name || 'Me'} · Part ${part}: ${parts.find((p) => p.n === part)!.title}`, ...items.map((i) => `${i.q}\n${i.a}`)].join('\n\n'));
   });
 
+  // ------------------------------------------------- her charts on the home screen
+  let area = 0;
+  function renderCharts() {
+    const c = chart();
+    $('#home-nochart').hidden = !!c;
+    $('#home-natal').hidden = $('#life-design').hidden = !c;
+    if (!c || $('#life-design').contains(document.activeElement)) return;
+    $('#home-reads').innerHTML = chartRead('self').map((r) => `<details><summary><span><b>${esc(r.k)}</b><small>${esc(r.t)}</small></span><em>Read</em></summary><p>${esc(r.p)}</p></details>`).join('')
+      + (c.Rising == null ? '<p class="gc-saved">Without your time of birth, your rising sign is missing. <a class="gp-link" href="#profile">Add it</a> when you know it.</p>' : '');
+    renderLife();
+  }
+  function renderLife() {
+    const all = lifeRead();
+    // First visit: open the area with the most planets in it.
+    area ||= [...all].sort((a, b) => b.planets.length - a.planets.length)[0].n;
+    const a = all[area - 1];
+    const written = all.filter((x) => note(`c-ld-${x.n}`)).length;
+    $('#life-count').textContent = written ? `${written} of 12 written` : '';
+    $('#home-life').innerHTML = lifeWheel();
+    $(`#home-life [data-c-area="${area}"] path`).classList.add('is-sel');
+    $('#life-area').innerHTML = `<div class="gn-pick"><button type="button" class="gp-icon-btn" data-life-go="-1" aria-label="Area before">‹</button><select class="gp-input" aria-label="Choose a part of your life" data-life-pick>${all.map((x) => `<option value="${x.n}"${x.n === area ? ' selected' : ''}>${esc(x.title)}</option>`).join('')}</select><button type="button" class="gp-icon-btn" data-life-go="1" aria-label="Next area">›</button></div>
+      <h4>${esc(a.title)}</h4><p class="gc-kicker">${SIGN_NAMES[a.sign]}${a.planets.length ? ' · ' + a.planets.join(', ') : ''}</p>
+      <p>${esc(ctx.chart.lifeSigns[a.sign])}</p>${a.planets.map((p) => `<p>${esc(ctx.chart.lifePlanets[p])}</p>`).join('')}
+      <div class="gc-field"><label for="life-note">${esc(a.q)}</label><textarea id="life-note" class="gp-textarea" rows="4" data-note="c-ld-${a.n}" placeholder="Write here">${esc(get().notes[`c-ld-${a.n}`] || '')}</textarea></div>`;
+  }
+  const life = $('#life-design');
+  life.addEventListener('click', (e) => {
+    const t = e.target as Element;
+    const go = t.closest<HTMLElement>('[data-life-go]')?.dataset.lifeGo, n = t.closest<SVGElement>('[data-c-area]')?.dataset.cArea;
+    if (!go && !n) return;
+    area = n ? Number(n) : ((area - 1 + Number(go) + 12) % 12) + 1;
+    renderLife();
+    if (go) $(`[data-life-go="${go}"]`).focus({ preventScroll: true });
+    else if (innerWidth < 1100) $('#life-area').scrollIntoView({ block: 'center' });
+  });
+  life.addEventListener('change', (e) => {
+    const s = e.target as HTMLSelectElement;
+    if (s.dataset.lifePick === undefined) return;
+    area = Number(s.value); renderLife(); $('[data-life-pick]').focus({ preventScroll: true });
+  });
+
   root.addEventListener('click', (e) => {
     const n = (e.target as Element).closest<SVGElement>('[data-c-area]')?.dataset.cArea;
     const d = n && $<HTMLDetailsElement>(`[data-area="${n}"]`, root);
     if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); $('summary', d).focus({ preventScroll: true }); }
   });
 
-  return { open, renderHome, summary, record, progress: () => ({ pct: pct(modules), module: allDone() ? 'Finished' : `Module ${resume().m.n}: ${resume().m.title}` }), close: () => { mod = null; document.body.classList.remove('is-studying'); }, continueHref: () => { const r = resume(); return href(r.m, r.i); } };
+  return { open, renderHome: () => { renderHome(); renderCharts(); }, renderCharts, summary, record, progress: () => ({ pct: pct(modules), module: allDone() ? 'Finished' : `Module ${resume().m.n}: ${resume().m.title}` }), close: () => { mod = null; document.body.classList.remove('is-studying'); }, continueHref: () => { const r = resume(); return href(r.m, r.i); } };
 }

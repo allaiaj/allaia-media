@@ -463,8 +463,15 @@ export function initProgramApp() {
   const mainTabs = $$('.gp-side [data-tab]').map((a) => a.dataset.tab!);
   let current = 'home';
   // Places on the home screen that have their own link.
-  const SPOTS: Record<string, string> = { 'my-2027': '#my-2027', goals: '#my-2027', board: '#board-card' };
-  const toSpot = () => { const s = SPOTS[location.hash.slice(1)]; if (s && !app.hidden) $(s).scrollIntoView(); return !!s; };
+  const SPOTS: Record<string, string> = { 'my-2027': '#my-2027', goals: '#my-2027', board: '#board-card', 'my-week': '#home-week', 'my-chart': '#my-chart', 'life-design': '#life-design' };
+  // One calendar, on two screens: home and My routine.
+  function placeWeek(id: string) {
+    if (id !== 'home' && id !== 'wellness') return;
+    const to = $(id === 'home' ? '#home-week' : '#wellness-week');
+    if ($('#week-card').parentElement !== to) to.append($('#week-card'));
+    if (id === 'home') weekUI.toFirst();
+  }
+  const toSpot = () => { const s = SPOTS[location.hash.slice(1)]; const el = s && $(s); if (el && !app.hidden) (el.hidden ? $('#my-chart') : el).scrollIntoView(); return !!s; };
   function route() {
     const [first, ...rest] = location.hash.slice(1).split('/');
     let id = first === 'today' ? 'home' : first;
@@ -478,6 +485,7 @@ export function initProgramApp() {
       if (a.dataset.tab === (first === 'my-2027' ? first : id) || (a.dataset.tab === 'tools' && !mainTabs.includes(id) && a.closest('.gp-side'))) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
+    placeWeek(id);
     if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
     $('#back-tools').hidden = mainTabs.includes(id);
     $<HTMLAnchorElement>('#back-course').hidden = id === 'home' || id === 'course' || !state.course?.at;
@@ -1444,7 +1452,7 @@ export function initProgramApp() {
   const profileUI = initProfile({
     astro: data.astro,
     get: () => state,
-    set: (patch) => { Object.assign(state, patch); save(); },
+    set: (patch) => { Object.assign(state, patch); save(); if ('chartText' in patch || 'birth' in patch) courseUI.renderCharts(); },
     toast,
     copy,
     renderMe,

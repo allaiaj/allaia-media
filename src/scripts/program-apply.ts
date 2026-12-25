@@ -50,7 +50,7 @@ export function bindProgramApplications() {
       }).catch(() => {});
 
       const fields: Record<string, string> = {
-        Program: 'Goddess Creator Program, cohort 1 (New Year 2027, 5 places)',
+        Program: 'Goddess Creator 1:1 Program (New Year 2027)',
         Name: name,
         Email: email,
         WhatsApp: whatsapp,
@@ -60,7 +60,7 @@ export function bindProgramApplications() {
       if (tier) fields.Tier = TIER_NAMES[tier] || tier;
       fields['Applied from'] = location.pathname;
 
-      const sent = await sendToInbox(`Goddess Creator Program application: ${name} (${instagram})`, fields);
+      const sent = await sendToInbox(`Goddess Creator 1:1 application: ${name} (${instagram})`, fields);
       if (sent === 'fail') {
         if (btn) btn.disabled = false;
         if (msg) msg.textContent = 'That didn’t go through. Try again, or DM me GODDESS on Instagram @allaia.power.';

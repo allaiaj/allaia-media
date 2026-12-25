@@ -1,47 +1,30 @@
 ---
-// The Goddess Creator Club's two programs, side by side. The one decision
-// the homepage asks her to make.
+// The offer that is open now: the 1:1 program. The group program is paused.
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+import { intake, intakeLeft } from '@data/site';
 ---
 
 <section id="programs" class="twi relative overflow-hidden scroll-mt-24" aria-labelledby="twi-title">
   <div class="twi-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
     <p class="reveal eyebrow mb-5">The Goddess Creator Club</p>
-    <h2 id="twi-title" class="reveal twi-title">Two ways <span class="goddess-grad">in.</span></h2>
+    <h2 id="twi-title" class="reveal twi-title">Just you <span class="goddess-grad">and me.</span></h2>
     <p class="reveal lead-sans text-ink-soft mt-5 max-w-2xl">
-      The Club is the home of everything I teach. Choose how you want to work with me.
+      The Club is the home of everything I teach. This is how we start: one to one, from who you actually are.
     </p>
 
-    <div class="mt-12 grid gap-6 lg:grid-cols-2">
-      <article class="reveal twi-card twi-card-program ring" data-spot>
-        <div class="twi-orb" aria-hidden="true"></div>
-        <p class="twi-kicker"><span class="twi-live" aria-hidden="true"></span>New Year 2027 · 5 places</p>
-        <h3 class="twi-name">Goddess Creator Program</h3>
-        <p class="twi-line">Six live weeks with me in a small group, then a 90-day roadmap. Become her, build your brand, and set up the AI systems that carry it.</p>
-        <ul class="twi-facts">
-          <li><b>4 Jan</b><span>Day 1</span></li>
-          <li><b>6</b><span>live weeks</span></li>
-          <li><b>90</b><span>days</span></li>
-        </ul>
-        <p class="twi-scarce">Only 5 women are accepted into this first cohort. Applications close 2 January.</p>
-        <div class="twi-ctas">
-          <a href="#program" class="cta-gold">Apply now <ArrowUpRight size={12} /></a>
-          <a href="/goddess-creator-program" class="cta-ghost-dark">See the program</a>
-        </div>
-      </article>
-
+    <div class="mt-12">
       <article class="reveal twi-card twi-card-one" data-spot>
         <div class="twi-orb" aria-hidden="true"></div>
-        <p class="twi-kicker">One to one · by selection</p>
+        <p class="twi-kicker"><span data-after-close="One to one · by selection">New Year 2027 · {intakeLeft}</span></p>
         <h3 class="twi-name">Goddess Creator 1:1 Program</h3>
         <p class="twi-line">Twelve weeks, just you and me. Your natal chart, your inner voice, the life you design around her, then a personal brand built on who you actually are.</p>
         <ul class="twi-facts">
           <li><b>12</b><span>weeks</span></li>
           <li><b>1:1</b><span>with me</span></li>
-          <li><b>5</b><span>steps</span></li>
+          <li data-after-close=""><b>5 Jan</b><span>Day 1</span></li>
         </ul>
-        <p class="twi-scarce">I only take on the women I see real potential in.</p>
+        <p class="twi-scarce">I only take on the women I see real potential in. <span data-after-close={intake.closedText}>Applications close {intake.closes}.</span></p>
         <div class="twi-ctas">
           <a href="/goddess-creator-1-1#apply" class="cta-dark">Apply for 1:1 <ArrowUpRight size={12} /></a>
           <a href="/goddess-creator-1-1" class="cta-ghost">See the 1:1 Program</a>

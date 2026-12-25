@@ -241,7 +241,7 @@ export function initProfile(ctx: Ctx) {
     const [y, m, d] = birth.date.split('-').map(Number);
     const born = new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     $('#chart-born').textContent = `${born}${birth.time ? ' · ' + birth.time : ''} · ${birth.place}`;
-    $('#chart-wheel').innerHTML = n.wheelSVG(c);
+    $('#chart-wheel').innerHTML = $('#home-wheel').innerHTML = n.wheelSVG(c);
 
     const sun = c.planets[0], moon = c.planets[1];
     const big = [
