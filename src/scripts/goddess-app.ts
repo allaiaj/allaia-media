@@ -11,6 +11,9 @@ import { initGrow, type Results, type Plan } from './goddess-grow';
 import { initCourse, type CourseState } from './goddess-course';
 import { initSync, call, type Account, type SyncStatus } from './goddess-sync';
 import { initClients } from './goddess-clients';
+import { initBoard, forgetPhotos, type Board } from './goddess-board';
+import { initWeek } from './goddess-week';
+import type { WeekItem } from '../data/goddess-week';
 import type { SchoolStep } from '../data/goddess-brand-school';
 import type { AssessData } from './goddess-assess';
 
@@ -32,6 +35,8 @@ type State = {
   brand: Record<string, string>;
   routine: string[]; // legacy: the first version's morning routine
   routines?: Record<Slot, string[]>;
+  week?: WeekItem[]; // her calendar
+  board?: Board; // her vision board
   daily: Record<string, Record<string, boolean>>; // yyyy-mm-dd -> item -> done
   checkin: Record<string, CheckIn>;
   ritualLog: { id: string; date: string }[];
@@ -84,6 +89,8 @@ type AppData = {
   communityPrompts: string[];
   astro: any;
   selfReads: any[];
+  week: any;
+  guides: any[];
   life: { areas: any[]; lifeSigns: string[]; lifePlanets: Record<string, string> };
   noteTitles: Record<string, string>;
   grow: any;
@@ -163,9 +170,10 @@ export function initProgramApp() {
       if (!app.hidden && !typing) { renderAll(); route(); }
     },
     progress: () => courseUI.progress(),
-    onStatus: (s) => showStatus(s),
+    onStatus: (s) => { showStatus(s); if (s === 'saved') boardUI?.sync(); },
   });
 
+  let boardUI: ReturnType<typeof initBoard> | null = null;
   let saveTimer = 0;
   const save = () => {
     if (gone) return;
@@ -375,10 +383,11 @@ export function initProgramApp() {
       wipe();
     });
   });
-  function wipe() {
+  async function wipe() {
     gone = true;
     sync.forget();
     localStorage.removeItem(KEY);
+    await Promise.race([forgetPhotos(), new Promise((r) => setTimeout(r, 2000))]); // before the reload cuts it off
     location.hash = '';
     location.reload();
   }
@@ -479,7 +488,7 @@ export function initProgramApp() {
     if (id === 'kit' && changed) growUI.renderKit();
     return changed;
   }
-  window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
+  window.addEventListener('hashchange', () => { route(); if (location.hash === '#board') $('#board-card').scrollIntoView(); else window.scrollTo({ top: 0 }); });
 
   // The "More" sheet on phones.
   const sheet = $('#more-sheet');
@@ -542,6 +551,27 @@ export function initProgramApp() {
     while (kept(isoLocal(cursor))) { n++; cursor.setDate(cursor.getDate() - 1); }
     return n;
   }
+
+  boardUI = initBoard({ get: () => state, save, toast, account: () => sync.account?.uid || null });
+
+  // The guides: read here, or downloaded as a PDF.
+  const guideBox = $<HTMLDialogElement>('#guide-dialog');
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-guide-close]')) { guideBox.close(); return; }
+    const g = data.guides.find((x) => x.id === t.closest<HTMLElement>('[data-guide]')?.dataset.guide);
+    if (!g) return;
+    const pdf = `<a class="gp-btn gp-btn-dark" href="/guides/${g.id}-essentials.pdf" download>Download the PDF</a>`;
+    $('#guide-body').innerHTML = `<header style="background:linear-gradient(150deg,${g.look.join(',')})"><button type="button" class="gp-icon-btn" data-guide-close aria-label="Close">×</button><h2 id="guide-h">${esc(g.title)}</h2><p>${esc(g.line)}</p></header>
+      <div class="gg-in">${g.intro.map((p: string) => `<p class="gg-intro">${esc(p)}</p>`).join('')}${pdf}
+      <ol>${g.items.map((x: any, i: number) => `<li><b>${i + 1}</b><div><h3>${esc(x.t)}</h3><p>${esc(x.b)}</p>${x.habit ? `<button type="button" class="gp-pill" data-add-habit="${esc(x.habit.text)}" data-habit-slot="${x.habit.slot}">+ Add to my ${x.habit.slot}</button>` : ''}</div></li>`).join('')}</ol>
+      <div class="gg-short" style="background:linear-gradient(135deg,${g.look[0]},${g.look[1]})"><h3>${esc(g.short.title)}</h3><ul>${g.short.steps.map((x: string) => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      <p class="gg-aff">${esc(g.affirmation)}</p>${g.note ? `<p class="gc-hint">${esc(g.note)}</p>` : ''}</div>`;
+    renderBuilder();
+    guideBox.showModal();
+    guideBox.scrollTop = 0;
+  });
+  const weekUI = initWeek({ data: data.week, get: () => state, save, toast });
 
   let slot: Slot = (() => { const h = new Date().getHours(); return h < 11 ? 'morning' : h < 17 ? 'midday' : 'evening'; })();
   function renderDay() {
@@ -1693,6 +1723,7 @@ export function initProgramApp() {
     data: data.course,
     school: data.school.steps,
     chart: { self: data.selfReads, signs: data.astro.signReads, rituals: Object.fromEntries(data.rituals.map((r: { id: string; title: string }) => [r.id, r.title])), ...data.life },
+    weekDays: data.week.days,
     noteTitle: (id) => data.noteTitles[id] || 'A page from her journal',
     get: () => state,
     save, toast, copy,
@@ -1885,7 +1916,7 @@ export function initProgramApp() {
   const signOut = async () => {
     if (sync.account) {
       if (!confirm('Sign out? Everything is saved to your login, and nothing stays on this device.')) return;
-      if (!(await sync.finish()) && !confirm('Your last changes could not be saved to your login. Sign out anyway and lose them?')) return;
+      if (!((await sync.finish()) && (await boardUI!.finish())) && !confirm('Your last changes could not be saved to your login. Sign out anyway and lose them?')) return;
       await sync.logout();
       wipe();
       return;
@@ -1902,6 +1933,10 @@ export function initProgramApp() {
   // ------------------------------------------------------------------ boot
   function renderAll() {
     stale = false;
+    weekUI.render();
+    weekUI.renderToday();
+    boardUI?.render();
+    boardUI?.sync();
     renderMe();
     profileUI.render();
     renderBank();

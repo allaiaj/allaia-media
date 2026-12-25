@@ -25,6 +25,18 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
     out.scrollIntoView({ block: 'center' });
   }
 
+  /** The photos on her vision board, in her order. */
+  async function board(uid: string, data: string | null) {
+    const ids: string[] = (data ? JSON.parse(data).board?.photos || [] : []).map((p: any) => p.id);
+    const out: string[] = [];
+    for (let i = 0; i < ids.length; i += 6) {
+      const { photos } = await call({ action: 'clientphotos', uid, ids: ids.slice(i, i + 6) });
+      ids.slice(i, i + 6).forEach((id) => { if (photos[id]) out.push(photos[id]); });
+    }
+    return out;
+  }
+  const pics = (list: string[]) => list.map((d, i) => `<img src="${esc(d)}" alt="Photo ${i + 1}" />`).join('');
+
   /** Every client's work in one file she can open on her own computer. */
   async function backup(b: HTMLButtonElement) {
     b.disabled = true;
@@ -34,10 +46,11 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
         b.textContent = `Saving ${i + 1} of ${clients.length}`;
         const { data } = await call({ action: 'client', uid: c.uid });
         const work = data ? ctx.record(JSON.parse(data)) : [];
-        pages.push(`<section><h1>${esc(c.name)}</h1><p>${esc(c.email)} · ${esc(ctx.tiers[c.tier]?.name)} · joined ${day(c.created)} · ${Number(c.progress?.pct) || 0}% done</p>${work.map((x) => `<h2>${esc(x.title)}</h2>${x.items.map((n) => `<h3>${esc(n.q)}</h3><p>${esc(n.a)}</p>`).join('')}`).join('') || '<p>Nothing written yet.</p>'}</section>`);
+        const seen = await board(c.uid, data);
+        pages.push(`<section><h1>${esc(c.name)}</h1><p>${esc(c.email)} · ${esc(ctx.tiers[c.tier]?.name)} · joined ${day(c.created)} · ${Number(c.progress?.pct) || 0}% done</p>${work.map((x) => `<h2>${esc(x.title)}</h2>${x.items.map((n) => `<h3>${esc(n.q)}</h3><p>${esc(n.a)}</p>`).join('')}`).join('') || '<p>Nothing written yet.</p>'}${seen.length ? `<h2>Her vision board</h2><div class="b">${pics(seen)}</div>` : ''}</section>`);
       }
       const now = new Date().toISOString().slice(0, 10);
-      const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>My clients ${now}</title><style>body{font:17px/1.6 Georgia,serif;max-width:44rem;margin:3rem auto;padding:0 1.5rem;color:#1a1a1a}section{page-break-after:always;margin-bottom:5rem}h1{font-size:2.4rem;font-weight:400}h2{margin-top:2.5rem;color:#8e3d2f;font-weight:400}h3{font-size:1rem;margin:1.2rem 0 0}p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}</style>${pages.join('')}</html>`;
+      const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>My clients ${now}</title><style>body{font:17px/1.6 Georgia,serif;max-width:44rem;margin:3rem auto;padding:0 1.5rem;color:#1a1a1a}section{page-break-after:always;margin-bottom:5rem}h1{font-size:2.4rem;font-weight:400}h2{margin-top:2.5rem;color:#8e3d2f;font-weight:400}h3{font-size:1rem;margin:1.2rem 0 0}p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}.b{columns:3;column-gap:8px}.b img{width:100%;margin-bottom:8px;border-radius:10px;display:block}</style>${pages.join('')}</html>`;
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
       a.download = `goddess-clients-${now}.html`;
@@ -103,7 +116,8 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
       try {
         const { data } = await call({ action: 'client', uid: c.uid });
         const work = data ? ctx.record(JSON.parse(data)) : [];
-        box.innerHTML = work.length ? work.map((x, i) => `<details class="gcl-part gc-p${(i % 3) + 1}"><summary><b>${esc(x.title)}</b><small>${x.items.length} ${x.items.length === 1 ? 'answer' : 'answers'} · Read</small></summary><dl>${x.items.map((n) => `<dt>${esc(n.q)}</dt><dd>${esc(n.a)}</dd>`).join('')}</dl></details>`).join('') : '<p class="gc-hint">She has not written anything yet.</p>';
+        const seen = await board(c.uid, data);
+        box.innerHTML = (seen.length ? `<details class="gcl-part gc-p2"><summary><b>Her vision board</b><small>${seen.length} ${seen.length === 1 ? 'photo' : 'photos'} · Look</small></summary><div class="gcl-board">${pics(seen)}</div></details>` : '') + (work.length ? work.map((x, i) => `<details class="gcl-part gc-p${(i % 3) + 1}"><summary><b>${esc(x.title)}</b><small>${x.items.length} ${x.items.length === 1 ? 'answer' : 'answers'} · Read</small></summary><dl>${x.items.map((n) => `<dt>${esc(n.q)}</dt><dd>${esc(n.a)}</dd>`).join('')}</dl></details>`).join('') : seen.length ? '' : '<p class="gc-hint">She has not written anything yet.</p>');
       } finally { t.textContent = box.innerHTML ? 'Close her work' : 'Read her work'; }
     });
     if (t.dataset.newpass !== undefined) attempt(async () => {

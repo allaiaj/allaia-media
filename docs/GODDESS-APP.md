@@ -143,3 +143,15 @@ Every form on the site (newsletter, Goddess Creator Program waitlist, Goddess Cr
 - All the words are in `src/data/goddess-course.ts`. What Allaia believes, and the order things go in, is in `docs/GODDESS-VOICE.md`. Read it before changing a lesson.
 - The chart readings inside the course (strengths, weak spots, rituals, look) are in `src/data/goddess-chart-self.ts`. The life design chart is in `src/data/goddess-life-chart.ts`.
 - Never rename a step id or a journal id. Her saved answers hang on them.
+
+## My week
+
+The calendar on My routine. Ideas, ready weeks and colours are in `src/data/goddess-week.ts`. It saves with her login, and Allaia sees it under "Read her work". Her daily habits are separate: they repeat every day and make her streak.
+
+## Vision board
+
+On the home screen, up to 20 photos. `src/scripts/goddess-board.ts` makes each photo small (about 130 KB, location removed), lays out the collage, and saves it as a picture or phone wallpaper. The order and words are part of her saved work. The photos are kept on her device, and with her login under `gca:photos:<uid>`. Allaia sees them under "Read her work" and in "Download everything". Removing a client deletes them. A full board is about 3 MB, so the free 250 MB holds roughly 70 full boards.
+
+## Guides
+
+Six essentials guides in `src/data/goddess-guides.ts`, shown under Guides & resources and on My routine. After a wording change run `node scripts/build-guides.mjs` to make the PDFs in `public/guides` again. The PDFs open for anyone who has the link.

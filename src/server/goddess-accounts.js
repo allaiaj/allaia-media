@@ -13,6 +13,7 @@
 //                       person who creates a login with the host code.
 //   gca:state:<uid>     hash: rev, data (her work, as the app saves it)
 //   gca:shared:<uid>    hash: part -> what she chose to share for that session
+//   gca:photos:<uid>    hash: photo id -> small JPEG, for her vision board
 //   gca:session:<sha>   "uid:sv", 90 days
 //   gca:link:<sha>      an invite or a new-password link, used once
 //   gca:invites         set of invite link hashes, so Allaia can see them

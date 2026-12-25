@@ -14,6 +14,9 @@ import {
 } from '../src/server/goddess-accounts.js';
 
 const MAX_WORK = 900_000;
+const MAX_PHOTO = 220_000;
+const MAX_PHOTOS = 30; // 20 on a board, with room for ones just taken off
+const photoId = (s) => (typeof s === 'string' && /^[a-f0-9-]{36}$/.test(s) ? s : '');
 const INVITE_DAYS = 30;
 const RESET_DAYS = 3;
 const clean = (s, max) => String(s ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
@@ -42,6 +45,12 @@ async function work(uid) {
   return { rev: Number(s.rev || 0), data: s.data || null, shared: at };
 }
 
+async function photos(uid, list) {
+  const ids = (Array.isArray(list) ? list : []).map(photoId).filter(Boolean).slice(0, 6);
+  const [got] = ids.length ? await redis([['HMGET', `gca:photos:${uid}`, ...ids]]) : [[]];
+  return Object.fromEntries(ids.map((id, i) => [id, got[i]]).filter(([, d]) => d));
+}
+
 /** Everything about one person: her login, her work, her posts and replies. */
 async function erase(uid) {
   const [email] = await redis([['HGET', `gca:user:${uid}`, 'email']]);
@@ -58,7 +67,7 @@ async function erase(uid) {
     }
   });
   await redis([
-    ['DEL', `gca:user:${uid}`, `gca:state:${uid}`, `gca:shared:${uid}`, emailKey(email), `gcp:profile:${member}`],
+    ['DEL', `gca:user:${uid}`, `gca:state:${uid}`, `gca:shared:${uid}`, `gca:photos:${uid}`, emailKey(email), `gcp:profile:${member}`],
     ['SREM', 'gca:users', uid], ['ZREM', 'gcp:members', member], ...cut,
   ]);
 }
@@ -183,6 +192,28 @@ async function act(request, b) {
     return json({ rev });
   }
 
+  // Her vision board photos. Only pictures the app made: small JPEGs.
+  if (b.action === 'photo') {
+    const id = photoId(b.id);
+    if (!id || typeof b.data !== 'string' || b.data.length > MAX_PHOTO || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(b.data)) return fail(400, 'bad_photo', 'That photo could not be saved.');
+    const key = `gca:photos:${me.uid}`;
+    const [ids, raw] = await redis([['HKEYS', key], ['HGET', `gca:state:${me.uid}`, 'data']]);
+    if (!ids.includes(id) && ids.length >= MAX_PHOTOS) {
+      // Full: let go of the ones that are not on her saved board any more.
+      const on = new Set((raw ? JSON.parse(raw).board?.photos || [] : []).map((p) => p.id));
+      const old = ids.filter((x) => !on.has(x));
+      if (!old.length) return fail(409, 'full', 'Your board is full.');
+      await redis([['HDEL', key, ...old]]);
+    }
+    await redis([['HSET', key, id, b.data]]);
+    return json({ ok: true });
+  }
+  if (b.action === 'photo-remove') {
+    if (photoId(b.id)) await redis([['HDEL', `gca:photos:${me.uid}`, b.id]]);
+    return json({ ok: true });
+  }
+  if (b.action === 'photos') return json({ photos: await photos(me.uid, b.ids) });
+
   if (b.action === 'share' || b.action === 'unshare') {
     const part = [1, 2, 3].includes(b.part) ? String(b.part) : null;
     if (!part) return fail(400, 'bad_part', 'Something went wrong. Try again.');
@@ -253,6 +284,8 @@ async function act(request, b) {
     const [data] = await redis([['HGET', `gca:state:${uid}`, 'data']]);
     return json({ data: data || null });
   }
+
+  if (b.action === 'clientphotos') return json({ photos: await photos(uid, b.ids) });
 
   if (b.action === 'newpassword') {
     const token = newToken();

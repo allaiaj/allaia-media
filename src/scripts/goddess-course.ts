@@ -5,6 +5,7 @@
 import type { CourseModule, CourseStep } from '../data/goddess-course';
 import type { SchoolStep } from '../data/goddess-brand-school';
 import type { SelfRead } from '../data/goddess-chart-self';
+import { when } from './goddess-week';
 import { chartSigns, type School } from './goddess-brand';
 import { SIGN_NAMES } from './goddess-profile';
 
@@ -23,6 +24,7 @@ type Ctx = {
   chart: { self: SelfRead[]; signs: Record<string, any>[]; rituals: Record<string, string>; areas: { short: string; title: string; q: string }[]; lifeSigns: string[]; lifePlanets: Record<string, string> };
   get: () => { chartText?: string; course?: CourseState; notes: Record<string, string>; checks: Record<string, boolean>; brand: Record<string, string>; school?: School; tier?: string; myAffirmations?: string[]; profile: { name: string } };
   save: () => void;
+  weekDays: string[];
   noteTitle: (id: string) => string;
   toast: (m: string) => void;
   copy: (t: string) => void;
@@ -497,6 +499,8 @@ export function initCourse(ctx: Ctx) {
         ] },
         ...parts.map((p) => ({ title: `Part ${p.n}: ${p.title}`, items: summary(p.n) })),
         { title: 'Her brand work', items: [...list(w.brand), ...list(w.school?.a)].map((i) => ({ ...i, q: i.q.replace(/[._-]/g, ' ') })) },
+        rest('Words on her vision board', ['Her words', w.board?.words]),
+        { title: 'Her week', items: (w.week || []).map((i: any) => ({ q: i.title, a: when(i, ctx.weekDays) })) },
         { title: 'Her daily routine', items: Object.entries(w.routines || {}).filter(([, v]) => (v as string[]).length).map(([q, v]) => ({ q, a: (v as string[]).join('\n') })) },
         { title: 'Her last check-ins', items: days.map(([q, v]) => ({ q, a: Object.entries(v || {}).filter(([, x]) => x !== '' && x != null).map(([k, x]) => `${k}: ${x}`).join(', ') })).filter((i) => i.a) },
         { title: 'Her own affirmations', items: (w.myAffirmations || []).length ? [{ q: 'Saved', a: w.myAffirmations.join('\n') }] : [] },
