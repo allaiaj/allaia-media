@@ -5,8 +5,8 @@
 import { lives } from '@data/identity-work';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
-interface Props { showLink?: boolean }
-const { showLink = true } = Astro.props;
+interface Props { showLink?: boolean; compact?: boolean }
+const { showLink = true, compact = false } = Astro.props;
 ---
 
 <section id="who" class="ml relative overflow-hidden scroll-mt-24" aria-labelledby="ml-title">
@@ -24,9 +24,9 @@ const { showLink = true } = Astro.props;
         <h2 id="ml-title" class="reveal ml-title">
           {lives.title} <span class="goddess-grad">{lives.italic}</span>
         </h2>
-        {lives.intro.map((p) => <p class="reveal serif-lg text-ink-soft mt-6 max-w-prose">{p}</p>)}
+        {lives.intro.map((p) => <p class="reveal lead-sans text-ink-soft mt-6 max-w-prose">{p}</p>)}
 
-        <ol class="ml-path mt-10" aria-label="The lives I have lived">
+        {!compact && (<ol class="ml-path mt-10" aria-label="The lives I have lived">
           {lives.phases.map((p, i) => (
             <li class="reveal" style={`transition-delay:${i * 60}ms`}>
               <span class="ml-dot" aria-hidden="true" style={`--k:${i / (lives.phases.length - 1)}`}></span>
@@ -37,11 +37,13 @@ const { showLink = true } = Astro.props;
             <span class="ml-dot ml-dot-now" aria-hidden="true"></span>
             <span class="ml-phase">Now: helping women find their power</span>
           </li>
-        </ol>
+        </ol>)}
 
         <p class="reveal ml-loss">{lives.loss}</p>
 
-        <div class="reveal ml-mission">
+        {compact ? (
+          <a href="/about" class="reveal cta-ghost mt-8">My story <ArrowUpRight size={12} /></a>
+        ) : (<div class="reveal ml-mission">
           <p class="ml-found">{lives.found}</p>
           <ol>
             {lives.mission.map((m, i) => (
@@ -51,7 +53,7 @@ const { showLink = true } = Astro.props;
           {showLink && (
             <a href="/about" class="cta-ghost-dark mt-8">My story <ArrowUpRight size={12} /></a>
           )}
-        </div>
+        </div>)}
       </div>
     </div>
   </div>
@@ -90,7 +92,7 @@ const { showLink = true } = Astro.props;
     box-shadow: 0 0 0 4px #F9EDE3;
   }
   .ml-dot-now { width: 15px; height: 15px; margin-left: -1px; background: linear-gradient(135deg, #F1DEB4, #D4AF6C); box-shadow: 0 0 0 4px #F9EDE3, 0 0 18px rgba(212,175,108,0.9); }
-  .ml-phase { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.1rem, 1.8vw, 1.3rem); color: #3A3530; }
+  .ml-phase { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(0.946rem, 1.8vw, 1.118rem); line-height: 1.6; color: #3A3530; }
   .ml-now .ml-phase { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.75rem); color: #6E2B3A; }
 
   .ml-loss {
@@ -105,7 +107,7 @@ const { showLink = true } = Astro.props;
   @media (min-width: 768px) { .ml-mission { padding: 2.75rem 2.5rem; } }
   .ml-found { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; margin-bottom: 1.4rem; }
   .ml-mission ol { display: grid; gap: 1rem; }
-  .ml-mission li { display: flex; gap: 1rem; align-items: flex-start; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.15rem, 1.9vw, 1.35rem); line-height: 1.45; color: rgba(247,238,230,0.92); }
+  .ml-mission li { display: flex; gap: 1rem; align-items: flex-start; font-family: 'Inter', system-ui, sans-serif; font-size: clamp(0.989rem, 1.9vw, 1.161rem); line-height: 1.6; color: rgba(247,238,230,0.92); }
   .ml-n {
     flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9999px; margin-top: 0.1rem;
     font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; color: #1A0F14; background: linear-gradient(135deg, #F1DEB4, #D4AF6C);

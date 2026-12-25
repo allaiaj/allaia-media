@@ -17,7 +17,7 @@ const { showCta = true } = Astro.props;
       <h2 id="method-title" class="reveal method-title">
         {method.title} <span class="goddess-grad-light">{method.italic}</span>
       </h2>
-      <p class="reveal serif-lg text-cream/75 mt-7 max-w-prose">{method.lead}</p>
+      <p class="reveal lead-sans text-cream/75 mt-7 max-w-prose">{method.lead}</p>
     </div>
 
     <ol class="method-steps">
@@ -28,7 +28,7 @@ const { showCta = true } = Astro.props;
             <p class="method-kicker">Step {s.n}</p>
             <h3 class="method-name">{s.name}</h3>
             <p class="method-line">{s.line}</p>
-            <p class="serif-body text-cream/75 mt-4 max-w-prose">{s.body}</p>
+            <p class="body-sans text-cream/75 mt-4 max-w-prose">{s.body}</p>
             <ul class="method-tags">
               {s.tags.map((t) => <li>{t}</li>)}
             </ul>
@@ -40,7 +40,7 @@ const { showCta = true } = Astro.props;
     <div class="reveal method-after">
       <div>
         <h3 class="method-after-title">{method.after.title}</h3>
-        <p class="serif-lg text-cream/80 mt-3 max-w-prose">{method.after.body}</p>
+        <p class="lead-sans text-cream/80 mt-3 max-w-prose">{method.after.body}</p>
       </div>
       <div class="flex flex-wrap gap-3">
         {showCta && <a href="#apply" class="cta-gold">Apply for the 1:1 Program <ArrowUpRight size={12} /></a>}

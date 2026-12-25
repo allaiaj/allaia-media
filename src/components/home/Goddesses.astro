@@ -21,12 +21,12 @@ const glyph: Record<string, string> = { athena: '✧', aphrodite: '♡', lakshmi
       <h2 id="gd-title" class="reveal gd-title">
         {goddesses.title} <span class="goddess-grad">{goddesses.italic}</span>
       </h2>
-      <p class="reveal serif-lg text-ink-soft mt-7 max-w-prose">{goddesses.lead}</p>
+      <p class="reveal lead-sans text-ink-soft mt-7 max-w-prose">{goddesses.lead}</p>
     </div>
 
     <ul class="gd-grid mt-14 sm:mt-16">
       {goddesses.archetypes.map((g, i) => (
-        <li class={`reveal gd-card gd-${g.tone}`} style={`background:${tones[g.tone]}; transition-delay:${i * 80}ms`}>
+        <li class={`reveal gd-card gd-${g.tone}`} data-spot style={`background:${tones[g.tone]}; transition-delay:${i * 80}ms`}>
           <span class="gd-glyph" aria-hidden="true">{glyph[g.tone]}</span>
           <div>
             <h3 class="gd-name">{g.name}</h3>

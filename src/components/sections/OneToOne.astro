@@ -1,12 +1,12 @@
 ---
-import { architecture } from '@data/site';
+import { oneToOne as architecture } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 interface Props { hideIntro?: boolean }
 const { hideIntro = false } = Astro.props;
 ---
 
-<section id="the-architecture" class="relative scroll-mt-28 py-24 sm:py-32 lg:py-40 overflow-hidden">
+<section id="one-to-one" class="relative scroll-mt-28 py-24 sm:py-32 lg:py-40 overflow-hidden">
   <!-- Layered atmospheric depth — sage tint to differentiate from book section -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(248,243,232,0.82) 0%, rgba(244,239,224,0.88) 50%, rgba(248,243,232,0.82) 100%);"></div>

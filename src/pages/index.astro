@@ -1,38 +1,25 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import OfferHero from '@components/sections/OfferHero.astro';
+import TwoWaysIn from '@components/home/TwoWaysIn.astro';
 import MultipleLives from '@components/home/MultipleLives.astro';
-import Programming from '@components/home/Programming.astro';
-import InnerVoice from '@components/home/InnerVoice.astro';
-import Method from '@components/home/Method.astro';
+import HowItWorks from '@components/home/HowItWorks.astro';
 import Goddesses from '@components/home/Goddesses.astro';
-import TrendVsYou from '@components/home/TrendVsYou.astro';
-import ReelsShowcase from '@components/sections/ReelsShowcase.astro';
-import PressFeatures from '@components/sections/PressFeatures.astro';
-import RuptureGallery from '@components/sections/RuptureGallery.astro';
-import BookAnchor from '@components/sections/BookAnchor.astro';
-import ClubBand from '@components/home/ClubBand.astro';
-import ClosingTiles from '@components/sections/ClosingTiles.astro';
+import FinalCta from '@components/home/FinalCta.astro';
+import HomeFx from '@components/home/HomeFx.astro';
 ---
 
 <BaseLayout
-  title="Identity-led coaching — live as who you are, then build the brand from her"
-  description="Allaia coaches women one to one: find your inner voice beyond your programming, design a life around her, embody your goddess, and build a personal brand from who you actually are. By selection."
+  title="Goddess Creator Club — live as who you are, then build the brand from her"
+  description="The Goddess Creator Club by Allaia. The Goddess Creator Program (New Year 2027, 5 places) and the Goddess Creator 1:1 Program: find your inner voice, embody your goddess, and build a personal brand from who you actually are."
+  showApplyForm={false}
+  navCta={{ label: 'Apply now', href: '#program', note: 'Goddess Creator Club' }}
 >
   <OfferHero />
-  <MultipleLives />
-  <Programming />
-  <InnerVoice />
-  <Method />
+  <TwoWaysIn />
+  <MultipleLives compact />
+  <HowItWorks />
   <Goddesses />
-  <TrendVsYou />
-
-  <ReelsShowcase />
-  <PressFeatures compact={true} />
-  <RuptureGallery />
-
-  <BookAnchor />
-
-  <ClubBand />
-  <ClosingTiles />
+  <FinalCta />
+  <HomeFx />
 </BaseLayout>

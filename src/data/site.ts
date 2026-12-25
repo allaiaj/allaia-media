@@ -134,8 +134,6 @@ export const navItems = [
   { label: 'The Program', href: '/goddess-creator-program' },
   { label: '1:1 Program', href: '/goddess-creator-1-1' },
   { label: 'Book', href: '/book' },
-  { label: 'Brand Collabs', href: '/brand-collabs' },
-  { label: 'Press', href: '/press' },
   { label: 'About', href: '/about' },
 ] as const;
 
@@ -185,8 +183,8 @@ export const book = {
   },
 };
 
-// Goddess Creator 1:1 Program (formerly The Architecture) — 1:1 practice (identity-led; Allaia's own words, Dec 2026)
-export const architecture = {
+// Goddess Creator 1:1 Program — 1:1 practice (identity-led; Allaia's own words, Dec 2026)
+export const oneToOne = {
   eyebrow: 'GODDESS CREATOR 1:1 PROGRAM · 12 WEEKS · BY SELECTION',
   heading: {
     pre: 'Become the woman you are here for.',
@@ -245,7 +243,7 @@ export const architecture = {
   intake: { label: 'Intake', value: 'Quarterly cohorts' },
   closing:
     'I want this to be the guide for every woman to build herself as the woman she wants to be. Not as me. As the woman she is here to become.',
-  // CTA routes to the on-page application quiz (#apply on /the-architecture).
+  // CTA routes to the on-page application quiz (#apply on /goddess-creator-1-1).
   cta: {
     label: 'Apply now',
     href: '/goddess-creator-1-1#apply',

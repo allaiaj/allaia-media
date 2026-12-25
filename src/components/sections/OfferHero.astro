@@ -52,18 +52,9 @@ const mobileClips = ordered.length ? [...ordered, ...ordered] : [];
         {hero.title}
         <span class="offer-h1-accent goddess-grad">{hero.italic}</span>
       </h1>
-      <p class="reveal serif-lg text-ink-soft mt-7 max-w-xl">{hero.lead}</p>
+      <p class="reveal lead-sans text-ink-soft mt-7 max-w-xl">{hero.lead}</p>
 
-      <ol class="reveal hero-steps mt-8" aria-label="How the coaching goes">
-        {hero.steps.map((s, i) => (
-          <li><span class="hero-step-n">{String(i + 1).padStart(2, '0')}</span>{s}</li>
-        ))}
-      </ol>
-
-      <div class="reveal mt-9 flex flex-wrap items-center gap-4">
-        <a href="/goddess-creator-program" class="cta-dark">The New Year program <ArrowUpRight size={12} /></a>
-        <a href="/goddess-creator-1-1" class="cta-ghost">1:1 Program</a>
-      </div>
+      <a href="#programs" class="reveal hero-down mt-9">Two ways to work with me <span aria-hidden="true">↓</span></a>
     </div>
 
     <!-- RIGHT: live wall of her reels, framed in a soft gradient halo -->
@@ -95,9 +86,16 @@ const mobileClips = ordered.length ? [...ordered, ...ordered] : [];
       </div>
     )}
   </div>
+  <div class="hero-ticker ticker" aria-hidden="true">
+    <div class="ticker-track"><span class="tk-i">Identity work</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Your natal chart</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Life design</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Rituals</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">The goddess</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Sovereignty</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Personal brand</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Brand deals</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">AI and systems</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">The Club</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Identity work</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Your natal chart</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Life design</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Rituals</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">The goddess</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Sovereignty</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Personal brand</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">Brand deals</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">AI and systems</span><span class="tk-s" aria-hidden="true">✦</span><span class="tk-i">The Club</span><span class="tk-s" aria-hidden="true">✦</span></div>
+  </div>
 </section>
 
 <style>
+  .hero-ticker { position: relative; padding: 1.1rem 0 1.3rem; border-top: 1px solid rgba(110,43,58,0.12); }
+  .tk-i { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.25rem, 2.2vw, 1.7rem); white-space: nowrap; background: linear-gradient(100deg, #6E2B3A, #D9765F 55%, #B98A48); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tk-s { color: #D4AF6C; font-size: 0.85rem; align-self: center; }
+  .hero-down { display: inline-flex; align-items: center; gap: 0.5rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6E2B3A; border-bottom: 1px solid rgba(110,43,58,0.35); padding-bottom: 3px; }
   /* ── Gradient mesh ── */
   .hero-mesh {
     background:

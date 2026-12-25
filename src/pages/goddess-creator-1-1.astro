@@ -1,11 +1,12 @@
 ---
 import PageLayout from '@layouts/PageLayout.astro';
-import Architecture from '@components/sections/Architecture.astro';
+import OneToOne from '@components/sections/OneToOne.astro';
 import Programming from '@components/home/Programming.astro';
 import InnerVoice from '@components/home/InnerVoice.astro';
 import Goddesses from '@components/home/Goddesses.astro';
 import TrendVsYou from '@components/home/TrendVsYou.astro';
-import { architecture } from '@data/site';
+import HomeFx from '@components/home/HomeFx.astro';
+import { oneToOne as architecture } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 ---
@@ -21,9 +22,10 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 >
   <Programming />
   <InnerVoice />
-  <Architecture hideIntro />
+  <OneToOne hideIntro />
   <Goddesses />
   <TrendVsYou />
+  <HomeFx />
 
   <section class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
     <div class="reveal pt-16 border-t border-ink/10">

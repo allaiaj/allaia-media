@@ -3,11 +3,11 @@
 // phrasing. Sentence case, plain words, no hype, nothing she didn't say.
 
 export const hero = {
-  eyebrow: 'Goddess Creator Club · identity-led coaching',
+  eyebrow: 'Goddess Creator Club',
   title: 'Live as who you are.',
   italic: 'Not who you were programmed to be.',
   lead:
-    'Most of us think we live authentically. We are real, we are not lying about who we are. But so much of what we want, and what we believe we are, was handed to us. I help you find your inner voice, design a life around her, and build a personal brand from who you actually are.',
+    'So much of what you want, and what you believe you are, was handed to you. I help you find your inner voice, design a life around her, and build a personal brand from who you actually are.',
   steps: ['Identity work', 'Life design', 'The goddess', 'Personal brand'],
 };
 
