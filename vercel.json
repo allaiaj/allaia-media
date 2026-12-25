@@ -76,5 +76,11 @@
       "destination": "https://allaiamedia.com/$1",
       "permanent": false
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/instagram?refresh=1",
+      "schedule": "17 4 * * *"
+    }
   ]
 }

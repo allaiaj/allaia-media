@@ -7,6 +7,8 @@ import { initProfile, signsLine, type Big3, type Profile } from './goddess-profi
 import type { Birth } from './natal';
 import { initBrandSchool, type School } from './goddess-brand';
 import { initSpoiled, type Spoil, type Wish } from './goddess-spoiled';
+import { initGrow, type Results, type Plan } from './goddess-grow';
+import { initCourse, type CourseState } from './goddess-course';
 import type { SchoolStep } from '../data/goddess-brand-school';
 import type { AssessData } from './goddess-assess';
 
@@ -33,11 +35,15 @@ type State = {
   ritualLog: { id: string; date: string }[];
   favs?: string[];
   myAffirmations?: string[];
+  results?: Results;
+  plan?: Plan;
+  kit?: Record<string, string>;
   affirmLog?: string[]; // yyyy-mm-dd of each mirror practice
   bankSaved?: string[];
   chartText?: string;
   bankUsed?: string[];
   school?: School;
+  course?: CourseState;
   spoils?: Spoil[];
   wishes?: Wish[];
   deals: Deal[];
@@ -48,6 +54,7 @@ type Member = { who: string; name: string; handle: string; becoming: string; sig
 type Post = { id: string; category: string; text: string; name: string; handle: string; host: boolean; signs?: (number | null)[] | null; who?: string; at: number; mine: boolean; hearts: number; hearted: boolean; replies: { id: string; text: string; name: string; host: boolean; at: number; mine: boolean }[] };
 
 type AppData = {
+  course: any;
   spoiled: { intro: { eyebrow: string; title: string; accent: string; lead: string }; kinds: { id: string; label: string; glyph: string }[]; questions: string[]; principles: { h: string; p: string }[]; ritualId: string };
   school: { steps: SchoolStep[]; bible: { title: string; accent: string; intro: string; ai: string } };
   assess: AssessData & { hobbyGroups: string[]; intro: { title: string; accent: string; lead: string; privacy: string } };
@@ -74,6 +81,7 @@ type AppData = {
   postCategories: { id: string; label: string; placeholder: string }[];
   communityPrompts: string[];
   astro: any;
+  grow: any;
   bank: { s: string; g: string; t: string; title?: string; steps?: string[] }[];
   bankSections: { id: string; title: string; lead: string }[];
 };
@@ -256,23 +264,33 @@ export function initProgramApp() {
   }
 
   // ---------------------------------------------------------------- routes
-  const tabIds = [...new Set($$<HTMLAnchorElement>('[data-tab]').map((a) => a.dataset.tab!))];
+  const tabIds = $$('[data-panel]').map((p) => p.dataset.panel!);
+  const mainTabs = $$('.gp-side [data-tab]').map((a) => a.dataset.tab!);
   let current = 'home';
   function route() {
-    let id = location.hash.slice(1);
-    if (id === 'today') id = 'home';
+    const [first, ...rest] = location.hash.slice(1).split('/');
+    let id = first === 'today' ? 'home' : first;
     if (!tabIds.includes(id) || (id === 'vip' && state.tier !== 'inner')) id = 'home';
     const changed = id !== current;
     current = id;
     $$<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
     $$<HTMLAnchorElement>('[data-tab]').forEach((a) => {
-      if (a.dataset.tab === id) a.setAttribute('aria-current', 'page');
+      // A tool page lights up Tools in the sidebar.
+      if (a.dataset.tab === id || (a.dataset.tab === 'tools' && !mainTabs.includes(id) && a.closest('.gp-side'))) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
+    $('#back-tools').hidden = mainTabs.includes(id);
+    $<HTMLAnchorElement>('#back-course').hidden = id === 'home' || id === 'course' || !state.course?.at;
+    $<HTMLAnchorElement>('#back-course').href = courseUI.continueHref();
+    if (id === 'course') courseUI.open(rest.join('/')); else courseUI.close();
+    if (id === 'workbook' || id === 'vip') renderNotes();
     if (id === 'home') renderHome();
     if (id === 'brand' && changed) brandUI.render();
     if (id === 'spoiled' && changed) spoiledUI.render();
+    if (id === 'results' && changed) growUI.renderResults();
+    if (id === 'plan' && changed) growUI.renderPlan();
+    if (id === 'kit' && changed) growUI.renderKit();
     return changed;
   }
   window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
@@ -537,13 +555,11 @@ export function initProgramApp() {
     const next = m.nextFull.date < m.nextNew.date ? m.nextFull : m.nextNew;
     $$('[data-moon-next]').forEach((p) => (p.textContent = `${moonLabel(next)}, ${nice(next.date)}. ${inDays(next.date).replace(/^./, (c) => c.toUpperCase())}.`));
     $$('[data-moon-cta]').forEach((p) => (p.textContent = 'Open the rituals'));
-    $('#moon-chip').textContent = m.phase;
 
     const rid = suggestedRitual(m.phase);
     const r = data.rituals.find((x) => x.id === rid)!;
     const cta = $('#dash-ritual-cta');
-    cta.textContent = `Today's ritual: ${r.title}`;
-    cta.dataset.openRitual = rid;
+    if (cta) { cta.textContent = `Today's ritual: ${r.title}`; cta.dataset.openRitual = rid; }
 
     const card = (e: MoonEvent) => {
       const rit = e.type === 'full' ? 'full-moon' : 'new-moon';
@@ -663,7 +679,7 @@ export function initProgramApp() {
     if (feed.status !== 'ok') { feed.status = 'loading'; renderFeed(); }
     try {
       const res = await api('GET');
-      feed.posts = res.posts;
+      feed.posts = res.posts || [];
       feed.pinned = res.pinned;
       feed.circle = res.circle || [];
       feed.stats = res.stats;
@@ -840,7 +856,7 @@ export function initProgramApp() {
 
   function renderFeed() {
     const el = $('#feed');
-    const dash = $('#dash-feed');
+    const dash = $('#dash-feed') || document.createElement('div');
     const msgCard = (title: string, body: string, extra = '') =>
       `<div class="gp-card gp-empty"><p class="font-display text-3xl">${title}</p><p class="mx-auto mt-2 max-w-md text-ink-soft">${body}</p>${extra}</div>`;
     const dashMsg = (body: string) => `<p class="text-ink-soft md:col-span-3">${body}</p>`;
@@ -1039,7 +1055,11 @@ export function initProgramApp() {
   function todaysAffirmation() {
     const n = daysBetween(new Date(2026, 0, 1), new Date());
     // Step through the library in a fixed spread so neighbouring days change theme.
-    return affPool[(((n * 9) % affPool.length) + affPool.length) % affPool.length];
+    // Brand affirmations wait until she has reached part 3, the personal brand.
+    const at = state.course?.at?.split('/')[0];
+    const inBrand = data.course.modules.find((m: any) => m.id === at)?.part === 3 || data.course.modules.some((m: any) => m.part === 3 && m.steps.some((x: any) => state.course?.done[x.id]));
+    const pool = inBrand ? affPool : affPool.filter((x) => x.theme.id !== 'brand');
+    return pool[(((n * 9) % pool.length) + pool.length) % pool.length];
   }
   function affStreak() {
     const days = new Set(affLog());
@@ -1307,7 +1327,6 @@ export function initProgramApp() {
   });
 
   function renderHome() {
-    spoiledUI.renderHome();
     const c = clock();
     const h = c.now.getHours();
     const hello = h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
@@ -1315,29 +1334,7 @@ export function initProgramApp() {
     $('#dash-date').textContent = fmt(c.now, { weekday: 'long', day: 'numeric', month: 'long' });
     $('#dash-greet').innerHTML = `${hello}${first ? ',' : ''} <span class="italic gp-accent">${esc(first || 'goddess')}.</span>`;
 
-    const w = data.weeks[Math.min(c.week, data.weeks.length) - 1];
-    const live = c.week <= data.program.liveWeeks;
-    let num: string, of: string, frac: number, sub: string;
-    if (c.before) {
-      const n = 1 - c.dayIndex;
-      num = String(n); of = n === 1 ? 'day to day 1' : 'days to day 1';
-      frac = Math.max(0.03, 1 - n / 30);
-      sub = `Day 1 is ${fmt(start, { weekday: 'long', day: 'numeric', month: 'long' })}. Start now: set your routine, choose a ritual, and introduce yourself in the community.`;
-    } else if (c.after) {
-      num = '90'; of = 'days complete'; frac = 1;
-      sub = 'Day 90. You became her. Write your reflection in the workbook, then set your next 90 days.';
-    } else {
-      num = String(c.day); of = `of ${data.program.totalDays} days`; frac = c.day / data.program.totalDays;
-      sub = live
-        ? `Week ${c.week} · ${w.part}. This week you walk away with ${w.walkAway.charAt(0).toLowerCase() + w.walkAway.slice(1)}.`
-        : `Week ${c.week} · ${data.roadmap[c.week - 1].theme}. The live weeks are done. This is where your rhythm becomes your life.`;
-    }
-    $('#dash-sub').textContent = sub;
-    $('#dash-ring-num').textContent = num;
-    $('#dash-ring-of').textContent = of;
-    $('#dash-ring-sr').textContent = `${num} ${of}`;
-    requestAnimationFrame(() => ($<SVGCircleElement>('#dash-ring').style.strokeDashoffset = String(326.73 * (1 - frac))));
-    $('#day-chip').textContent = c.before ? `Begins ${fmt(start)}` : c.after ? 'Day 90 complete' : `Day ${c.day} of ${data.program.totalDays}`;
+    courseUI.renderHome();
 
     renderAffirmations();
 
@@ -1358,12 +1355,6 @@ export function initProgramApp() {
     } else {
       nc.innerHTML = `<p class="gp-eyebrow">Live calls</p><p class="mt-2 text-ink-soft">All six calls are done. Every recording is in <a class="gp-link" href="#weeks">The 6 weeks</a>.</p>`;
     }
-
-    const rm = data.roadmap[c.week - 1];
-    $('#week-theme').textContent = `Week ${rm.week} · ${rm.theme}`;
-    $('#week-tasks').innerHTML = rm.tasks
-      .map((t, i) => `<li><label><input type="checkbox" data-check="rm-${rm.week}-${i}" ${state.checks[`rm-${rm.week}-${i}`] ? 'checked' : ''} /><span>${esc(t)}</span></label></li>`)
-      .join('');
 
     renderDay();
     renderStats();
@@ -1405,13 +1396,17 @@ export function initProgramApp() {
   // -------------------------------------------------------------- workbook
   function renderNotes() {
     $$<HTMLTextAreaElement>('textarea[data-note]').forEach((t) => (t.value = state.notes[t.dataset.note!] || ''));
+    $$('.gj').forEach((d) => {
+      const all = $$<HTMLTextAreaElement>('textarea', d);
+      $('[data-journal-count]', d).textContent = `${all.filter((t) => t.value.trim()).length} of ${all.length} written`;
+    });
   }
   document.addEventListener('input', (e) => {
     const el = e.target as HTMLTextAreaElement;
     if (el.dataset?.note !== undefined) { state.notes[el.dataset.note] = el.value; save(); }
   });
   $('#wb-download').addEventListener('click', () => {
-    let out = `${data.program.name} · My workbook\nDownloaded ${fmt(new Date(), { day: 'numeric', month: 'long', year: 'numeric' })}\n`;
+    let out = `${data.program.name} · My journal\nDownloaded ${fmt(new Date(), { day: 'numeric', month: 'long', year: 'numeric' })}\n`;
     let section = '';
     $$<HTMLTextAreaElement>('#panel-workbook textarea[data-note]').forEach((t) => {
       if (t.dataset.section !== section) { section = t.dataset.section!; out += `\n\n=== ${section} ===\n`; }
@@ -1422,7 +1417,7 @@ export function initProgramApp() {
       out += `\n\n=== Rituals ===\n`;
       ritualNotes.forEach(([t, p, v]) => (out += `\n${t}: ${p}\n${v!.trim()}\n`));
     }
-    download('goddess-creator-workbook.txt', out);
+    download('goddess-creator-journal.txt', out);
   });
   $('#wb-print').addEventListener('click', () => window.print());
 
@@ -1517,6 +1512,44 @@ export function initProgramApp() {
     fill: (tpl, extra) => fill(tpl, extra),
     download: (name, text) => download(name, text),
     onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
+  });
+
+  // ------------------------------------------------------------ the course
+  const courseUI = initCourse({
+    data: data.course,
+    school: data.school.steps,
+    get: () => state,
+    save, toast, copy,
+    hasHabit: (t) => SLOTS.some((s) => routines()[s].includes(t)),
+    toggleHabit: (slot, t) => {
+      const at = SLOTS.find((s) => routines()[s].includes(t));
+      if (at) routines()[at] = routines()[at].filter((x) => x !== t);
+      else routines()[slot].push(t);
+      routineChanged();
+    },
+    affirmed: finishPractice,
+    onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
+  });
+
+  // ------------------------------------------- results, content plan, media kit
+  const growUI = initGrow({
+    data: data.grow,
+    get: () => state,
+    save,
+    toast,
+    copy,
+    fill: (tpl, extra) => fill(tpl, extra),
+    download: (name, text, type) => download(name, text, type),
+    share: (text) => {
+      location.hash = '#community';
+      setTimeout(() => {
+        $<HTMLElement>('#composer-cats [data-cat="win"]')?.click();
+        const ta = $<HTMLTextAreaElement>('#composer-text');
+        ta.value = text;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        ta.focus();
+      }, 60);
+    },
   });
 
   // ----------------------------------------------------------- brand deals
@@ -1688,6 +1721,7 @@ export function initProgramApp() {
     brandUI.render();
     spoiledUI.render();
     spoiledUI.renderHome();
+    growUI.render();
     renderMoon();
     renderHome();
     renderCheckin();

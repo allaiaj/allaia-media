@@ -8,8 +8,8 @@
 // src/data/goddess-program.ts and src/data/goddess-rituals.ts.
 import '@styles/global.css';
 import {
-  House, Users, Moon, Leaf, CalendarDays, Map, BookOpen, Sparkles, Handshake,
-  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles,
+  House, Users, Moon, Leaf, CalendarDays, Map, Sparkles, Handshake,
+  Gift, FolderOpen, GraduationCap, LayoutGrid, ArrowLeft, NotebookPen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -27,6 +27,8 @@ import { schoolSteps, schoolBible } from '@data/goddess-brand-school';
 import * as assessment from '@data/goddess-assessment';
 import { spoiledIntro, spoilKinds, spoilQuestions, spoilPrinciples, spoilRitual } from '@data/goddess-spoiled';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
+import * as grow from '@data/goddess-grow';
+import { courseParts, courseModules, sessions, courseNoteIds } from '@data/goddess-course';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
 const accessHashes = memberHashes(import.meta.env.GODDESS_ACCESS_CODES);
@@ -37,13 +39,27 @@ const fmtDate = (iso: string) =>
 
 const categories = [...new Set(prompts.map((p) => p.category))];
 
+// My journal: every prompt from the course, then the ones from the live weeks.
+const journal = [
+  ...courseModules.map((m) => ({
+    section: `Module ${m.n} · ${m.title}`,
+    prompts: m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts : s.type === 'compose' ? s.parts.map((p) => ({ id: p.id, q: p.label })) : [])),
+  })),
+  ...workbook.map((s) => ({ section: s.section, prompts: s.prompts.filter((p) => !courseNoteIds.has(p.id)) })),
+].filter((s) => s.prompts.length);
+
 const appData = {
+  course: { parts: courseParts, modules: courseModules, sessions },
   program, tiers, weeks: weeks.map(({ n, title, part, walkAway, callDate }) => ({ n, title, part, walkAway, callDate })),
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
   rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
   astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
   school: { steps: schoolSteps, bible: schoolBible },
+  grow: {
+    resultsIntro: grow.resultsIntro, resultsCheckinNote: grow.resultsCheckinNote, planRhythm: grow.planRhythm, planKinds: grow.planKinds,
+    planIdeas: grow.planIdeas, planCaptionPrompt: grow.planCaptionPrompt, rateNotes: grow.rateNotes, kitServices: grow.kitServices,
+  },
   spoiled: { intro: spoiledIntro, kinds: spoilKinds, questions: spoilQuestions, principles: spoilPrinciples, ritualId: spoilRitual.id },
   assess: {
     hobbies: assessment.hobbies, hobbyGroups: assessment.hobbyGroups, directions: assessment.directions,
@@ -53,35 +69,43 @@ const appData = {
   },
 };
 
-const nav = [
-  { group: 'Daily', items: [
-    { id: 'home', label: 'Home', icon: House },
-    { id: 'affirmations', label: 'Affirmations', icon: Flower2 },
-    { id: 'community', label: 'Community', icon: Users },
-    { id: 'rituals', label: 'Rituals', icon: Moon },
-    { id: 'spoiled', label: 'Spoiled by the universe', icon: WandSparkles },
-    { id: 'wellness', label: 'Wellness', icon: Leaf },
-    { id: 'profile', label: 'My profile & chart', icon: Orbit },
+// The menu. Affirmations stay second, always (docs/GODDESS-APP.md).
+const mainNav = [
+  { id: 'home', label: 'Home', icon: House },
+  { id: 'affirmations', label: 'Affirmations', icon: Flower2 },
+  { id: 'course', label: 'My course', icon: GraduationCap },
+  { id: 'workbook', label: 'My journal', icon: NotebookPen },
+  { id: 'vip', label: '1:1 with Allaia', icon: Crown, tier: 'inner' },
+  { id: 'community', label: 'Community', icon: Users },
+  { id: 'tools', label: 'Tools', icon: LayoutGrid },
+];
+// Everything else lives in Tools, each with one plain line about what it does.
+const tools = [
+  { group: 'Identity', items: [
+    { id: 'profile', label: 'My profile & chart', icon: Orbit, line: 'Your birth chart, and what it says about you' },
   ] },
-  { group: 'The program', items: [
-    { id: 'brand', label: 'Build your brand', icon: Gem },
-    { id: 'weeks', label: 'The 6 weeks', icon: CalendarDays },
-    { id: 'roadmap', label: '90-day roadmap', icon: Map },
-    { id: 'workbook', label: 'Workbook', icon: BookOpen },
+  { group: 'Goddess frequency', items: [
+    { id: 'wellness', label: 'My routine', icon: Leaf, line: 'Your habits, your check-in and your week' },
+    { id: 'rituals', label: 'Rituals', icon: Moon, line: 'The moon today, and a ritual for it' },
+    { id: 'spoiled', label: 'Spoiled by the universe', icon: WandSparkles, line: 'Write down what you received today' },
   ] },
-  { group: 'Create', items: [
-    { id: 'bank', label: 'Creator bank', icon: Library },
-    { id: 'prompts', label: 'AI prompts', icon: Sparkles },
-    { id: 'deals', label: 'Brand deals', icon: Handshake },
+  { group: 'Personal brand', items: [
+    { id: 'brand', label: 'Build your brand', icon: Gem, line: 'Your niche, voice, bio and offer, with extra help and AI drafts' },
+    { id: 'plan', label: 'Content plan', icon: CalendarCheck, line: 'What to post, every day for 30 days' },
+    { id: 'bank', label: 'Creator bank', icon: Library, line: 'Hooks, captions and reel ideas to copy' },
+    { id: 'prompts', label: 'AI prompts', icon: Sparkles, line: 'Copy one, paste it into ChatGPT or Claude' },
+    { id: 'kit', label: 'Media kit & rates', icon: BadgeDollarSign, line: 'What to charge, and a page to send brands' },
+    { id: 'deals', label: 'Brand deals', icon: Handshake, line: 'Keep track of the brands you message' },
+    { id: 'results', label: 'My results', icon: TrendingUp, line: 'Your numbers and wins, week by week' },
   ] },
-  { group: 'More', items: [
-    { id: 'bonuses', label: 'Bonuses', icon: Gift },
-    { id: 'resources', label: 'Resources', icon: FolderOpen },
-    { id: 'vip', label: 'Inner Circle', icon: Crown, tier: 'inner' },
+  { group: 'More from the program', items: [
+    { id: 'weeks', label: 'Live group calls', icon: CalendarDays, line: 'Call dates, notes and recordings' },
+    { id: 'roadmap', label: '90-day roadmap', icon: Map, line: 'A checklist for each week' },
+    { id: 'bonuses', label: 'Bonuses', icon: Gift, line: 'Photo guide, confidence and camera challenge' },
+    { id: 'resources', label: 'Resources', icon: FolderOpen, line: 'Audios, files, and a backup of your work' },
   ] },
 ];
-// Phones: Home, Affirmations, Community, Rituals, then More.
-const bottomNav = nav[0].items.slice(0, 4);
+const bottomNav = mainNav.slice(0, 4);
 
 const upgradeHref =
   'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent('Upgrade to Goddess Creator') +
@@ -115,15 +139,15 @@ const upgradeHref =
       </figure>
       <div class="gp-gate-side">
         <form id="gate-form" class="gp-gate-form" autocomplete="off">
-          <p class="gp-eyebrow">Allaia · {program.cohort}</p>
+          <p class="gp-eyebrow">Allaia · 2027</p>
           <h1 id="gate-h" class="mt-4 font-display text-[clamp(2.6rem,7vw,3.8rem)] leading-[1]">
             Goddess <span class="italic gp-accent">Creator</span> Program
           </h1>
-          <p class="mt-4 font-serif text-xl text-ink-soft">Welcome in. Enter the access code from your welcome email.</p>
+          <p class="mt-4 font-serif text-xl text-ink-soft">Welcome in. This is where you become her. Type the code from your welcome email to open your course.</p>
           <label for="gate-code" class="sr-only">Access code</label>
-          <input id="gate-code" name="code" class="gp-gate-input mt-7" placeholder="CREATOR-XXXX-XXXX" spellcheck="false" autocapitalize="characters" required />
+          <input id="gate-code" name="code" class="gp-gate-input mt-7" placeholder="Your code" spellcheck="false" autocapitalize="characters" required />
           <p id="gate-err" class="mt-3 min-h-[1.5em] text-sm text-terracotta-deep" role="alert"></p>
-          <button class="gp-btn gp-btn-dark w-full" type="submit">Enter</button>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Open my course</button>
           <p class="mt-6 text-sm text-ink-mute">Lost your code? <a class="underline underline-offset-4" href={program.links.support}>Email Allaia</a></p>
         </form>
 
@@ -146,22 +170,17 @@ const upgradeHref =
     <div id="app" class="gp-shell" hidden>
       <aside class="gp-side" aria-label="Program">
         <a href="#home" class="gp-brand">Allaia <span class="italic gp-accent">Goddess Creator</span></a>
-        <nav class="mt-8 grid gap-6">
-          {nav.map((g) => (
-            <div>
-              <p class="gp-side-group">{g.group}</p>
-              <ul class="mt-2 grid gap-1">
-                {g.items.map((t) => (
-                  <li data-min-tier={(t as any).tier}>
-                    <a href={`#${t.id}`} class="gp-side-link" data-tab={t.id}>
-                      <t.icon size={18} stroke-width={1.6} aria-hidden="true" />
-                      <span>{t.label}</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <nav class="mt-9" aria-label="Main">
+          <ul class="grid gap-1.5">
+            {mainNav.map((t) => (
+              <li data-min-tier={(t as any).tier}>
+                <a href={`#${t.id}`} class="gp-side-link" data-tab={t.id}>
+                  <t.icon size={20} stroke-width={1.6} aria-hidden="true" />
+                  <span>{t.label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
         <a href="#profile" class="gp-side-me" aria-label="My profile and chart">
           <span class="gp-avatar" data-me-avatar aria-hidden="true"></span>
@@ -175,8 +194,8 @@ const upgradeHref =
       <div class="gp-main">
         <header class="gp-top">
           <a href="#home" class="gp-brand lg:hidden">Allaia <span class="italic gp-accent">Goddess</span></a>
-          <p id="day-chip" class="gp-chip"></p>
-          <p id="moon-chip" class="gp-chip hidden sm:inline-flex"></p>
+          <a href="#tools" class="gp-chip" id="back-tools" hidden><ArrowLeft size={15} stroke-width={1.8} aria-hidden="true" /> Tools</a>
+          <a href="#course" class="gp-chip gp-chip-course" id="back-course" hidden>Back to my course</a>
           <a href="#profile" class="gp-avatar gp-top-me ml-auto lg:hidden" data-me-avatar aria-label="My profile and chart"></a>
           <button type="button" class="gp-icon-btn ml-auto lg:hidden" data-open-more aria-label="All sections">
             <Menu size={20} stroke-width={1.6} aria-hidden="true" />
@@ -186,110 +205,65 @@ const upgradeHref =
         <main class="gp-wrap pb-32 pt-2 lg:pb-16">
           <!-- ======================= HOME ======================= -->
           <section id="panel-home" class="gp-panel" data-panel="home">
-            <div class="gp-grid">
-              <div class="gp-card gp-hero col-span-12 xl:col-span-8">
-                <div class="flex flex-col gap-8 md:flex-row md:items-center">
-                  <div class="min-w-0 flex-1">
-                    <p class="gp-eyebrow" id="dash-date"></p>
-                    <h2 class="mt-3 font-display text-[clamp(2.3rem,5.5vw,3.9rem)] leading-[1.02]" id="dash-greet"></h2>
-                    <p class="mt-3 max-w-xl font-serif text-xl text-ink-soft" id="dash-sub"></p>
-                    <div class="mt-6 flex flex-wrap gap-3">
-                      <a class="gp-btn gp-btn-dark" href="#community" data-share-win>Share a win</a>
-                      <a class="gp-btn gp-btn-ghost" href="#rituals" id="dash-ritual-cta">Today's ritual</a>
-                    </div>
-                  </div>
-                  <div class="gp-ring" aria-hidden="true">
-                    <svg viewBox="0 0 120 120">
-                      <defs>
-                        <linearGradient id="ring-g" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0" stop-color="#E2BE7E" /><stop offset="1" stop-color="#B85542" />
-                        </linearGradient>
-                      </defs>
-                      <circle cx="60" cy="60" r="52" class="gp-ring-track" />
-                      <circle cx="60" cy="60" r="52" class="gp-ring-fill" id="dash-ring" />
-                    </svg>
-                    <span class="gp-ring-label"><b id="dash-ring-num"></b><small id="dash-ring-of"></small></span>
-                  </div>
-                  <p class="sr-only" id="dash-ring-sr"></p>
+            <header class="gh-hello">
+              <p id="dash-date"></p>
+              <h2 id="dash-greet"></h2>
+              <p class="gh-dec" id="dash-dec"></p>
+            </header>
+
+            <div id="home-continue" class="gc-continue"></div>
+
+            <h3 class="gh-h">Today</h3>
+            <div class="gh-today">
+              <div class="gp-card gh-aff">
+                <p class="gc-kicker">Your affirmation</p>
+                <blockquote id="today-affirmation"></blockquote>
+                <p class="sr-only" id="today-aff-theme"></p>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" class="gp-btn gp-btn-dark" data-practice>Say it in the mirror</button>
+                  <button type="button" class="gp-icon-btn" data-fav-today aria-label="Save to my favourites"><Heart size={18} stroke-width={1.6} aria-hidden="true" /></button>
                 </div>
               </div>
-
-              <a href="#rituals" class="gp-card gp-moon-card col-span-12 md:col-span-6 xl:col-span-4">
-                <div class="flex items-start gap-5">
-                  <svg viewBox="0 0 100 100" class="gp-moon-svg" aria-hidden="true">
-                    <circle cx="50" cy="50" r="50" class="gp-moon-dark" />
-                    <path data-moon-lit class="gp-moon-lit" d="" />
-                  </svg>
-                  <div class="min-w-0">
-                    <p class="gp-eyebrow">The moon today</p>
-                    <p class="mt-2 font-display text-[2rem] leading-tight" data-moon-phase></p>
-                    <p class="text-sm text-ink-soft" data-moon-lum></p>
-                  </div>
-                </div>
-                <p class="mt-5 border-t border-ink/10 pt-4 font-serif text-lg leading-snug text-ink-soft" data-moon-next></p>
-                <p class="gp-home-astro mt-3" id="home-astro" hidden></p>
-                <span class="gp-link mt-3 inline-block" data-moon-cta></span>
-              </a>
-
-              <div class="col-span-12 grid grid-cols-2 gap-4 md:col-span-6 xl:col-span-12 xl:grid-cols-4" id="dash-stats"></div>
-
-              <div class="gp-card col-span-12 lg:col-span-7">
-                <div class="flex flex-wrap items-center gap-3">
-                  <h3 class="gp-h3">Your day</h3>
-                  <a href="#wellness" class="gp-link ml-auto">Edit my routine</a>
+              <div class="gp-card">
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <h4 class="gp-h3">Your routine</h4>
+                  <a href="#wellness" class="gp-link ml-auto">Change it</a>
                 </div>
                 <div class="gp-seg mt-4" role="group" aria-label="Time of day" id="day-slots">
                   {slots.map((s) => <button type="button" data-slot={s.id}>{s.label}</button>)}
                 </div>
-                <ul class="gp-checks mt-4" id="day-list"></ul>
-                <p class="mt-4 text-byline text-ink-mute" id="routine-streak"></p>
-              </div>
-
-              <div class="gp-card col-span-12 lg:col-span-5">
-                <h3 class="gp-h3">Check in</h3>
-                <p class="mt-1 text-sm text-ink-mute">Thirty seconds. Your wellness tab shows the week.</p>
-                <div class="mt-5" data-checkin></div>
-              </div>
-
-              <div class="gp-card gp-affirm col-span-12 md:col-span-6 lg:col-span-5">
-                <p class="gp-eyebrow">Affirmation for today</p>
-                <blockquote class="gp-quote mt-4" id="today-affirmation"></blockquote>
-                <p class="mt-2 text-sm text-ink-mute" id="today-aff-theme"></p>
-                <div class="mt-5 flex flex-wrap items-center gap-2">
-                  <button type="button" class="gp-btn gp-btn-dark" data-practice>Mirror practice</button>
-                  <button type="button" class="gp-icon-btn" data-fav-today aria-label="Save to my favourites"><Heart size={18} stroke-width={1.6} aria-hidden="true" /></button>
-                  <a href="#affirmations" class="gp-link ml-1">All affirmations</a>
-                </div>
-                <div class="mt-6 border-t border-ink/10 pt-5">
-                  <h3 class="gp-h3">Confidence ritual</h3>
-                  <p class="mt-1 text-sm text-ink-mute">Five minutes. Resets every morning.</p>
-                  <ul class="gp-checks mt-3" id="ritual-list"></ul>
-                </div>
-              </div>
-
-              <div class="gp-card col-span-12 md:col-span-6 lg:col-span-7">
-                <div id="next-call"></div>
-                <div class="mt-6 border-t border-ink/10 pt-5">
-                  <div class="flex flex-wrap items-baseline gap-3">
-                    <h3 class="gp-h3">This week</h3>
-                    <a href="#roadmap" class="gp-link ml-auto">The full 90 days</a>
-                  </div>
-                  <p class="mt-1 text-sm text-ink-mute" id="week-theme"></p>
-                  <ul class="gp-checks mt-3" id="week-tasks"></ul>
-                </div>
-                <div class="mt-6 border-t border-ink/10 pt-5" id="home-brand"></div>
-              </div>
-
-              <div class="gp-card gp-sp-home col-span-12" id="home-spoiled"></div>
-
-              <div class="gp-card col-span-12">
-                <div class="flex flex-wrap items-baseline gap-3">
-                  <h3 class="gp-h3">From the community</h3>
-                  <a href="#community" class="gp-link ml-auto">Open the community</a>
-                </div>
-                <div class="mt-5 grid gap-4 md:grid-cols-3" id="dash-feed"></div>
+                <ul class="gp-checks mt-3" id="day-list"></ul>
+                <p class="gh-streak" id="routine-streak"></p>
               </div>
             </div>
+
+            <div class="gp-card gh-session" id="home-session" data-min-tier="inner"></div>
+
+            <div class="gh-row"><h3 class="gh-h">Your course</h3><a href="#course" class="gp-link">See all ten modules</a></div>
+            <ol class="gh-parts" id="home-parts"></ol>
+          </section>
+
+          <!-- ======================= THE COURSE ======================= -->
+          <section id="panel-course" class="gp-panel" data-panel="course" hidden>
+            <div id="course-root"></div>
+          </section>
+
+          <!-- ======================= TOOLS ======================= -->
+          <section id="panel-tools" class="gp-panel" data-panel="tools" hidden>
+            <header class="gp-panel-head">
+              <h2 class="gp-h2">Your <span class="italic gp-accent">tools</span></h2>
+              <p class="gp-lead">Extra help for when you need it. Your course tells you when to use them, so you never have to do all of this at once.</p>
+            </header>
+            {tools.map((g) => (
+              <section class="gt-group">
+                <h3 class="gh-h">{g.group}</h3>
+                <ul class="gt-grid">
+                  {g.items.map((t) => (
+                    <li><a href={`#${t.id}`} class="gt-card"><t.icon size={22} stroke-width={1.5} aria-hidden="true" /><span><b>{t.label}</b><small>{t.line}</small></span></a></li>
+                  ))}
+                </ul>
+              </section>
+            ))}
           </section>
 
           <!-- ======================= SPOILED BY THE UNIVERSE ======================= -->
@@ -300,6 +274,36 @@ const upgradeHref =
               <p class="gp-lead">{spoiledIntro.lead}</p>
             </header>
             <div id="spoiled"></div>
+          </section>
+
+          <!-- ======================= MY RESULTS ======================= -->
+          <section id="panel-results" class="gp-panel" data-panel="results" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{grow.resultsIntro.eyebrow}</p>
+              <h2 class="gp-h2">{grow.resultsIntro.title} <span class="italic gp-accent">{grow.resultsIntro.accent}</span></h2>
+              <p class="gp-lead">{grow.resultsIntro.lead}</p>
+            </header>
+            <div id="results"></div>
+          </section>
+
+          <!-- ======================= CONTENT PLAN ======================= -->
+          <section id="panel-plan" class="gp-panel" data-panel="plan" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{grow.planIntro.eyebrow}</p>
+              <h2 class="gp-h2">{grow.planIntro.title} <span class="italic gp-accent">{grow.planIntro.accent}</span></h2>
+              <p class="gp-lead">{grow.planIntro.lead}</p>
+            </header>
+            <div id="plan"></div>
+          </section>
+
+          <!-- ======================= MEDIA KIT & RATES ======================= -->
+          <section id="panel-kit" class="gp-panel" data-panel="kit" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{grow.kitIntro.eyebrow}</p>
+              <h2 class="gp-h2">{grow.kitIntro.title} <span class="italic gp-accent">{grow.kitIntro.accent}</span></h2>
+              <p class="gp-lead">{grow.kitIntro.lead}</p>
+            </header>
+            <div id="kit"></div>
           </section>
 
           <!-- ======================= AFFIRMATIONS ======================= -->
@@ -327,6 +331,12 @@ const upgradeHref =
                 </div>
                 <h3 class="gp-h3 mt-6">How to practise</h3>
                 <ol class="gp-aff-how mt-3">{affirmationPractice.map((t) => <li>{t}</li>)}</ol>
+              </div>
+
+              <div class="gp-card col-span-12">
+                <h3 class="gp-h3">Confidence ritual</h3>
+                <p class="mt-1 text-sm text-ink-mute">Five minutes. Resets every morning.</p>
+                <ul class="gp-checks mt-3" id="ritual-list"></ul>
               </div>
 
               <div class="gp-card col-span-12">
@@ -638,13 +648,14 @@ const upgradeHref =
           <section id="panel-wellness" class="gp-panel" data-panel="wellness" hidden>
             <header class="gp-panel-head">
               <p class="gp-eyebrow">Rest · nourish · move · glow · calm · protect</p>
-              <h2 class="gp-h2">The brand <span class="italic gp-accent">underneath</span> the brand</h2>
+              <h2 class="gp-h2">My <span class="italic gp-accent">routine</span></h2>
               <p class="gp-lead">She looks the way she does because of what she does every day, when no one is filming. Build a wellness routine you will actually keep, then let it become who you are.</p>
             </header>
 
+            <div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4" id="dash-stats"></div>
             <div class="gp-card">
               <div class="flex flex-wrap items-center gap-3">
-                <h3 class="gp-h3">My routine</h3>
+                <h3 class="gp-h3">What I do each day</h3>
                 <p class="w-full text-sm text-ink-mute sm:w-auto">It shows on your home screen every day and resets each morning.</p>
               </div>
               <div class="mt-5 flex flex-wrap items-center gap-2">
@@ -725,9 +736,10 @@ const upgradeHref =
           <section id="panel-weeks" class="gp-panel" data-panel="weeks" hidden>
             <header class="gp-panel-head">
               <p class="text-eyebrow uppercase text-ink-mute">6 live weeks · {program.callLength} each · recorded</p>
-              <h2 class="gp-h2">The <span class="italic gp-accent">six</span> weeks</h2>
+              <h2 class="gp-h2">Live <span class="italic gp-accent">group</span> calls</h2>
               <p class="gp-lead">The foundation, the manifestation, the confidence, then the building. One live call a week, then the actions that make it real. Every call is recorded, so you can catch up whenever you need to.</p>
             </header>
+            <div class="gp-card mb-5" id="next-call"></div>
             <div class="grid gap-4">
               {weeks.map((w) => (
                 <details class="gp-card gp-week" data-week={w.n}>
@@ -813,27 +825,26 @@ const upgradeHref =
           <!-- ======================= WORKBOOK ======================= -->
           <section id="panel-workbook" class="gp-panel" data-panel="workbook" hidden>
             <header class="gp-panel-head">
-              <p class="text-eyebrow uppercase text-ink-mute">Saves as you type · only on this device</p>
-              <h2 class="gp-h2">The <span class="italic gp-accent">workbook</span></h2>
-              <p class="gp-lead">Write it down and it becomes real. Your answers stay private on this device. Download a copy whenever you like.</p>
+              <h2 class="gp-h2">My <span class="italic gp-accent">journal</span></h2>
+              <p class="gp-lead">Everything you write in your course is kept here. It is private and saved on this device only, so download a copy now and then.</p>
               <div class="mt-6 flex flex-wrap gap-3">
-                <button class="gp-btn gp-btn-dark" type="button" id="wb-download">Download my workbook</button>
+                <button class="gp-btn gp-btn-dark" type="button" id="wb-download">Download my journal</button>
                 <button class="gp-btn gp-btn-ghost" type="button" id="wb-print">Print</button>
               </div>
             </header>
-            <div class="grid gap-6">
-              {workbook.map((s) => (
-                <div class="gp-card">
-                  <h3 class="font-display text-[1.9rem]">{s.section}</h3>
+            <div class="grid gap-3">
+              {journal.map((s, i) => (
+                <details class="gp-card gj" open={i === 0}>
+                  <summary><span class="font-display text-[1.6rem] leading-tight">{s.section}</span><span class="gj-count" data-journal-count></span></summary>
                   <div class="mt-5 grid gap-6">
                     {s.prompts.map((p) => (
                       <div>
-                        <label for={`note-${p.id}`} class="block font-serif text-xl text-ink-soft">{p.q}</label>
-                        <textarea id={`note-${p.id}`} class="gp-textarea mt-3" rows="4" data-note={p.id} data-q={p.q} data-section={s.section}></textarea>
+                        <label for={`note-${p.id}`} class="block text-base font-medium text-ink">{p.q}</label>
+                        <textarea id={`note-${p.id}`} class="gp-textarea mt-2" rows="3" data-note={p.id} data-q={p.q} data-section={s.section}></textarea>
                       </div>
                     ))}
                   </div>
-                </div>
+                </details>
               ))}
             </div>
           </section>
@@ -1083,39 +1094,42 @@ const upgradeHref =
           <!-- ======================= INNER CIRCLE ======================= -->
           <section id="panel-vip" class="gp-panel" data-panel="vip" hidden data-min-tier="inner">
             <header class="gp-panel-head">
-              <p class="text-eyebrow uppercase text-ink-mute">Divine Inner Circle · VIP</p>
-              <h2 class="gp-h2">Your <span class="italic gp-accent">inner circle</span></h2>
-              <p class="gp-lead">Everything in Goddess Creator, plus me, one to one.</p>
+              <h2 class="gp-h2">1:1 with <span class="italic gp-accent">Allaia</span></h2>
+              <p class="gp-lead">Three private sessions, one after each part of your course. Do the modules first, so we use our time on what matters most to you.</p>
             </header>
-            <div class="grid gap-6 md:grid-cols-2">
-              <div class="gp-card">
-                <h3 class="gp-h3">Your three 1:1 calls</h3>
-                <p class="mt-2 text-ink-soft">45 minutes each. Book them across the six weeks.</p>
-                <ul class="gp-checks mt-4">
-                  {[1, 2, 3].map((n) => <li><label><input type="checkbox" data-check={`vip-call-${n}`} /><span>1:1 call {n} done</span></label></li>)}
-                </ul>
-                {program.links.vipBooking
-                  ? <a class="gp-btn gp-btn-dark mt-5" href={program.links.vipBooking} target="_blank" rel="noopener">Book a call</a>
-                  : <p class="mt-5 text-sm text-ink-mute">Your booking link arrives in your welcome email.</p>}
-              </div>
-              <div class="gp-card">
-                <h3 class="gp-h3">What is yours</h3>
-                <ul class="gp-checks mt-4">
-                  {[
-                    'Your 90-day content plan, built with me',
-                    'Your personal profile audit',
-                    'My review of your first 10 brand pitches',
-                    'Weekday voice-note access for the 6 weeks',
-                    'A free seat in cohort 2',
-                    'A story feature on @allaia.power when your page is ready',
-                  ].map((v, i) => <li><label><input type="checkbox" data-check={`vip-${i}`} /><span>{v}</span></label></li>)}
-                </ul>
-              </div>
-              <div class="gp-card md:col-span-2">
-                <h3 class="gp-h3">Send me your pitches</h3>
-                <p class="mt-2 max-w-2xl text-ink-soft">Before you send your first 10 brand pitches, send them to me. I will review every one and send them back with notes.</p>
-                <a class="gp-btn gp-btn-dark mt-5" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent('Inner Circle: pitch review')}>Email my pitches to Allaia</a>
-              </div>
+            <ol class="gv">
+              {sessions.map((x) => {
+                const ms = courseModules.filter((m) => m.part === x.part);
+                return (
+                  <li class={`gp-card gv-card gc-p${x.part}`}>
+                    <div class="gv-head"><p class="gc-kicker">Session {x.n} · 45 minutes</p><h3>{x.title}</h3><p>{x.about}</p></div>
+                    <div class="gv-body">
+                      <p class="gv-step"><b>1.</b> <span>Finish modules {ms[0].n} to {ms[ms.length - 1].n}. <a class="gp-link" href="#course">Open my course</a></span></p>
+                      <div class="gv-step"><b>2.</b> <div>{x.prep.map((p) => (<><label for={`note-${p.id}`}>{p.q}</label><textarea id={`note-${p.id}`} class="gp-textarea mt-2" rows="3" data-note={p.id}></textarea></>))}</div></div>
+                      <div class="gv-step"><b>3.</b> <div><p>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
+                        <div class="mt-3 flex flex-wrap gap-2"><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
+                        <a class="gp-btn gp-btn-ghost" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent(`Session ${x.n}: ${x.title}`)}>Email Allaia</a></div></div></div>
+                      <p class="gv-step"><b>4.</b> <span>{program.links.vipBooking ? <a class="gp-link" href={program.links.vipBooking} target="_blank" rel="noopener">Book your time</a> : 'Book your time with the link in your welcome email.'}</span></p>
+                      <label class="gv-done"><input type="checkbox" data-check={`vip-call-${x.n}`} /> <span>We had this session</span></label>
+                      <div class="gv-after"><label for={`note-c-s${x.n}-after`}>What I am taking from it</label><textarea id={`note-c-s${x.n}-after`} class="gp-textarea mt-2" rows="3" data-note={`c-s${x.n}-after`}></textarea></div>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+            <div class="gp-card mt-5">
+              <h3 class="gp-h3">Also yours</h3>
+              <ul class="gp-checks mt-4">
+                {[
+                  'Your 90-day content plan, built with me',
+                  'Your personal profile audit',
+                  'My review of your first 10 brand pitches',
+                  'Weekday voice-note access for the 6 weeks',
+                  'A free seat in cohort 2',
+                  'A story feature on @allaia.power when your page is ready',
+                ].map((v, i) => <li><label><input type="checkbox" data-check={`vip-${i}`} /><span>{v}</span></label></li>)}
+              </ul>
+              <a class="gp-btn gp-btn-ghost mt-5" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent('Inner Circle: pitch review')}>Email my pitches to Allaia</a>
             </div>
           </section>
         </main>
@@ -1130,7 +1144,7 @@ const upgradeHref =
         {bottomNav.map((t) => (
           <a href={`#${t.id}`} data-tab={t.id}>
             <t.icon size={21} stroke-width={1.6} aria-hidden="true" />
-            <span>{t.label}</span>
+            <span>{t.label.replace('My ', '').replace(/^./, (c) => c.toUpperCase())}</span>
           </a>
         ))}
         <button type="button" data-open-more>
@@ -1152,12 +1166,12 @@ const upgradeHref =
               <X size={20} stroke-width={1.6} aria-hidden="true" />
             </button>
           </div>
-          {nav.map((g) => (
+          {[{ group: 'Your space', items: mainNav.slice(4) }, ...tools].map((g: any) => (
             <div class="mt-5">
               <p class="gp-side-group">{g.group}</p>
               <ul class="mt-2 grid grid-cols-2 gap-2">
-                {g.items.map((t) => (
-                  <li data-min-tier={(t as any).tier}>
+                {g.items.map((t: any) => (
+                  <li data-min-tier={t.tier}>
                     <a href={`#${t.id}`} class="gp-sheet-link" data-tab={t.id} data-close-more>
                       <t.icon size={18} stroke-width={1.6} aria-hidden="true" />
                       <span>{t.label}</span>
@@ -1239,14 +1253,24 @@ const upgradeHref =
 </html>
 
 <style is:global>
+  /* The site skips fonts that arrive late. A client should always see hers. */
+  @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
   .gp {
-    --cream: #F6EFE6; --bone: #FFFCF7; --gold: #D4AF6C; --terra: #B85542; --terra-deep: #8E3D2F; --brown: #6B4F3D;
+    --cream: #FBF7F0; --bone: #FFFEFB; --gold: #D4AF6C; --terra: #B85542; --terra-deep: #8E3D2F; --brown: #6B4F3D;
     --line: rgba(107,79,61,0.11);
     min-height: 100vh;
     background:
-      radial-gradient(ellipse 55% 40% at 100% 0%, rgba(240,196,170,0.45), transparent 70%),
-      radial-gradient(ellipse 45% 35% at 0% 0%, rgba(232,207,150,0.38), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 100% 0%, rgba(247,214,214,0.6), transparent 70%),
+      radial-gradient(ellipse 50% 45% at 45% 0%, rgba(252,232,205,0.55), transparent 70%),
+      radial-gradient(ellipse 45% 50% at 0% 100%, rgba(225,214,240,0.5), transparent 70%),
       var(--cream);
+    font-family: Inter, system-ui, sans-serif;
     background-attachment: fixed;
   }
   .gp [hidden] { display: none !important; }
@@ -1278,6 +1302,9 @@ const upgradeHref =
   /* Shell */
   .gp-shell { min-height: 100vh; }
   @media (min-width: 1024px) { .gp-shell { display: grid; grid-template-columns: 16.5rem 1fr; } }
+  .gp-main { min-width: 0; }
+  .gp-table-wrap { position: relative; max-width: 100%; }
+  .gp-main .grid > * { min-width: 0; }
   .gp-side { display: none; }
   @media (min-width: 1024px) {
     .gp-side { display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 1.75rem 1rem 1.25rem; border-right: 1px solid var(--line); background: rgba(255,252,247,0.6); backdrop-filter: blur(12px); }
@@ -1294,7 +1321,7 @@ const upgradeHref =
   .gp-avatar.is-host { box-shadow: 0 0 0 2px var(--cream), 0 0 0 3.5px var(--gold); }
   .gp-avatar-sm { width: 2rem; height: 2rem; font-size: 1rem; }
 
-  .gp-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; background: rgba(246,239,230,0.82); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid transparent; }
+  .gp-top { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1rem; background: rgba(251,247,240,0.86); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid transparent; }
   @media (min-width: 768px) { .gp-top { padding: 1rem 2rem; } }
   @media (min-width: 1024px) { .gp-top { background: transparent; backdrop-filter: none; position: static; padding-top: 1.75rem; } }
   .gp-top .gp-brand { padding: 0; font-size: 1.3rem; margin-right: auto; white-space: nowrap; }
@@ -1658,6 +1685,79 @@ const upgradeHref =
   @media (min-width: 768px) { .gp-week-body { padding: 0 2rem 2.25rem; } }
   .gp-week[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
   .gp-walkaway { border-radius: 1.25rem; padding: 1.5rem; background: radial-gradient(ellipse 90% 90% at 100% 0%, rgba(232,207,150,0.4), transparent 60%), var(--cream); }
+  /* My results, content plan, media kit */
+  .gp-btn-sm { min-height: 40px; padding: 0 1.1rem; }
+  .gp-link-quiet { color: #7A6F62; }
+  .gp-gr-sub { margin-top: 0.5rem; font: 400 0.95rem/1.5 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-sub b { color: #1A1A1A; font-weight: 600; }
+  .gp-gr-empty { margin-top: 0.8rem; font: 400 0.95rem/1.5 Inter, sans-serif; color: #7A6F62; }
+  .gp-gr-fields { margin-top: 1.1rem; display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+  .gp-gr-fields label, .gp-gr-wide { display: grid; gap: 0.4rem; }
+  .gp-gr-wide { margin-top: 0.9rem; border: 0; padding: 0; }
+  .gp-gr-goalin { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+  .gp-gr-actions { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .gp-gr-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .gp-gr-stats .gp-stat b small { font-size: 1.2rem; color: #7A6F62; }
+  .gp-gr-stats em { font-style: normal; color: #7A6F62; }
+  .gp-gr-stats em.is-up { color: #3F7A55; }
+  .gp-gr-chart { margin-top: 0.8rem; }
+  .gp-gr-chart svg { width: 100%; height: auto; display: block; }
+  .gp-gr-chart figcaption { display: flex; justify-content: space-between; font: 500 0.68rem/1 Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #7A6F62; margin-top: 0.4rem; }
+  .gp-gr-goals { margin-top: 0.8rem; display: grid; gap: 0.55rem; }
+  .gp-gr-goals label { display: flex; gap: 0.6rem; align-items: flex-start; font: 400 1rem/1.4 Inter, sans-serif; cursor: pointer; }
+  .gp-gr-goals input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--terra); flex: none; }
+  .gp-gr-goals input:checked + span { text-decoration: line-through; color: #7A6F62; }
+  .gp-gr-check.is-due { border-color: rgba(184,85,66,0.45); box-shadow: 0 0 0 4px rgba(184,85,66,0.08), 0 22px 50px -38px rgba(107,79,61,0.5); }
+  .gp-gr-hist { margin-top: 0.8rem; display: grid; gap: 0.2rem; }
+  .gp-gr-hist li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .gp-gr-hist-top { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; font: 400 0.9rem/1.4 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-hist-top b { color: #1A1A1A; font-weight: 600; }
+  .gp-gr-hist li p { margin-top: 0.35rem; font-size: 1.1rem; line-height: 1.4; }
+  .gp-gr-hist-act { display: flex; gap: 1rem; margin-top: 0.2rem; }
+  .gp-gr-brand { margin-top: 1rem; display: grid; gap: 0.7rem; }
+  .gp-gr-brand dd { margin-top: 0.2rem; font: 400 1rem/1.4 Inter, sans-serif; }
+  .gp-gr-missing { color: var(--terra-deep); }
+  .gp-gr-weekh { margin: 1.8rem 0 0.7rem; font-size: 1.7rem; }
+  .gp-gr-days { display: grid; gap: 0.7rem; }
+  .gp-gr-day { background: var(--bone); border: 1px solid var(--line); border-radius: 1.3rem; padding: 1rem 1.1rem; }
+  .gp-gr-day.is-today { border-color: rgba(184,85,66,0.5); box-shadow: 0 0 0 4px rgba(184,85,66,0.08); }
+  .gp-gr-day.is-posted { background: linear-gradient(135deg, rgba(243,226,194,0.55), rgba(237,201,174,0.35)); }
+  .gp-gr-day.is-missed { opacity: 0.72; }
+  .gp-gr-day-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+  .gp-gr-day-n { font: italic 400 1.35rem/1 "Instrument Serif", Georgia, serif; }
+  .gp-gr-day-tags { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .gp-gr-day-idea { margin-top: 0.7rem; font-size: 1.12rem; line-height: 1.45; }
+  .gp-gr-day-hook { margin-top: 0.5rem; font: 400 0.92rem/1.4 Inter, sans-serif; color: #3A3530; }
+  .gp-gr-day-hook .gp-label { margin-right: 0.35rem; }
+  .gp-gr-day-act { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+  .gp-gr-rates { background: linear-gradient(160deg, #2B211A, #4A3426); color: #FAF6EE; border: 0; }
+  .gp-gr-rates .gp-label { color: #EED9A8; }
+  .gp-gr-rates .gp-gr-empty { color: rgba(250,246,238,0.75); }
+  .gp-gr-ratelist { margin-top: 0.9rem; display: grid; gap: 0.1rem; }
+  .gp-gr-ratelist li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(238,217,168,0.18); font: 400 0.95rem/1.35 Inter, sans-serif; }
+  .gp-gr-ratelist small { display: block; margin-top: 0.2rem; font-size: 0.78rem; color: rgba(250,246,238,0.6); }
+  .gp-gr-ratelist b { font: 400 1.5rem/1 "Instrument Serif", Georgia, serif; color: #F3DDB0; white-space: nowrap; }
+  .gp-gr-rates .gp-btn-dark { background: #F3DDB0; color: #2B211A; }
+  .gp-gr-rates .gp-btn-ghost { background: transparent; color: #FAF6EE; border-color: rgba(250,246,238,0.35); }
+  .gp-gr-notes { margin-top: 0.8rem; display: grid; gap: 0.6rem; font: 400 0.92rem/1.5 Inter, sans-serif; color: #3A3530; list-style: disc; padding-left: 1.1rem; }
+  .gp-check-row { margin-top: 1rem; display: flex; gap: 0.6rem; align-items: center; font: 400 0.95rem/1.4 Inter, sans-serif; cursor: pointer; }
+  .gp-check-row input { width: 1.15rem; height: 1.15rem; accent-color: var(--terra); }
+  .gp-gr-home { display: grid; gap: 1.2rem; }
+  .gp-gr-home-idea { margin-top: 0.45rem; font-size: 1.2rem; line-height: 1.4; }
+  .gp-gr-home-big { margin-top: 0.45rem; font: 400 0.95rem/1.3 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-home-big b { font-size: 2.2rem; font-weight: 400; color: #1A1A1A; margin-right: 0.3rem; }
+  .gp-gr-home-small { margin: 0.2rem 0 0.6rem; font: 400 0.9rem/1.4 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-home-res { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.3rem; justify-items: start; }
+  @media (min-width: 640px) {
+    .gp-gr-fields { grid-template-columns: 1fr 1fr; }
+    .gp-gr-goalin { grid-template-columns: repeat(3, 1fr); }
+    .gp-gr-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .gp-gr-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .gp-gr-home { grid-template-columns: 1.4fr 1fr; }
+    .gp-gr-home-res { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 1.4rem; }
+  }
   .gp-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.8rem; border-radius: 999px; background: rgba(212,175,108,0.18); font: 500 0.72rem/1 Inter, sans-serif; letter-spacing: 0.04em; color: #6B4F3D; }
   .gp-tag-soft { background: transparent; border: 1px dashed rgba(26,26,26,0.18); color: #7A6F62; }
   .gp-rm.is-now { outline: 2px solid var(--gold); outline-offset: -2px; }
@@ -1700,6 +1800,205 @@ const upgradeHref =
     .gp-panel, .gp-sheet-body, .gp-skel { animation: none; }
     .gp-progress span, .gp-ring-fill { transition: none; }
   }
+
+  /* ------------------------------------------------- course, home, tools
+     One soft colour per part: rose and lilac for who she is, butter and
+     peach for how she lives, sage and sky for how she is seen. */
+  .gc-p1 { --p: linear-gradient(135deg, #FBE3E6 0%, #F1DFF0 55%, #E6DFF5 100%); --pt: #F6E4EE; --pd: #8A4A6B; }
+  .gc-p2 { --p: linear-gradient(135deg, #FDF0CF 0%, #FCE2CB 55%, #F9D8CC 100%); --pt: #FCEBD5; --pd: #8A5320; }
+  .gc-p3 { --p: linear-gradient(135deg, #E2EFE0 0%, #DDEDEB 50%, #DEE6F6 100%); --pt: #E1EDE6; --pd: #3F6655; }
+  .gp .text-ink-mute { color: #6A6056; }
+  .gp-lead { font-size: 1.35rem; }
+  .gp-side { background: rgba(255,254,251,0.7); }
+  .gp-side-link { min-height: 48px; font-size: 0.95rem; }
+  .gp-side-link[aria-current="page"] { background: linear-gradient(120deg, #FBE6E4, #F3E4F1); box-shadow: none; }
+  .gp-chip { min-height: 40px; letter-spacing: 0; text-transform: none; font-size: 0.875rem; background: #fff; }
+  .gp-chip-course { background: #1A1A1A; color: #FAF6EE; border-color: #1A1A1A; margin-left: auto; }
+  @media (max-width: 1023px) { .gp-chip-course { margin-left: 0; } }
+  .gp-btn { font-size: 0.95rem; letter-spacing: 0; min-height: 50px; padding: 0 1.6rem; }
+  .gp-link { font-size: 0.9rem; }
+  .gp-textarea { font: 400 1.05rem/1.6 Inter, system-ui, sans-serif; }
+  .gp-gate-input { text-transform: uppercase; }
+  .gp-gate-input::placeholder { text-transform: none; letter-spacing: 0; color: #857A6E; }
+  .gc-kicker { font: 600 0.875rem/1.4 Inter, sans-serif; color: var(--pd, #6A6056); }
+  .gc-bar { height: 8px; border-radius: 99px; background: rgba(26,26,26,0.08); overflow: hidden; }
+  .gc-bar span { display: block; height: 100%; border-radius: inherit; background: #1A1A1A; transition: width 500ms cubic-bezier(0.22,0.61,0.36,1); }
+
+  .gh-hello { padding: 0.75rem 0 1.75rem; }
+  .gh-hello > p:first-child { color: #6A6056; }
+  .gh-hello h2 { margin-top: 0.35rem; font: 400 clamp(2.6rem, 7vw, 4.2rem)/1.02 "Instrument Serif", Georgia, serif; }
+  .gh-dec { margin-top: 0.75rem; max-width: 42rem; font-size: 1.1rem; line-height: 1.55; color: #3A3530; }
+  .gh-dec.is-hers { font: italic 400 clamp(1.4rem, 3.2vw, 1.8rem)/1.3 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .gc-continue { display: grid; gap: 1.5rem; align-items: center; padding: 1.6rem; border-radius: 1.75rem; background: var(--p); }
+  .gc-continue h3 { margin-top: 0.4rem; font: 400 clamp(2rem, 5vw, 3rem)/1.05 "Instrument Serif", Georgia, serif; }
+  .gc-continue p:not(.gc-kicker) { margin-top: 0.5rem; font-size: 1.05rem; line-height: 1.5; color: #3A3530; }
+  .gc-continue .gc-bar { margin-top: 1.1rem; max-width: 26rem; }
+  .gc-continue .gp-btn { min-height: 56px; padding: 0 2.2rem; font-size: 1.05rem; }
+  @media (min-width: 768px) { .gc-continue { grid-template-columns: 1fr auto; padding: 2.4rem 2.6rem; } }
+  .gh-h { margin: 2.25rem 0 0.9rem; font: 400 1.9rem/1.1 "Instrument Serif", Georgia, serif; }
+  .gh-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1rem; }
+  .gh-row .gp-link { margin-bottom: 0.9rem; }
+  .gh-today { display: grid; gap: 1rem; }
+  @media (min-width: 900px) { .gh-today { grid-template-columns: 1fr 1.15fr; } }
+  .gh-aff { display: flex; flex-direction: column; gap: 1.25rem; background: linear-gradient(150deg, #FFF6E4, #FCE9E4); }
+  .gh-aff blockquote { flex: 1; font: italic 400 clamp(1.9rem, 4.5vw, 2.6rem)/1.12 "Instrument Serif", Georgia, serif; }
+  .gh-streak { margin-top: 0.75rem; font-size: 0.9rem; color: #6A6056; }
+  .gh-session { margin-top: 1rem; }
+  .gc-home-p { margin: 0.6rem 0 1.1rem; max-width: 44rem; line-height: 1.55; color: #3A3530; }
+  .gh-parts { display: grid; gap: 0.9rem; }
+  @media (min-width: 768px) { .gh-parts { grid-template-columns: repeat(3, 1fr); } }
+  .gc-partcard { display: grid; gap: 0.3rem; height: 100%; padding: 1.35rem; border-radius: 1.5rem; background: var(--p); }
+  .gc-partcard b { font: 400 1.7rem/1.1 "Instrument Serif", Georgia, serif; }
+  .gc-partcard small { font-size: 0.9rem; color: #3A3530; }
+  .gc-partcard .gc-bar { margin-top: 0.75rem; }
+
+  /* The list of modules */
+  .gc-total { margin-top: 1.5rem; display: flex; align-items: center; gap: 1rem; max-width: 28rem; font-size: 0.95rem; }
+  .gc-total .gc-bar { flex: 1; }
+  .gc-part { margin-bottom: 1.5rem; padding: 1.25rem; border-radius: 1.9rem; background: var(--p); }
+  .gc-part-head { padding: 0.35rem 0.35rem 1.25rem; }
+  .gc-part-head h3 { font: 400 clamp(2rem, 5vw, 2.6rem)/1.05 "Instrument Serif", Georgia, serif; margin: 0.15rem 0 0.4rem; }
+  .gc-part-head p:last-child { line-height: 1.5; color: #3A3530; max-width: 40rem; }
+  .gc-mods { display: grid; gap: 0.6rem; }
+  .gc-mod { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.35rem 1rem; align-items: center; padding: 1.1rem; border-radius: 1.3rem; background: rgba(255,254,251,0.86); border: 2px solid transparent; transition: background 200ms; }
+  .gc-mod:hover { background: #fff; }
+  .gc-mod.is-now { background: #fff; border-color: #1A1A1A; }
+  .gc-mod-n { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pt); color: var(--pd); font: 600 1rem/1 Inter, sans-serif; }
+  .gc-mod-n svg { width: 1.15rem; }
+  .gc-mod b { display: block; font: 600 1.08rem/1.3 Inter, sans-serif; }
+  .gc-mod small { display: block; margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.45; color: #3A3530; }
+  .gc-mod-meta { display: block; margin-top: 0.4rem; font-size: 0.875rem; color: #6A6056; }
+  .gc-go { grid-column: 2; justify-self: start; font: 600 0.95rem/1 Inter, sans-serif; text-decoration: underline; text-underline-offset: 4px; padding: 0.35rem 0; }
+  .gc-mod.is-now .gc-go { padding: 0.8rem 1.4rem; margin-top: 0.4rem; border-radius: 99px; background: #1A1A1A; color: #FAF6EE; text-decoration: none; }
+  .gc-session { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.6rem; padding: 1rem 1.2rem; border-radius: 1.3rem; border: 1.5px dashed var(--pd); color: var(--pd); }
+  @media (min-width: 768px) {
+    .gc-part { padding: 1.75rem; }
+    .gc-mod { grid-template-columns: 3rem 1fr auto; padding: 1.2rem 1.4rem; }
+    .gc-mod-n { width: 3rem; height: 3rem; }
+    .gc-go { grid-column: 3; }
+    .gc-mod.is-now .gc-go { margin-top: 0; }
+  }
+
+  /* One screen of the course */
+  .gc-topline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin: 0.5rem 0 0.75rem; font-size: 0.95rem; }
+  .gc-exit { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .gc-topline > p:nth-child(2) { color: #3A3530; }
+  .gc-stepno { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .gc-cols { margin-top: 1.25rem; display: grid; gap: 1.5rem; align-items: start; }
+  .gc-stage { padding: 1.5rem 1.3rem 2rem; border-radius: 1.75rem; background: linear-gradient(180deg, var(--pt) 0, var(--bone) 11rem); border: 1px solid var(--line); }
+  .gc-tag { display: inline-block; padding: 0.4rem 0.9rem; border-radius: 99px; background: #fff; font: 600 0.875rem/1.3 Inter, sans-serif; color: var(--pd); }
+  .gc-title { margin: 0.9rem 0 1.4rem; font: 400 clamp(2.2rem, 6vw, 3.3rem)/1.05 "Instrument Serif", Georgia, serif; outline: none; text-wrap: balance; }
+  .gc-q:focus, .gc-result h3:focus { outline: none; }
+  .gc-read { display: grid; gap: 1.1rem; font-size: 1.125rem; line-height: 1.7; color: #2B2723; max-width: 40rem; }
+  .gc-read + .gp-btn { margin-top: 1.5rem; }
+  .gc-key { margin-top: 1.75rem; max-width: 40rem; padding: 1.25rem 1.4rem; border-radius: 1.25rem; background: var(--p); font: italic 400 1.65rem/1.25 "Instrument Serif", Georgia, serif; }
+  .gc-intro { max-width: 40rem; margin-bottom: 1.4rem; font-size: 1.08rem; line-height: 1.6; color: #3A3530; }
+  .gc-count { margin-bottom: 0.6rem; font: 600 0.95rem/1.4 Inter, sans-serif; color: var(--pd); }
+  .gc-hint { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.5; color: #6A6056; }
+  .gc-saved { margin-top: 1.25rem; font-size: 0.925rem; line-height: 1.6; color: #6A6056; }
+  .gc-field { margin-bottom: 1.6rem; max-width: 42rem; }
+  .gc-field label, .gc-keep label { display: block; font: 600 1.08rem/1.45 Inter, sans-serif; }
+  .gc-field .gp-input, .gc-field .gp-textarea, .gc-keep .gp-textarea { margin-top: 0.6rem; }
+  .gc-field .gp-input { min-height: 54px; font-size: 1.05rem; }
+  .gc-q { margin-bottom: 1.1rem; max-width: 40rem; font: 600 1.3rem/1.4 Inter, sans-serif; }
+  .gc-opts { display: grid; gap: 0.7rem; max-width: 40rem; margin-bottom: 1rem; }
+  .gc-opts button { min-height: 60px; padding: 0.9rem 1.25rem; border-radius: 1.2rem; border: 1.5px solid rgba(26,26,26,0.14); background: #fff; text-align: left; font: 500 1.05rem/1.4 Inter, sans-serif; transition: border-color 160ms, background 160ms; }
+  .gc-opts button:hover { border-color: #1A1A1A; }
+  .gc-opts .is-on, .gc-opts .is-right { border-color: var(--pd); background: var(--pt); }
+  .gc-opts .is-wrong { opacity: 0.6; text-decoration: line-through; }
+  .gc-why, .gc-result { max-width: 40rem; padding: 1.4rem 1.5rem; border-radius: 1.4rem; background: var(--p); line-height: 1.6; }
+  .gc-why { margin-top: 1.25rem; }
+  .gc-why p { margin-top: 0.35rem; }
+  .gc-result { margin-bottom: 1rem; font-size: 1.08rem; }
+  .gc-result h3 { margin: 0.3rem 0 0.7rem; font: 400 2.3rem/1.08 "Instrument Serif", Georgia, serif; }
+  .gc-result-next { margin-top: 0.9rem; font-weight: 600; }
+  .gc-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: 46rem; }
+  .gc-chips button { min-height: 48px; padding: 0.6rem 1.15rem; border-radius: 99px; border: 1.5px solid rgba(26,26,26,0.14); background: #fff; font: 500 1rem/1.3 Inter, sans-serif; text-align: left; }
+  .gc-chips button:hover { border-color: #1A1A1A; }
+  .gc-chips .is-on { background: #1A1A1A; border-color: #1A1A1A; color: #FAF6EE; }
+  .gc-habits + .gc-habits { margin-top: 1.75rem; }
+  .gc-habits h3 { margin-bottom: 0.75rem; font: 400 1.6rem/1.1 "Instrument Serif", Georgia, serif; }
+  .gc-compose { max-width: 42rem; padding: 1.5rem; border-radius: 1.4rem; background: var(--p); }
+  .gc-compose p:last-child { margin-top: 0.4rem; font: italic 400 1.75rem/1.25 "Instrument Serif", Georgia, serif; }
+  .gc-affirm { display: grid; justify-items: center; gap: 1.1rem; padding: 2rem 0.5rem; text-align: center; border-radius: 1.5rem; background: var(--p); }
+  .gc-affirm-text { max-width: 32rem; font: italic 400 clamp(2.4rem, 7vw, 3.8rem)/1.06 "Instrument Serif", Georgia, serif; text-wrap: balance; }
+  .gc-affirm .gc-hint { max-width: 26rem; color: #3A3530; }
+  .gc-reps { display: flex; gap: 0.6rem; }
+  .gc-reps span { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid #1A1A1A; }
+  .gc-reps .is-on { background: #1A1A1A; }
+  .gc-rate { max-width: 40rem; margin-bottom: 1.5rem; }
+  .gc-rate legend { font: 600 1.08rem/1.4 Inter, sans-serif; }
+  .gc-rate > div { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(10, 1fr); gap: 0.25rem; }
+  .gc-rate button { min-height: 44px; border-radius: 0.7rem; background: #fff; border: 1px solid rgba(26,26,26,0.12); font: 500 0.95rem/1 Inter, sans-serif; }
+  .gc-rate .is-on { background: var(--pt); border-color: var(--pd); }
+  .gc-points { display: grid; gap: 1.4rem; margin-top: 1.75rem; max-width: 40rem; }
+  .gc-points h3 { font: 600 1.15rem/1.4 Inter, sans-serif; }
+  .gc-points p { margin-top: 0.3rem; font-size: 1.05rem; line-height: 1.65; color: #3A3530; }
+  .gc-ex { margin-top: 1.75rem; max-width: 42rem; padding: 1.3rem 1.4rem; border-radius: 1.3rem; background: var(--p); }
+  .gc-ex p + p { margin-top: 0.8rem; line-height: 1.5; }
+  .gc-ex s { display: block; color: #6A6056; }
+  .gc-ex b { display: block; font-weight: 600; }
+  .gc-keep { max-width: 42rem; margin-top: 2rem; padding: 1.4rem; border-radius: 1.4rem; background: var(--p); }
+  .gc-keep .gc-hint { color: #3A3530; }
+  .gc-tasks { margin-top: 1.5rem; }
+  .gc-outline { display: none; }
+  .gc-foot { position: fixed; z-index: 41; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 2fr; gap: 0.6rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); background: rgba(255,254,251,0.95); border-top: 1px solid var(--line); }
+  .gc-foot .gp-btn { min-height: 54px; font-size: 1.05rem; padding: 0 1rem; }
+  .is-studying footer { display: none; }
+  @media (max-width: 767px) {
+    .gc-topline > p:nth-child(2) { order: 3; width: 100%; }
+    .gp-top:has(#back-tools:not([hidden])) .gp-brand { display: none; }
+    .gp-top #back-course { margin-left: auto; }
+    .gp-top .gp-top-me { margin-left: 0; }
+  }
+  @media (max-width: 1023px) { .is-studying .gp-bottom, .is-studying .gp-top { display: none; } }
+  @media (min-width: 768px) { .gc-stage { padding: 2.5rem 3rem 3rem; } }
+  @media (min-width: 1024px) {
+    .gc-foot { position: sticky; margin-top: 1.25rem; bottom: 1rem; display: flex; justify-content: space-between; padding: 0.75rem; border: 1px solid var(--line); border-radius: 99px; }
+    .gc-foot .gp-btn { min-width: 10rem; }
+  }
+  @media (min-width: 1200px) {
+    .gc-cols { grid-template-columns: 1fr 17rem; }
+    .gc-outline { display: block; position: sticky; top: 1.5rem; }
+    .gc-outline > p { padding: 0 0.75rem 0.5rem; font-weight: 600; }
+    .gc-outline a { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.7rem; padding: 0.6rem 0.75rem; border-radius: 1rem; font-size: 0.95rem; line-height: 1.35; }
+    .gc-outline a:hover { background: rgba(255,255,255,0.7); }
+    .gc-outline a[aria-current] { background: #fff; font-weight: 600; }
+    .gc-outline small { display: block; font-weight: 400; font-size: 0.85rem; color: #6A6056; }
+    .gc-dot { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1.5px solid rgba(26,26,26,0.3); }
+    .gc-outline .is-done .gc-dot { background: #1A1A1A; border-color: #1A1A1A; color: #fff; }
+    .gc-dot svg { width: 0.8rem; }
+  }
+  .gc-end { margin-top: 1rem; padding: 2.5rem 1.5rem; border-radius: 1.9rem; background: var(--p); }
+  @media (min-width: 768px) { .gc-end { padding: 4rem 3.5rem; } }
+  .gc-end-act { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1rem; margin-top: 2rem; }
+  .gc-end .gp-btn { white-space: normal; line-height: 1.3; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .gc-end .gc-key { background: rgba(255,254,251,0.7); }
+  .gc-left { display: grid; gap: 0.5rem; max-width: 34rem; }
+  .gc-left a { display: flex; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.2rem; border-radius: 1.1rem; background: rgba(255,254,251,0.85); font-weight: 500; }
+  .gc-left small { color: #6A6056; }
+
+  /* Tools, journal, 1:1 */
+  .gt-grid { display: grid; gap: 0.7rem; }
+  @media (min-width: 700px) { .gt-grid { grid-template-columns: repeat(2, 1fr); } }
+  .gt-card { display: flex; gap: 1rem; height: 100%; padding: 1.2rem; border-radius: 1.3rem; background: var(--bone); border: 1px solid var(--line); }
+  .gt-card:hover { border-color: rgba(26,26,26,0.35); }
+  .gt-card svg { flex: none; color: var(--terra); margin-top: 0.1rem; }
+  .gt-card b { display: block; font: 600 1.05rem/1.35 Inter, sans-serif; }
+  .gt-card small { display: block; margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.45; color: #6A6056; }
+  .gj summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; cursor: pointer; list-style: none; }
+  .gj summary::-webkit-details-marker { display: none; }
+  .gj-count { font-size: 0.9rem; color: #6A6056; }
+  .gv { display: grid; gap: 1.1rem; }
+  .gv-card { padding: 0; overflow: hidden; }
+  .gv-head { padding: 1.5rem; background: var(--p); }
+  .gv-head h3 { margin: 0.2rem 0 0.4rem; font: 400 2.2rem/1.05 "Instrument Serif", Georgia, serif; }
+  .gv-head p:last-child { max-width: 42rem; line-height: 1.55; }
+  .gv-body { display: grid; gap: 1.25rem; padding: 1.5rem; }
+  .gv-step { display: grid; grid-template-columns: 1.4rem 1fr; line-height: 1.55; }
+  .gv-body label { font-weight: 600; }
+  .gv-done { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding-top: 1rem; border-top: 1px solid var(--line); }
+  @media (min-width: 768px) { .gv-head, .gv-body { padding: 1.85rem; } }
 
   /* Tier gating: the script sets data-tier on <body> */
   body[data-tier="rising"] [data-min-tier="creator"],
