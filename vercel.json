@@ -78,12 +78,22 @@
     },
     {
       "source": "/the-architecture",
-      "destination": "/goddess-creator-1-1",
+      "destination": "/goddess-creator-program",
       "permanent": true
     },
     {
       "source": "/the-architecture/(.*)",
-      "destination": "/goddess-creator-1-1",
+      "destination": "/goddess-creator-program",
+      "permanent": true
+    },
+    {
+      "source": "/goddess-creator-1-1",
+      "destination": "/goddess-creator-program",
+      "permanent": true
+    },
+    {
+      "source": "/goddess-creator-1-1/(.*)",
+      "destination": "/goddess-creator-program",
       "permanent": true
     }
   ],

@@ -4,14 +4,17 @@
 // WhatsApp and Instagram. Each application is emailed to Allaia (FormSubmit)
 // and saved to the Club list (/api/waitlist) when storage is connected.
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+
+interface Props { id?: string }
+const { id = 'program' } = Astro.props;
 ---
 
-<aside id="program" class="pb reveal" aria-labelledby="pb-title" data-program-banner data-pa-root>
+<aside id={id} class="pb reveal" data-program-banner data-pa-root>
   <div class="pb-glow" aria-hidden="true"></div>
   <div class="pb-inner ring" data-spot data-spot-flat>
     <div class="pb-copy">
       <p class="pb-kicker"><span class="pb-dot" aria-hidden="true"></span>Applications open · 5 places only</p>
-      <h2 id="pb-title" class="pb-title">The Goddess Creator <span class="goddess-grad-light">Program.</span></h2>
+      <h2 class="pb-title">The Goddess Creator <span class="goddess-grad-light">Program.</span></h2>
       <p class="pb-lead">
         Make 2027 the year you become her. Only <b class="pb-five">5 women</b> will be accepted into the first cohort. I read every application, and if you are chosen, your invite arrives by email.
         <span class="pb-when" data-pb-when>Applications close 2 January. Day 1 is 4 January.</span>

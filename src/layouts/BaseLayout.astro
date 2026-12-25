@@ -6,7 +6,7 @@ import AtmosphericBackdrop from '@components/AtmosphericBackdrop.astro';
 import BookModal from '@components/BookModal.astro';
 import InstagramModal from '@components/InstagramModal.astro';
 import EditorialFooter from '@components/EditorialFooter.astro';
-import ApplyForm from '@components/sections/ApplyForm.astro';
+import ProgramBanner from '@components/home/ProgramBanner.astro';
 
 interface Props {
   title?: string;
@@ -17,9 +17,9 @@ interface Props {
   showNewsletter?: boolean;
   /** Timed Instagram and book popups. Off on sales pages. */
   showPopups?: boolean;
-  /** Goddess Creator 1:1 Program application section above the footer. */
+  /** Goddess Creator Program application above the footer. */
   showApplyForm?: boolean;
-  /** The dark button in the nav. Defaults to the 1:1 Program application. */
+  /** The dark button in the nav. Defaults to the Program application. */
   navCta?: { label: string; href: string; note?: string };
 }
 
@@ -83,7 +83,11 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <main id="main" class="main-clip">
       <slot />
     </main>
-    {showApplyForm && <ApplyForm />}
+    {showApplyForm && (
+      <section class="px-4 sm:px-6 py-16 sm:py-24" style="background: radial-gradient(ellipse 60% 50% at 100% 0%, rgba(226,160,142,0.35), transparent 60%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(212,175,108,0.3), transparent 60%), linear-gradient(180deg, #FBF3EC 0%, #F6E7DC 100%);">
+        <ProgramBanner id="apply" />
+      </section>
+    )}
     <EditorialFooter showNewsletter={showNewsletter} />
     {showPopups && <InstagramModal />}
     {showPopups && <BookModal />}

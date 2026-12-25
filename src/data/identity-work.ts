@@ -140,29 +140,28 @@ export const purpose = {
 // Who Allaia is — her own introduction (Dec 2026).
 export const lives = {
   eyebrow: 'Who I am',
-  title: 'I have lived',
-  italic: 'multiple lives.',
+  title: 'I have quantum leaped',
+  italic: 'more than once.',
   intro: [
-    'Why? Because I refuse to stop evolving. In the past seven years I have gone through so many phases, careers that each feel like a whole lifetime.',
-    'It is because I have this crazy belief that I need to follow my inner voice and my soul wherever they want to go.',
+    'I went from a kid with no money to waking up in Bali villas, creating for Dior Beauty, and being paid to live the life I love. Not in one leap. In many. Every chapter, I became a new version of her.',
+    'Not every chapter was pretty. I have had my rock bottoms. But I rose out of every one of them stronger, and each time I called in the next life before I could see it.',
   ],
   phases: [
+    'A kid with no money, and big dreams',
     'A small fashion business',
-    'Fashion design school',
-    'Business management in college',
+    'Fashion design, then business school',
     'Real estate, at the same time',
     'My own marketing agency',
-    'Airbnb subleasing and rentals',
-    'A free soul, travelling',
-    'Back to real estate. It no longer resonated',
+    'Airbnbs, subleasing and rentals',
+    'A free soul, travelling the world',
     'Content creator',
   ],
   loss:
-    'In the middle of everything I accomplished and everything I lost, the one thing I should never have lost was myself and my power. Not because of the work. Because of relationships, and not loving myself enough.',
-  found: 'Now I have found my power again. So this is what I am here for:',
+    'Every leap started the same way. I decided who I was going to be, I believed it before I had any proof, and I let my life catch up.',
+  found: 'Now I teach the method behind every leap:',
   mission: [
-    'For you to realise your power.',
-    'If you ever lost it, for you to take it back.',
-    'To raise the frequency of the collective, especially for women. You can manifest anything you want, have the freedom you want and live your dream life, just by believing in yourself so deeply.',
+    'How to see your own power, clearly.',
+    'How to take it back whenever life tries to take it.',
+    'How to manifest the freedom, the money and the life you want, by believing in yourself so deeply that it has no choice but to arrive.',
   ],
 };

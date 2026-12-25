@@ -26,12 +26,12 @@ export const site = {
     // Kept as a "prefer email?" fallback under the quiz.
     applicationMailto:
       'mailto:allaiapower@gmail.com' +
-      '?subject=' + encodeURIComponent('Application — Goddess Creator 1:1 Program') +
+      '?subject=' + encodeURIComponent('Application — Goddess Creator Program') +
       '&body=' + encodeURIComponent(
         [
           'Hi Allaia,',
           '',
-          'I would like to apply for the Goddess Creator 1:1 Program.',
+          'I would like to apply for the Goddess Creator Program.',
           '',
           'Name —',
           'Instagram —',
@@ -132,7 +132,7 @@ export const navItems = [
   // The Goddess Creator Club's programs lead the nav: the New Year program,
   // then the 1:1 program.
   { label: 'The Program', href: '/goddess-creator-program' },
-  { label: '1:1 Program', href: '/goddess-creator-1-1' },
+  { label: 'The Club', href: '/club' },
   { label: 'Book', href: '/book' },
   { label: 'About', href: '/about' },
 ] as const;
@@ -144,7 +144,7 @@ export const heroBeats = {
   bookCue: 'Become her — a debut',
   ctas: [
     { label: 'The book', href: site.stan.book, primary: true, external: true },
-    { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1', primary: false, external: false },
+    { label: 'Goddess Creator Program', href: '/goddess-creator-program', primary: false, external: false },
   ],
 };
 
@@ -156,7 +156,7 @@ export const editorialOpening = {
   body2:
     'The goal is impact and freedom: income from your passion, a name that opens doors, and the kind of life where most days feel a little like a vacation. The book, the collaborations, the numbers — those are the receipts that the method works.',
   ctas: [
-    { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1', primary: true, external: false },
+    { label: 'Goddess Creator Program', href: '/goddess-creator-program', primary: true, external: false },
     { label: 'The book', href: '/book', primary: false, external: false },
   ],
 };
@@ -183,7 +183,7 @@ export const book = {
   },
 };
 
-// Goddess Creator 1:1 Program — 1:1 practice (identity-led; Allaia's own words, Dec 2026)
+// (Retired) earlier 1:1 page data (identity-led; Allaia's own words, Dec 2026)
 export const oneToOne = {
   eyebrow: 'GODDESS CREATOR 1:1 PROGRAM · 12 WEEKS · BY SELECTION',
   heading: {
@@ -243,10 +243,10 @@ export const oneToOne = {
   intake: { label: 'Intake', value: 'Quarterly cohorts' },
   closing:
     'I want this to be the guide for every woman to build herself as the woman she wants to be. Not as me. As the woman she is here to become.',
-  // CTA routes to the on-page application quiz (#apply on /goddess-creator-1-1).
+  // CTA routes to the program application.
   cta: {
     label: 'Apply now',
-    href: '/goddess-creator-1-1#apply',
+    href: '/goddess-creator-program#apply',
   },
 };
 
@@ -381,10 +381,10 @@ export const closingTiles = [
     external: true,
   },
   {
-    eyebrow: 'GODDESS CREATOR CLUB · 1:1',
-    title: 'Goddess Creator 1:1 Program',
-    sub: 'Twelve weeks, one to one — by selection',
-    href: '/goddess-creator-1-1',
+    eyebrow: 'COMMUNITY',
+    title: 'Goddess Creator Club',
+    sub: 'The waitlist is open',
+    href: '/club',
     external: false,
   },
   {
@@ -440,7 +440,6 @@ export const footerNav = {
   channels: [
     { label: 'Newsletter', href: '/newsletter' },
     { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
-    { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1' },
     { label: 'Press inquiries', href: '/press' },
     { label: 'Contact', href: '/contact' },
   ],
