@@ -4,10 +4,10 @@
 
 export const hero = {
   eyebrow: 'Goddess Creator Club',
-  title: 'Live as who you are.',
-  italic: 'Not who you were programmed to be.',
+  title: 'Manifest the life you love.',
+  italic: 'By becoming her.',
   lead:
-    'So much of what you want, and what you believe you are, was handed to you. I help you find your inner voice, design a life around her, and build a personal brand from who you actually are.',
+    'The freedom, the money, the love, the days that feel like a vacation. They arrive when you become the woman who already has them. I show you how to find her, live as her, call in your dream life, and build a brand that pays you to be her.',
   steps: ['Identity work', 'Life design', 'The goddess', 'Personal brand'],
 };
 
