@@ -243,7 +243,7 @@ const upgradeHref =
 
           <!-- ======================= THE COURSE ======================= -->
           <section id="panel-course" class="gp-panel" data-panel="course" hidden>
-            <div id="course"></div>
+            <div id="course-root"></div>
           </section>
 
           <!-- ======================= TOOLS ======================= -->
@@ -1251,6 +1251,14 @@ const upgradeHref =
 </html>
 
 <style is:global>
+  /* The site skips fonts that arrive late. A client should always see hers. */
+  @font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Instrument Serif'; font-style: italic; font-weight: 400; font-display: swap; src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/cormorant-garamond-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/inter-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/inter-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/inter-latin-600-normal.woff2') format('woff2'); }
   .gp {
     --cream: #FBF7F0; --bone: #FFFEFB; --gold: #D4AF6C; --terra: #B85542; --terra-deep: #8E3D2F; --brown: #6B4F3D;
     --line: rgba(107,79,61,0.11);

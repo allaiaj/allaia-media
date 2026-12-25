@@ -39,7 +39,7 @@ const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 
 export function initCourse(ctx: Ctx) {
   const { modules, parts, sessions } = ctx.data;
-  const root = $('#course');
+  const root = $('#course-root');
   let mod: CourseModule | null = null;
   let idx = 0;
   let qi = 0; // the question showing in a quiz
