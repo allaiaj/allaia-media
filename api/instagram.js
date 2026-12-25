@@ -1,7 +1,8 @@
 // Comment-to-DM automation for Instagram, without ManyChat.
 // Instagram calls this when someone comments on a post or reel. If the comment
-// has a keyword from src/data/instagram-automation.js, she gets a private DM
-// with the link and a short public reply under her comment.
+// has a keyword from src/data/instagram-automation.js, she gets the opener DM
+// with a button, and a short public reply under her comment. When she taps the
+// button (or DMs the keyword), she gets the whole sequence of messages.
 //
 // GET  /api/instagram   Meta's webhook check (hub.challenge), and the daily
 //                       token refresh from the Vercel cron (?refresh=1).
@@ -76,17 +77,52 @@ async function graph(path, body, tok) {
   return j;
 }
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const once = async (key) => {
+  if (!hasRedis()) return true;
+  return (await redis(['SET', key, '1', 'NX', 'EX', '1209600']).catch(() => 'OK')) === 'OK';
+};
+
+async function sendSequence(rule, userId, tok) {
+  const me = process.env.IG_USER_ID;
+  for (const [i, msg] of rule.sequence.entries()) {
+    if (i) await sleep(1200);
+    await graph(`/${me}/messages`, { recipient: { id: userId }, message: { text: msg } }, tok);
+  }
+}
+
+// A DM to the account: her tap on the opener button, or a message with a keyword.
+async function handleMessage(m, tok) {
+  const me = process.env.IG_USER_ID;
+  const from = m?.sender?.id;
+  if (!from || from === me || m.message?.is_echo || m.read || m.reaction) return 'skip';
+  const payload = m.message?.quick_reply?.payload || m.postback?.payload || '';
+  let rule = payload.startsWith('seq:') ? rules.find((r) => r.id === payload.slice(4)) : null;
+  if (!rule && m.message?.text) rule = matchRule(m.message.text, null);
+  if (!rule) return 'no keyword';
+  const mid = m.message?.mid || m.postback?.mid || `${from}:${m.timestamp}`;
+  if (!(await once(`ig:msg:${mid}`))) return 'already answered';
+  // Once a day per person per rule, so tapping twice does not resend everything.
+  if (!(await once(`ig:seq:${rule.id}:${from}:${new Date().toISOString().slice(0, 10)}`))) return 'already sent today';
+  await sendSequence(rule, from, tok);
+  return 'sequence sent';
+}
+
 async function handleComment(c, tok) {
   const me = process.env.IG_USER_ID;
   if (!c?.id || !c.text || c.from?.id === me) return 'skip';
   const rule = matchRule(c.text, c.media?.id);
   if (!rule) return 'no keyword';
-  if (hasRedis()) {
-    const fresh = await redis(['SET', `ig:done:${c.id}`, '1', 'NX', 'EX', '1209600']).catch(() => 'OK');
-    if (fresh !== 'OK') return 'already answered';
+  if (!(await once(`ig:done:${c.id}`))) return 'already answered';
+  // The opener: a private reply to the comment. Instagram allows one, within 7 days.
+  const to = { comment_id: c.id };
+  try {
+    await graph(`/${me}/messages`, { recipient: to, message: { text: rule.opener, quick_replies: [{ content_type: 'text', title: rule.button, payload: `seq:${rule.id}` }] } }, tok);
+  } catch (e) {
+    // If Instagram refuses the button, nothing was sent, so send the plain version.
+    console.error('instagram: opener with button refused, sending text', e.message);
+    await graph(`/${me}/messages`, { recipient: to, message: { text: `${rule.opener}\n\n(reply "${rule.keywords[0]}" here ✨)` } }, tok);
   }
-  // The DM: a private reply to the comment. Instagram allows one, within 7 days.
-  await graph(`/${me}/messages`, { recipient: { comment_id: c.id }, message: { text: rule.dm } }, tok);
   const replies = rule.publicReplies || [];
   if (replies.length) {
     const msg = replies[Math.floor(Math.random() * replies.length)];
@@ -122,6 +158,10 @@ export async function POST(request) {
   if (!tok || !process.env.IG_USER_ID) { console.error('instagram: token or user id missing'); return text('ok'); }
   const results = [];
   for (const entry of body.entry || []) {
+    for (const m of entry.messaging || []) {
+      try { results.push(await handleMessage(m, tok)); }
+      catch (e) { console.error('instagram:', e.message); results.push('error'); }
+    }
     for (const ch of entry.changes || []) {
       if (ch.field !== 'comments' && ch.field !== 'live_comments') continue;
       try { results.push(await handleComment(ch.value, tok)); }
