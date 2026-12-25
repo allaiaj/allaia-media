@@ -1055,7 +1055,11 @@ export function initProgramApp() {
   function todaysAffirmation() {
     const n = daysBetween(new Date(2026, 0, 1), new Date());
     // Step through the library in a fixed spread so neighbouring days change theme.
-    return affPool[(((n * 9) % affPool.length) + affPool.length) % affPool.length];
+    // Brand affirmations wait until she has reached part 3, the personal brand.
+    const at = state.course?.at?.split('/')[0];
+    const inBrand = data.course.modules.find((m: any) => m.id === at)?.part === 3 || data.course.modules.some((m: any) => m.part === 3 && m.steps.some((x: any) => state.course?.done[x.id]));
+    const pool = inBrand ? affPool : affPool.filter((x) => x.theme.id !== 'brand');
+    return pool[(((n * 9) % pool.length) + pool.length) % pool.length];
   }
   function affStreak() {
     const days = new Set(affLog());

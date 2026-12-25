@@ -234,7 +234,7 @@ export function initCourse(ctx: Ctx) {
     root.innerHTML = `<div class="gc-player gc-p${m.part}">
       <div class="gc-topline">
         <a href="#course" class="gc-exit">All modules</a>
-        <p>Module ${m.n} · ${esc(m.title)}</p>
+        <p>Module ${m.n} · ${esc(parts.find((p) => p.n === m.part)!.title)}</p>
         <p class="gc-stepno">${idx + 1} of ${m.steps.length}</p>
       </div>
       <div class="gc-bar" role="progressbar" aria-label="Module progress" aria-valuemin="0" aria-valuemax="${m.steps.length}" aria-valuenow="${idx + 1}"><span style="width:${((idx + 1) / m.steps.length) * 100}%"></span></div>
@@ -363,7 +363,7 @@ export function initCourse(ctx: Ctx) {
     $('#home-continue').className = `gc-continue gc-p${r.m.part}`;
     $('#home-continue').innerHTML = done
       ? `<div><p class="gc-kicker">Course complete</p><h3>You became her.</h3><p>Every module is still here. Come back whenever you need a reminder.</p></div><a class="gp-btn gp-btn-dark" href="#course">Look back</a>`
-      : `<div><p class="gc-kicker">${started() ? 'Your next step' : 'Start here'} · Module ${r.m.n}</p><h3>${esc(r.m.title)}</h3>
+      : `<div><p class="gc-kicker">${started() ? 'Your next step' : 'Start here'} · ${esc(parts.find((p) => p.n === r.m.part)!.title)}, module ${r.m.n}</p><h3>${esc(r.m.title)}</h3>
           <p>${started() ? `Step ${r.i + 1} of ${r.m.steps.length}: ${esc(s.title)}` : esc(r.m.promise)}</p>
           <div class="gc-bar" aria-hidden="true"><span style="width:${(doneIn(r.m) / r.m.steps.length) * 100}%"></span></div></div>
         <a class="gp-btn gp-btn-dark" href="${href(r.m, r.i)}">${started() ? 'Continue' : 'Start the course'}</a>`;

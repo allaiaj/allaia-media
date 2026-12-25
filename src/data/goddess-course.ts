@@ -1,6 +1,8 @@
 // Goddess Creator Program — the course.
-// Identity-led personal branding, in order: who she is, how she lives, then
-// the brand built on top. Three parts, ten modules, one screen at a time.
+// Three separate parts: identity (understanding herself), goddess frequency
+// (building the woman: habits, routines, receiving), personal brand (putting
+// it out there). Parts 1 and 2 never mention her brand, posting or content.
+// Ten modules, one screen at a time.
 // The course player (src/scripts/goddess-course.ts) shows whatever is here,
 // so a lesson, a quiz or a prompt is edited in this file only.
 //
@@ -28,9 +30,9 @@ export type CourseStep =
 export type CourseModule = { id: string; n: number; part: 1 | 2 | 3; title: string; promise: string; have: string; steps: CourseStep[] };
 
 export const courseParts: { n: 1 | 2 | 3; title: string; line: string }[] = [
-  { n: 1, title: 'Who you are', line: 'Your story, what lights you up, your purpose, and the woman you are in 2027.' },
-  { n: 2, title: 'How you live', line: 'Your life, your days and your habits, designed around who you actually are.' },
-  { n: 3, title: 'How you are seen', line: 'Your personal brand, built on the real you. Then content, and getting paid.' },
+  { n: 1, title: 'Identity', line: 'Understanding yourself. Your story, what lights you up, and your purpose.' },
+  { n: 2, title: 'Tapping into goddess frequency', line: 'Building the woman. Your habits, your routines, your confidence, and how you live every day.' },
+  { n: 3, title: 'Personal brand', line: 'Putting it out there. Your brand, your content, and getting paid for being you.' },
 ];
 
 export const courseModules: CourseModule[] = [
@@ -41,11 +43,12 @@ export const courseModules: CourseModule[] = [
     promise: 'See the old story clearly, so it stops deciding for you.',
     have: 'You know the story you have been living, and you have decided what stays in 2026.',
     steps: [
-      { id: 'm1-welcome', type: 'lesson', title: 'We start with you, not your Instagram', min: 2, body: [
-        'Most women start a personal brand with a niche, a colour palette and a posting schedule. Then they stop after three weeks, because none of it was really them.',
-        'We do it the other way round. First we find out who you are. Then we design your days around her. Then we build the brand, and it feels easy, because you are only showing what is already true.',
+      { id: 'm1-welcome', type: 'lesson', title: 'We start with you', min: 2, body: [
+        'This program has three parts, and the order matters. Part one is identity. You understand who you are, where you come from and what lights you up.',
+        'Part two is tapping into goddess frequency. You build the woman, with habits and routines that belong to her. Only then comes part three, your personal brand, where you put her out there.',
+        'So for now, forget about being seen. There is nothing to show anyone yet. This part is only for you.',
         'Take it one screen at a time. Press Next when you are ready and Back whenever you want. Everything you write saves by itself.',
-      ], key: 'Identity first. Then your life. Then your brand.' },
+      ], key: 'Understand her. Become her. Then show her.' },
       { id: 'm1-quiz', type: 'quiz', title: 'Which story have you been living?', min: 2, intro: 'Five questions. Go with your first answer.', questions: [
         { q: 'Someone asks you for a favour you have no energy for.', options: [
           { label: 'I say yes and sort it out somehow', to: 'giver' }, { label: 'I say yes so they are not disappointed in me', to: 'good' },
@@ -56,8 +59,8 @@ export const courseModules: CourseModule[] = [
         { q: 'Someone gives you a big compliment.', options: [
           { label: 'I give one straight back', to: 'giver' }, { label: 'I think of what I could have done better', to: 'perfect' },
           { label: 'I feel uncomfortable being looked at', to: 'hidden' }, { label: 'I feel relieved that they approve', to: 'good' } ] },
-        { q: 'What stops you from posting?', options: [
-          { label: 'What people I know will think', to: 'good' }, { label: 'It is not good enough yet', to: 'perfect' },
+        { q: 'What stops you from going after what you want?', options: [
+          { label: 'What people I know will think', to: 'good' }, { label: 'I do not feel ready yet', to: 'perfect' },
           { label: 'I have no time left for me', to: 'giver' }, { label: 'I do not like being seen', to: 'hidden' } ] },
         { q: 'What are you most tired of?', options: [
           { label: 'Looking after everyone', to: 'giver' }, { label: 'Being who they expect', to: 'good' },
@@ -70,7 +73,7 @@ export const courseModules: CourseModule[] = [
       } },
       { id: 'm1-story', type: 'lesson', title: 'It was a story, not a personality', min: 2, body: [
         'Whatever your quiz said, it is not who you are. It is how you learned to stay safe and loved. It made sense at the time.',
-        'But you cannot build a new year on an old story. If you do not look at it, it will choose your habits, your prices, your relationships and what you dare to post.',
+        'But you cannot build a new year on an old story. If you do not look at it, it will choose your habits, your relationships and what you believe you deserve.',
         'So we look at it once, kindly. Then we put it down.',
       ], key: 'You are not fixing yourself. You are returning to yourself.' },
       { id: 'm1-journal', type: 'journal', title: 'Write it down, then let it go', min: 10, intro: 'Be honest. Nobody sees this unless you share it. Go gently, and if something feels too heavy to hold alone, stop there and talk to someone you trust or a professional.', prompts: [
@@ -90,12 +93,12 @@ export const courseModules: CourseModule[] = [
       { id: 'm2-lesson', type: 'lesson', title: 'Follow the energy', min: 2, body: [
         'There are things that make you lose track of time. Things you did as a little girl before anyone told you what was useful. Things people thank you for that feel like nothing to you.',
         'That is not a coincidence, and it is not a hobby. It is information about who you are.',
-        'When you know what lights you up, you know how to structure your day, what to say no to, and what your brand is really about.',
+        'When you know what lights you up, you know how to structure your day, what to say no to, and what to build your life around.',
       ], key: 'What lights you up is a direction, not a distraction.' },
       { id: 'm2-pick', type: 'pick', title: 'What makes you feel most alive?', min: 2, intro: 'Choose up to five. Not what you should love. What you actually love.', max: 5, options: [
         'Travelling somewhere new', 'Being by the sea', 'Moving my body', 'Dancing', 'Dressing up', 'Beauty and skincare', 'Making a home beautiful', 'Cooking for people',
         'Deep conversations', 'Helping someone heal', 'Teaching what I know', 'Writing', 'Taking photos and video', 'Building something of my own', 'Money and business', 'Spirituality and astrology',
-        'Nature and animals', 'Music', 'Art and design', 'Being with children', 'Learning and reading', 'Hosting and bringing people together', 'Quiet time alone', 'Being on stage or on camera',
+        'Nature and animals', 'Music', 'Art and design', 'Being with children', 'Learning and reading', 'Hosting and bringing people together', 'Quiet time alone', 'Being on stage',
       ] },
       { id: 'm2-quiz', type: 'quiz', title: 'What is your natural gift?', min: 2, intro: 'Four questions about how you already are with people.', questions: [
         { q: 'A friend calls you in the middle of a hard week. You', options: [
@@ -107,17 +110,17 @@ export const courseModules: CourseModule[] = [
         { q: 'You feel proudest when', options: [
           { label: 'Someone understands something because of me', to: 'teacher' }, { label: 'Someone feels better because of me', to: 'healer' }, { label: 'Something exists because of me', to: 'builder' }, { label: 'Someone feels inspired by how I live', to: 'muse' } ] },
       ], results: {
-        healer: { title: 'The healer', body: 'People exhale around you. Your gift is making others feel safe enough to be honest. Your presence does more than your advice.', next: 'Your days need softness and space. Your brand will be calm, honest and close.' },
-        muse: { title: 'The muse', body: 'You turn ordinary life into something people want to step into. Your gift is beauty, taste and showing what is possible.', next: 'Your days need beauty and movement. Your brand will be led by how you live.' },
-        teacher: { title: 'The teacher', body: 'You take what was hard for you and make it simple for someone else. Your gift is clarity.', next: 'Your days need time to learn and think. Your brand will be the one people save.' },
-        builder: { title: 'The builder', body: 'You see how things could be, and then you make them. Your gift is turning an idea into something real.', next: 'Your days need focus and freedom. Your brand will show the making of it.' },
+        healer: { title: 'The healer', body: 'People exhale around you. Your gift is making others feel safe enough to be honest. Your presence does more than your advice.', next: 'Your days need softness and space. Protect your energy first, then give.' },
+        muse: { title: 'The muse', body: 'You turn ordinary life into something people want to step into. Your gift is beauty, taste and showing what is possible.', next: 'Your days need beauty and movement. It is not extra. It is what keeps you alive.' },
+        teacher: { title: 'The teacher', body: 'You take what was hard for you and make it simple for someone else. Your gift is clarity.', next: 'Your days need quiet time to learn and think. Put it in your calendar like a meeting.' },
+        builder: { title: 'The builder', body: 'You see how things could be, and then you make them. Your gift is turning an idea into something real.', next: 'Your days need focus and freedom. Choose one thing to build, and let the others wait.' },
       } },
       { id: 'm2-journal', type: 'journal', title: 'Go a little deeper', min: 10, prompts: [
         { id: 'c-m2-girl', q: 'What did you love as a little girl, before you cared what anyone thought?' },
         { id: 'c-m2-time', q: 'When do you lose track of time?' },
         { id: 'c-m2-drain', q: 'What drains you, even if you are good at it?' },
       ] },
-      { id: 'm2-do', type: 'do', title: 'One hour for you this week', min: 1, body: 'Take one thing from your list and give it a full hour this week. Not to post it. Just to remember how it feels.', tasks: ['I chose what I will do', 'It is in my calendar'] },
+      { id: 'm2-do', type: 'do', title: 'One hour for you this week', min: 1, body: 'Take one thing from your list and give it a full hour this week. No reason, no result. Just to remember how it feels.', tasks: ['I chose what I will do', 'It is in my calendar'] },
       { id: 'm2-affirm', type: 'affirm', title: 'Say it out loud', text: 'What I love is leading me somewhere.', note: 'Three times. Let the third one be the slowest.' },
     ],
   },
@@ -149,12 +152,18 @@ export const courseModules: CourseModule[] = [
       { id: 'm3-affirm', type: 'affirm', title: 'Say it out loud', text: 'My life has a direction, and I trust it.', note: 'Read your purpose sentence once first. Then say this three times.' },
     ],
   },
+  // ------------------------------------------------------------- PART 2
   {
-    id: 'm4', n: 4, part: 1,
+    id: 'm4', n: 4, part: 2,
     title: 'Meet her',
     promise: 'Decide who you are in 2027, in detail.',
     have: 'You know exactly who she is, what she no longer accepts, and how she introduces herself.',
     steps: [
+      { id: 'm4-frequency', type: 'lesson', title: 'What goddess frequency is', min: 2, body: [
+        'You know who you are now. That was understanding. This part is embodying it.',
+        'Goddess frequency is the state you live in when how you think, how you speak to yourself and how you spend your day all match the woman you are. You feel it in your body. You are calm, you are magnetic, and you stop chasing.',
+        'It is not a mood you wait for. You tap into it with small things you repeat: how you wake up, what you say in the mirror, how you move, what you let in, what you say no to.',
+      ], key: 'You do not find the frequency. You practise it.' },
       { id: 'm4-lesson', type: 'lesson', title: 'She already exists', min: 2, body: [
         'The woman you want to become is not a future version of you. She is a set of decisions you have not made yet.',
         'You do not wait for the life to arrive before you behave like the woman who has it. You decide, you act as her, and the evidence follows.',
@@ -171,13 +180,12 @@ export const courseModules: CourseModule[] = [
       { id: 'm4-word', type: 'pick', title: 'Your word for 2027', min: 1, intro: 'Choose one. When you do not know what to do this year, you come back to this word.', max: 1, options: ['Goddess', 'Devotion', 'Receive', 'Expansion', 'Softness', 'Visible', 'Rooted', 'Abundance', 'Freedom', 'Radiance', 'Trust', 'Discipline', 'Pleasure', 'Power', 'Home', 'Rebirth'] },
       { id: 'm4-declare', type: 'compose', title: 'I am a woman who', min: 5, kind: 'declaration', intro: 'Three things that are true about her. This will greet you every time you open the app.', lead: 'Who I am in 2027', parts: [
         { id: 'c-dec-1', before: 'I am a woman who', label: 'I am a woman who', placeholder: 'keeps her promises to herself' },
-        { id: 'c-dec-2', before: ', who', label: 'Who', placeholder: 'is well paid for being herself' },
+        { id: 'c-dec-2', before: ', who', label: 'Who', placeholder: 'trusts herself completely' },
         { id: 'c-dec-3', before: 'and who', label: 'And who', placeholder: 'lives slowly, by the sea' },
       ] },
       { id: 'm4-affirm', type: 'affirm', title: 'Say it out loud', text: 'I am already her.', note: 'Read your declaration in the mirror. Then this, three times.' },
     ],
   },
-  // ------------------------------------------------------------- PART 2
   {
     id: 'm5', n: 5, part: 2,
     title: 'Design your life',
@@ -237,12 +245,12 @@ export const courseModules: CourseModule[] = [
   {
     id: 'm7', n: 7, part: 2,
     title: 'Confidence and receiving',
-    promise: 'Learn to be seen, supported and well paid without shrinking.',
+    promise: 'Learn to take up space, and let good things in without shrinking.',
     have: 'You know where you block good things, and you have started letting them in.',
     steps: [
       { id: 'm7-lesson', type: 'lesson', title: 'Receiving is a skill', min: 2, body: [
         'Most women are not blocked from wanting. They are blocked from receiving.',
-        'Notice where you deflect a compliment, refuse help, or lower your price before anyone has asked. Each time, you are telling life that it is too much for you.',
+        'Notice where you deflect a compliment, refuse help, or say you are fine when you are not. Each time, you are telling life that it is too much for you.',
         'You practise receiving in small moments first. A compliment. A door held open. A coffee someone else pays for. Say thank you, and stop talking.',
       ], key: 'Say thank you. Then say nothing else.' },
       { id: 'm7-check', type: 'check', title: 'A quick check', q: 'Someone says: you look beautiful today. What does she say?', options: ['Oh, this old thing', 'No, you look beautiful', 'Thank you'], right: 2, why: 'Two words. When you let a compliment land, you teach yourself that good things are safe.' },
@@ -252,11 +260,11 @@ export const courseModules: CourseModule[] = [
         { id: 'w2-affirm', q: 'Your 10 affirmations.', hint: 'Present tense, specific, and yours. If one makes you flinch, soften it until it does not.' },
       ] },
       { id: 'm7-lesson2', type: 'lesson', title: 'Confidence comes after', min: 2, body: [
-        'You are waiting to feel confident before you post, ask or raise your price. It does not work in that order.',
+        'You are waiting to feel confident before you speak up, ask or begin. It does not work in that order.',
         'You do the thing while your voice shakes. Then you see that you survived. That is where confidence comes from.',
         'So choose something slightly uncomfortable, and do it as her.',
       ], key: 'Courage first. Confidence after.' },
-      { id: 'm7-do', type: 'do', title: 'Three small dares', min: 2, body: 'Do them this week, in any order. Come back and tick them.', tasks: ['Accept a compliment with only a thank you', 'Say your price, or what you want, out loud without softening it', 'Post one story with your face and your voice'] },
+      { id: 'm7-do', type: 'do', title: 'Three small dares', min: 2, body: 'Do them this week, in any order. Come back and tick them.', tasks: ['Accept a compliment with only a thank you', 'Say what you want out loud, without softening it', 'Wear the thing you have been saving for a special day'] },
       { id: 'm7-affirm', type: 'affirm', title: 'Say it out loud', text: 'I am safe to be seen, and I am safe to receive.', note: 'Shoulders down. Three times.' },
     ],
   },
@@ -268,9 +276,9 @@ export const courseModules: CourseModule[] = [
     have: 'You have your brand story, your niche, and the woman you are speaking to.',
     steps: [
       { id: 'm8-bridge', type: 'lesson', title: 'Your brand is already here', min: 2, body: [
-        'Look at what you have. You know your story. You know what lights you up, what you stand for and who you want to help. You have designed how you live.',
+        'Look at what you have. You understand who you are, what lights you up and what you stand for. And you are living as her, every day. Now it is time to put her out there.',
         'That is a personal brand. All we do now is put it into words, so a stranger understands it in five seconds.',
-        'If something in this part feels fake, stop and go back to part one. Your brand should feel like taking a mask off, not putting one on.',
+        'If something in this part feels fake, stop and go back to the first two parts. Your brand should feel like taking a mask off, not putting one on.',
       ], key: 'We are not inventing a brand. We are showing one.' },
       { id: 'm8-assess', type: 'do', title: 'Take the brand quiz', min: 3, body: 'Three minutes. You tell it what you love and how you like to be on camera, and it suggests niches and content ideas that suit you. When you are done, use the button at the top to come back here.', link: { href: '#brand', label: 'Open the brand quiz' } },
       { id: 'm8-her', type: 'brand-lesson', title: 'Your story', school: 'her', min: 3 },
@@ -333,9 +341,9 @@ export const courseModules: CourseModule[] = [
 
 // The 1:1: three sessions with Allaia, one for each part of the course.
 export const sessions: { n: number; part: 1 | 2 | 3; title: string; about: string; prep: { id: string; q: string }[] }[] = [
-  { n: 1, part: 1, title: 'Who you are', about: 'We go through your story, what lights you up and your purpose, and we decide who you are in 2027.', prep: [{ id: 'c-s1-prep', q: 'What do you most want to understand about yourself?' }] },
-  { n: 2, part: 2, title: 'How you live', about: 'We look at your days, your habits and your week, and we design a life that fits the woman you are.', prep: [{ id: 'c-s2-prep', q: 'Where does your life not match who you are yet?' }] },
-  { n: 3, part: 3, title: 'How you are seen', about: 'We go through your brand together: your niche, your page, your content and your first way to be paid.', prep: [{ id: 'c-s3-prep', q: 'What feels unclear or scary about being visible?' }] },
+  { n: 1, part: 1, title: 'Identity', about: 'We go through your story, what lights you up and your purpose, until you really understand who you are.', prep: [{ id: 'c-s1-prep', q: 'What do you most want to understand about yourself?' }] },
+  { n: 2, part: 2, title: 'Tapping into goddess frequency', about: 'We build the woman. Your habits, your routines, your confidence, and a life that matches her.', prep: [{ id: 'c-s2-prep', q: 'Where does your life not match who you are yet?' }] },
+  { n: 3, part: 3, title: 'Personal brand', about: 'We put you out there. We go through your brand together: your niche, your page, your content and your first way to be paid.', prep: [{ id: 'c-s3-prep', q: 'What feels unclear or scary about being visible?' }] },
 ];
 
 // Journal prompts from the live weeks that are not in a module.
