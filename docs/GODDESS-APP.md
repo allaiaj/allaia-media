@@ -155,3 +155,7 @@ On the home screen, up to 20 photos. `src/scripts/goddess-board.ts` makes each p
 ## Guides
 
 Six essentials guides in `src/data/goddess-guides.ts`, shown under Guides & resources and on My routine. After a wording change run `node scripts/build-guides.mjs` to make the PDFs in `public/guides` again. The PDFs open for anyone who has the link.
+
+## My 2027
+
+A place on the home screen with its own menu item: her goals (`src/scripts/goddess-goals.ts`, questions in `src/data/goddess-goals.ts`) and her vision board. Goals are part of her saved work (`goals`), and Allaia sees them under "Read her work".

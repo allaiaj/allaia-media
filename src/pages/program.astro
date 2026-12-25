@@ -10,6 +10,7 @@ import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, Sparkles, Handshake,
   Gift, FolderOpen, KeyRound, HeartHandshake, GraduationCap, LayoutGrid, ArrowLeft, NotebookPen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
+  Star,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -30,6 +31,7 @@ import { memberHashes, hostHashes } from '@data/goddess-access.js';
 import * as grow from '@data/goddess-grow';
 import { weekKinds, weekIdeas, weekTemplates, dayNames } from '@data/goddess-week';
 import { guides } from '@data/goddess-guides';
+import { goalAreas, goalMonths } from '@data/goddess-goals';
 import { selfReads } from '@data/goddess-chart-self';
 import { lifeAreas, lifeSigns, lifePlanets } from '@data/goddess-life-chart';
 import { courseParts, courseModules, sessions, courseNoteIds } from '@data/goddess-course';
@@ -53,7 +55,7 @@ const journal = [
 ].filter((s) => s.prompts.length);
 
 const appData = {
-  course: { parts: courseParts, modules: courseModules, sessions }, selfReads, week: { kinds: weekKinds, days: dayNames, ideas: weekIdeas, templates: weekTemplates }, guides, life: { areas: lifeAreas, lifeSigns, lifePlanets },
+  course: { parts: courseParts, modules: courseModules, sessions }, selfReads, week: { kinds: weekKinds, days: dayNames, ideas: weekIdeas, templates: weekTemplates }, guides, goalData: { areas: goalAreas, months: goalMonths }, life: { areas: lifeAreas, lifeSigns, lifePlanets },
   noteTitles: Object.fromEntries(workbook.flatMap((s) => s.prompts.map((p) => [p.id, p.q]))),
   program, tiers, weeks: weeks.map(({ n, title, part, walkAway, callDate }) => ({ n, title, part, walkAway, callDate })),
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
@@ -80,6 +82,7 @@ const mainNav = [
   { id: 'affirmations', label: 'Affirmations', icon: Flower2 },
   { id: 'course', label: 'My course', icon: GraduationCap },
   { id: 'workbook', label: 'My journal', icon: NotebookPen },
+  { id: 'my-2027', label: 'My 2027', icon: Star },
   { id: 'vip', label: '1:1 with Allaia', icon: Crown, tier: 'inner' },
   { id: 'clients', label: 'My clients', icon: HeartHandshake, host: true },
   { id: 'community', label: 'Community', icon: Users },
@@ -199,7 +202,7 @@ const upgradeHref =
             <label for="profile-password" class="gp-label mt-4 block">Choose a password <span class="normal-case tracking-normal">(8 characters or more)</span></label>
             <input id="profile-password" type="password" class="gp-input mt-1" minlength="8" maxlength="200" autocomplete="new-password" />
             <label class="gl-peek"><input type="checkbox" data-peek="#profile-password" /> Show password</label>
-            <p class="gc-hint mt-3">Everything you add is saved to your login: your answers, your journal, your routine, your vision board and your birth details. Allaia can read it so she can help you. Nobody else in the program can. <a class="underline underline-offset-4" href="https://allaiamedia.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
+            <p class="gc-hint mt-3">Everything you add is saved to your login: your answers, your journal, your routine, your goals, your vision board and your birth details. Allaia can read it so she can help you. Nobody else in the program can. <a class="underline underline-offset-4" href="https://allaiamedia.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
           </div>
           <p id="profile-err" class="gl-err" role="alert"></p>
           <button class="gp-btn gp-btn-dark w-full" type="submit">Take me in</button>
@@ -289,6 +292,13 @@ const upgradeHref =
                 <p class="gh-streak" id="routine-streak"></p>
               </div>
             </div>
+
+            <h3 class="gh-h" id="my-2027">My 2027</h3>
+            <section class="gp-card go" id="goals-card" aria-labelledby="goals-h">
+              <div class="gb-head"><div><h3 class="gp-h3" id="goals-h">My goals</h3><p>Small ones count too. You can change them any time.</p></div><small id="goals-count"></small></div>
+              <div id="goals"></div>
+              <button type="button" class="gp-btn gp-btn-dark mt-4" id="goal-add" hidden>Add a goal</button>
+            </section>
 
             <section class="gp-card gb" id="board-card" aria-labelledby="board-h">
               <div class="gb-head"><div><h3 class="gp-h3" id="board-h">My vision board</h3><p>Look at her every day until it feels normal.</p></div><small id="board-count"></small></div>
@@ -1354,6 +1364,19 @@ const upgradeHref =
         </div>
       </dialog>
 
+      <dialog id="goal-dialog" class="gp-dialog" aria-labelledby="goal-h">
+        <form class="gp-dialog-body gw-form" id="goal-form" novalidate>
+          <h2 class="gp-h3" id="goal-h">A goal for 2027</h2>
+          <fieldset><legend class="gp-label">Which part of my life</legend><div class="gw-opts gw-kinds">{goalAreas.map((a) => <label><input type="radio" name="goal-area" value={a.id} /><span style={`background:linear-gradient(120deg,${a.look.join(',')})`}>{a.title}</span></label>)}</div></fieldset>
+          <p class="go-ask" id="goal-ask"></p>
+          <div><label class="gp-label" for="goal-text">My goal</label><input id="goal-text" class="gp-input mt-1" maxlength="140" autocomplete="off" /></div>
+          <div><label class="gp-label" for="goal-by">By when</label><select id="goal-by" class="gp-input mt-1"><option value="">Some time in 2027</option>{goalMonths.map((m, i) => <option value={i + 1}>By {m}</option>)}</select></div>
+          <div><label class="gp-label" for="goal-step">My first small step (optional)</label><input id="goal-step" class="gp-input mt-1" maxlength="140" autocomplete="off" /></div>
+          <p class="gl-err" id="goal-err" role="alert"></p>
+          <div class="flex flex-wrap items-center gap-2"><button type="submit" class="gp-btn gp-btn-dark">Save</button><button type="button" class="gp-btn gp-btn-ghost" id="goal-close">Cancel</button><button type="button" class="gp-link ml-auto" id="goal-delete">Delete</button></div>
+        </form>
+      </dialog>
+
       <dialog id="guide-dialog" class="gp-dialog" aria-labelledby="guide-h"><div id="guide-body" class="gg"></div></dialog>
 
       <dialog id="week-dialog" class="gp-dialog" aria-labelledby="week-h">
@@ -2191,6 +2214,15 @@ const upgradeHref =
   .gcl-ready { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
   .gcl-ready span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; background: rgba(26,26,26,0.04); color: #6A6056; }
   .gcl-ready .is-on { background: var(--p); color: #1A1A1A; font-weight: 600; }
+
+  /* Goals */
+  #my-2027 { scroll-margin-top: 5.5rem; } .go { margin-top: 0; }
+  .go-lead { max-width: 42rem; line-height: 1.55; } .go-start { display: grid; gap: 0.75rem; margin-top: 1rem; } .go-start button { width: 100%; height: 100%; display: flex; flex-direction: column; text-align: left; gap: 0.3rem; padding: 1.1rem 1.2rem; border-radius: 1.2rem; } .go-start b { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 1.5rem; line-height: 1.1; } .go-start span { line-height: 1.4; } .go-start small { margin-top: auto; padding-top: 0.5rem; font-size: 0.92rem; text-decoration: underline; text-underline-offset: 4px; }
+  .go-list { display: grid; gap: 0.7rem; } .go-list li { position: relative; padding: 0.95rem 1.1rem; border-radius: 1.2rem; } .go-list label { display: flex; gap: 0.8rem; align-items: flex-start; cursor: pointer; min-height: 28px; padding-right: 4.2rem; } .go-list input { width: 1.45rem; height: 1.45rem; margin-top: 0.1rem; accent-color: var(--terra-deep); flex: none; }
+  .go-text { font-size: 1.1rem; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; min-width: 0; } .go-list p { margin: 0.25rem 0 0 2.25rem; font-size: 0.92rem; line-height: 1.5; color: #4A433C; overflow-wrap: anywhere; } .go-list .gp-link { position: absolute; right: 1rem; top: 0.95rem; } .go-list .is-done .go-text { text-decoration: line-through; }
+  @media (max-width: 639px) { #goal-form .gw-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; } #goal-form .gw-opts span { display: grid; place-items: center; width: 100%; height: 100%; padding: 0.5rem 0.4rem; text-align: center; font-size: 0.92rem; line-height: 1.2; } }
+  .go-ask { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 1.35rem; line-height: 1.25; }
+  @media (min-width: 640px) { .go-start { grid-template-columns: repeat(2, 1fr); } } @media (min-width: 1100px) { .go-start { grid-template-columns: repeat(3, 1fr); } .go-list { grid-template-columns: 1fr 1fr; } }
 
   /* Vision board and guides */
   .gb { margin-top: 1.5rem; transition: box-shadow 0.2s; } .gb.is-over { box-shadow: 0 0 0 3px var(--terra-deep); }

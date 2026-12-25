@@ -12,6 +12,8 @@ import { initCourse, type CourseState } from './goddess-course';
 import { initSync, call, type Account, type SyncStatus } from './goddess-sync';
 import { initClients } from './goddess-clients';
 import { initBoard, forgetPhotos, type Board } from './goddess-board';
+import { initGoals } from './goddess-goals';
+import type { Goal } from '@data/goddess-goals';
 import { initWeek } from './goddess-week';
 import type { WeekItem } from '../data/goddess-week';
 import type { SchoolStep } from '../data/goddess-brand-school';
@@ -37,6 +39,7 @@ type State = {
   routines?: Record<Slot, string[]>;
   week?: WeekItem[]; // her calendar
   board?: Board; // her vision board
+  goals?: Goal[]; // her list for 2027
   daily: Record<string, Record<string, boolean>>; // yyyy-mm-dd -> item -> done
   checkin: Record<string, CheckIn>;
   ritualLog: { id: string; date: string }[];
@@ -91,6 +94,7 @@ type AppData = {
   selfReads: any[];
   week: any;
   guides: any[];
+  goalData: any;
   life: { areas: any[]; lifeSigns: string[]; lifePlanets: Record<string, string> };
   noteTitles: Record<string, string>;
   grow: any;
@@ -458,6 +462,9 @@ export function initProgramApp() {
   const tabIds = $$('[data-panel]').map((p) => p.dataset.panel!);
   const mainTabs = $$('.gp-side [data-tab]').map((a) => a.dataset.tab!);
   let current = 'home';
+  // Places on the home screen that have their own link.
+  const SPOTS: Record<string, string> = { 'my-2027': '#my-2027', goals: '#my-2027', board: '#board-card' };
+  const toSpot = () => { const s = SPOTS[location.hash.slice(1)]; if (s && !app.hidden) $(s).scrollIntoView(); return !!s; };
   function route() {
     const [first, ...rest] = location.hash.slice(1).split('/');
     let id = first === 'today' ? 'home' : first;
@@ -468,7 +475,7 @@ export function initProgramApp() {
     $$<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
     $$<HTMLAnchorElement>('[data-tab]').forEach((a) => {
       // A tool page lights up Tools in the sidebar.
-      if (a.dataset.tab === id || (a.dataset.tab === 'tools' && !mainTabs.includes(id) && a.closest('.gp-side'))) a.setAttribute('aria-current', 'page');
+      if (a.dataset.tab === (first === 'my-2027' ? first : id) || (a.dataset.tab === 'tools' && !mainTabs.includes(id) && a.closest('.gp-side'))) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
     });
     if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
@@ -488,7 +495,9 @@ export function initProgramApp() {
     if (id === 'kit' && changed) growUI.renderKit();
     return changed;
   }
-  window.addEventListener('hashchange', () => { route(); if (location.hash === '#board') $('#board-card').scrollIntoView(); else window.scrollTo({ top: 0 }); });
+  window.addEventListener('hashchange', () => { route(); if (!toSpot()) window.scrollTo({ top: 0 }); });
+  // Tapping the same link again brings her back to it.
+  document.addEventListener('click', (e) => { const a = (e.target as HTMLElement).closest('a'); if (a && a.hash && a.hash === location.hash) toSpot(); });
 
   // The "More" sheet on phones.
   const sheet = $('#more-sheet');
@@ -571,6 +580,7 @@ export function initProgramApp() {
     guideBox.showModal();
     guideBox.scrollTop = 0;
   });
+  const goalsUI = initGoals({ data: data.goalData, get: () => state, save, toast });
   const weekUI = initWeek({ data: data.week, get: () => state, save, toast });
 
   let slot: Slot = (() => { const h = new Date().getHours(); return h < 11 ? 'morning' : h < 17 ? 'midday' : 'evening'; })();
@@ -1934,6 +1944,7 @@ export function initProgramApp() {
     stale = false;
     weekUI.render();
     weekUI.renderToday();
+    goalsUI.render();
     boardUI?.render();
     boardUI?.sync();
     renderMe();

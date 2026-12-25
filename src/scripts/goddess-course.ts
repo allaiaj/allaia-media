@@ -499,6 +499,7 @@ export function initCourse(ctx: Ctx) {
         ] },
         ...parts.map((p) => ({ title: `Part ${p.n}: ${p.title}`, items: summary(p.n) })),
         { title: 'Her brand work', items: [...list(w.brand), ...list(w.school?.a)].map((i) => ({ ...i, q: i.q.replace(/[._-]/g, ' ') })) },
+        { title: 'Her goals for 2027', items: (w.goals || []).map((g: any) => ({ q: g.text, a: [g.done ? `Done ${g.done}` : 'Not done yet', g.by && `By month ${g.by} of 2027`, g.step && `First step: ${g.step}`].filter(Boolean).join('\n') })) },
         rest('Words on her vision board', ['Her words', w.board?.words]),
         { title: 'Her week', items: (w.week || []).map((i: any) => ({ q: i.title, a: when(i, ctx.weekDays) })) },
         { title: 'Her daily routine', items: Object.entries(w.routines || {}).filter(([, v]) => (v as string[]).length).map(([q, v]) => ({ q, a: (v as string[]).join('\n') })) },
