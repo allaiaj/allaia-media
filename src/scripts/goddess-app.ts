@@ -7,6 +7,7 @@ import { initProfile, signsLine, type Big3, type Profile } from './goddess-profi
 import type { Birth } from './natal';
 import { initBrandSchool, type School } from './goddess-brand';
 import { initSpoiled, type Spoil, type Wish } from './goddess-spoiled';
+import { initGrow, type Results, type Plan } from './goddess-grow';
 import type { SchoolStep } from '../data/goddess-brand-school';
 import type { AssessData } from './goddess-assess';
 
@@ -33,6 +34,9 @@ type State = {
   ritualLog: { id: string; date: string }[];
   favs?: string[];
   myAffirmations?: string[];
+  results?: Results;
+  plan?: Plan;
+  kit?: Record<string, string>;
   affirmLog?: string[]; // yyyy-mm-dd of each mirror practice
   bankSaved?: string[];
   chartText?: string;
@@ -74,6 +78,7 @@ type AppData = {
   postCategories: { id: string; label: string; placeholder: string }[];
   communityPrompts: string[];
   astro: any;
+  grow: any;
   bank: { s: string; g: string; t: string; title?: string; steps?: string[] }[];
   bankSections: { id: string; title: string; lead: string }[];
 };
@@ -273,6 +278,9 @@ export function initProgramApp() {
     if (id === 'home') renderHome();
     if (id === 'brand' && changed) brandUI.render();
     if (id === 'spoiled' && changed) spoiledUI.render();
+    if (id === 'results' && changed) growUI.renderResults();
+    if (id === 'plan' && changed) growUI.renderPlan();
+    if (id === 'kit' && changed) growUI.renderKit();
     return changed;
   }
   window.addEventListener('hashchange', () => { route(); window.scrollTo({ top: 0 }); });
@@ -1308,6 +1316,7 @@ export function initProgramApp() {
 
   function renderHome() {
     spoiledUI.renderHome();
+    growUI.renderHome();
     const c = clock();
     const h = c.now.getHours();
     const hello = h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
@@ -1519,6 +1528,27 @@ export function initProgramApp() {
     onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
   });
 
+  // ------------------------------------------- results, content plan, media kit
+  const growUI = initGrow({
+    data: data.grow,
+    get: () => state,
+    save,
+    toast,
+    copy,
+    fill: (tpl, extra) => fill(tpl, extra),
+    download: (name, text, type) => download(name, text, type),
+    share: (text) => {
+      location.hash = '#community';
+      setTimeout(() => {
+        $<HTMLElement>('#composer-cats [data-cat="win"]')?.click();
+        const ta = $<HTMLTextAreaElement>('#composer-text');
+        ta.value = text;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        ta.focus();
+      }, 60);
+    },
+  });
+
   // ----------------------------------------------------------- brand deals
   const followUp = (d: Deal): { label: string; due: boolean } | null => {
     if (!d.sent || !['Pitched', 'Followed up'].includes(d.status)) return null;
@@ -1688,6 +1718,7 @@ export function initProgramApp() {
     brandUI.render();
     spoiledUI.render();
     spoiledUI.renderHome();
+    growUI.render();
     renderMoon();
     renderHome();
     renderCheckin();
