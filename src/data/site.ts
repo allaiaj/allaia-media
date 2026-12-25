@@ -184,58 +184,58 @@ export const book = {
   },
 };
 
-// The Architecture — 1:1 private practice
+// The Architecture — 1:1 private practice (identity-led; Allaia's own words, Dec 2026)
 export const architecture = {
-  eyebrow: '1:1 PERSONAL BRAND PRACTICE · 12 WEEKS · BY SELECTION',
+  eyebrow: '1:1 IDENTITY-LED COACHING · 12 WEEKS · BY SELECTION',
   heading: {
-    pre: 'Impact, freedom, and a life',
-    italic: 'that feels like a vacation.',
+    pre: 'Become the woman you are here for.',
+    italic: 'Then build the brand from her.',
   },
   lead:
-    'Twelve weeks of 1:1 work — the inner and the outer. The morning and evening routines that make you her, the limiting beliefs you finally put down, and the positioning, voice and rhythm that turn it into a personal brand. So you can leave the 9-to-5, earn from what you love, and wake up somewhere that feels like a vacation — no matter what niche you choose. Plus I teach you to set up your own system for pitching brands and getting paid.',
+    'So much of what we want, and what we believe we are, is programming. In twelve weeks one to one, we find your inner voice, design the habits and rituals that keep you on your path, help you embody the goddess inside you, and then build a personal brand from who you actually are. Not from a trend. Not from someone else’s idea of the perfect brand.',
   lead2:
-    'By selection. I take on only the few I see real potential in — the room is kept curated on purpose.',
+    'By selection. I take on only the few I see real potential in, so the work can go deep.',
   chapters: [
     {
       n: '01',
-      title: 'Becoming',
-      body: 'The woman first — before the niche, before the content. The morning and evening routines that make her a daily practice, and the work of stepping out of the negative self-talk and limiting beliefs that keep you invisible. This part works no matter what you are building. You cannot post from a self you have not yet become.',
+      title: 'Identity work',
+      body: 'Find your inner voice, or return to it. Your deepest desires, your deepest goals, your highest purpose. Your quizzes and your natal chart show me your strengths and weaknesses, your aesthetic from your rising and Venus signs, and how to show up in public from your midheaven.',
     },
     {
       n: '02',
-      title: 'Position',
-      body: 'Who you are. Who you serve. What you stand for. We get the sentence right — the one a stranger repeats to a friend, the one that makes you the obvious choice.',
+      title: 'Life design',
+      body: 'Staying on the path is the harder part. We design your morning, fitness and evening routines, your rituals (manifestation, affirmations, full moons), your dates with yourself and your girlfriends. Even where in the world you live.',
     },
     {
       n: '03',
-      title: 'Voice',
-      body: 'How you sound on the page, on camera, in the DMs. Not a brand voice doc — your actual voice, dialled up until people recognise it anywhere.',
+      title: 'The goddess',
+      body: 'Athena, Aphrodite, Lakshmi, Kali. Goddesses are all different, and there is no blueprint. Except that you are sovereign: consistent, authentic, and never shrinking for anyone.',
     },
     {
       n: '04',
-      title: 'Rhythm',
-      body: 'A weekly cadence that ships content without draining you. Hooks, scripts, the posts you have been afraid to publish — turned into a habit that compounds.',
+      title: 'Your personal brand',
+      body: 'Everything I know about content: length, scripting, talking heads, the perfect photos and videos, camera settings, posting times, hooks and your niche. Then your offer and brand deals, based on your goals.',
     },
     {
       n: '05',
-      title: 'Receipts',
-      body: 'The receipts of a life that pays for itself: income from your passion, inbound that actually qualifies, and the freedom to do the work from anywhere you want to wake up.',
+      title: 'AI and systems',
+      body: 'For the woman with a 9-to-5, a business or a family. AI that reaches out to 30 to 50 brands a day for you, automated, and your website and offer page built with AI. So it never feels like another job.',
     },
     {
       n: 'BONUS',
-      title: 'The brand-pitch setup',
-      body: 'I teach you to set up your own system for landing paid brand collaborations — the outreach, the media kit, the pitch that gets a yes — built the way I built mine, so your brand starts paying you back.',
+      title: 'The Goddess Creator Club',
+      body: 'Then I let you go, but you never leave the community. Everyone shares their wins, in-person retreats are coming very soon, and group coaching runs seasonally.',
     },
   ],
   outcomes: [
-    'Morning and evening routines that make becoming her a daily practice',
-    'The limiting beliefs and negative self-talk — named, and finally put down',
-    'A clear positioning — the line that makes you the obvious choice',
-    'A voice that is recognisably yours — no house style',
-    'A weekly rhythm you do not dread on a Sunday night',
-    'Income from what you love — not a job you quietly tolerate',
-    'Your own system for pitching brands and getting paid — set up with me',
-    'Impact, freedom, and a life you chose on purpose — from anywhere',
+    'Your inner voice, loud enough that the noise becomes background',
+    'What is really you, and what was programming',
+    'Your natal chart read: strengths, weaknesses, your aesthetic and public image',
+    'Routines and rituals designed around who you are',
+    'A goddess who is sovereign, consistent and never shrinks',
+    'A personal brand built on you, not on a trend',
+    'Your offer, and your system for brand deals',
+    'AI and automations so it never feels like another job',
   ],
   format: { label: 'Format', value: 'Weekly 1:1' },
   length: { label: 'Length', value: '12 weeks' },
@@ -243,7 +243,7 @@ export const architecture = {
   access: { label: 'Access', value: 'By selection' },
   intake: { label: 'Intake', value: 'Quarterly cohorts' },
   closing:
-    'The goal is a life you would choose on purpose — off the 9-to-5, paid to do what you love, waking somewhere that feels like a vacation, with a name that carries real impact. I have built exactly that between Bali and Dubai, and The Architecture is the method behind it. I take on only the few I see real potential in, so the room stays curated and the work can go deep.',
+    'I want this to be the guide for every woman to build herself as the woman she wants to be. Not as me. As the woman she is here to become.',
   // CTA routes to the on-page application quiz (#apply on /the-architecture).
   cta: {
     label: 'Apply now',
@@ -389,7 +389,7 @@ export const closingTiles = [
     external: false,
   },
   {
-    eyebrow: 'COACHING · THE GODDESS ARCHETYPE',
+    eyebrow: 'COACHING',
     title: 'Goddess Creator Program',
     sub: 'Embody her. Create as her. Get paid as her.',
     href: '/goddess-creator-program',

@@ -3,6 +3,7 @@ import PageLayout from '@layouts/PageLayout.astro';
 import YouTubeModal from '@components/YouTubeModal.astro';
 import { getCollection } from 'astro:content';
 import { site, identities } from '@data/site';
+import { lives } from '@data/identity-work';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 const chapters = (await getCollection('biographyChapters')).sort(
@@ -12,11 +13,11 @@ const chapters = (await getCollection('biographyChapters')).sort(
 
 <PageLayout
   title="About"
-  description="Allaia — author of Become Her, coach of the goddess archetype, artist at @allaia.art. The long letter."
-  eyebrow="The long letter"
-  heading="A short biography of"
-  italic="a woman who didn't wait."
-  lead="Five chapters. One thesis — what compounds is identity. Performance does not."
+  description="Allaia has lived multiple lives: fashion, real estate, her own agency, Airbnbs, travel, content. Now she helps women find their power. Author of Become Her, coach, artist."
+  eyebrow="Who I am"
+  heading="I have lived"
+  italic="multiple lives."
+  lead="Because I refuse to stop evolving."
   byline="By Allaia"
 >
   <div class="mx-auto max-w-6xl px-6">
@@ -45,17 +46,20 @@ const chapters = (await getCollection('biographyChapters')).sort(
 
       <div class="reveal">
         <p class="font-display italic text-[clamp(1.75rem,3.5vw,2.5rem)] text-ink leading-[1.18] mb-7">
-          Author. Coach. Artist.
+          {lives.intro[0]}
         </p>
-        <p class="serif-lg text-ink-soft mb-6 max-w-prose">
-          A book. A studio that ships at scale. A canvas practice that runs alongside the writing. A private practice kept curated — on purpose.
-        </p>
+        <p class="serif-lg text-ink-soft mb-6 max-w-prose">{lives.intro[1]}</p>
         <p class="serif-body text-ink-soft mb-6 max-w-prose">
-          The four are not separate expressions of a brand. They are the same thesis worn four different ways — what compounds is identity. Performance does not.
+          These are the lives I have lived. And now, with everything I have been through, and having found myself again, I want to inspire women to find their power.
         </p>
-        <p class="serif-body text-ink-soft max-w-prose">
-          What follows is the long letter, in five chapters. The short version is on the cover. The full version is in the book.
-        </p>
+        <div class="about-mission rounded-[1.5rem] p-7 sm:p-8 mt-8 text-cream">
+          <p class="font-display italic text-[1.6rem] leading-tight mb-5">{lives.found}</p>
+          <ol class="space-y-3">
+            {lives.mission.map((m, i) => (
+              <li class="flex gap-3 serif-body text-cream/90"><span class="about-n">{i + 1}</span><span>{m}</span></li>
+            ))}
+          </ol>
+        </div>
       </div>
     </div>
 
@@ -118,7 +122,7 @@ const chapters = (await getCollection('biographyChapters')).sort(
     <!-- Closing -->
     <aside class="reveal mt-24 sm:mt-32 max-w-3xl mx-auto text-center">
       <p class="pullquote italic-grad max-w-2xl mx-auto">
-        "Five chapters in, the only thing I know for sure is that you keep the next page open."
+        "I have this crazy belief that I need to follow my inner voice and my soul, wherever they want to go."
       </p>
       <p class="byline text-ink-mute mt-6">— Allaia</p>
       <div class="mt-12 flex flex-col sm:flex-row gap-3 justify-center">
@@ -133,4 +137,8 @@ const chapters = (await getCollection('biographyChapters')).sort(
   </div>
 
   <YouTubeModal />
+  <style>
+    .about-mission { background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(217,118,95,0.45), transparent 60%), linear-gradient(140deg, #1C0E18 0%, #4B2A4E 60%, #6E2B3A 100%); }
+    .about-n { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 1.8rem; height: 1.8rem; border-radius: 9999px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.7rem; color: #1A0F14; background: linear-gradient(135deg, #F1DEB4, #D4AF6C); }
+  </style>
 </PageLayout>

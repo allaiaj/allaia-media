@@ -1,0 +1,95 @@
+---
+// The goddess — no blueprint, except sovereignty. Four archetype cards,
+// each its own gradient, then her three rules.
+import { goddesses } from '@data/identity-work';
+
+const tones: Record<string, string> = {
+  athena: 'linear-gradient(160deg, #E7E2D6 0%, #9FA79A 45%, #3E4A48 100%)',
+  aphrodite: 'linear-gradient(160deg, #FBE3DA 0%, #E2A08E 45%, #A8495A 100%)',
+  lakshmi: 'linear-gradient(160deg, #F8EBC9 0%, #D4AF6C 45%, #9A5B2C 100%)',
+  kali: 'linear-gradient(160deg, #7A2E3A 0%, #3A1424 50%, #0E0A12 100%)',
+};
+const glyph: Record<string, string> = { athena: '✧', aphrodite: '♡', lakshmi: '✦', kali: '◆' };
+---
+
+<section class="gd relative overflow-hidden" aria-labelledby="gd-title">
+  <div class="gd-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 lg:py-44">
+    <div class="max-w-3xl">
+      <p class="reveal eyebrow mb-6">{goddesses.eyebrow}</p>
+      <h2 id="gd-title" class="reveal gd-title">
+        {goddesses.title} <span class="goddess-grad">{goddesses.italic}</span>
+      </h2>
+      <p class="reveal serif-lg text-ink-soft mt-7 max-w-prose">{goddesses.lead}</p>
+    </div>
+
+    <ul class="gd-grid mt-14 sm:mt-16">
+      {goddesses.archetypes.map((g, i) => (
+        <li class={`reveal gd-card gd-${g.tone}`} style={`background:${tones[g.tone]}; transition-delay:${i * 80}ms`}>
+          <span class="gd-glyph" aria-hidden="true">{glyph[g.tone]}</span>
+          <div>
+            <h3 class="gd-name">{g.name}</h3>
+            <p class="gd-of">{g.of}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="reveal gd-rules">
+      <p class="gd-rules-title">{goddesses.rulesTitle}</p>
+      <ol>
+        {goddesses.rules.map((r, i) => (
+          <li><span class="gd-rule-n">{i + 1}</span><span class="gd-rule">{r}</span></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gd-bg {
+    background:
+      radial-gradient(ellipse 60% 50% at 0% 100%, rgba(226,160,142,0.45), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 100% 0%, rgba(212,175,108,0.4), transparent 60%),
+      linear-gradient(180deg, #FAF4EC 0%, #F6E7DC 100%);
+  }
+  .gd-title {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(2.6rem, 5.8vw, 4.9rem); line-height: 1; letter-spacing: -0.022em; color: #1A1214;
+  }
+  .gd-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 1024px) { .gd-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .gd-card {
+    position: relative; aspect-ratio: 3 / 4; border-radius: 1.75rem; padding: 1.5rem;
+    display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    box-shadow: 0 30px 60px -32px rgba(75,42,78,0.6);
+    transition: transform 500ms var(--ease-editorial), opacity 900ms var(--ease-editorial);
+  }
+  .gd-card::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 50% at 30% 0%, rgba(255,255,255,0.35), transparent 60%);
+  }
+  .gd-card:hover { transform: translateY(-6px); }
+  .gd-glyph { font-size: clamp(1.6rem, 3vw, 2.2rem); color: rgba(255,255,255,0.85); line-height: 1; }
+  .gd-name { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: #FFFAF5; text-shadow: 0 2px 18px rgba(0,0,0,0.18); }
+  .gd-of { font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,250,245,0.85); margin-top: 0.6rem; }
+  .gd-athena .gd-name, .gd-athena .gd-of, .gd-athena .gd-glyph { color: #FFFAF5; }
+
+  .gd-rules {
+    margin-top: 1rem; padding: 2.25rem 1.8rem; border-radius: 1.75rem;
+    background: linear-gradient(120deg, #1C0E18 0%, #4B2A4E 60%, #6E2B3A 100%);
+    color: #F7EEE6; box-shadow: 0 30px 60px -32px rgba(75,42,78,0.7);
+  }
+  @media (min-width: 768px) { .gd-rules { padding: 2.75rem 2.75rem; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.5rem; align-items: center; } }
+  .gd-rules-title { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.1; margin-bottom: 1.25rem; }
+  @media (min-width: 768px) { .gd-rules-title { margin-bottom: 0; } }
+  .gd-rules ol { display: grid; gap: 0.9rem; }
+  .gd-rules li { display: flex; align-items: center; gap: 1rem; }
+  .gd-rule-n {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.2rem; height: 2.2rem; border-radius: 9999px;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.75rem; color: #1A0F14;
+    background: linear-gradient(135deg, #F1DEB4, #D4AF6C);
+  }
+  .gd-rule { font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.1; }
+</style>

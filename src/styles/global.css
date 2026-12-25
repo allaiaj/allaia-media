@@ -154,6 +154,16 @@
   --color-brown: #6B4F3D;
   --color-anthracite: #0E0D0B;
 
+  /* Goddess palette — gradients for the identity-work pages */
+  --g-blush: #F6DDD3;
+  --g-rose: #E2A08E;
+  --g-coral: #D9765F;
+  --g-gold: #D4AF6C;
+  --g-champagne: #F1DEB4;
+  --g-plum: #4B2A4E;
+  --g-wine: #6E2B3A;
+  --g-midnight: #150C17;
+
   --ease-editorial: cubic-bezier(0.22, 0.61, 0.36, 1);
 
   color-scheme: light;
@@ -297,6 +307,40 @@
     line-height: 1.15;
     font-style: italic;
   }
+
+  /* Goddess gradient text — rose to gold, for the identity-work pages */
+  .goddess-grad {
+    background: linear-gradient(100deg, #B85542 0%, #D9765F 35%, #C9925A 70%, #8E3D2F 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    padding-bottom: 0.14em;
+    line-height: 1.12;
+    font-style: italic;
+  }
+  /* The same on dark grounds — champagne to rose */
+  .goddess-grad-light {
+    background: linear-gradient(100deg, #F1DEB4 0%, #E9B8A4 45%, #D4AF6C 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+    padding-bottom: 0.14em;
+    line-height: 1.12;
+    font-style: italic;
+  }
+  /* Gold CTA for dark sections */
+  .cta-gold {
+    display: inline-flex; align-items: center; gap: 0.625rem;
+    padding: 0.875rem 1.5rem; border-radius: 9999px;
+    background: linear-gradient(135deg, #F1DEB4 0%, #D4AF6C 55%, #A8743F 100%);
+    color: #1A0F14; font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 500; font-size: 0.8125rem; letter-spacing: 0.01em;
+    box-shadow: 0 14px 34px -10px rgba(212,175,108,0.6), inset 0 1px 0 rgba(255,255,255,0.45);
+    transition: transform 320ms var(--ease-editorial), box-shadow 320ms var(--ease-editorial);
+  }
+  .cta-gold:hover { transform: translateY(-2px); box-shadow: 0 20px 44px -12px rgba(212,175,108,0.7), inset 0 1px 0 rgba(255,255,255,0.55); }
 
   /* Sage gradient — used very sparingly */
   .sage-grad {

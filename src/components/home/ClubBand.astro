@@ -1,0 +1,67 @@
+---
+// The Goddess Creator Club on the homepage — midnight-to-wine gradient,
+// her roses photo, and the community in her words.
+import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+
+const points = [
+  'Everyone shares their wins.',
+  'In-person retreats, very soon.',
+  'Seasonal group coaching.',
+];
+---
+
+<section id="circle" class="club relative overflow-hidden text-cream scroll-mt-24" aria-labelledby="club-title">
+  <div class="club-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 grid lg:grid-cols-[1.05fr_0.95fr] gap-14 lg:gap-20 items-center">
+    <div>
+      <p class="reveal club-eyebrow mb-6">The community · waitlist open</p>
+      <h2 id="club-title" class="reveal club-title">
+        Goddess Creator <span class="goddess-grad-light">Club.</span>
+      </h2>
+      <p class="reveal serif-lg text-cream/80 mt-7 max-w-prose">
+        Everything we do here is for you to embody the goddess inside you. And once the coaching ends, you never leave. The Club is where we keep building, together.
+      </p>
+      <ul class="reveal club-points mt-8">
+        {points.map((p) => <li><span aria-hidden="true">✦</span>{p}</li>)}
+      </ul>
+      <div class="reveal mt-10 flex flex-wrap gap-3">
+        <a href="/club" class="cta-gold">Join the waitlist <ArrowUpRight size={12} /></a>
+        <a href="/club" class="cta-ghost-dark">See the Club</a>
+      </div>
+    </div>
+
+    <figure class="reveal club-photo">
+      <div class="club-photo-halo" aria-hidden="true"></div>
+      <img src="/img/portraits/club-stairs-roses.jpg" alt="Allaia on a staircase with red roses" loading="lazy" decoding="async" />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .club { background: #150C17; }
+  .club-bg {
+    background:
+      radial-gradient(ellipse 60% 70% at 100% 50%, rgba(212,175,108,0.32), transparent 62%),
+      radial-gradient(ellipse 70% 60% at 0% 0%, rgba(110,43,58,0.8), transparent 60%),
+      radial-gradient(ellipse 50% 50% at 20% 100%, rgba(217,118,95,0.35), transparent 60%),
+      linear-gradient(160deg, #1C0E18 0%, #2A1424 50%, #150C17 100%);
+  }
+  .club-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6875rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B8A4; font-weight: 500; }
+  .club-title {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(2.8rem, 6.4vw, 5.4rem); line-height: 0.98; letter-spacing: -0.025em; color: #F7EEE6;
+  }
+  .club-points { display: grid; gap: 0.75rem; }
+  .club-points li { display: flex; gap: 0.85rem; align-items: baseline; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.3rem, 2.2vw, 1.65rem); color: #F7EEE6; }
+  .club-points span { color: #D4AF6C; font-style: normal; font-size: 0.8em; }
+  .club-photo { position: relative; }
+  .club-photo-halo {
+    position: absolute; inset: -6%; border-radius: 2.5rem; filter: blur(44px); opacity: 0.8;
+    background: conic-gradient(from 160deg, rgba(217,118,95,0.7), rgba(212,175,108,0.6), rgba(110,43,58,0.6), rgba(217,118,95,0.7));
+  }
+  .club-photo img {
+    position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.75rem;
+    box-shadow: 0 40px 80px -40px rgba(0,0,0,0.7);
+  }
+</style>
