@@ -6,7 +6,7 @@
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 ---
 
-<aside id="program" class="pb reveal" aria-labelledby="pb-title" data-program-banner>
+<aside id="program" class="pb reveal" aria-labelledby="pb-title" data-program-banner data-pa-root>
   <div class="pb-glow" aria-hidden="true"></div>
   <div class="pb-inner ring" data-spot data-spot-flat>
     <div class="pb-copy">
@@ -19,7 +19,11 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
       <a href="/goddess-creator-program" class="pb-more">See the program <ArrowUpRight size={10} /></a>
     </div>
 
-    <form class="pb-form" data-pb-form novalidate>
+    <form class="pb-form" data-pa-form novalidate>
+      <label class="pb-field">
+        <span>Name</span>
+        <input type="text" name="name" autocomplete="name" placeholder="Your name" required maxlength="60" />
+      </label>
       <label class="pb-field">
         <span>Email</span>
         <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required />
@@ -32,68 +36,33 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
         <span>Instagram</span>
         <input type="text" name="instagram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourname" required pattern="@?[A-Za-z0-9._]{1,30}" />
       </label>
+      <label class="pb-field">
+        <span>Country</span>
+        <input type="text" name="country" autocomplete="country-name" placeholder="Where you live" required maxlength="60" />
+      </label>
       <input type="text" name="website" class="pb-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
-      <button type="submit" class="pb-submit">Apply <ArrowUpRight size={11} /></button>
-      <p class="pb-note">5 places in cohort 1 · invites go out by email</p>
-      <p class="pb-msg" data-pb-msg role="status" aria-live="polite"></p>
+      <button type="submit" class="pb-submit">Apply now <ArrowUpRight size={11} /></button>
+      <p class="pb-note">5 places in cohort 1 · every application is reviewed · invites go out by email</p>
+      <p class="pb-msg" data-pa-msg role="status" aria-live="polite"></p>
     </form>
 
-    <div class="pb-done" data-pb-done hidden>
+    <div class="pb-done" data-pa-done hidden tabindex="-1">
       <p class="pb-done-h">Your application is in.</p>
-      <p class="pb-done-p">I read every single one myself. Only 5 women will be accepted into this first cohort. If you are one of them, your invite arrives by email, so keep an eye on your inbox.</p>
+      <p class="pb-done-p">I review every application myself. Only 5 women will be accepted into this first cohort. If you are one of them, your invite arrives by email, so keep an eye on your inbox.</p>
       <a href="/goddess-creator-program" class="pb-more">See the program <ArrowUpRight size={10} /></a>
     </div>
   </div>
 </aside>
 
 <script>
-  import { sendToInbox } from '../../scripts/send-to-inbox';
-
-  const root = document.querySelector<HTMLElement>('[data-program-banner]');
-  const form = root?.querySelector<HTMLFormElement>('[data-pb-form]');
-  const msg = root?.querySelector<HTMLElement>('[data-pb-msg]');
-  const done = root?.querySelector<HTMLElement>('[data-pb-done]');
-  const when = root?.querySelector<HTMLElement>('[data-pb-when]');
+  import { bindProgramApplications } from '../../scripts/program-apply';
+  bindProgramApplications();
 
   // Doors close at the end of 2 January 2027 (Dubai); day 1 is 4 January.
+  const when = document.querySelector<HTMLElement>('[data-pb-when]');
   if (when && Date.now() >= Date.parse('2027-01-03T00:00:00+04:00')) {
     when.textContent = 'Applications for cohort 1 have closed. Apply now for the next cohort.';
   }
-
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    const data = new FormData(form);
-    if (String(data.get('website') || '')) return; // robots only
-    const email = String(data.get('email') || '').trim();
-    const whatsapp = String(data.get('whatsapp') || '').trim();
-    const instagram = '@' + String(data.get('instagram') || '').trim().replace(/^@+/, '');
-    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    if (msg) msg.textContent = 'Sending…';
-
-    // Save to the Club list too (needs a name, so the handle stands in).
-    fetch('/api/waitlist', {
-      method: 'POST', keepalive: true,
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: instagram, email, instagram, source: 'program-banner' }),
-    }).catch(() => {});
-
-    const sent = await sendToInbox(`Goddess Creator Program application: ${instagram}`, {
-      Program: 'Goddess Creator Program, cohort 1 (New Year 2027, 5 places)',
-      Email: email,
-      WhatsApp: whatsapp,
-      Instagram: instagram,
-      Page: location.pathname,
-    });
-    if (sent === 'fail') {
-      if (btn) btn.disabled = false;
-      if (msg) msg.textContent = 'That didn’t go through. Try again, or DM me @allaia.power.';
-      return;
-    }
-    form.hidden = true;
-    if (done) done.hidden = false;
-  });
 </script>
 
 <style>
