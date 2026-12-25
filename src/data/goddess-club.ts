@@ -9,7 +9,7 @@ export const club = {
   // Your newsletter, so you can email the whole waitlist when doors open.
   newsletter: 'https://allaia.beehiiv.com/subscribe?utm_source=instagram&utm_campaign=goddess-creator-club',
 
-  eyebrow: 'Embody your goddess · the waitlist is open',
+  eyebrow: 'Goddess Creator Club · the waitlist is open',
   title: 'Goddess Creator',
   accent: 'Club.',
   lead: 'The goddess is already in you. This is where you become her.',
@@ -66,7 +66,7 @@ export const club = {
   ],
   whyMe: 'I embodied her first: my rituals, my body, my standards, and the way I let myself be loved and spoiled. Then everything caught up. A life that feels like a vacation, 72K+ followers in eight months, and I get paid just by existing. The club is exactly how I did it, and how I keep it. I am taking you with me.',
   // What joining the waitlist gives her, shown above the form.
-  perks: ['Hear first when doors open', 'Get in before anyone else', 'Letters from me while you wait'],
+  perks: ['First to hear when the self-paced program opens in mid-January', 'First in line for group coaching and goddess retreats', 'Letters from me while you wait'],
   // What happens after she joins.
   next: ['Watch your inbox. My first letter is on its way.', 'Follow me on Instagram, where I share it as it happens.', 'Send this to the friend you want beside you.'],
   // Group travel. Dates and places go to the waitlist first.
@@ -84,7 +84,7 @@ export const club = {
     optIn: 'Tell me first about goddess retreats',
   },
   formTitle: 'Claim your place',
-  formLead: 'The waitlist hears first and gets in first. Entry is by application.',
+  formLead: 'For the self-paced Club program, group coaching and goddess retreats. The waitlist hears first and gets in first.',
   consent: 'I will email you when doors open, and now and then before. Unsubscribe any time.',
   button: 'Claim my place',
   thanksTitle: 'Your place is saved',

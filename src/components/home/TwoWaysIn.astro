@@ -8,12 +8,12 @@ import { intake, intakeLeft } from '@data/site';
   <div class="twi-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
     <p class="reveal eyebrow mb-5">The Goddess Creator Club</p>
-    <h2 id="twi-title" class="reveal twi-title">Just you <span class="goddess-grad">and me.</span></h2>
+    <h2 id="twi-title" class="reveal twi-title">Two ways <span class="goddess-grad">in.</span></h2>
     <p class="reveal lead-sans text-ink-soft mt-5 max-w-2xl">
-      The Club is the home of everything I teach. This is how we start: one to one, from who you actually are.
+      The Club is the home of everything I teach. Do it one to one with me, calls included, or at your own pace inside the Club.
     </p>
 
-    <div class="mt-12">
+    <div class="mt-12 grid gap-6 lg:grid-cols-2">
       <article class="reveal twi-card twi-card-one" data-spot>
         <div class="twi-orb" aria-hidden="true"></div>
         <p class="twi-kicker"><span data-after-close="One to one · by selection">New Year 2027 · {intakeLeft}</span></p>
@@ -22,12 +22,28 @@ import { intake, intakeLeft } from '@data/site';
         <ul class="twi-facts">
           <li><b>6</b><span>weeks</span></li>
           <li><b>1:1</b><span>with me</span></li>
-          <li data-after-close=""><b>5 Jan</b><span>Day 1</span></li>
+          <li><b>{intake.founding}</b><span>founding · then {intake.regular}</span></li>
         </ul>
         <p class="twi-scarce">I only take on the women I see real potential in. <span data-after-close={intake.closedText}>Applications close {intake.closes}.</span></p>
         <div class="twi-ctas">
           <a href="/goddess-creator-1-1#apply" class="cta-dark">Apply for 1:1 <ArrowUpRight size={12} /></a>
           <a href="/goddess-creator-1-1" class="cta-ghost">See the 1:1 Program</a>
+        </div>
+      </article>
+
+      <article class="reveal twi-card twi-card-program" data-spot>
+        <div class="twi-orb" aria-hidden="true"></div>
+        <p class="twi-kicker">The Club · self-paced · mid-January</p>
+        <h3 class="twi-name">The Club program</h3>
+        <p class="twi-line">The whole program at your own pace: the 12-module course in the app, your natal chart reading, the 90-day roadmap, the rituals and the audios. Then the community, the wins and the retreats.</p>
+        <ul class="twi-facts">
+          <li><b>$333</b><span>one payment</span></li>
+          <li><b>12</b><span>modules</span></li>
+          <li><b>90</b><span>days</span></li>
+        </ul>
+        <p class="twi-scarce">Launching mid-January. Join the waitlist and you hear the moment it opens.</p>
+        <div class="twi-ctas">
+          <a href="/club" class="cta-gold">Join the waitlist <ArrowUpRight size={12} /></a>
         </div>
       </article>
     </div>
