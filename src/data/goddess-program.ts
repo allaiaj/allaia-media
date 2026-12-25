@@ -20,9 +20,9 @@ export const tiers: Record<Tier, { name: string; short: string; rank: number }> 
 export const program = {
   name: 'Goddess Creator Program',
   cohort: 'Cohort 1',
-  // Day 1 of the 90 days: Tuesday 5 January 2027 (1:1 clients). Day 90 is
-  // 4 April 2027. The group call dates below are from the paused group launch.
-  startDate: '2027-01-05',
+  // Day 1 of the 90 days: Thursday 7 January 2027 (1:1 clients). Day 90 is
+  // 6 April 2027. The group call dates below are from the paused group launch.
+  startDate: '2027-01-07',
   // The group calls are not running yet: 1:1 first. Set to true to show the
   // call dates, the call room and the group chat in the app again.
   groupCalls: false,
@@ -717,14 +717,14 @@ export const resources: { group: string; items: { title: string; note: string; u
 // ---------------------------------------------------------------------------
 // Sales page (/goddess-creator-program). Dates are Dubai time (+04:00).
 // The page switches itself: waitlist before the cart opens, founding prices
-// while doors are open, and "doors closed" once doors close (end of 2 January).
+// while doors are open, and "doors closed" once doors close (end of 5 January).
 // ---------------------------------------------------------------------------
 export const sales = {
   cartOpens: '2026-12-18T00:00:00+04:00',
-  // Doors close at the end of 2 January (day 1 is 4 January), and every
+  // Doors close at the end of 5 January (day 1 is 7 January), and every
   // seat is a founding seat.
-  foundingEnds: '2027-01-03T00:00:00+04:00',
-  cartCloses: '2027-01-03T00:00:00+04:00',
+  foundingEnds: '2027-01-06T00:00:00+04:00',
+  cartCloses: '2027-01-06T00:00:00+04:00',
   fastActionEnds: '2026-12-22T00:00:00+04:00', // first 72 hours, Dec 18 to 21
   // Paste each Stan Store product link here. Blank falls back to your store.
   checkout: {
