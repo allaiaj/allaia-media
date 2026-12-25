@@ -13,7 +13,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '');
 // Suppress on pages that run their own popup so the user never
 // sees two modals stacked on first visit, and on the brand-collabs
 // pitch page where a book popup would undercut the ask.
-const ownsItsModal = path === '/about' || path === '/the-studio' || path === '/brand-collabs';
+const ownsItsModal = path === '/about' || path === '/brand-collabs';
 ---
 
 {!ownsItsModal && (

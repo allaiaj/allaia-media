@@ -72,14 +72,11 @@ export const site = {
   // Email
   email: 'allaiapower@gmail.com',
 
-  // The studio Allaia is COO at — the credibility lever
-  blacklyne: 'https://blacklyne.ai/en',
-
   // OG / SEO
   og: {
     title: 'Allaia',
     description:
-      'Author. Operator. Artist. Identity-led work — slow, deliberate, quietly compounding.',
+      'Author. Coach. Artist. I teach women to embody the goddess archetype and build a brand that pays them.',
     image: '/img/og/allaia-og.jpg',
   },
 };
@@ -98,11 +95,11 @@ export const identities = [
   },
   {
     key: 'operator',
-    label: 'I build brands',
-    context: 'COO · Blacklyne',
-    body: 'Six years in marketing. Four years building companies. A studio shipping across four countries.',
-    href: 'https://blacklyne.ai/en/',
-    cta: 'Visit Blacklyne',
+    label: 'Coach',
+    context: 'The goddess archetype',
+    body: 'I coach women to embody the goddess archetype and build a brand that pays them. In the Program, the Club and 1:1.',
+    href: '/goddess-creator-program',
+    cta: 'The Program',
     figure: 'FIG. 02',
     image: '/img/portraits/DWlfa4-lOuC.jpg',
     alt: '',
@@ -135,9 +132,6 @@ export const navItems = [
   // The Architecture is the main offer — 1:1 personal-brand practice — so it
   // leads the nav.
   { label: 'The Architecture', href: '/the-architecture' },
-  // The Studio → the in-site page that highlights Blacklyne + pops a
-  // preview modal. The page itself CTAs to blacklyne.ai.
-  { label: 'The Studio', href: '/the-studio' },
   { label: 'Book', href: '/book' },
   { label: 'Brand Collabs', href: '/brand-collabs' },
   { label: 'Press', href: '/press' },
@@ -268,24 +262,6 @@ export const circle = {
   cta: { label: 'Join the waitlist', href: '/club' },
 };
 
-// The Operator — anthracite section, COO at Blacklyne
-export const operator = {
-  eyebrow: 'OPERATOR · COO AT BLACKLYNE AI',
-  heading: {
-    pre: 'I build',
-    italic: 'brands.',
-  },
-  body:
-    'Six years in marketing. Four years building companies. I run Blacklyne AI as Chief Operating Officer — a premium digital presence and AI search optimization studio shipping across Germany, Dubai, the United Kingdom, and the United States. Helping brands become unmistakable in the AI search era. The same identity-led thesis I teach women, shipping at scale across four countries.',
-  cta: { label: 'Visit Blacklyne', href: site.blacklyne, external: true },
-  stats: [
-    { label: 'In marketing', value: '6 years' },
-    { label: 'As entrepreneur', value: '4 years' },
-    { label: 'Markets', value: 'DE · AE · UK · US' },
-    { label: 'Role', value: 'COO' },
-  ],
-};
-
 // Instagram Reels — the diary in motion, with real view counts.
 // IG won't let me scrape post URLs, so these are slots Allaia fills in.
 // To wire a reel: paste the post URL from your IG (the part ending in
@@ -413,11 +389,11 @@ export const closingTiles = [
     external: false,
   },
   {
-    eyebrow: 'THE STUDIO',
-    title: 'Blacklyne',
-    sub: 'Premium digital + AI search · across four countries',
-    href: 'https://blacklyne.ai/en/',
-    external: true,
+    eyebrow: 'COACHING · THE GODDESS ARCHETYPE',
+    title: 'Goddess Creator Program',
+    sub: 'Embody her. Create as her. Get paid as her.',
+    href: '/goddess-creator-program',
+    external: false,
   },
   {
     eyebrow: 'INSTAGRAM',
@@ -451,7 +427,6 @@ export const pressFeatures = [
 
 export const footerNav = {
   brand: [
-    { label: 'The Studio', href: '/the-studio' },
     { label: 'Book', href: '/book' },
     { label: 'Brand Collabs', href: '/brand-collabs' },
     { label: 'Goddess Creator Club', href: '/club' },
