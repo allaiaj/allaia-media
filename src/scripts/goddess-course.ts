@@ -84,7 +84,8 @@ export function initCourse(ctx: Ctx) {
       ...row('Sun', 'Your strength', (i) => self(i).gift),
       ...row('Sun', 'Where you lose yourself', (i) => self(i).shadow),
       ...row('Moon', 'How you feel', (i) => self(i).heart),
-      ...row('Rising', 'How people meet you', (i) => self(i).door),
+      ...row('Rising', 'How you meet the world', (i) => self(i).door),
+      ...row('Mars', 'How you handle goals and conflict', (i) => self(i).drive),
     ];
     if (view === 'rituals') return [
       ...row('Moon', 'What feeds you', (i) => ctx.chart.signs[i].nourish),

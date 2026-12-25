@@ -162,11 +162,18 @@ export const courseModules: CourseModule[] = [
         teacher: { title: 'The teacher', body: 'You take what was hard for you and make it simple for someone else. Your gift is clarity.', next: 'Your days need quiet time to learn and think. Put it in your calendar like a meeting.' },
         builder: { title: 'The builder', body: 'You see how things could be, and then you make them. Your gift is turning an idea into something real.', next: 'Your days need focus and freedom. Choose one thing to build, and let the others wait.' },
       } },
-      { id: 'm2-chart', type: 'chart', view: 'self', title: 'What your chart says about you', min: 4, intro: 'Your natal chart is the sky at the moment you were born. I use it like a mirror. It shows your strengths, and the places you lose yourself. If a line does not feel true, trust yourself over the chart. Always.' },
+      { id: 'm2-astro', type: 'lesson', title: 'Why astrology?', min: 2, body: [
+        'You might be wondering why there is astrology in here. Because your natal chart is the blueprint of your soul’s mission.',
+        'It holds your strengths and your weaknesses. How you deal with people, with the world, with your goals, and with conflict.',
+        'Most of us beat ourselves up. Why am I not like this? Why am I not like her? But you are a unique soul. You have your own strengths, your own weaknesses, and your own way of moving through the world.',
+        'When you know that about yourself, you stop fighting it. You start to accept yourself, and then you embrace it. That is why we look at your chart. Not to put you in a box. To let you out of one.',
+      ], key: 'You were never meant to be like her. You were meant to be you.' },
+      { id: 'm2-chart', type: 'chart', view: 'self', title: 'What your chart says about you', min: 5, intro: 'This is the sky at the moment you were born, and what it says about you. Read it with kindness, the weak spots too. If a line does not feel true, trust yourself first.' },
       { id: 'm2-journal', type: 'journal', title: 'Go a little deeper', min: 10, prompts: [
         { id: 'c-m2-girl', q: 'What did you love as a little girl, before you cared what anyone thought?' },
         { id: 'c-m2-time', q: 'When do you lose track of time?' },
         { id: 'c-m2-drain', q: 'What drains you, even if you are good at it?' },
+        { id: 'c-m2-accept', q: 'What have you been beating yourself up for that is simply how you are made?' },
         { id: 'c-m2-chart', q: 'What did your quiz and your chart get right? What did they get wrong?', hint: 'Strengths you recognise. Weak spots you already know about. You have the last word.' },
       ] },
       { id: 'm2-do', type: 'do', title: 'One hour for you this week', min: 1, body: 'Take one thing from your list and give it a full hour this week. No reason, no result. Just to remember how it feels.', tasks: ['I chose what I will do', 'It is in my calendar'] },
@@ -214,11 +221,11 @@ export const courseModules: CourseModule[] = [
         'Goddess frequency is what keeps you close. It is the state you live in when how you think, how you speak to yourself and how you spend your day all match the woman you are.',
         'You do not wait for it like a mood. You build it, with habits, routines and rituals that are yours. That is what this whole part is for.',
       ], key: 'Knowing who you are is the start. Living as her is the work.' },
-      { id: 'm4-goddess', type: 'lesson', title: 'There is no blueprint', min: 2, body: [
+      { id: 'm4-goddess', type: 'lesson', title: 'There is no blueprint for a goddess', min: 2, body: [
         'I call it goddess for a reason. Athena is wisdom. Aphrodite is love and beauty. Lakshmi is abundance. Kali is destruction, the one who ends what needs to end.',
         'They have nothing in common on the surface. No shared look, no list of qualities you need before you are allowed in.',
         'What they share is that they are sovereign. They own themselves. Nobody dictates who they are or what they do. They are strong, they are resilient, and they believe in themselves completely.',
-        'So I will not tell you who to be. If there are rules, there are only three. Be consistent. Be authentic. Never shrink for anyone.',
+        'Your chart is the only blueprint in here, and it belongs to you alone. So I will not tell you who to be. If there are rules, there are only three. Be consistent. Be authentic. Never shrink for anyone.',
       ], key: 'You are sovereign. You own yourself.' },
       { id: 'm4-which', type: 'pick', title: 'Who do you feel close to right now?', min: 1, intro: 'Choose one or two. It can change with every season of your life.', max: 2, options: [
         'Athena: wisdom', 'Aphrodite: love and beauty', 'Lakshmi: abundance', 'Kali: ending what needs to end', 'Artemis: independence', 'Persephone: transformation', 'Isis: devotion and magic', 'None of them. I am my own',
@@ -295,7 +302,7 @@ export const courseModules: CourseModule[] = [
         'You can know exactly who you are and still lose her by Thursday. A message, a bad night, someone else’s emergency, an hour of scrolling.',
         'Habits are how you turn the noise down every day, without having to decide it every day. They hold you on your path when your mood does not.',
         'Every time you keep a promise to yourself, you give yourself evidence. Enough evidence, and you stop having to believe in her. You just are her.',
-        'Keep the list short enough for a bad day. The only blueprint is that you are consistent, and that it is yours.',
+        'Keep the list short enough for a bad day. The only thing I ask is that you are consistent, and that it is yours.',
       ], key: 'Consistent and yours. That is the whole rule.' },
       { id: 'm6-diet', type: 'lesson', title: 'Your full diet', min: 3, body: [
         'Your diet is not only what you eat. It is everything you consume. What you watch, what you listen to, who you follow, who your friends are, who you sit with on a Tuesday night.',
@@ -394,7 +401,7 @@ export const courseModules: CourseModule[] = [
       { id: 'm9-voice-a', type: 'brand-answer', title: 'Your voice', school: 'voice', min: 10 },
       { id: 'm9-pillars', type: 'brand-lesson', title: 'What you post about', school: 'pillars', min: 3 },
       { id: 'm9-pillars-a', type: 'brand-answer', title: 'Your content pillars', school: 'pillars', min: 10 },
-      { id: 'm9-chart', type: 'chart', view: 'look', title: 'How you are meant to be seen', min: 4, intro: 'Your rising sign is how people meet you. Your Venus is your taste. Your Midheaven is what you become known for in public. Together they are my starting point for your look. Keep what feels like you.' },
+      { id: 'm9-chart', type: 'chart', view: 'look', title: 'How you are meant to be seen', min: 4, intro: 'The same chart that showed you who you are also shows how you come across. Your rising sign is how people meet you. Your Venus is your taste. Your Midheaven is what you become known for in public. Together they are my starting point for your look. Keep what feels like you.' },
       { id: 'm9-look', type: 'brand-lesson', title: 'How your page looks', school: 'aesthetic', min: 3 },
       { id: 'm9-look-a', type: 'brand-answer', title: 'Your look', school: 'aesthetic', min: 10 },
       { id: 'm9-bio', type: 'brand-lesson', title: 'Your bio', school: 'bio', min: 3 },
