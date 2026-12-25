@@ -277,5 +277,5 @@ export const assessmentIntro = {
   title: 'Your brand',
   accent: 'assessment',
   lead: 'Three minutes. Tell me what you love, how your life looks and how you like to be seen. You get your suggested niches, the content to make from your own hobbies, your first seven posts, your pillars, your first product and the brands to pitch.',
-  privacy: 'Your answers stay on your phone.',
+  privacy: 'Only you and Allaia can see your answers.',
 };

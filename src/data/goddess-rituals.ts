@@ -225,7 +225,7 @@ export const rituals: Ritual[] = [
     steps: [
       'Reset your space: fresh sheets, clear surfaces, fresh flowers if you have them.',
       'Look back: write three wins from this week. Share one in the community.',
-      'Plan the week in your calendar: the live call, your content hour, your workouts and your pitches.',
+      'Plan the week in your calendar: your sessions, your content hour, your workouts and your pitches.',
       'Prepare what you can: lunches, outfits, your filming list.',
       'Self-care: nails, hair, brows, a mask. Whatever makes you feel like her.',
       'Set three intentions for the week and write them on the page you will see tomorrow.',

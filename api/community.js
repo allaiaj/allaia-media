@@ -1,7 +1,7 @@
 // Goddess Creator Program — the community wall.
 // A Vercel function: GET /api/community reads the wall, POST changes it.
-// Every request carries the member's access code (x-gcp-code) and her
-// private device id (x-gcp-member); only codes that open the app get in.
+// Only signed-in clients get in (api/account.js). Allaia's own login is the
+// host, so nobody can post as her with a code.
 //
 // Storage is Upstash Redis over its REST API, connected from Vercel's
 // Storage tab. Until it is connected the wall answers 503 and the app shows
@@ -15,38 +15,14 @@
 //   gcp:members        sorted set: member -> last active (ms), for the circle
 //   gcp:profile:<member>  JSON: name, handle, becoming, sun/moon/rising signs
 //   gcp:rl:<action>:<member>  a 3-second lock against double posting
-import { createHash, randomBytes } from 'node:crypto';
-import { who } from '../src/data/goddess-access.js';
+import { randomBytes } from 'node:crypto';
+import { configured, redis, json, fail, memberOf, toObj, sameOrigin, session } from '../src/server/goddess-accounts.js';
 
 const CATEGORIES = ['win', 'intro', 'question', 'accountability', 'gratitude', 'spoiled'];
 const FEED = 40;
 const LIMITS = { post: 1200, reply: 500, name: 40, becoming: 120 };
 const CIRCLE = 80;
 
-const redisUrl = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const redisToken = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-
-async function redis(commands) {
-  const r = await fetch(`${redisUrl()}/pipeline`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${redisToken()}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(commands),
-  });
-  if (!r.ok) throw new Error(`storage ${r.status}`);
-  return (await r.json()).map((x) => {
-    if (x.error) throw new Error(x.error);
-    return x.result;
-  });
-}
-
-const json = (body, status = 200) =>
-  new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
-  });
-
-const fail = (status, error, message) => json({ error, message }, status);
-const memberKey = (id) => createHash('sha256').update('m:' + id).digest('hex').slice(0, 16);
 const newId = () => Date.now().toString(36) + randomBytes(3).toString('hex');
 const clean = (s, max) => String(s ?? '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 // Sun, moon and rising as sign numbers 0-11; rising may be unknown.
@@ -60,14 +36,13 @@ const cleanHandle = (s) => {
   return /^[A-Za-z0-9._]{1,30}$/.test(h) ? h : '';
 };
 
-/** Checks the code and device id. Returns the caller, or a Response. */
-function caller(request) {
-  if (!redisUrl() || !redisToken()) return fail(503, 'not_configured', 'The community is opening soon.');
-  const access = who(request.headers.get('x-gcp-code'), process.env);
-  if (!access) return fail(401, 'bad_code', 'Enter your access code again to join the conversation.');
-  const id = request.headers.get('x-gcp-member') || '';
-  if (!/^[a-z0-9-]{16,64}$/.test(id)) return fail(400, 'bad_member', 'Reload the app and try again.');
-  return { ...access, member: memberKey(id) };
+/** Returns the signed-in member, or a Response. */
+async function caller(request) {
+  if (!configured()) return fail(503, 'not_configured', 'The community is opening soon.');
+  let me;
+  try { me = await session(request); } catch { return fail(502, 'storage', 'The community could not load. Try again in a minute.'); }
+  if (!me) return fail(401, 'signed_out', 'Create your login to join the conversation.');
+  return { tier: me.tier, host: me.host, member: memberOf(me.uid) };
 }
 
 function shape(id, hash, me) {
@@ -89,15 +64,8 @@ function shape(id, hash, me) {
   };
 }
 
-// Upstash returns HGETALL as a flat [field, value, ...] array.
-const toObj = (arr) => {
-  const o = {};
-  for (let i = 0; arr && i < arr.length; i += 2) o[arr[i]] = arr[i + 1];
-  return o;
-};
-
 export async function GET(request) {
-  const me = caller(request);
+  const me = await caller(request);
   if (me instanceof Response) return me;
   try {
     const [ids, pinned, members, memberCount, postCount] = await redis([
@@ -127,7 +95,8 @@ export async function GET(request) {
 }
 
 export async function POST(request) {
-  const me = caller(request);
+  if (!sameOrigin(request)) return fail(403, 'origin', 'Open the app and try again.');
+  const me = await caller(request);
   if (me instanceof Response) return me;
   let body;
   try { body = await request.json(); } catch { return fail(400, 'bad_body', 'Something went wrong. Try again.'); }

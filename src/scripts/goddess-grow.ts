@@ -103,7 +103,7 @@ export function initGrow(ctx: Ctx) {
       root.innerHTML = `<form class="gp-card gp-gr-start" data-gr="start">
         <p class="gp-label">Day 1</p>
         <h3 class="font-display text-3xl mt-2">Where you are starting</h3>
-        <p class="gp-gr-sub">Write today's numbers. Nobody sees them but you. They are how you will prove to yourself that she is real.</p>
+        <p class="gp-gr-sub">Write today's numbers. Only you and Allaia can see them. They are how you will prove to yourself that she is real.</p>
         <div class="gp-gr-fields">
           <label><span class="gp-label">Followers</span><input class="gp-input" name="followers" inputmode="numeric" required value="${st?.followers ?? ''}" placeholder="1,240" /></label>
           <label><span class="gp-label">Average reel views</span><input class="gp-input" name="views" inputmode="numeric" value="${st?.views ?? ''}" placeholder="800" /></label>

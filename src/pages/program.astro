@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, Sparkles, Handshake,
-  Gift, FolderOpen, GraduationCap, LayoutGrid, ArrowLeft, NotebookPen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
+  Gift, FolderOpen, KeyRound, HeartHandshake, GraduationCap, LayoutGrid, ArrowLeft, NotebookPen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -28,6 +28,10 @@ import * as assessment from '@data/goddess-assessment';
 import { spoiledIntro, spoilKinds, spoilQuestions, spoilPrinciples, spoilRitual } from '@data/goddess-spoiled';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 import * as grow from '@data/goddess-grow';
+import { weekKinds, weekIdeas, weekTemplates, dayNames } from '@data/goddess-week';
+import { guides } from '@data/goddess-guides';
+import { selfReads } from '@data/goddess-chart-self';
+import { lifeAreas, lifeSigns, lifePlanets } from '@data/goddess-life-chart';
 import { courseParts, courseModules, sessions, courseNoteIds } from '@data/goddess-course';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
@@ -43,13 +47,14 @@ const categories = [...new Set(prompts.map((p) => p.category))];
 const journal = [
   ...courseModules.map((m) => ({
     section: `Module ${m.n} · ${m.title}`,
-    prompts: m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts : s.type === 'compose' ? s.parts.map((p) => ({ id: p.id, q: p.label })) : [])),
+    prompts: m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts : s.type === 'compose' ? s.parts.map((p) => ({ id: p.id, q: p.label })) : s.type === 'chart' && s.view === 'life' ? lifeAreas.map((a, i) => ({ id: `c-ld-${i + 1}`, q: `${a.title}. ${a.q}` })) : [])),
   })),
   ...workbook.map((s) => ({ section: s.section, prompts: s.prompts.filter((p) => !courseNoteIds.has(p.id)) })),
 ].filter((s) => s.prompts.length);
 
 const appData = {
-  course: { parts: courseParts, modules: courseModules, sessions },
+  course: { parts: courseParts, modules: courseModules, sessions }, selfReads, week: { kinds: weekKinds, days: dayNames, ideas: weekIdeas, templates: weekTemplates }, guides, life: { areas: lifeAreas, lifeSigns, lifePlanets },
+  noteTitles: Object.fromEntries(workbook.flatMap((s) => s.prompts.map((p) => [p.id, p.q]))),
   program, tiers, weeks: weeks.map(({ n, title, part, walkAway, callDate }) => ({ n, title, part, walkAway, callDate })),
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
@@ -76,6 +81,7 @@ const mainNav = [
   { id: 'course', label: 'My course', icon: GraduationCap },
   { id: 'workbook', label: 'My journal', icon: NotebookPen },
   { id: 'vip', label: '1:1 with Allaia', icon: Crown, tier: 'inner' },
+  { id: 'clients', label: 'My clients', icon: HeartHandshake, host: true },
   { id: 'community', label: 'Community', icon: Users },
   { id: 'tools', label: 'Tools', icon: LayoutGrid },
 ];
@@ -85,7 +91,7 @@ const tools = [
     { id: 'profile', label: 'My profile & chart', icon: Orbit, line: 'Your birth chart, and what it says about you' },
   ] },
   { group: 'Goddess frequency', items: [
-    { id: 'wellness', label: 'My routine', icon: Leaf, line: 'Your habits, your check-in and your week' },
+    { id: 'wellness', label: 'My routine', icon: Leaf, line: 'Your weekly calendar, your habits and your check-in' },
     { id: 'rituals', label: 'Rituals', icon: Moon, line: 'The moon today, and a ritual for it' },
     { id: 'spoiled', label: 'Spoiled by the universe', icon: WandSparkles, line: 'Write down what you received today' },
   ] },
@@ -99,10 +105,11 @@ const tools = [
     { id: 'results', label: 'My results', icon: TrendingUp, line: 'Your numbers and wins, week by week' },
   ] },
   { group: 'More from the program', items: [
-    { id: 'weeks', label: 'Live group calls', icon: CalendarDays, line: 'Call dates, notes and recordings' },
+    ...(program.groupCalls ? [{ id: 'weeks', label: 'Live group calls', icon: CalendarDays, line: 'Call dates, notes and recordings' }] : []),
     { id: 'roadmap', label: '90-day roadmap', icon: Map, line: 'A checklist for each week' },
     { id: 'bonuses', label: 'Bonuses', icon: Gift, line: 'Photo guide, confidence and camera challenge' },
-    { id: 'resources', label: 'Resources', icon: FolderOpen, line: 'Audios, files, and a backup of your work' },
+    { id: 'resources', label: 'Guides & resources', icon: FolderOpen, line: 'Morning and evening essentials, audios and files' },
+    { id: 'login', label: 'My login', icon: KeyRound, line: 'Your password, and a backup of your work' },
   ] },
 ];
 const bottomNav = mainNav.slice(0, 4);
@@ -148,18 +155,55 @@ const upgradeHref =
           <input id="gate-code" name="code" class="gp-gate-input mt-7" placeholder="Your code" spellcheck="false" autocapitalize="characters" required />
           <p id="gate-err" class="mt-3 min-h-[1.5em] text-sm text-terracotta-deep" role="alert"></p>
           <button class="gp-btn gp-btn-dark w-full" type="submit">Open my course</button>
+          <p class="mt-6" data-logins-open hidden><button type="button" class="gp-link" data-show-login>I already have a login</button></p>
           <p class="mt-6 text-sm text-ink-mute">Lost your code? <a class="underline underline-offset-4" href={program.links.support}>Email Allaia</a></p>
         </form>
 
-        <form id="profile-form" class="gp-gate-form" hidden autocomplete="off">
+        <form id="login-form" class="gp-gate-form" hidden>
+          <p class="gp-eyebrow">Allaia · 2027</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,3.4rem)] leading-[1.02]">Welcome <span class="italic gp-accent">back</span></h2>
+          <label for="login-email" class="gp-label mt-7 block">Email</label>
+          <input id="login-email" type="email" class="gp-input mt-1" required autocomplete="username" autocapitalize="none" spellcheck="false" />
+          <label for="login-password" class="gp-label mt-4 block">Password</label>
+          <input id="login-password" type="password" class="gp-input mt-1" required autocomplete="current-password" />
+          <label class="gl-peek"><input type="checkbox" data-peek="#login-password" /> Show password</label>
+          <p id="login-err" class="gl-err" role="alert"></p>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Sign in</button>
+          <p class="mt-6 text-sm text-ink-mute">Forgot your password? <a class="underline underline-offset-4" href="mailto:allaiapower@gmail.com?subject=I%20forgot%20my%20password">Email Allaia</a> and I will send you a link for a new one.</p>
+          <p class="mt-4"><button type="button" class="gp-link" data-show-code>I have a code, not a login</button></p>
+        </form>
+
+        <form id="reset-form" class="gp-gate-form" hidden>
+          <h2 class="font-display text-[clamp(2.4rem,6vw,3.4rem)] leading-[1.02]">Choose a new <span class="italic gp-accent">password</span></h2>
+          <p class="mt-4 font-serif text-xl text-ink-soft">All your work is still there.</p>
+          <label for="reset-email" class="gp-label mt-7 block">Email</label>
+          <input id="reset-email" type="email" class="gp-input mt-1" readonly autocomplete="username" />
+          <label for="reset-password" class="gp-label mt-4 block">New password</label>
+          <input id="reset-password" type="password" class="gp-input mt-1" required minlength="8" maxlength="200" autocomplete="new-password" />
+          <label class="gl-peek"><input type="checkbox" data-peek="#reset-password" /> Show password</label>
+          <p id="reset-err" class="gl-err" role="alert"></p>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Save and open my course</button>
+        </form>
+
+        <form id="profile-form" class="gp-gate-form" hidden>
           <p class="gp-eyebrow">One last thing</p>
           <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,3.4rem)] leading-[1.02]">What should we <span class="italic gp-accent">call you?</span></h2>
-          <p class="mt-4 font-serif text-xl text-ink-soft">Your first name shows on your posts in the community. Your Instagram is optional, so the others can find you.</p>
+          <p class="mt-4 font-serif text-xl text-ink-soft" id="profile-lead">Your first name shows on your posts in the community. Your Instagram is optional, so the others can find you.</p>
           <label for="profile-name" class="gp-label mt-7 block">First name</label>
           <input id="profile-name" class="gp-input mt-1" maxlength="40" required autocomplete="given-name" />
           <label for="profile-handle" class="gp-label mt-4 block">Instagram <span class="normal-case tracking-normal">(optional)</span></label>
           <input id="profile-handle" class="gp-input mt-1" maxlength="31" placeholder="@yourname" autocapitalize="none" spellcheck="false" />
-          <button class="gp-btn gp-btn-dark mt-6 w-full" type="submit">Take me in</button>
+          <div id="profile-create" hidden>
+            <label for="profile-email" class="gp-label mt-4 block">Email</label>
+            <input id="profile-email" type="email" class="gp-input mt-1" maxlength="120" autocomplete="username" autocapitalize="none" spellcheck="false" />
+            <label for="profile-password" class="gp-label mt-4 block">Choose a password <span class="normal-case tracking-normal">(8 characters or more)</span></label>
+            <input id="profile-password" type="password" class="gp-input mt-1" minlength="8" maxlength="200" autocomplete="new-password" />
+            <label class="gl-peek"><input type="checkbox" data-peek="#profile-password" /> Show password</label>
+            <p class="gc-hint mt-3">Everything you add is saved to your login: your answers, your journal, your routine, your vision board and your birth details. Allaia can read it so she can help you. Nobody else in the program can. <a class="underline underline-offset-4" href="https://allaiamedia.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
+          </div>
+          <p id="profile-err" class="gl-err" role="alert"></p>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Take me in</button>
+          <p class="mt-4 text-center" id="profile-later" hidden><button type="button" class="gp-link">Not now</button></p>
         </form>
       </div>
     </section>
@@ -173,7 +217,7 @@ const upgradeHref =
         <nav class="mt-9" aria-label="Main">
           <ul class="grid gap-1.5">
             {mainNav.map((t) => (
-              <li data-min-tier={(t as any).tier}>
+              <li data-min-tier={(t as any).tier} data-host-only={(t as any).host ? '' : undefined}>
                 <a href={`#${t.id}`} class="gp-side-link" data-tab={t.id}>
                   <t.icon size={20} stroke-width={1.6} aria-hidden="true" />
                   <span>{t.label}</span>
@@ -204,6 +248,11 @@ const upgradeHref =
 
         <main class="gp-wrap pb-32 pt-2 lg:pb-16">
           <!-- ======================= HOME ======================= -->
+          <div class="gl-banner" id="login-banner" role="status" hidden>
+            <p id="login-banner-text"></p>
+            <button type="button" class="gp-btn gp-btn-dark gp-btn-sm" id="login-banner-go"></button>
+          </div>
+
           <section id="panel-home" class="gp-panel" data-panel="home">
             <header class="gh-hello">
               <p id="dash-date"></p>
@@ -229,7 +278,10 @@ const upgradeHref =
                   <h4 class="gp-h3">Your routine</h4>
                   <a href="#wellness" class="gp-link ml-auto">Change it</a>
                 </div>
-                <div class="gp-seg mt-4" role="group" aria-label="Time of day" id="day-slots">
+                <p class="gc-kicker mt-4">Planned today</p>
+                <ul class="gp-checks gw-today mt-1" id="day-events"></ul>
+                <p class="gc-kicker mt-4">Every day</p>
+                <div class="gp-seg mt-2" role="group" aria-label="Time of day" id="day-slots">
                   {slots.map((s) => <button type="button" data-slot={s.id}>{s.label}</button>)}
                 </div>
                 <ul class="gp-checks mt-3" id="day-list"></ul>
@@ -237,9 +289,26 @@ const upgradeHref =
               </div>
             </div>
 
+            <section class="gp-card gb" id="board-card" aria-labelledby="board-h">
+              <div class="gb-head"><div><h3 class="gp-h3" id="board-h">My vision board</h3><p>Look at her every day until it feels normal.</p></div><small id="board-count"></small></div>
+              <div id="board" class="gb-board"></div>
+              <div id="board-edit" class="gb-edit" hidden></div>
+              <div id="board-tools" hidden>
+                <div class="gb-tools">
+                  <button type="button" class="gp-btn gp-btn-dark" id="board-add">Add photos</button>
+                  <button type="button" class="gp-btn gp-btn-ghost" id="board-arrange">Arrange</button>
+                  <button type="button" class="gp-btn gp-btn-ghost" id="board-save">Save as a picture</button>
+                  <button type="button" class="gp-btn gp-btn-ghost" id="board-wall">Phone wallpaper</button>
+                </div>
+                <label class="gp-label mt-4 block" for="board-words">Up to three words or lines, with a comma between</label>
+                <input id="board-words" class="gp-input mt-1" maxlength="130" placeholder="2027, peace, my own home" autocomplete="off" />
+              </div>
+              <input id="board-file" type="file" accept="image/*" multiple class="sr-only" tabindex="-1" aria-label="Choose photos" />
+            </section>
+
             <div class="gp-card gh-session" id="home-session" data-min-tier="inner"></div>
 
-            <div class="gh-row"><h3 class="gh-h">Your course</h3><a href="#course" class="gp-link">See all ten modules</a></div>
+            <div class="gh-row"><h3 class="gh-h">Your course</h3><a href="#course" class="gp-link">See all {courseModules.length} modules</a></div>
             <ol class="gh-parts" id="home-parts"></ol>
           </section>
 
@@ -572,9 +641,9 @@ const upgradeHref =
                   <h3 class="gp-h3">How we show up here</h3>
                   <ul class="gp-dots mt-4">{communityGuidelines.map((g) => <li>{g}</li>)}</ul>
                 </div>
-                <div class="gp-card" data-min-tier="creator">
+                <div class="gp-card" data-min-tier="creator" hidden={!program.groupCalls}>
                   <h3 class="gp-h3">The group chat</h3>
-                  <p class="mt-2 text-sm text-ink-soft">For quick messages and voice notes between calls.</p>
+                  <p class="mt-2 text-sm text-ink-soft">For quick messages and voice notes.</p>
                   {program.links.groupChat
                     ? <a class="gp-btn gp-btn-dark mt-4" href={program.links.groupChat} target="_blank" rel="noopener">Open the group chat</a>
                     : <p class="mt-3 text-sm text-ink-mute">The invite is in your welcome email.</p>}
@@ -652,6 +721,12 @@ const upgradeHref =
               <p class="gp-lead">She looks the way she does because of what she does every day, when no one is filming. Build a wellness routine you will actually keep, then let it become who you are.</p>
             </header>
 
+            <section class="gp-card gw mb-6" aria-label="My week">
+              <h3 class="gp-h3">My week</h3>
+              <p class="mt-1 mb-4 text-ink-soft">Tap an hour to add something. Tap anything in your week to change it.</p>
+              <div id="week-cal"></div>
+            </section>
+
             <div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4" id="dash-stats"></div>
             <div class="gp-card">
               <div class="flex flex-wrap items-center gap-3">
@@ -689,6 +764,9 @@ const upgradeHref =
                 <div class="mt-4" data-checkin></div>
               </div>
             </div>
+
+            <h3 class="mt-12 font-display text-[2.2rem] leading-none">The essentials</h3>
+            <div class="gg-cards mt-5">{guides.slice(0, 3).map((g) => <button type="button" data-guide={g.id} style={`background:linear-gradient(150deg,${g.look.join(',')})`}><b>{g.title}</b><span>{g.line}</span><small>Read or download</small></button>)}</div>
 
             <h3 class="mt-12 font-display text-[2.2rem] leading-none">How to build a routine that lasts</h3>
             <ol class="gp-steps mt-5">
@@ -826,7 +904,7 @@ const upgradeHref =
           <section id="panel-workbook" class="gp-panel" data-panel="workbook" hidden>
             <header class="gp-panel-head">
               <h2 class="gp-h2">My <span class="italic gp-accent">journal</span></h2>
-              <p class="gp-lead">Everything you write in your course is kept here. It is private and saved on this device only, so download a copy now and then.</p>
+              <p class="gp-lead">Everything you write in your course is kept here. Allaia can read it once you have a login, so she can help you. The other women cannot. <span data-save-status>Saved on this device only.</span></p>
               <div class="mt-6 flex flex-wrap gap-3">
                 <button class="gp-btn gp-btn-dark" type="button" id="wb-download">Download my journal</button>
                 <button class="gp-btn gp-btn-ghost" type="button" id="wb-print">Print</button>
@@ -915,7 +993,7 @@ const upgradeHref =
   
             <div class="gp-card gp-locked" data-max-tier="rising">
               <h3 class="font-display text-3xl">Included in Goddess Creator</h3>
-              <p class="mt-3 max-w-xl font-serif text-xl text-ink-soft">The Brand Outreach System, the 6 live calls, the group chat, your live profile review and both bonus ebooks. Your $197 counts toward the upgrade if you move up within 14 days of joining.</p>
+              <p class="mt-3 max-w-xl font-serif text-xl text-ink-soft">{program.groupCalls ? 'The Brand Outreach System, the 6 live calls, the group chat, your live profile review and both bonus ebooks.' : 'The Brand Outreach System, the brand-deal prompts and both bonus ebooks.'} Your $197 counts toward the upgrade if you move up within 14 days of joining.</p>
               <a class="gp-btn gp-btn-dark mt-6" href={upgradeHref}>Ask Allaia about upgrading</a>
             </div>
   
@@ -1055,14 +1133,16 @@ const upgradeHref =
               <p class="text-eyebrow uppercase text-ink-mute">Audios · files · links</p>
               <h2 class="gp-h2">Your <span class="italic gp-accent">resources</span></h2>
             </header>
+            <h3 class="gh-h">The essentials</h3>
+            <div class="gg-cards mb-8">{guides.map((g) => <button type="button" data-guide={g.id} style={`background:linear-gradient(150deg,${g.look.join(',')})`}><b>{g.title}</b><span>{g.line}</span><small>Read or download</small></button>)}</div>
             <div class="grid gap-6 md:grid-cols-2">
               <div class="gp-card">
                 <h3 class="gp-h3">Program links</h3>
                 <ul class="gp-res mt-4">
-                  <li data-min-tier="creator">{program.links.liveCall ? <a href={program.links.liveCall} target="_blank" rel="noopener">Live call room</a> : <span>Live call room <em>in your welcome email</em></span>}</li>
-                  <li data-min-tier="creator">{program.links.groupChat ? <a href={program.links.groupChat} target="_blank" rel="noopener">Private group chat</a> : <span>Private group chat <em>in your welcome email</em></span>}</li>
-                  <li>{program.links.driveFolder ? <a href={program.links.driveFolder} target="_blank" rel="noopener">Recordings and files</a> : <span>Recordings and files <em>arriving soon</em></span>}</li>
-                  <li data-min-tier="creator">{program.links.profileReviewForm ? <a href={program.links.profileReviewForm} target="_blank" rel="noopener">Submit your profile for the live review</a> : <span>Live profile review <em>details in week 4</em></span>}</li>
+                  <li data-min-tier="creator" hidden={!program.groupCalls}>{program.links.liveCall ? <a href={program.links.liveCall} target="_blank" rel="noopener">Live call room</a> : <span>Live call room <em>in your welcome email</em></span>}</li>
+                  <li data-min-tier="creator" hidden={!program.groupCalls}>{program.links.groupChat ? <a href={program.links.groupChat} target="_blank" rel="noopener">Private group chat</a> : <span>Private group chat <em>in your welcome email</em></span>}</li>
+                  <li>{program.links.driveFolder ? <a href={program.links.driveFolder} target="_blank" rel="noopener">Files</a> : <span>Files <em>arriving soon</em></span>}</li>
+                  <li data-min-tier="creator" hidden={!program.groupCalls}>{program.links.profileReviewForm ? <a href={program.links.profileReviewForm} target="_blank" rel="noopener">Submit your profile for the live review</a> : <span>Live profile review <em>details in week 4</em></span>}</li>
                   <li><a href={program.links.support}>Email Allaia</a></li>
                 </ul>
               </div>
@@ -1079,9 +1159,42 @@ const upgradeHref =
                   </ul>
                 </div>
               ))}
-              <div class="gp-card md:col-span-2">
-                <h3 class="gp-h3">Your saved work</h3>
-                <p class="mt-2 max-w-2xl text-ink-soft">Everything you tick and write is saved in this browser, on this device. Download a backup now and then, and use it to move to a new phone or laptop.</p>
+            </div>
+          </section>
+
+          <!-- ======================= MY LOGIN ======================= -->
+          <section id="panel-login" class="gp-panel" data-panel="login" hidden>
+            <header class="gp-panel-head">
+              <h2 class="gp-h2">My <span class="italic gp-accent">login</span></h2>
+              <p class="gp-lead" data-save-status>Saved on this device only.</p>
+            </header>
+            <div class="grid gap-5">
+              <div class="gp-card" data-login-only>
+                <h3 class="gp-h3">Your account</h3>
+                <p class="mt-2">You sign in with <b data-login-email></b></p>
+                <details class="gcl-more"><summary>Change my password</summary>
+                  <form id="password-form" class="mt-3 max-w-md">
+                    <label for="password-now" class="gp-label block">Current password</label>
+                    <input id="password-now" type="password" class="gp-input mt-1" required autocomplete="current-password" />
+                    <label for="password-next" class="gp-label mt-4 block">New password (8 characters or more)</label>
+                    <input id="password-next" type="password" class="gp-input mt-1" required minlength="8" maxlength="200" autocomplete="new-password" />
+                    <p id="password-err" class="gl-err" role="alert"></p>
+                    <button class="gp-btn gp-btn-dark" type="submit">Save new password</button>
+                  </form>
+                </details>
+                <details class="gcl-more"><summary>Delete my login</summary>
+                  <form id="delete-form" class="mt-3 max-w-md">
+                    <p class="gc-hint">This deletes your login, everything you wrote and your community posts, for good. Download a backup first if you want to keep it.</p>
+                    <label for="delete-password" class="gp-label mt-4 block">Your password</label>
+                    <input id="delete-password" type="password" class="gp-input mt-1" required autocomplete="current-password" />
+                    <p id="delete-err" class="gl-err" role="alert"></p>
+                    <button class="gp-btn gp-btn-ghost" type="submit">Delete everything</button>
+                  </form>
+                </details>
+              </div>
+              <div class="gp-card">
+                <h3 class="gp-h3">Your own copy</h3>
+                <p class="mt-2 max-w-2xl text-ink-soft">Download everything you wrote as a file. You can put it back any time.</p>
                 <div class="mt-5 flex flex-wrap gap-3">
                   <button class="gp-btn gp-btn-dark" type="button" id="backup-download">Download backup</button>
                   <label class="gp-btn gp-btn-ghost cursor-pointer">Restore a backup<input type="file" accept="application/json" class="sr-only" id="backup-restore" /></label>
@@ -1091,6 +1204,27 @@ const upgradeHref =
             </div>
           </section>
   
+          <!-- ======================= CLIENTS (Allaia only) ======================= -->
+          <section id="panel-clients" class="gp-panel" data-panel="clients" hidden data-host-only>
+            <header class="gp-panel-head">
+              <h2 class="gp-h2">My <span class="italic gp-accent">clients</span></h2>
+              <p class="gp-lead">Invite a woman, see how far she is, and read her work so you can help her.</p>
+            </header>
+            <form class="gp-card gcl-invite" id="invite-form">
+              <h3 class="gp-h3">Invite a client</h3>
+              <div class="gcl-fields">
+                <div><label for="invite-name" class="gp-label block">Her first name</label><input id="invite-name" class="gp-input mt-1" maxlength="40" required autocomplete="off" /></div>
+                <div><label for="invite-tier" class="gp-label block">Her level</label>
+                  <select id="invite-tier" class="gp-input mt-1">
+                    <option value="inner">{tiers.inner.name} (1:1)</option><option value="creator">{tiers.creator.name}</option><option value="rising">{tiers.rising.name} (own pace)</option>
+                  </select></div>
+                <button class="gp-btn gp-btn-dark" type="submit">Make her invite</button>
+              </div>
+            </form>
+            <div class="gp-card mt-4" id="invite-out" aria-live="polite" hidden></div>
+            <div id="clients-list"></div>
+          </section>
+
           <!-- ======================= INNER CIRCLE ======================= -->
           <section id="panel-vip" class="gp-panel" data-panel="vip" hidden data-min-tier="inner">
             <header class="gp-panel-head">
@@ -1106,8 +1240,12 @@ const upgradeHref =
                     <div class="gv-body">
                       <p class="gv-step"><b>1.</b> <span>Finish modules {ms[0].n} to {ms[ms.length - 1].n}. <a class="gp-link" href="#course">Open my course</a></span></p>
                       <div class="gv-step"><b>2.</b> <div>{x.prep.map((p) => (<><label for={`note-${p.id}`}>{p.q}</label><textarea id={`note-${p.id}`} class="gp-textarea mt-2" rows="3" data-note={p.id}></textarea></>))}</div></div>
-                      <div class="gv-step"><b>3.</b> <div><p>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
-                        <div class="mt-3 flex flex-wrap gap-2"><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
+                      <div class="gv-step"><b>3.</b> <div>
+                        <div data-login-only><p>Tell me when you have finished this part. I read everything you wrote before we talk.</p>
+                          <div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="gp-btn gp-btn-dark" data-session-share={x.part}>I am ready for session {x.n}</button></div>
+                          <p class="gc-hint mt-2" data-share-state={x.part}></p></div>
+                        <p data-no-login>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
+                        <div class="mt-3 flex flex-wrap gap-2" data-no-login><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
                         <a class="gp-btn gp-btn-ghost" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent(`Session ${x.n}: ${x.title}`)}>Email Allaia</a></div></div></div>
                       <p class="gv-step"><b>4.</b> <span>{program.links.vipBooking ? <a class="gp-link" href={program.links.vipBooking} target="_blank" rel="noopener">Book your time</a> : 'Book your time with the link in your welcome email.'}</span></p>
                       <label class="gv-done"><input type="checkbox" data-check={`vip-call-${x.n}`} /> <span>We had this session</span></label>
@@ -1171,7 +1309,7 @@ const upgradeHref =
               <p class="gp-side-group">{g.group}</p>
               <ul class="mt-2 grid grid-cols-2 gap-2">
                 {g.items.map((t: any) => (
-                  <li data-min-tier={t.tier}>
+                  <li data-min-tier={t.tier} data-host-only={t.host ? '' : undefined}>
                     <a href={`#${t.id}`} class="gp-sheet-link" data-tab={t.id} data-close-more>
                       <t.icon size={18} stroke-width={1.6} aria-hidden="true" />
                       <span>{t.label}</span>
@@ -1209,6 +1347,30 @@ const upgradeHref =
             <button type="button" class="gp-btn gp-btn-dark mt-8" data-close-aff>Close</button>
           </div>
         </div>
+      </dialog>
+
+      <dialog id="guide-dialog" class="gp-dialog" aria-labelledby="guide-h"><div id="guide-body" class="gg"></div></dialog>
+
+      <dialog id="week-dialog" class="gp-dialog" aria-labelledby="week-h">
+        <form class="gp-dialog-body gw-form" id="week-form" novalidate>
+          <h2 class="gp-h3" id="week-h">Add to my week</h2>
+          <div id="week-ideas"><p class="gp-label">Ideas</p><div class="gc-chips">{weekIdeas.map((x, i) => <button type="button" data-w-idea={i}>{x[0]}</button>)}</div></div>
+          <div><label class="gp-label" for="week-title">What is it?</label><input id="week-title" class="gp-input mt-1" maxlength="60" autocomplete="off" /></div>
+          <div class="gw-two">
+            <div><label class="gp-label" for="week-time">Starts at</label><input id="week-time" type="time" class="gp-input mt-1" /></div>
+            <div><label class="gp-label" for="week-mins">How long</label><select id="week-mins" class="gp-input mt-1">{[[15, '15 minutes'], [30, '30 minutes'], [45, '45 minutes'], [60, '1 hour'], [90, '1.5 hours'], [120, '2 hours'], [150, '2.5 hours'], [180, '3 hours'], [240, '4 hours'], [360, '6 hours'], [480, '8 hours']].map(([v, l]) => <option value={v}>{l}</option>)}</select></div>
+          </div>
+          <fieldset><legend class="gp-label">When</legend>
+            <div class="gw-opts"><label><input type="radio" name="week-rep" value="weekly" /><span>Every week</span></label><label><input type="radio" name="week-rep" value="once" /><span>Just once</span></label></div>
+            <div class="gw-opts mt-2" id="week-days" role="group" aria-label="Days">{dayNames.map((d, i) => <label><input type="checkbox" name="week-day" value={i} /><span aria-hidden="true">{d.slice(0, 3)}</span><span class="sr-only">{d}</span></label>)}</div>
+            <div class="mt-2" id="week-once" hidden><label class="sr-only" for="week-date">Date</label><input id="week-date" type="date" class="gp-input" /></div>
+          </fieldset>
+          <fieldset><legend class="gp-label">Colour</legend><div class="gw-opts gw-kinds">{Object.entries(weekKinds).map(([k, v]) => <label><input type="radio" name="week-kind" value={k} /><span class={`gw-${k}`}>{v}</span></label>)}</div></fieldset>
+          <div><label class="gp-label" for="week-note">Note (optional)</label><input id="week-note" class="gp-input mt-1" maxlength="140" autocomplete="off" /></div>
+          <p class="gl-err" id="week-err" role="alert"></p>
+          <div class="flex flex-wrap gap-2"><button type="submit" class="gp-btn gp-btn-dark">Save</button><button type="button" class="gp-btn gp-btn-ghost" id="week-cancel">Cancel</button></div>
+          <div class="gw-manage" id="week-manage"><button type="button" class="gp-link" id="week-done">I did this</button><button type="button" class="gp-link" id="week-skip">Skip it</button><button type="button" class="gp-link" id="week-delete">Delete it</button></div>
+        </form>
       </dialog>
 
       <dialog id="rit-dialog" class="gp-dialog" aria-labelledby="rit-title">
@@ -1999,6 +2161,122 @@ const upgradeHref =
   .gv-body label { font-weight: 600; }
   .gv-done { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding-top: 1rem; border-top: 1px solid var(--line); }
   @media (min-width: 768px) { .gv-head, .gv-body { padding: 1.85rem; } }
+
+  .gc-pal > div { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.75rem; }
+  .gc-pal span { display: inline-flex; align-items: center; gap: 0.6rem; }
+  .gc-pal i { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(26,26,26,0.12); }
+  .gc-pal { margin: 1.5rem 0; }
+
+  .gc-wheel { display: block; width: 100%; max-width: 460px; margin: 0 auto 1.5rem; }
+  .gc-wheel path { stroke: #fff; stroke-width: 3; cursor: pointer; transition: opacity 200ms; }
+  .gc-wheel path.is-on { stroke: var(--gold); }
+  .gc-wheel g:hover path { opacity: 0.75; }
+  .gc-wheel text { font: 600 16px "Inter", system-ui, sans-serif; text-anchor: middle; fill: #1A1A1A; pointer-events: none; }
+  .gc-wheel .gc-wheel-p { font-size: 17px; font-weight: 400; fill: #8E3D2F; }
+  .gc-wheel .gc-wheel-c { font: 400 32px "Instrument Serif", Georgia, serif; }
+  .gc-areas { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+  .gc-areas details { border-radius: 1.1rem; background: rgba(26,26,26,0.035); padding: 0 1.1rem; }
+  .gc-areas details[open] { background: var(--p); padding-bottom: 1.1rem; }
+  .gc-areas summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0.6rem 0; cursor: pointer; list-style: none; }
+  .gc-areas summary::-webkit-details-marker { display: none; }
+  .gc-areas summary b { display: block; font-weight: 600; }
+  .gc-areas summary small { color: #6A6056; }
+  .gc-areas summary em { font-style: normal; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; }
+  .gc-areas details > p { margin-bottom: 0.75rem; line-height: 1.6; }
+  .gcl-ready { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .gcl-ready span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; background: rgba(26,26,26,0.04); color: #6A6056; }
+  .gcl-ready .is-on { background: var(--p); color: #1A1A1A; font-weight: 600; }
+
+  /* Vision board and guides */
+  .gb { margin-top: 1.5rem; transition: box-shadow 0.2s; } .gb.is-over { box-shadow: 0 0 0 3px var(--terra-deep); }
+  .gb-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; } .gb-head p { margin-top: 0.2rem; color: #4A433C; } .gb-head small { white-space: nowrap; padding-top: 0.5rem; font-size: 0.85rem; }
+  .gb-board { position: relative; user-select: none; -webkit-user-select: none; }
+  .gb-tile, .gb-word { position: absolute; overflow: hidden; border-radius: 1rem; } .gb-tile { background: linear-gradient(145deg, #F7EADB, #F3DFE4); transition: box-shadow 0.15s; }
+  .gb-tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; -webkit-touch-callout: none; pointer-events: none; }
+  .gb-word { display: grid; place-items: center; text-align: center; padding: 0.3rem 0.5rem; font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-style: italic; line-height: 1.05; margin: 0; }
+  .gb-board.is-arranging .gb-tile { touch-action: none; cursor: grab; } .gb-tile.is-moving { z-index: 3; box-shadow: 0 18px 40px rgba(60,40,20,0.3); cursor: grabbing; }
+  .gb-tile.is-target, .gb-tile.is-picked { box-shadow: 0 0 0 3px #FFFDF9, 0 0 0 6px var(--terra-deep); z-index: 2; }
+  .gb-tools, .gb-edit { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .gb-empty { position: relative; width: 100%; display: grid; justify-items: center; gap: 0.35rem; padding: 0 0 0.5rem; text-align: center; } .gb-empty > b { margin-top: 1rem; display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; background: #1A1A1A; color: #fff; font-weight: 500; } .gb-empty > small { font-size: 0.92rem; }
+  .gb-ghost { width: 100%; display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 5.2rem; } .gb-ghost i { display: grid; place-items: center; padding: 0.5rem; border-radius: 1rem; font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-size: 1.15rem; line-height: 1.1; }
+  .gb-ghost i:nth-child(1), .gb-ghost i:nth-child(5) { grid-row: span 2; }
+  .gg-cards { display: grid; gap: 0.9rem; } .gg-cards button { display: flex; flex-direction: column; text-align: left; min-height: 11.5rem; padding: 1.35rem; border-radius: 1.5rem; } .gg-cards b { font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-weight: 400; font-size: 1.85rem; line-height: 1.05; } .gg-cards span { margin-top: 0.5rem; line-height: 1.4; } .gg-cards small { margin-top: auto; padding-top: 0.9rem; font-size: 0.92rem; text-decoration: underline; text-underline-offset: 4px; }
+  .gg header { position: relative; padding: 3.25rem 1.5rem 1.75rem; } .gg header .gp-icon-btn { position: absolute; right: 1rem; top: 1rem; background: #fff; font-size: 1.4rem; } .gg h2 { font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-size: clamp(2.4rem, 8vw, 3.4rem); line-height: 1; } .gg header p { margin-top: 0.75rem; font-size: 1.1rem; }
+  .gg-in { padding: 1.5rem; } .gg-intro { margin-bottom: 1rem; font-size: 1.05rem; line-height: 1.6; } .gg ol { display: grid; gap: 1.5rem; margin: 2rem 0; } .gg ol li { display: grid; grid-template-columns: 2.4rem 1fr; } .gg ol li > b { font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.8rem; line-height: 1; color: var(--terra-deep); }
+  .gg ol h3 { font-weight: 600; font-size: 1.08rem; } .gg ol p { margin: 0.25rem 0 0.6rem; line-height: 1.55; }
+  .gg-short { border-radius: 1.4rem; padding: 1.4rem; } .gg-short h3 { font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-size: 1.6rem; margin-bottom: 0.6rem; } .gg-short li { padding: 0.25rem 0; }
+  .gg-aff { margin: 2rem 0; text-align: center; font-family: var(--font-display, 'Instrument Serif'), Georgia, serif; font-style: italic; font-size: 1.9rem; line-height: 1.2; text-wrap: balance; }
+  .gcl-board { columns: 3; column-gap: 6px; padding: 0.75rem 0; } .gcl-board img { width: 100%; margin-bottom: 6px; border-radius: 0.6rem; }
+  @media (min-width: 640px) { .gg-cards { grid-template-columns: repeat(3, 1fr); } .gb-ghost { grid-auto-rows: 7rem; } }
+
+  /* My week */
+  @media (max-width: 639px) { #week-ideas .gc-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -1.5rem; padding: 2px 1.5rem 6px; } #week-ideas .gc-chips button { flex: none; } }
+  .gw-me { --k: #F6DCE6; --kl: #A8527A; } .gw-move { --k: #DDEBF3; --kl: #3F7391; } .gw-ritual { --k: #E9E1F5; --kl: #7459A6; }
+  .gw-love { --k: #FCDCD2; --kl: #B85542; } .gw-work { --k: #FBEBC4; --kl: #94701A; } .gw-home { --k: #E1EDDD; --kl: #55794C; }
+  .gw-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+  .gw-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .gw-nav .gp-icon-btn { font-size: 1.5rem; line-height: 1; }
+  .gw-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-bottom: 0.75rem; }
+  .gw-days button { min-height: 56px; border-radius: 1rem; background: rgba(26,26,26,0.035); display: grid; place-content: center; text-align: center; }
+  .gw-days small { font-size: 0.78rem; } .gw-days b { font-weight: 600; }
+  .gw-days .is-today b { color: var(--terra-deep); text-decoration: underline; text-underline-offset: 4px; }
+  .gw-days .is-on { background: #1A1A1A; color: #fff; } .gw-days .is-on b { color: #fff; }
+  .gw-grid { --h: 52px; position: relative; display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); }
+  .gw-hours { position: relative; } .gw-hours span { position: absolute; left: 0; transform: translateY(-50%); font-size: 0.8rem; color: #6A6056; }
+  .gw-hours span:first-child { transform: none; }
+  .gw-col { position: relative; display: none; cursor: pointer; border-left: 1px solid rgba(26,26,26,0.08); background: repeating-linear-gradient(to bottom, rgba(26,26,26,0.09) 0 1px, transparent 1px var(--h)); }
+  .gw-col.is-sel { display: block; }
+  .gw-item { position: absolute; overflow: hidden; text-align: left; padding: 0.35rem 0.5rem; border-radius: 0.7rem; background: var(--k); border-left: 4px solid var(--kl); color: #1A1A1A; line-height: 1.2; display: flex; flex-direction: column; justify-content: flex-start; }
+  .gw-item b { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; } .gw-item small { font-size: 0.78rem; color: #3A3530; }
+  .gw-item.is-short { flex-direction: row; align-items: center; gap: 0.5rem; padding-top: 0; padding-bottom: 0; } .gw-item.is-short b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .gw-item.is-done b { text-decoration: line-through; } .gw-item.is-done { opacity: 0.65; }
+  .gw-item:hover { filter: brightness(0.97); }
+  .gw-now { position: absolute; left: 0; right: 0; height: 2px; background: var(--terra-deep); z-index: 1; pointer-events: none; }
+  .gw-key { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 1rem; font-size: 0.88rem; } .gw-key li { display: flex; align-items: center; gap: 0.45rem; }
+  .gw-key i { width: 0.95rem; height: 0.95rem; border-radius: 0.3rem; background: var(--k); border: 1px solid var(--kl); }
+  .gw-start { margin-bottom: 1.25rem; } .gw-start > p { margin-bottom: 0.75rem; line-height: 1.5; }
+  .gw-start > div { display: grid; gap: 0.6rem; } .gw-start button { text-align: left; padding: 0.9rem 1.1rem; border-radius: 1.1rem; background: linear-gradient(135deg, #FDF0CF, #FCE2CB 55%, #F9D8CC); }
+  .gw-start button b { display: block; font-weight: 600; }
+  .gw-form { display: grid; gap: 1.15rem; } .gw-form .gc-chips { margin-top: 0.5rem; } .gw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .gw-form fieldset { min-width: 0; } .gw-form .gl-err { margin: 0; min-height: 0; }
+  .gw-opts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; } .gw-opts label { position: relative; cursor: pointer; }
+  .gw-opts input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .gw-opts label > span:not(.sr-only) { display: grid; place-items: center; min-height: 44px; min-width: 44px; padding: 0 0.85rem; border-radius: 999px; border: 1.5px solid rgba(26,26,26,0.15); background: var(--k, #fff); }
+  .gw-opts input:checked + span { border-color: #1A1A1A; box-shadow: inset 0 0 0 1px #1A1A1A; font-weight: 600; } .gw-opts input:focus-visible + span { outline: 2px solid var(--terra-deep); outline-offset: 2px; }
+  .gw-manage { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; padding-top: 0.75rem; border-top: 1px solid rgba(26,26,26,0.1); }
+  .gw-today small { font-size: 0.85rem; color: #6A6056; margin-right: 0.35rem; }
+  @media (min-width: 640px) { .gw-start > div { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) {
+    .gw-days { margin-left: 3.1rem; } .gw-days button, .gw-days .is-on { background: none; color: inherit; cursor: default; } .gw-days .is-on b { color: inherit; } .gw-days .is-today b { color: var(--terra-deep); }
+    .gw-grid { grid-template-columns: 3.1rem repeat(7, minmax(0, 1fr)); } .gw-col { display: block; } .gw-col.is-today { background-color: rgba(253,240,207,0.35); }
+    .gw-item b { font-size: 0.82rem; } .gw-item.is-short small { display: none; }
+  }
+
+  /* Logins and clients */
+  body:not([data-host]) [data-host-only], body:not([data-login]) [data-login-only], body[data-login] [data-no-login] { display: none !important; }
+  .gl-peek { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 0.95rem; }
+  .gl-peek input { width: 1.15rem; height: 1.15rem; accent-color: #1A1A1A; }
+  .gl-err { min-height: 1.5em; margin: 0.5rem 0; font-size: 0.95rem; line-height: 1.5; color: var(--terra-deep); }
+  .gp-gate-form .gp-input { min-height: 52px; font-size: 1.05rem; }
+  .gl-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; margin-bottom: 1rem; padding: 1rem 1.25rem; border-radius: 1.3rem; background: #fff; border: 1.5px solid var(--gold); }
+  .gcl-fields { display: grid; gap: 1rem; margin-top: 1rem; align-items: end; }
+  @media (min-width: 900px) { .gcl-fields { grid-template-columns: 1fr 1fr auto; } }
+  .gcl-invite { background: linear-gradient(135deg, #FBE3E6, #F1DFF0 55%, #E6DFF5); }
+  .gcl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+  .gcl-wait { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .gcl-wait small { color: #6A6056; }
+  .gcl-parts { display: grid; gap: 0.6rem; margin-top: 1.1rem; }
+  .gcl-part { border-radius: 1.1rem; background: var(--p); padding: 0 1.1rem; }
+  .gcl-part summary, .gcl-part.is-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1rem; min-height: 52px; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .gcl-part summary { cursor: pointer; list-style: none; }
+  .gcl-part summary::-webkit-details-marker { display: none; }
+  .gcl-part.is-empty { background: rgba(26,26,26,0.04); color: #6A6056; }
+  .gcl-part b { font-weight: 600; }
+  .gcl-part dl { padding: 0.25rem 0 1.25rem; max-width: 46rem; }
+  .gcl-part dt { margin-top: 1rem; font-weight: 600; line-height: 1.45; }
+  .gcl-part dd { margin-top: 0.25rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .gcl-more { margin-top: 0.9rem; }
+  .gcl-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
   /* Tier gating: the script sets data-tier on <body> */
   body[data-tier="rising"] [data-min-tier="creator"],

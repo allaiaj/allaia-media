@@ -23,6 +23,9 @@ export const program = {
   // Day 1 of the 90 days: Monday 4 January 2027, the first live call. Live
   // calls are on Mondays, 4 January to 8 February 2027. Day 90 is 3 April 2027.
   startDate: '2027-01-04',
+  // The group calls are not running yet: 1:1 first. Set to true to show the
+  // call dates, the call room and the group chat in the app again.
+  groupCalls: false,
   liveWeeks: 6,
   totalDays: 90,
   // Shown next to every live call. e.g. '7pm Dubai (GST)'.

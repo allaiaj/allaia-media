@@ -48,13 +48,13 @@ Spoiled by the universe lives in `src/data/goddess-spoiled.ts`: the daily questi
 
 The Build your brand course lives in `src/data/goddess-brand-school.ts`: change a lesson, a question or an example there.
 
-Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for each part of the blueprint) and the creator bank in `src/data/goddess-bank.ts`. The chart is calculated in her browser (`src/scripts/natal.ts`, using astronomy-engine: tropical zodiac, whole sign houses), so it costs nothing to run and her birth details never leave her phone. The only signs that leave it are her big three, and only if she ticks "share my signs in the circle". The city list is `public/data/goddess-cities.json` (7,284 cities with time zones, from the city-timezones package, Natural Earth data).
+Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for each part of the blueprint) and the creator bank in `src/data/goddess-bank.ts`. The chart is calculated in her browser (`src/scripts/natal.ts`, using astronomy-engine: tropical zodiac, whole sign houses), so it costs nothing to run. Her birth details are saved with her login, where Allaia can see them. The community only sees her big three, and only if she ticks "share my signs in the circle". The city list is `public/data/goddess-cities.json` (7,284 cities with time zones, from the city-timezones package, Natural Earth data).
 
 Affirmations, rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. To add an affirmation, add a line to a theme in `affirmationThemes`; it joins the daily rotation by itself. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
 
-## The community: switching it on
+## Logins and the community: switching them on
 
-The wall needs somewhere to keep the posts. Until it is connected, members see "Opening soon" and everything else works.
+Both need somewhere to keep things, and it is the same storage. Until it is connected, the app works with codes, saves on her device only, and the community shows "Opening soon".
 
 1. Vercel → the **allaia-media** project → **Storage** → **Create Database** → **Upstash for Redis** (from the Marketplace) → the **Free** plan.
 2. Connect it to the project for all environments. Vercel adds the connection settings itself.
@@ -62,7 +62,22 @@ The wall needs somewhere to keep the posts. Until it is connected, members see "
 
 The free plan covers a cohort comfortably. The wall and the circle are `api/community.js` (posts in `gcp:posts`, the circle in `gcp:members` and `gcp:profile:<member>`).
 
-**Your host code** opens every tier, posts as Allaia with a Host badge, and lets you pin a post to the top and remove any post or reply. It is not in this repo; Claude gave it to you in chat. To change it, set `GODDESS_HOST_CODE` in Vercel's environment variables and redeploy.
+4. **Do this straight away:** open the app, enter your host code and create your login. There is only ever one host login, and the first person to create it with the host code owns it. After that the host code opens nothing by itself.
+
+**How logins work** (`api/account.js`, `src/server/goddess-accounts.js`, `src/scripts/goddess-sync.ts`)
+
+- **My clients** (only you see it): type her name and level, copy the message, send it to her. The link works once, for 30 days. She chooses her own password. A code still works too, for the own-pace level.
+- **Her work** is saved to her login a few seconds after each change, and still on her device, so it works offline. Two devices are merged.
+- **Where it is saved:** in the Upstash database connected to your Vercel account, and a copy on her own device. Every client is told, before she creates her login, that you can read her work.
+- **What you see:** her name, email, level, how far she is, whether she is ready for a session, and with "Read her work" everything she added: birth details, chart, answers, journal, routine, check-ins and brand work.
+- **Your own copy:** My clients, "Download everything" saves one readable file with every client's work to your computer. Do it once a week. It is private, so never put it in this repo or a shared folder.
+- **Forgot her password:** My clients, Manage, "She forgot her password". Send her the link. It works once, for 3 days.
+- **Removing a client**, or her deleting her own login, deletes her work and her community posts for good.
+- **You forgot yours:** in Upstash, open the data browser, delete the key `gca:host`, and create a new login with your host code and a different email address. Do it in one go, for the reason in step 4.
+
+**Group calls** are hidden while `program.groupCalls` is `false` in `src/data/goddess-program.ts`. Set it to `true` when they start.
+
+**Your host code** opens every tier and creates your login. Your login posts as Allaia with a Host badge, and lets you pin a post to the top and remove any post or reply. The code is not in this repo; Claude gave it to you in chat. To change it, set `GODDESS_HOST_CODE` in Vercel's environment variables and redeploy.
 
 ## Your weekly to-do in the app
 
@@ -84,8 +99,8 @@ You can list several codes for one tier, for example one per member, so you can 
 
 ## Honest limits
 
-- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login. Anyone with a member code can post, so give each member her own code if a code is ever shared outside the group.
-- Members' own progress (ticks, notes, routine, check-ins, rituals, deals) is saved in their own browser. Community posts are the exception: they live on the server. Different phone or laptop means starting fresh, unless she uses Download backup and Restore in Resources. Clearing browser data erases it.
+- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login. Only women with a login can post. A code that leaks lets a stranger create a login at that level, so use personal invites for the 1:1, and change the code if you see a name you do not know in My clients.
+- Without a login (or before the storage is connected), her progress is saved in her own browser only: another phone means starting fresh, unless she uses the backup in My login.
 
 # Sales page
 
@@ -122,3 +137,21 @@ The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
 ## Where forms go
 
 Every form on the site (newsletter, Goddess Creator Program waitlist, Goddess Creator Club waitlist, The Architecture application) is sent from the visitor's browser through FormSubmit **to allaiaj.luise@gmail.com with a copy to allaiapower@gmail.com** (`src/scripts/send-to-inbox.ts`). FormSubmit only delivers for an inbox it has activated for the site the form is on, and allaiaj.luise@gmail.com is activated for www.allaiamedia.com. That is why every form lives on www.allaiamedia.com, the Club page included: a form on goddess.allaiamedia.com would need a new activation. FormSubmit also refuses requests from servers, so the sending cannot move into a Vercel function. Newsletter and waitlist signups are still added to Beehiiv. To add a form, give it `data-mail="<id>"` and a subject in `src/scripts/mail-forms.ts`.
+
+## The course: three parts, twelve modules
+
+- All the words are in `src/data/goddess-course.ts`. What Allaia believes, and the order things go in, is in `docs/GODDESS-VOICE.md`. Read it before changing a lesson.
+- The chart readings inside the course (strengths, weak spots, rituals, look) are in `src/data/goddess-chart-self.ts`. The life design chart is in `src/data/goddess-life-chart.ts`.
+- Never rename a step id or a journal id. Her saved answers hang on them.
+
+## My week
+
+The calendar on My routine. Ideas, ready weeks and colours are in `src/data/goddess-week.ts`. It saves with her login, and Allaia sees it under "Read her work". Her daily habits are separate: they repeat every day and make her streak.
+
+## Vision board
+
+On the home screen, up to 20 photos. `src/scripts/goddess-board.ts` makes each photo small (about 130 KB, location removed), lays out the collage, and saves it as a picture or phone wallpaper. The order and words are part of her saved work. The photos are kept on her device, and with her login under `gca:photos:<uid>`. Allaia sees them under "Read her work" and in "Download everything". Removing a client deletes them. A full board is about 3 MB, so the free 250 MB holds roughly 70 full boards.
+
+## Guides
+
+Six essentials guides in `src/data/goddess-guides.ts`, shown under Guides & resources and on My routine. After a wording change run `node scripts/build-guides.mjs` to make the PDFs in `public/guides` again. The PDFs open for anyone who has the link.
