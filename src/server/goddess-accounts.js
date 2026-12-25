@@ -25,8 +25,19 @@ const scryptAsync = promisify(scrypt);
 export const SESSION_DAYS = 90;
 const COOKIE = 'gcp_session';
 
-const redisUrl = () => process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-const redisToken = () => process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+// Vercel can put a prefix in front of these names (STORAGE_KV_REST_API_URL).
+// The plain names win. Address and token always come from the same database.
+const store = (() => {
+  const env = process.env;
+  const urls = Object.keys(env).filter((k) => /(^|_)(KV_REST_API_URL|UPSTASH_REDIS_REST_URL)$/.test(k)).sort((a, b) => a.length - b.length || (a < b ? -1 : 1));
+  for (const k of urls) {
+    const token = env[k.replace(/URL$/, 'TOKEN')];
+    if (/^https?:/.test(env[k]) && token) return { url: env[k].replace(/\/$/, ''), token };
+  }
+  return null;
+})();
+const redisUrl = () => store?.url;
+const redisToken = () => store?.token;
 export const configured = () => !!(redisUrl() && redisToken());
 
 export async function redis(commands) {

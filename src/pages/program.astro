@@ -233,6 +233,7 @@ const upgradeHref =
             <span class="block truncate text-xs text-ink-mute" data-me-signs></span>
           </span>
         </a>
+        <button type="button" class="gp-side-link w-full" data-sign-out><LogOut size={20} stroke-width={1.6} aria-hidden="true" /><span>Sign out</span></button>
       </aside>
 
       <div class="gp-main">
@@ -1198,8 +1199,12 @@ const upgradeHref =
                 <div class="mt-5 flex flex-wrap gap-3">
                   <button class="gp-btn gp-btn-dark" type="button" id="backup-download">Download backup</button>
                   <label class="gp-btn gp-btn-ghost cursor-pointer">Restore a backup<input type="file" accept="application/json" class="sr-only" id="backup-restore" /></label>
-                  <button class="gp-btn gp-btn-ghost" type="button" id="sign-out">Sign out</button>
                 </div>
+              </div>
+              <div class="gp-card">
+                <h3 class="gp-h3">Sign out</h3>
+                <p class="mt-2 max-w-2xl text-ink-soft">Your work stays saved for when you come back.</p>
+                <button class="gp-btn gp-btn-dark mt-5" type="button" id="sign-out" data-sign-out>Sign out</button>
               </div>
             </div>
           </section>
@@ -1320,7 +1325,7 @@ const upgradeHref =
             </div>
           ))}
           <button type="button" class="gp-link mt-6 inline-flex items-center gap-2" data-sign-out>
-            <LogOut size={16} stroke-width={1.6} aria-hidden="true" /> Sign out on this device
+            <LogOut size={16} stroke-width={1.6} aria-hidden="true" /> Sign out
           </button>
         </div>
       </div>

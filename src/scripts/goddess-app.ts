@@ -1915,19 +1915,18 @@ export function initProgramApp() {
   });
   const signOut = async () => {
     if (sync.account) {
-      if (!confirm('Sign out? Everything is saved to your login, and nothing stays on this device.')) return;
+      toast('Saving your work, then signing you out');
       if (!((await sync.finish()) && (await boardUI!.finish())) && !confirm('Your last changes could not be saved to your login. Sign out anyway and lose them?')) return;
       await sync.logout();
       wipe();
       return;
     }
-    if (!confirm('Sign out on this device? Your saved work stays here for next time.')) return;
+    flush(); // keep the last thing she wrote on this device
     delete state.tier; delete state.code; delete state.host;
     localStorage.setItem(KEY, JSON.stringify(state));
     location.hash = '';
     location.reload();
   };
-  $('#sign-out').addEventListener('click', signOut);
   $$('[data-sign-out]').forEach((b) => b.addEventListener('click', signOut));
 
   // ------------------------------------------------------------------ boot
