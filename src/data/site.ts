@@ -195,6 +195,9 @@ export const intake = {
   dayOne: '5 January',
   closedAt: '2027-01-04T00:00:00+04:00', // end of 3 January, Dubai time
   closedText: 'Applications for 5 January have closed. Apply for the next opening.',
+  // The 1:1 price. Founding is for this New Year intake; regular comes after.
+  founding: '$1,555',
+  regular: '$3,333',
 };
 const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 export const intakeLeft = intake.left === 1 ? 'One place left' : `${NUM[intake.left]} places left`;
@@ -254,7 +257,7 @@ export const oneToOne = {
   format: { label: 'Format', value: 'Weekly 1:1' },
   length: { label: 'Length', value: '6 weeks' },
   seats: { label: 'Seats', value: '6 women' },
-  access: { label: 'Access', value: 'By selection' },
+  access: { label: 'Founding price', value: '$1,555 · then $3,333' },
   intake: { label: 'Day 1', value: '5 January 2027' },
   closing:
     'I want this to be the guide for every woman to build herself as the woman she wants to be. Not as me. As the woman she is here to become.',

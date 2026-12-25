@@ -58,6 +58,28 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
           </ul>
         </div>
 
+
+        <!-- The Goddess Creator Program: two ways in -->
+        <section class="gc-reveal gc-programs" aria-labelledby="gc-prog-h">
+          <p class="gc-eyebrow gc-eyebrow-dark">The Goddess Creator Club</p>
+          <h2 id="gc-prog-h" class="font-display gc-h2">Two ways <span class="italic gc-accent">in.</span></h2>
+          <div class="gc-prog-grid">
+            <article class="gc-prog gc-prog-open">
+              <p class="gc-prog-k"><span class="gc-dot" aria-hidden="true"></span>1:1 with me · 5 places left</p>
+              <h3 class="font-display">The 1:1 Program</h3>
+              <p class="gc-prog-p">Six weeks with me, calls included. Applications close 3 January and Day 1 is 5 January. $1,555 founding price, then $3,333.</p>
+              <a class="gc-btn gc-btn-light" href="/goddess-creator-1-1#apply">Apply for the 1:1</a>
+            </article>
+            <article class="gc-prog">
+              <p class="gc-prog-k">Self-paced · mid-January</p>
+              <h3 class="font-display">The Club program</h3>
+              <p class="gc-prog-p">The whole program at your own pace: the 12-module course in the app, your natal chart reading and the 90-day roadmap. $333, one payment.</p>
+              <a class="gc-btn" href="#gc-join">Join the waitlist</a>
+            </article>
+          </div>
+          <p class="gc-prog-later">A live group program is coming later. The waitlist below hears first.</p>
+        </section>
+
         <!-- The form -->
         <section class="gc-card" aria-labelledby="gc-form-h">
           <div id="gc-join">
@@ -421,6 +443,17 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
       .gc-for li span { color: #B88A50; }
       .gc-why p { margin-top: 0.8rem; font-size: 1.12rem; line-height: 1.55; color: #3A3530; }
       .gc-foot { flex-wrap: wrap; }
+      .gc-programs { margin: 2.5rem 0 1.5rem; }
+      .gc-programs .gc-h2 { margin-top: 0.8rem; }
+      .gc-prog-grid { display: grid; gap: 1rem; margin-top: 1.4rem; }
+      @media (min-width: 720px) { .gc-prog-grid { grid-template-columns: 1fr 1fr; } }
+      .gc-prog { border-radius: 1.5rem; padding: 1.5rem 1.35rem; display: flex; flex-direction: column; gap: 0.6rem; background: linear-gradient(150deg, #F6D6C8 0%, #EFC3AE 45%, #E8C995 100%); color: #1A1A1A; box-shadow: 0 24px 50px -32px rgba(107,79,61,0.55); }
+      .gc-prog-open { color: #F7EEE6; background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(217,118,95,0.55), transparent 60%), linear-gradient(140deg, #1C0E18 0%, #3B1F34 55%, #6E2B3A 100%); }
+      .gc-prog h3 { font-size: 2rem; line-height: 1.02; }
+      .gc-prog-k { display: inline-flex; align-items: center; gap: 0.5rem; font: 500 0.64rem/1.3 Inter, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.85; }
+      .gc-prog-p { font: 400 0.95rem/1.55 Inter, sans-serif; opacity: 0.88; flex: 1; }
+      .gc-prog .gc-btn { align-self: flex-start; margin-top: 0.4rem; }
+      .gc-prog-later { margin-top: 1rem; font: 400 0.88rem/1.5 Inter, sans-serif; color: #6B5F57; }
       .gc-card { background: #FFFCF7; border: 1px solid rgba(184,138,80,0.22); border-radius: 1.75rem; padding: 1.6rem 1.35rem; box-shadow: 0 24px 60px -30px rgba(107,79,61,0.35); }
       .gc-h2 { font-size: clamp(2rem, 7vw, 2.6rem); line-height: 1.02; }
       .gc-sub { margin-top: 0.5rem; font-size: 1.15rem; color: #7A6F62; }
