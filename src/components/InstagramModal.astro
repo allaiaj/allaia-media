@@ -8,13 +8,13 @@
 // per session. This modal fires first (2500ms) and takes priority;
 // the book popup (2800ms) stands down if this one has already opened.
 //
-// Hidden on /about and /the-studio — those pages run their own modal.
+// Hidden on /about — that page runs its own modal.
 import { site } from '@data/site';
 import Instagram from '@components/icons/Instagram.astro';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 const path = Astro.url.pathname.replace(/\/+$/, '');
-const ownsItsModal = path === '/about' || path === '/the-studio';
+const ownsItsModal = path === '/about';
 ---
 
 {!ownsItsModal && (

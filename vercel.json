@@ -3,6 +3,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/the-studio",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/the-studio/(.*)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/coven",
       "destination": "/club",
       "permanent": true
