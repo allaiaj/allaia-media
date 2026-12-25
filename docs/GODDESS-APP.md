@@ -83,7 +83,7 @@ The free plan covers a cohort comfortably. The wall and the circle are `api/comm
 
 Everything you edit lives in `src/data/goddess-program.ts`:
 
-- **Before day 1 (4 January):** fill in `program.callTime`, and the links in `program.links` (live call room, group chat, Drive folder, Calendly, workbook PDF).
+- **Before day 1 (7 January):** fill in `program.callTime`, and the links in `program.links` (live call room, group chat, Drive folder, Calendly, workbook PDF).
 - **Resources:** paste each file's link into its `url` in `resources`. Blank links show as "arriving soon".
 - **After each call:** paste the recording link into that week's `recording`.
 
@@ -111,15 +111,15 @@ It changes by itself on these dates (Dubai time), all set in `sales` in `src/dat
 | When | What visitors see |
 | --- | --- |
 | Until Dec 18 | "Founding spots open Friday 18 December", a countdown and a waitlist form |
-| Dec 18 to Jan 2 | Founding prices, Join buttons, a "doors close 2 January" countdown, the 72-hour bonus until Dec 21, the New Year's Eve ritual bonus |
-| From Jan 3 | "Doors closed 2 January" and a cohort 2 waitlist |
+| Dec 18 to Jan 5 | Founding prices, Join buttons, a "doors close 5 January" countdown, the 72-hour bonus until Dec 21, the New Year's Eve ritual bonus |
+| From Jan 6 | "Doors closed 5 January" and a cohort 2 waitlist |
 
 To see any state yourself, add `?preview=pre`, `?preview=founding` or `?preview=closed` to the link.
 
 Before Dec 18:
 
 - Create one Stan Store product per tier, with the payment plan turned on, and paste the links into `sales.checkout`. Until then the Join buttons open your Stan Store home.
-- Close the Stan products at the end of 2 January. The page closes by itself; Stan does not.
+- Close the Stan products at the end of 5 January. The page closes by itself; Stan does not.
 - No refunds: the FAQ says all sales are final. Set the same in your Stan Store product settings so checkout matches the page.
 
 The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
