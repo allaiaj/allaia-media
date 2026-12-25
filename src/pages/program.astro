@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, BookOpen, Sparkles, Handshake,
-  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles,
+  Gift, FolderOpen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -27,6 +27,7 @@ import { schoolSteps, schoolBible } from '@data/goddess-brand-school';
 import * as assessment from '@data/goddess-assessment';
 import { spoiledIntro, spoilKinds, spoilQuestions, spoilPrinciples, spoilRitual } from '@data/goddess-spoiled';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
+import * as grow from '@data/goddess-grow';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
 const accessHashes = memberHashes(import.meta.env.GODDESS_ACCESS_CODES);
@@ -44,6 +45,10 @@ const appData = {
   rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
   astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
   school: { steps: schoolSteps, bible: schoolBible },
+  grow: {
+    resultsIntro: grow.resultsIntro, resultsCheckinNote: grow.resultsCheckinNote, planRhythm: grow.planRhythm, planKinds: grow.planKinds,
+    planIdeas: grow.planIdeas, planCaptionPrompt: grow.planCaptionPrompt, rateNotes: grow.rateNotes, kitServices: grow.kitServices,
+  },
   spoiled: { intro: spoiledIntro, kinds: spoilKinds, questions: spoilQuestions, principles: spoilPrinciples, ritualId: spoilRitual.id },
   assess: {
     hobbies: assessment.hobbies, hobbyGroups: assessment.hobbyGroups, directions: assessment.directions,
@@ -59,12 +64,14 @@ const nav = [
     { id: 'affirmations', label: 'Affirmations', icon: Flower2 },
     { id: 'community', label: 'Community', icon: Users },
     { id: 'rituals', label: 'Rituals', icon: Moon },
+    { id: 'results', label: 'My results', icon: TrendingUp },
     { id: 'spoiled', label: 'Spoiled by the universe', icon: WandSparkles },
     { id: 'wellness', label: 'Wellness', icon: Leaf },
     { id: 'profile', label: 'My profile & chart', icon: Orbit },
   ] },
   { group: 'The program', items: [
     { id: 'brand', label: 'Build your brand', icon: Gem },
+    { id: 'plan', label: 'Content plan', icon: CalendarCheck },
     { id: 'weeks', label: 'The 6 weeks', icon: CalendarDays },
     { id: 'roadmap', label: '90-day roadmap', icon: Map },
     { id: 'workbook', label: 'Workbook', icon: BookOpen },
@@ -72,6 +79,7 @@ const nav = [
   { group: 'Create', items: [
     { id: 'bank', label: 'Creator bank', icon: Library },
     { id: 'prompts', label: 'AI prompts', icon: Sparkles },
+    { id: 'kit', label: 'Media kit & rates', icon: BadgeDollarSign },
     { id: 'deals', label: 'Brand deals', icon: Handshake },
   ] },
   { group: 'More', items: [
@@ -280,6 +288,8 @@ const upgradeHref =
                 <div class="mt-6 border-t border-ink/10 pt-5" id="home-brand"></div>
               </div>
 
+              <div class="gp-card col-span-12" id="home-grow"></div>
+
               <div class="gp-card gp-sp-home col-span-12" id="home-spoiled"></div>
 
               <div class="gp-card col-span-12">
@@ -300,6 +310,36 @@ const upgradeHref =
               <p class="gp-lead">{spoiledIntro.lead}</p>
             </header>
             <div id="spoiled"></div>
+          </section>
+
+          <!-- ======================= MY RESULTS ======================= -->
+          <section id="panel-results" class="gp-panel" data-panel="results" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{grow.resultsIntro.eyebrow}</p>
+              <h2 class="gp-h2">{grow.resultsIntro.title} <span class="italic gp-accent">{grow.resultsIntro.accent}</span></h2>
+              <p class="gp-lead">{grow.resultsIntro.lead}</p>
+            </header>
+            <div id="results"></div>
+          </section>
+
+          <!-- ======================= CONTENT PLAN ======================= -->
+          <section id="panel-plan" class="gp-panel" data-panel="plan" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{grow.planIntro.eyebrow}</p>
+              <h2 class="gp-h2">{grow.planIntro.title} <span class="italic gp-accent">{grow.planIntro.accent}</span></h2>
+              <p class="gp-lead">{grow.planIntro.lead}</p>
+            </header>
+            <div id="plan"></div>
+          </section>
+
+          <!-- ======================= MEDIA KIT & RATES ======================= -->
+          <section id="panel-kit" class="gp-panel" data-panel="kit" hidden>
+            <header class="gp-panel-head">
+              <p class="gp-eyebrow">{grow.kitIntro.eyebrow}</p>
+              <h2 class="gp-h2">{grow.kitIntro.title} <span class="italic gp-accent">{grow.kitIntro.accent}</span></h2>
+              <p class="gp-lead">{grow.kitIntro.lead}</p>
+            </header>
+            <div id="kit"></div>
           </section>
 
           <!-- ======================= AFFIRMATIONS ======================= -->
@@ -1658,6 +1698,79 @@ const upgradeHref =
   @media (min-width: 768px) { .gp-week-body { padding: 0 2rem 2.25rem; } }
   .gp-week[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; }
   .gp-walkaway { border-radius: 1.25rem; padding: 1.5rem; background: radial-gradient(ellipse 90% 90% at 100% 0%, rgba(232,207,150,0.4), transparent 60%), var(--cream); }
+  /* My results, content plan, media kit */
+  .gp-btn-sm { min-height: 40px; padding: 0 1.1rem; }
+  .gp-link-quiet { color: #7A6F62; }
+  .gp-gr-sub { margin-top: 0.5rem; font: 400 0.95rem/1.5 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-sub b { color: #1A1A1A; font-weight: 600; }
+  .gp-gr-empty { margin-top: 0.8rem; font: 400 0.95rem/1.5 Inter, sans-serif; color: #7A6F62; }
+  .gp-gr-fields { margin-top: 1.1rem; display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+  .gp-gr-fields label, .gp-gr-wide { display: grid; gap: 0.4rem; }
+  .gp-gr-wide { margin-top: 0.9rem; border: 0; padding: 0; }
+  .gp-gr-goalin { display: grid; gap: 0.5rem; margin-top: 0.4rem; }
+  .gp-gr-actions { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+  .gp-gr-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+  .gp-gr-stats .gp-stat b small { font-size: 1.2rem; color: #7A6F62; }
+  .gp-gr-stats em { font-style: normal; color: #7A6F62; }
+  .gp-gr-stats em.is-up { color: #3F7A55; }
+  .gp-gr-chart { margin-top: 0.8rem; }
+  .gp-gr-chart svg { width: 100%; height: auto; display: block; }
+  .gp-gr-chart figcaption { display: flex; justify-content: space-between; font: 500 0.68rem/1 Inter, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #7A6F62; margin-top: 0.4rem; }
+  .gp-gr-goals { margin-top: 0.8rem; display: grid; gap: 0.55rem; }
+  .gp-gr-goals label { display: flex; gap: 0.6rem; align-items: flex-start; font: 400 1rem/1.4 Inter, sans-serif; cursor: pointer; }
+  .gp-gr-goals input { width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--terra); flex: none; }
+  .gp-gr-goals input:checked + span { text-decoration: line-through; color: #7A6F62; }
+  .gp-gr-check.is-due { border-color: rgba(184,85,66,0.45); box-shadow: 0 0 0 4px rgba(184,85,66,0.08), 0 22px 50px -38px rgba(107,79,61,0.5); }
+  .gp-gr-hist { margin-top: 0.8rem; display: grid; gap: 0.2rem; }
+  .gp-gr-hist li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+  .gp-gr-hist-top { display: flex; flex-wrap: wrap; gap: 0.3rem 0.8rem; align-items: baseline; font: 400 0.9rem/1.4 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-hist-top b { color: #1A1A1A; font-weight: 600; }
+  .gp-gr-hist li p { margin-top: 0.35rem; font-size: 1.1rem; line-height: 1.4; }
+  .gp-gr-hist-act { display: flex; gap: 1rem; margin-top: 0.2rem; }
+  .gp-gr-brand { margin-top: 1rem; display: grid; gap: 0.7rem; }
+  .gp-gr-brand dd { margin-top: 0.2rem; font: 400 1rem/1.4 Inter, sans-serif; }
+  .gp-gr-missing { color: var(--terra-deep); }
+  .gp-gr-weekh { margin: 1.8rem 0 0.7rem; font-size: 1.7rem; }
+  .gp-gr-days { display: grid; gap: 0.7rem; }
+  .gp-gr-day { background: var(--bone); border: 1px solid var(--line); border-radius: 1.3rem; padding: 1rem 1.1rem; }
+  .gp-gr-day.is-today { border-color: rgba(184,85,66,0.5); box-shadow: 0 0 0 4px rgba(184,85,66,0.08); }
+  .gp-gr-day.is-posted { background: linear-gradient(135deg, rgba(243,226,194,0.55), rgba(237,201,174,0.35)); }
+  .gp-gr-day.is-missed { opacity: 0.72; }
+  .gp-gr-day-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; }
+  .gp-gr-day-n { font: italic 400 1.35rem/1 "Instrument Serif", Georgia, serif; }
+  .gp-gr-day-tags { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .gp-gr-day-idea { margin-top: 0.7rem; font-size: 1.12rem; line-height: 1.45; }
+  .gp-gr-day-hook { margin-top: 0.5rem; font: 400 0.92rem/1.4 Inter, sans-serif; color: #3A3530; }
+  .gp-gr-day-hook .gp-label { margin-right: 0.35rem; }
+  .gp-gr-day-act { margin-top: 0.8rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; }
+  .gp-gr-rates { background: linear-gradient(160deg, #2B211A, #4A3426); color: #FAF6EE; border: 0; }
+  .gp-gr-rates .gp-label { color: #EED9A8; }
+  .gp-gr-rates .gp-gr-empty { color: rgba(250,246,238,0.75); }
+  .gp-gr-ratelist { margin-top: 0.9rem; display: grid; gap: 0.1rem; }
+  .gp-gr-ratelist li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid rgba(238,217,168,0.18); font: 400 0.95rem/1.35 Inter, sans-serif; }
+  .gp-gr-ratelist small { display: block; margin-top: 0.2rem; font-size: 0.78rem; color: rgba(250,246,238,0.6); }
+  .gp-gr-ratelist b { font: 400 1.5rem/1 "Instrument Serif", Georgia, serif; color: #F3DDB0; white-space: nowrap; }
+  .gp-gr-rates .gp-btn-dark { background: #F3DDB0; color: #2B211A; }
+  .gp-gr-rates .gp-btn-ghost { background: transparent; color: #FAF6EE; border-color: rgba(250,246,238,0.35); }
+  .gp-gr-notes { margin-top: 0.8rem; display: grid; gap: 0.6rem; font: 400 0.92rem/1.5 Inter, sans-serif; color: #3A3530; list-style: disc; padding-left: 1.1rem; }
+  .gp-check-row { margin-top: 1rem; display: flex; gap: 0.6rem; align-items: center; font: 400 0.95rem/1.4 Inter, sans-serif; cursor: pointer; }
+  .gp-check-row input { width: 1.15rem; height: 1.15rem; accent-color: var(--terra); }
+  .gp-gr-home { display: grid; gap: 1.2rem; }
+  .gp-gr-home-idea { margin-top: 0.45rem; font-size: 1.2rem; line-height: 1.4; }
+  .gp-gr-home-big { margin-top: 0.45rem; font: 400 0.95rem/1.3 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-home-big b { font-size: 2.2rem; font-weight: 400; color: #1A1A1A; margin-right: 0.3rem; }
+  .gp-gr-home-small { margin: 0.2rem 0 0.6rem; font: 400 0.9rem/1.4 Inter, sans-serif; color: #5F564C; }
+  .gp-gr-home-res { border-top: 1px solid var(--line); padding-top: 1rem; display: grid; gap: 0.3rem; justify-items: start; }
+  @media (min-width: 640px) {
+    .gp-gr-fields { grid-template-columns: 1fr 1fr; }
+    .gp-gr-goalin { grid-template-columns: repeat(3, 1fr); }
+    .gp-gr-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .gp-gr-days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .gp-gr-home { grid-template-columns: 1.4fr 1fr; }
+    .gp-gr-home-res { border-top: 0; border-left: 1px solid var(--line); padding: 0 0 0 1.4rem; }
+  }
   .gp-tag { display: inline-flex; align-items: center; min-height: 28px; padding: 0 0.8rem; border-radius: 999px; background: rgba(212,175,108,0.18); font: 500 0.72rem/1 Inter, sans-serif; letter-spacing: 0.04em; color: #6B4F3D; }
   .gp-tag-soft { background: transparent; border: 1px dashed rgba(26,26,26,0.18); color: #7A6F62; }
   .gp-rm.is-now { outline: 2px solid var(--gold); outline-offset: -2px; }
