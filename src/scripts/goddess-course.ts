@@ -4,7 +4,9 @@
 // A screen she leaves unanswered stays open, so she can see what is left.
 import type { CourseModule, CourseStep } from '../data/goddess-course';
 import type { SchoolStep } from '../data/goddess-brand-school';
-import type { School } from './goddess-brand';
+import type { SelfRead } from '../data/goddess-chart-self';
+import { chartSigns, type School } from './goddess-brand';
+import { SIGN_NAMES } from './goddess-profile';
 
 type Slot = 'morning' | 'midday' | 'evening';
 export type CourseState = {
@@ -18,7 +20,8 @@ type Session = { n: number; part: number; title: string; about: string; prep: { 
 type Ctx = {
   data: { parts: { n: number; title: string; line: string }[]; modules: CourseModule[]; sessions: Session[] };
   school: SchoolStep[];
-  get: () => { course?: CourseState; notes: Record<string, string>; checks: Record<string, boolean>; brand: Record<string, string>; school?: School; tier?: string; myAffirmations?: string[]; profile: { name: string } };
+  chart: { self: SelfRead[]; signs: Record<string, any>[]; rituals: Record<string, string> };
+  get: () => { chartText?: string; course?: CourseState; notes: Record<string, string>; checks: Record<string, boolean>; brand: Record<string, string>; school?: School; tier?: string; myAffirmations?: string[]; profile: { name: string } };
   save: () => void;
   toast: (m: string) => void;
   copy: (t: string) => void;
@@ -33,7 +36,7 @@ const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 const lineBreaks = (s: string) => esc(s).replace(/\n/g, '<br>');
 const KIND: Record<CourseStep['type'], string> = {
   lesson: 'Lesson', 'brand-lesson': 'Lesson', quiz: 'Quiz', check: 'Quiz', journal: 'Journal', pick: 'Choose', compose: 'Write',
-  affirm: 'Affirmation', rate: 'Check in', habits: 'Build', 'brand-answer': 'Your brand', do: 'Do it',
+  affirm: 'Affirmation', rate: 'Check in', habits: 'Build', 'brand-answer': 'Your brand', do: 'Do it', chart: 'Your chart',
 };
 const TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
 
@@ -65,8 +68,33 @@ export function initCourse(ctx: Ctx) {
       case 'brand-answer': return !!(ctx.get().brand[schoolStep(s.school).output.field] || '').trim();
       case 'affirm': return !!st().done[s.id] || reps >= 3;
       case 'do': return !s.tasks || s.tasks.every((_, i) => ctx.get().checks[`${s.id}-${i}`]);
+      case 'chart': return !!chart();
       default: return true;
     }
+  }
+  /** Her signs, or null before she adds her birth details. */
+  function chart() { const c = chartSigns(ctx.get().chartText); return c.Sun == null ? null : c; }
+  type Read = { k: string; t: string; p: string };
+  function chartRead(view: 'self' | 'rituals' | 'look'): Read[] {
+    const c = chart();
+    if (!c) return [];
+    const self = (i: number) => ctx.chart.self[i];
+    const row = (planet: string, k: string, f: (i: number) => string): Read[] => (c[planet] == null ? [] : [{ k, t: `${planet} in ${SIGN_NAMES[c[planet]]}`, p: f(c[planet]) }]);
+    if (view === 'self') return [
+      ...row('Sun', 'Your strength', (i) => self(i).gift),
+      ...row('Sun', 'Where you lose yourself', (i) => self(i).shadow),
+      ...row('Moon', 'How you feel', (i) => self(i).heart),
+      ...row('Rising', 'How people meet you', (i) => self(i).door),
+    ];
+    if (view === 'rituals') return [
+      ...row('Moon', 'What feeds you', (i) => ctx.chart.signs[i].nourish),
+      ...row('Moon', 'What I recommend', (i) => `${self(i).ritualWhy}`),
+    ];
+    return [
+      ...row('Rising', 'Your first impression', (i) => ctx.chart.signs[i].aesthetic),
+      ...row('Venus', 'Your aesthetic', (i) => self(i).style),
+      ...row('Midheaven', 'How to appear in public', (i) => ctx.chart.signs[i].known),
+    ];
   }
   const doneIn = (m: CourseModule) => m.steps.filter((s) => st().done[s.id]).length;
   const isDone = (m: CourseModule) => doneIn(m) === m.steps.length;
@@ -97,7 +125,7 @@ export function initCourse(ctx: Ctx) {
     root.innerHTML = `
       <header class="gp-panel-head">
         <h2 class="gp-h2">Your <span class="italic gp-accent">course</span></h2>
-        <p class="gp-lead">Three parts, ten modules. Start at the top and go one at a time. You can always go back.</p>
+        <p class="gp-lead">Three parts, ${modules.length} modules. Start at the top and go one at a time. You can always go back.</p>
         <div class="gc-total"><div class="gc-bar" aria-hidden="true"><span style="width:${pct(modules)}%"></span></div><span>${pct(modules)}% done</span></div>
       </header>
       ${parts.map((p) => {
@@ -206,6 +234,18 @@ export function initCourse(ctx: Ctx) {
           <div class="gc-keep"><label for="cs-out">${esc(b.output.label)}</label><p class="gc-hint">Fill in the blanks: ${lineBreaks(b.output.formula)}</p>
             <textarea id="cs-out" class="gp-textarea" rows="3" data-c-out="${b.output.field}" placeholder="${esc('For example: ' + b.output.placeholder)}">${esc(ctx.get().brand[b.output.field] || '')}</textarea></div>
           <p class="gc-saved">Stuck? <a class="gp-link" href="#brand">Build your brand</a> has more help, and can draft it with AI.</p>`;
+      }
+
+      case 'chart': {
+        const c = chart();
+        if (!c) return `<p class="gc-intro">${esc(s.intro)}</p><div class="gc-read"><p>Add your date, time and place of birth once, and your reading appears here. If you do not know the time, ask your mother or check your birth certificate. You can start without it.</p></div>
+          <a class="gp-btn gp-btn-dark" href="#profile">Add my birth details</a><p class="gc-saved">When you are done, use the button at the top to come back here.</p>`;
+        const pal = s.view === 'look' ? ctx.chart.signs[c.Rising ?? c.Venus].palette as [string, string][] : null;
+        return `<p class="gc-intro">${esc(s.intro)}</p>
+          <div class="gc-points">${chartRead(s.view).map((r) => `<section><p class="gc-kicker">${esc(r.t)}</p><h3>${esc(r.k)}</h3><p>${esc(r.p)}</p></section>`).join('')}</div>
+          ${pal ? `<div class="gc-pal"><p class="gc-kicker">Colours to start with</p><div>${pal.map(([n, hex]) => `<span><i style="background:${hex}"></i>${esc(n)}</span>`).join('')}</div></div>` : ''}
+          ${s.view === 'rituals' ? `<div class="gc-chips">${ctx.chart.self[c.Moon].rituals.map((r) => `<button type="button" data-open-ritual="${r}">Open: ${esc(ctx.chart.rituals[r])}</button>`).join('')}</div>` : ''}
+          ${s.view !== 'rituals' && c.Rising == null ? '<p class="gc-saved">Without your time of birth, your rising sign and Midheaven are missing. <a class="gp-link" href="#profile">Add it</a> when you know it.</p>' : ''}`;
       }
 
       case 'do':
@@ -385,6 +425,10 @@ export function initCourse(ctx: Ctx) {
     const add = (q: string, a?: string) => { if (a?.trim()) out.push({ q, a: a.trim() }); };
     for (const m of modules.filter((x) => x.part === part)) for (const s of m.steps) {
       if (s.type === 'journal') s.prompts.forEach((p) => add(p.q, note(p.id)));
+      if (s.type === 'chart' && s.view === 'self' && chart()) {
+        add('Her chart', ctx.get().chartText);
+        chartRead('self').forEach((r) => add(`${r.k} (${r.t})`, r.p));
+      }
       if (s.type === 'pick') add(s.title, (st().picks[s.id] || []).join(', '));
       if (s.type === 'compose') add(s.lead, declaration(s.kind));
       if (s.type === 'rate') add(s.title, s.areas.filter((a) => st().rate[a.id]).map((a) => `${a.label}: ${st().rate[a.id]}`).join('\n'));

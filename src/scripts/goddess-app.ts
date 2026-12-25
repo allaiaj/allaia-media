@@ -83,6 +83,7 @@ type AppData = {
   postCategories: { id: string; label: string; placeholder: string }[];
   communityPrompts: string[];
   astro: any;
+  selfReads: any[];
   grow: any;
   bank: { s: string; g: string; t: string; title?: string; steps?: string[] }[];
   bankSections: { id: string; title: string; lead: string }[];
@@ -1690,6 +1691,7 @@ export function initProgramApp() {
   const courseUI = initCourse({
     data: data.course,
     school: data.school.steps,
+    chart: { self: data.selfReads, signs: data.astro.signReads, rituals: Object.fromEntries(data.rituals.map((r: { id: string; title: string }) => [r.id, r.title])) },
     get: () => state,
     save, toast, copy,
     hasHabit: (t) => SLOTS.some((s) => routines()[s].includes(t)),

@@ -136,3 +136,9 @@ The waitlist form uses your Beehiiv list, tagged `goddess-creator-program`.
 ## Where forms go
 
 Every form on the site (newsletter, Goddess Creator Program waitlist, Goddess Creator Club waitlist, The Architecture application) is sent from the visitor's browser through FormSubmit **to allaiaj.luise@gmail.com with a copy to allaiapower@gmail.com** (`src/scripts/send-to-inbox.ts`). FormSubmit only delivers for an inbox it has activated for the site the form is on, and allaiaj.luise@gmail.com is activated for www.allaiamedia.com. That is why every form lives on www.allaiamedia.com, the Club page included: a form on goddess.allaiamedia.com would need a new activation. FormSubmit also refuses requests from servers, so the sending cannot move into a Vercel function. Newsletter and waitlist signups are still added to Beehiiv. To add a form, give it `data-mail="<id>"` and a subject in `src/scripts/mail-forms.ts`.
+
+## The course: three parts, twelve modules
+
+- All the words are in `src/data/goddess-course.ts`. What Allaia believes, and the order things go in, is in `docs/GODDESS-VOICE.md`. Read it before changing a lesson.
+- The chart readings inside the course (strengths, weak spots, rituals, look) are in `src/data/goddess-chart-self.ts`. Her birth details stay on her device. Her signs are saved with her login, and Allaia sees them when she shares part 1.
+- Never rename a step id or a journal id. Her saved answers hang on them.
