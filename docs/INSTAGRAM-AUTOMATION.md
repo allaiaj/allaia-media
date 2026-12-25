@@ -1,11 +1,15 @@
 # Instagram comment-to-DM automation
 
 Someone comments **goddess** on any post or reel. Within seconds she gets your
-DM with the waitlist link, and a short public reply appears under her comment
-("sent you a dm goddess 🤍✨"). It runs on the website (`api/instagram.js`),
+opener DM with a **send it to me ✨** button, and a short public reply appears
+under her comment ("sent you a dm goddess 🤍✨"). When she taps the button, or
+types "goddess" in your DMs, she gets the whole sequence: the waitlist link,
+what she gets, and a closing message. Instagram allows one automatic DM per
+comment; her tap opens a 24-hour window, which is what lets you send the rest
+(ManyChat works the same way). It runs on the website (`api/instagram.js`),
 so there is no ManyChat bill.
 
-- Change the keyword, DM or public replies in `src/data/instagram-automation.js`.
+- Change the keyword, opener, button, sequence or public replies in `src/data/instagram-automation.js`.
   You can add more rules (another keyword, another DM), or limit a rule to
   certain posts.
 - Instagram allows one private DM per comment, within 7 days of the comment.
@@ -38,7 +42,7 @@ so there is no ManyChat bill.
 5. **Webhook:** back in the Meta app, under **Configure webhooks**:
    - Callback URL: `https://www.allaiamedia.com/api/instagram`
    - Verify token: the same `IG_VERIFY_TOKEN` you made up
-   - Click **Verify and save**, then subscribe to the **comments** field.
+   - Click **Verify and save**, then subscribe to the **comments** and **messages** fields.
 6. **Test it:** while the app is in development mode, it only answers
    accounts that have a role on the app. Add a second Instagram account
    (a friend's or a spare) under App roles → Roles → **Instagram testers**,
