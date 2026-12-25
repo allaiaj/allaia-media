@@ -8,13 +8,21 @@ One-time setup in Vercel: Project → Settings → Domains → add `goddess.alla
 
 ## What members get
 
-A sidebar on desktop and a bottom bar on phones (Home, Affirmations, Community, Rituals, More). Wellness and everything else sit under More on phones.
+The app is a course. The menu is short on purpose: Home, Affirmations, My course, My journal, 1:1 with Allaia (Inner Circle only), Community, Tools. Phones show the first four and More. Every other section below still exists, inside Tools, with one plain line about what it does.
+
+**The method: identity-led personal branding.** Who she is, then how she lives, then the brand built on top. Three parts, ten modules, in `src/data/goddess-course.ts` (player: `src/scripts/goddess-course.ts`). Each module is a row of single screens with Back and Next: lessons, quizzes, journal prompts, affirmations, choices and brand work. Nothing is locked. A screen she skips stays open and the end of the module lists what is left. All tiers get the same course.
+
+- **Change a lesson, quiz or prompt:** edit it in `goddess-course.ts`. Never rename a step `id` or a prompt `id`: her place and her answers are saved under them.
+- **Modules 8 to 10** take their lessons and questions from `src/data/goddess-brand-school.ts`, so her answers are the same in the course and in Build your brand.
+- **My journal** shows every journal prompt from the course, then the ones left over from the live weeks. Same answers, same place.
+- **1:1 with Allaia** has three sessions, one after each part (`sessions` in the same file). "Copy my answers" copies everything she wrote in that part so she can send it to you before the call. Set `program.links.vipBooking` to show a booking link.
+- **Home** shows her next step, today's affirmation, her routine and her next 1:1. Once she finishes module 4, her own "I am a woman who" sentence greets her.
 
 **Standing rule: goddess affirmations are core.** Every version of this program, and anything built for it, keeps affirmations front and centre: their own tab second in the menu, today's affirmation on the home screen, and the mirror practice in the daily routine. Never remove or bury them.
 
 | Section | What it does |
 | --- | --- |
-| Home | Her dashboard: greeting by name, day X of 90 (or the countdown), the moon today, her streak and stats, her routine for the morning, midday and evening, a daily check-in (water, sleep, movement, mood), today's affirmation with mirror practice and a heart to save it, the confidence ritual, the next live call, this week's tasks and the latest wins from the community |
+| Home (the older cards now live in their own sections) | Her dashboard: greeting by name, day X of 90 (or the countdown), the moon today, her streak and stats, her routine for the morning, midday and evening, a daily check-in (water, sleep, movement, mood), today's affirmation with mirror practice and a heart to save it, the confidence ritual, the next live call, this week's tasks and the latest wins from the community |
 | Affirmations | A new affirmation every day, drawn from 64 across 8 themes (becoming her, self-worth, money and receiving, beauty and body, confidence and being seen, love, brand and business, calm and trust). Mirror practice walks her through each one three times out loud and keeps her streak. She saves favourites, writes her own (the app nudges "I will" into "I am"), filters by theme and copies any of them for her stories |
 | My profile & chart | Her name, handle and "who I am becoming" line, then her natal chart from her birth date, time and city: the chart wheel, her big three, "Today for you" (where today's Moon lands in her chart), her brand blueprint in 9 cards (essence, aesthetic, voice, how money comes, action, nourishment, growth, lesson, what she is known for), her element balance, a colour palette, content ideas and a chart affirmation she can add to her own. No birth time still gives a chart, with the Moon and houses marked as uncertain |
 | Community | A dashboard on top: members, wins this week, members posting this week, hearts on her posts, the win of the week, and the circle (every member who chose to share, with her big three and becoming line, and the circle's element mix). Tap a member to see only her posts. Below it, the shared wall. Wins, introductions, questions, accountability and gratitude posts, with hearts and replies. A share prompt for each of the 13 weeks. Members can remove their own posts. You can pin and remove anything |
