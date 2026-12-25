@@ -29,6 +29,7 @@ import { spoiledIntro, spoilKinds, spoilQuestions, spoilPrinciples, spoilRitual 
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 import * as grow from '@data/goddess-grow';
 import { selfReads } from '@data/goddess-chart-self';
+import { lifeAreas, lifeSigns, lifePlanets } from '@data/goddess-life-chart';
 import { courseParts, courseModules, sessions, courseNoteIds } from '@data/goddess-course';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
@@ -44,13 +45,14 @@ const categories = [...new Set(prompts.map((p) => p.category))];
 const journal = [
   ...courseModules.map((m) => ({
     section: `Module ${m.n} · ${m.title}`,
-    prompts: m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts : s.type === 'compose' ? s.parts.map((p) => ({ id: p.id, q: p.label })) : [])),
+    prompts: m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts : s.type === 'compose' ? s.parts.map((p) => ({ id: p.id, q: p.label })) : s.type === 'chart' && s.view === 'life' ? lifeAreas.map((a, i) => ({ id: `c-ld-${i + 1}`, q: `${a.title}. ${a.q}` })) : [])),
   })),
   ...workbook.map((s) => ({ section: s.section, prompts: s.prompts.filter((p) => !courseNoteIds.has(p.id)) })),
 ].filter((s) => s.prompts.length);
 
 const appData = {
-  course: { parts: courseParts, modules: courseModules, sessions }, selfReads,
+  course: { parts: courseParts, modules: courseModules, sessions }, selfReads, life: { areas: lifeAreas, lifeSigns, lifePlanets },
+  noteTitles: Object.fromEntries(workbook.flatMap((s) => s.prompts.map((p) => [p.id, p.q]))),
   program, tiers, weeks: weeks.map(({ n, title, part, walkAway, callDate }) => ({ n, title, part, walkAway, callDate })),
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
@@ -195,7 +197,7 @@ const upgradeHref =
             <label for="profile-password" class="gp-label mt-4 block">Choose a password <span class="normal-case tracking-normal">(8 characters or more)</span></label>
             <input id="profile-password" type="password" class="gp-input mt-1" minlength="8" maxlength="200" autocomplete="new-password" />
             <label class="gl-peek"><input type="checkbox" data-peek="#profile-password" /> Show password</label>
-            <p class="gc-hint mt-3">What you write is saved to your login. Allaia sees your name, your email and how far you are in the course. She reads your answers only when you press share. <a class="underline underline-offset-4" href="https://allaiamedia.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
+            <p class="gc-hint mt-3">Everything you add is saved to your login: your answers, your journal, your routine and your birth details. Allaia can read it so she can help you. Nobody else in the program can. <a class="underline underline-offset-4" href="https://allaiamedia.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
           </div>
           <p id="profile-err" class="gl-err" role="alert"></p>
           <button class="gp-btn gp-btn-dark w-full" type="submit">Take me in</button>
@@ -871,7 +873,7 @@ const upgradeHref =
           <section id="panel-workbook" class="gp-panel" data-panel="workbook" hidden>
             <header class="gp-panel-head">
               <h2 class="gp-h2">My <span class="italic gp-accent">journal</span></h2>
-              <p class="gp-lead">Everything you write in your course is kept here. Nobody reads it unless you choose to share it. <span data-save-status>Saved on this device only.</span></p>
+              <p class="gp-lead">Everything you write in your course is kept here. Allaia can read it once you have a login, so she can help you. The other women cannot. <span data-save-status>Saved on this device only.</span></p>
               <div class="mt-6 flex flex-wrap gap-3">
                 <button class="gp-btn gp-btn-dark" type="button" id="wb-download">Download my journal</button>
                 <button class="gp-btn gp-btn-ghost" type="button" id="wb-print">Print</button>
@@ -1173,7 +1175,7 @@ const upgradeHref =
           <section id="panel-clients" class="gp-panel" data-panel="clients" hidden data-host-only>
             <header class="gp-panel-head">
               <h2 class="gp-h2">My <span class="italic gp-accent">clients</span></h2>
-              <p class="gp-lead">Invite a woman, see how far she is, and read what she shared before your session.</p>
+              <p class="gp-lead">Invite a woman, see how far she is, and read her work so you can help her.</p>
             </header>
             <form class="gp-card gcl-invite" id="invite-form">
               <h3 class="gp-h3">Invite a client</h3>
@@ -1206,9 +1208,8 @@ const upgradeHref =
                       <p class="gv-step"><b>1.</b> <span>Finish modules {ms[0].n} to {ms[ms.length - 1].n}. <a class="gp-link" href="#course">Open my course</a></span></p>
                       <div class="gv-step"><b>2.</b> <div>{x.prep.map((p) => (<><label for={`note-${p.id}`}>{p.q}</label><textarea id={`note-${p.id}`} class="gp-textarea mt-2" rows="3" data-note={p.id}></textarea></>))}</div></div>
                       <div class="gv-step"><b>3.</b> <div>
-                        <div data-login-only><p>Share your answers with me before we talk. I see what you wrote in this part{x.part === 1 ? ' and the signs in your birth chart' : ''}, and nothing else.</p>
-                          <div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="gp-btn gp-btn-dark" data-session-share={x.part}>Share part {x.part} with Allaia</button>
-                          <button type="button" class="gp-link" data-session-unshare={x.part} hidden>Stop sharing</button></div>
+                        <div data-login-only><p>Tell me when you have finished this part. I read everything you wrote before we talk.</p>
+                          <div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="gp-btn gp-btn-dark" data-session-share={x.part}>I am ready for session {x.n}</button></div>
                           <p class="gc-hint mt-2" data-share-state={x.part}></p></div>
                         <p data-no-login>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
                         <div class="mt-3 flex flex-wrap gap-2" data-no-login><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
@@ -2108,6 +2109,26 @@ const upgradeHref =
   .gc-pal span { display: inline-flex; align-items: center; gap: 0.6rem; }
   .gc-pal i { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(26,26,26,0.12); }
   .gc-pal { margin: 1.5rem 0; }
+
+  .gc-wheel { display: block; width: 100%; max-width: 460px; margin: 0 auto 1.5rem; }
+  .gc-wheel path { stroke: #fff; stroke-width: 3; cursor: pointer; transition: opacity 200ms; }
+  .gc-wheel path.is-on { stroke: var(--gold); }
+  .gc-wheel g:hover path { opacity: 0.75; }
+  .gc-wheel text { font: 600 16px "Inter", system-ui, sans-serif; text-anchor: middle; fill: #1A1A1A; pointer-events: none; }
+  .gc-wheel .gc-wheel-p { font-size: 17px; font-weight: 400; fill: #8E3D2F; }
+  .gc-wheel .gc-wheel-c { font: 400 32px "Instrument Serif", Georgia, serif; }
+  .gc-areas { display: grid; gap: 0.6rem; margin-top: 1.5rem; }
+  .gc-areas details { border-radius: 1.1rem; background: rgba(26,26,26,0.035); padding: 0 1.1rem; }
+  .gc-areas details[open] { background: var(--p); padding-bottom: 1.1rem; }
+  .gc-areas summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 60px; padding: 0.6rem 0; cursor: pointer; list-style: none; }
+  .gc-areas summary::-webkit-details-marker { display: none; }
+  .gc-areas summary b { display: block; font-weight: 600; }
+  .gc-areas summary small { color: #6A6056; }
+  .gc-areas summary em { font-style: normal; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; }
+  .gc-areas details > p { margin-bottom: 0.75rem; line-height: 1.6; }
+  .gcl-ready { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .gcl-ready span { padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.9rem; background: rgba(26,26,26,0.04); color: #6A6056; }
+  .gcl-ready .is-on { background: var(--p); color: #1A1A1A; font-weight: 600; }
 
   /* Logins and clients */
   body:not([data-host]) [data-host-only], body:not([data-login]) [data-login-only], body[data-login] [data-no-login] { display: none !important; }

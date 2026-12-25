@@ -48,7 +48,7 @@ Spoiled by the universe lives in `src/data/goddess-spoiled.ts`: the daily questi
 
 The Build your brand course lives in `src/data/goddess-brand-school.ts`: change a lesson, a question or an example there.
 
-Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for each part of the blueprint) and the creator bank in `src/data/goddess-bank.ts`. The chart is calculated in her browser (`src/scripts/natal.ts`, using astronomy-engine: tropical zodiac, whole sign houses), so it costs nothing to run and her birth details never leave her phone. The only signs that leave it are her big three, and only if she ticks "share my signs in the circle". The city list is `public/data/goddess-cities.json` (7,284 cities with time zones, from the city-timezones package, Natural Earth data).
+Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for each part of the blueprint) and the creator bank in `src/data/goddess-bank.ts`. The chart is calculated in her browser (`src/scripts/natal.ts`, using astronomy-engine: tropical zodiac, whole sign houses), so it costs nothing to run. Her birth details are saved with her login, where Allaia can see them. The community only sees her big three, and only if she ticks "share my signs in the circle". The city list is `public/data/goddess-cities.json` (7,284 cities with time zones, from the city-timezones package, Natural Earth data).
 
 Affirmations, rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. To add an affirmation, add a line to a theme in `affirmationThemes`; it joins the daily rotation by itself. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
 
@@ -68,11 +68,11 @@ The free plan covers a cohort comfortably. The wall and the circle are `api/comm
 
 - **My clients** (only you see it): type her name and level, copy the message, send it to her. The link works once, for 30 days. She chooses her own password. A code still works too, for the own-pace level.
 - **Her work** is saved to her login a few seconds after each change, and still on her device, so it works offline. Two devices are merged.
-- **What you see:** her name, email, level, how far she is, and the answers she shared for a session (1:1 with Allaia, step 3). Nothing else. She can stop sharing.
+- **Where it is saved:** in the Upstash database connected to your Vercel account, and a copy on her own device. Every client is told, before she creates her login, that you can read her work.
+- **What you see:** her name, email, level, how far she is, whether she is ready for a session, and with "Read her work" everything she added: birth details, chart, answers, journal, routine, check-ins and brand work.
 - **Forgot her password:** My clients, Manage, "She forgot her password". Send her the link. It works once, for 3 days.
 - **Removing a client**, or her deleting her own login, deletes her work and her community posts for good.
 - **You forgot yours:** in Upstash, open the data browser, delete the key `gca:host`, and create a new login with your host code and a different email address. Do it in one go, for the reason in step 4.
-- Birth details never go to the server. On a new device she enters them again.
 
 **Group calls** are hidden while `program.groupCalls` is `false` in `src/data/goddess-program.ts`. Set it to `true` when they start.
 
@@ -140,5 +140,5 @@ Every form on the site (newsletter, Goddess Creator Program waitlist, Goddess Cr
 ## The course: three parts, twelve modules
 
 - All the words are in `src/data/goddess-course.ts`. What Allaia believes, and the order things go in, is in `docs/GODDESS-VOICE.md`. Read it before changing a lesson.
-- The chart readings inside the course (strengths, weak spots, rituals, look) are in `src/data/goddess-chart-self.ts`. Her birth details stay on her device. Her signs are saved with her login, and Allaia sees them when she shares part 1.
+- The chart readings inside the course (strengths, weak spots, rituals, look) are in `src/data/goddess-chart-self.ts`. The life design chart is in `src/data/goddess-life-chart.ts`.
 - Never rename a step id or a journal id. Her saved answers hang on them.

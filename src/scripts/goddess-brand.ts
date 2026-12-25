@@ -205,7 +205,7 @@ export function initBrandSchool(ctx: Ctx) {
         </div>
         <form class="gp-card gp-school-work" id="school-form" autocomplete="off">
           <h3 class="gp-h3">Your answers</h3>
-          <p class="mt-1 text-sm text-ink-mute">Saved as you type. Messy is fine. Nobody sees these but you.</p>
+          <p class="mt-1 text-sm text-ink-mute">Saved as you type. Messy is fine. Only you and Allaia can see these.</p>
           <div class="mt-4 grid gap-4">${st.questions.map(field).join('')}</div>
           ${
             st.checks

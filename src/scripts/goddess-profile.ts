@@ -1,6 +1,6 @@
 // Goddess Creator Program — her profile and her natal chart, read as a brand.
 // The chart engine (and its astronomy library) loads only when it is needed.
-// Birth details stay in her browser; only the three sign numbers can reach
+// Birth details are saved with her login; only the three sign numbers can reach
 // the community, and only if she says so.
 import type { Birth, Chart, Placement } from './natal';
 

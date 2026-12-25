@@ -27,7 +27,7 @@ export type CourseStep =
   | (Base & { type: 'brand-lesson'; school: string })
   | (Base & { type: 'brand-answer'; school: string })
   // Read from her natal chart: who she is, her rituals, or how she is seen.
-  | (Base & { type: 'chart'; view: 'self' | 'rituals' | 'look'; intro: string })
+  | (Base & { type: 'chart'; view: 'self' | 'rituals' | 'life' | 'look'; intro: string })
   | (Base & { type: 'do'; body: string; link?: { href: string; label: string }; tasks?: string[] });
 
 export type CourseModule = { id: string; n: number; part: 1 | 2 | 3; title: string; promise: string; have: string; steps: CourseStep[] };
@@ -90,7 +90,7 @@ export const courseModules: CourseModule[] = [
         'My mother', 'My father', 'My childhood', 'My religion', 'My culture', 'School', 'My oldest friends', 'My partner', 'An ex', 'My work', 'Social media', 'Influencers I follow', 'The news', 'What people my age are supposed to have',
       ] },
       { id: 'm1-check', type: 'check', title: 'A quick check', q: 'You see a woman online with a slow life by the sea, and you want it. What do you do first?', options: ['Start planning to move, because it felt so strong', 'Ask yourself if you would still want it if nobody could see it', 'Tell yourself it is not for someone like you'], right: 1, why: 'The feeling is worth listening to. It might be your path, or it might be a very good video. You only find out by checking inside.' },
-      { id: 'm1-journal', type: 'journal', title: 'Yours, or handed to you?', min: 10, intro: 'Be honest. Nobody sees this unless you share it. Go gently, and if something feels too heavy to hold alone, stop there and talk to someone you trust or a professional.', prompts: [
+      { id: 'm1-journal', type: 'journal', title: 'Yours, or handed to you?', min: 10, intro: 'Be honest. Allaia can read this so she can help you, and nobody else can. Go gently, and if something feels too heavy to hold alone, stop there and talk to someone you trust or a professional.', prompts: [
         { id: 'c-m1-story', q: 'What have you been telling yourself about who you are?', hint: 'I am not the kind of woman who. I always. I never.' },
         { id: 'c-m1-handed', q: 'What do you want, or believe, that might not be yours? Who did it come from?', hint: 'The job, the timeline, the body, the kind of love, the idea of a perfect life.' },
         { id: 'w1-gap', q: 'What is the biggest difference between how you live today and how you want to live?' },
@@ -280,6 +280,7 @@ export const courseModules: CourseModule[] = [
         { id: 'money', label: 'Money', hint: 'How safe and how free you feel' },
         { id: 'joy', label: 'Joy and spirit', hint: 'Play, pleasure, prayer, beauty' },
       ] },
+      { id: 'm5-life', type: 'chart', view: 'life', title: 'Your life design chart', min: 10, intro: 'Your whole life in twelve areas, read from your natal chart. Each one tells you how you are made to live it. Tap an area, read it, and write what you are designing there. You do not have to fill in all twelve today.' },
       { id: 'm5-journal', type: 'journal', title: 'What she changes first', min: 10, intro: 'Dream first. Then look at your two lowest areas, and choose what is different by the end of January.', prompts: [
         { id: 'c-m5-love', q: 'What would a life you never need a vacation from look like? Where in the world is it?' },
         { id: 'c-m5-one', q: 'The first area I am changing, and what it looks like when it is a 9.' },

@@ -1,5 +1,5 @@
 // Goddess Creator Program — Allaia's page: invite clients, see how far they
-// are, and read the answers they chose to share before a 1:1.
+// are, and read their work to help them.
 import { call } from './goddess-sync';
 
 type Client = { uid: string; name: string; email: string; tier: string; created: number; seen: number; progress: { pct: number; module: string } | null; shared: { part: number; at: number; items: { q: string; a: string }[] }[] };
@@ -10,7 +10,7 @@ const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 const day = (t: number) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const ago = (t: number) => { const d = Math.floor((Date.now() - t) / 86_400_000); return d < 1 ? 'in the last day' : d === 1 ? 'yesterday' : `${d} days ago`; };
 
-export function initClients(ctx: { tiers: Record<string, { name: string }>; parts: { n: number; title: string }[]; toast: (m: string) => void; copy: (t: string) => void }) {
+export function initClients(ctx: { tiers: Record<string, { name: string }>; parts: { n: number; title: string }[]; record: (work: unknown) => { title: string; items: { q: string; a: string }[] }[]; toast: (m: string) => void; copy: (t: string) => void }) {
   const root = $('#clients-list');
   const out = $('#invite-out');
   const link = (kind: string, token: string) => `${location.origin}/program#${kind}/${token}`;
@@ -36,12 +36,9 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
         <div class="gcl-head"><div class="min-w-0"><h4 class="gp-h3">${esc(c.name)}</h4><p class="gc-hint truncate">${esc(c.email)}</p></div><p class="gc-hint">Here ${ago(c.seen)}</p></div>
         <div class="gc-total mt-3"><div class="gc-bar" aria-hidden="true"><span style="width:${Number(c.progress?.pct) || 0}%"></span></div><span>${Number(c.progress?.pct) || 0}%</span></div>
         <p class="gc-hint">${esc(c.progress?.module || 'Not started yet')}</p>
-        <div class="gcl-parts">${ctx.parts.map((p) => {
-          const s = c.shared.find((x) => x.part === p.n);
-          return s
-            ? `<details class="gcl-part gc-p${p.n}"><summary><b>Part ${p.n}: ${esc(p.title)}</b><small>Shared ${day(s.at)} · Read</small></summary><dl>${s.items.map((i) => `<dt>${esc(i.q)}</dt><dd>${esc(i.a)}</dd>`).join('')}</dl></details>`
-            : `<p class="gcl-part is-empty"><b>Part ${p.n}: ${esc(p.title)}</b><small>Not shared yet</small></p>`;
-        }).join('')}</div>
+        <p class="gcl-ready">${ctx.parts.map((p) => { const r = c.shared.find((x) => x.part === p.n); return `<span class="${r ? 'is-on gc-p' + p.n : ''}">${r ? `Ready for session ${p.n} · ${day(r.at)}` : `Session ${p.n}: not ready yet`}</span>`; }).join('')}</p>
+        <button type="button" class="gp-btn gp-btn-dark mt-4" data-read>Read her work</button>
+        <div class="gcl-parts" data-work aria-live="polite"></div>
         <details class="gcl-more"><summary>Manage</summary>
           <label class="gp-label mt-3 block" for="lv-${c.uid}">Level</label><select id="lv-${c.uid}" class="gp-input mt-1" data-level>${levels(c.tier)}</select>
           <div class="mt-4 flex flex-wrap gap-2"><button type="button" class="gp-btn gp-btn-ghost gp-btn-sm" data-newpass>She forgot her password</button><button type="button" class="gp-btn gp-btn-ghost gp-btn-sm" data-remove>Remove her</button></div>
@@ -75,6 +72,16 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
     if (t.dataset.uninvite) return void attempt(async () => { await call({ action: 'uninvite', id: t.dataset.uninvite! }); load(); });
     const c = clients.find((x) => x.uid === t.closest<HTMLElement>('[data-client]')?.dataset.client);
     if (!c) return;
+    if (t.dataset.read !== undefined) attempt(async () => {
+      const box = $('[data-work]', t.closest('[data-client]')!);
+      if (box.innerHTML) { box.innerHTML = ''; t.textContent = 'Read her work'; return; }
+      t.textContent = 'Opening';
+      try {
+        const { data } = await call({ action: 'client', uid: c.uid });
+        const work = data ? ctx.record(JSON.parse(data)) : [];
+        box.innerHTML = work.length ? work.map((x, i) => `<details class="gcl-part gc-p${(i % 3) + 1}"><summary><b>${esc(x.title)}</b><small>${x.items.length} ${x.items.length === 1 ? 'answer' : 'answers'} · Read</small></summary><dl>${x.items.map((n) => `<dt>${esc(n.q)}</dt><dd>${esc(n.a)}</dd>`).join('')}</dl></details>`).join('') : '<p class="gc-hint">She has not written anything yet.</p>';
+      } finally { t.textContent = box.innerHTML ? 'Close her work' : 'Read her work'; }
+    });
     if (t.dataset.newpass !== undefined) attempt(async () => {
       const r = await call({ action: 'newpassword', uid: c.uid });
       showLink(`A new password for ${c.name}`, `Hi ${c.name},\n\nOpen this link to choose a new password. All your work is still there:\n\n${link('reset', r.token)}\n\nLove, Allaia`, r.days);

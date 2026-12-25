@@ -20,9 +20,10 @@ type Session = { n: number; part: number; title: string; about: string; prep: { 
 type Ctx = {
   data: { parts: { n: number; title: string; line: string }[]; modules: CourseModule[]; sessions: Session[] };
   school: SchoolStep[];
-  chart: { self: SelfRead[]; signs: Record<string, any>[]; rituals: Record<string, string> };
+  chart: { self: SelfRead[]; signs: Record<string, any>[]; rituals: Record<string, string>; areas: { short: string; title: string; q: string }[]; lifeSigns: string[]; lifePlanets: Record<string, string> };
   get: () => { chartText?: string; course?: CourseState; notes: Record<string, string>; checks: Record<string, boolean>; brand: Record<string, string>; school?: School; tier?: string; myAffirmations?: string[]; profile: { name: string } };
   save: () => void;
+  noteTitle: (id: string) => string;
   toast: (m: string) => void;
   copy: (t: string) => void;
   hasHabit: (t: string) => boolean;
@@ -48,9 +49,12 @@ export function initCourse(ctx: Ctx) {
   let qi = 0; // the question showing in a quiz
   let reps = 0; // times she said the affirmation
 
-  const st = (): CourseState => (ctx.get().course ||= { done: {}, quiz: {}, picks: {}, rate: {} });
-  const note = (id: string) => (ctx.get().notes[id] || '').trim();
-  const answers = () => (ctx.get().school ||= { step: 0, a: {}, checks: {} }).a;
+  // peek: Allaia reading a client's work, with the same code that shows her own.
+  let peek: ReturnType<Ctx['get']> | null = null;
+  const get = () => peek || ctx.get();
+  const st = (): CourseState => (get().course ||= { done: {}, quiz: {}, picks: {}, rate: {} });
+  const note = (id: string) => (get().notes[id] || '').trim();
+  const answers = () => (get().school ||= { step: 0, a: {}, checks: {} }).a;
   const schoolStep = (id: string) => ctx.school.find((s) => s.id === id)!;
   const minutes = (m: CourseModule) => m.steps.reduce((n, s) => n + (s.min || 1), 0);
 
@@ -65,17 +69,37 @@ export function initCourse(ctx: Ctx) {
       case 'compose': return s.parts.every((p) => note(p.id));
       case 'rate': return s.areas.every((a) => st().rate[a.id]);
       case 'habits': return s.groups.some((g) => g.items.some(ctx.hasHabit));
-      case 'brand-answer': return !!(ctx.get().brand[schoolStep(s.school).output.field] || '').trim();
+      case 'brand-answer': return !!(get().brand[schoolStep(s.school).output.field] || '').trim();
       case 'affirm': return !!st().done[s.id] || reps >= 3;
-      case 'do': return !s.tasks || s.tasks.every((_, i) => ctx.get().checks[`${s.id}-${i}`]);
+      case 'do': return !s.tasks || s.tasks.every((_, i) => get().checks[`${s.id}-${i}`]);
       case 'chart': return !!chart();
       default: return true;
     }
   }
   /** Her signs, or null before she adds her birth details. */
-  function chart() { const c = chartSigns(ctx.get().chartText); return c.Sun == null ? null : c; }
+  function chart() { const c = chartSigns(get().chartText); return c.Sun == null ? null : c; }
+  /** Her twelve areas, counted from her rising sign, or her Sun without a birth time. */
+  function lifeRead() {
+    const c = chart();
+    if (!c) return [];
+    const first = c.Rising ?? c.Sun;
+    return ctx.chart.areas.map((a, i) => {
+      const sign = (first + i) % 12;
+      return { ...a, n: i + 1, sign, planets: Object.keys(ctx.chart.lifePlanets).filter((p) => c[p] === sign) };
+    });
+  }
+  const PG: Record<string, string> = { Sun: '☉', Moon: '☽', Mercury: '☿', Venus: '♀', Mars: '♂', Jupiter: '♃', Saturn: '♄' };
+  function lifeWheel() {
+    const at = (deg: number, r: number) => { const a = ((deg - 90) * Math.PI) / 180; return `${(210 + r * Math.cos(a)).toFixed(1)} ${(210 + r * Math.sin(a)).toFixed(1)}`; };
+    const tint = ['#FBE3E6', '#FCE9D6', '#FDF0CF', '#E6F0E4', '#DDEBF3', '#E9E1F5'];
+    return `<svg class="gc-wheel" viewBox="0 0 420 420" aria-hidden="true">${lifeRead().map((a, i) => {
+      const d = i * 30, [x, y] = at(d + 15, 152).split(' ');
+      return `<g data-c-area="${a.n}"><path d="M${at(d, 74)} L${at(d, 206)} A206 206 0 0 1 ${at(d + 30, 206)} L${at(d + 30, 74)} A74 74 0 0 0 ${at(d, 74)}Z" fill="${tint[i % 6]}" class="${note(`c-ld-${a.n}`) ? 'is-on' : ''}"/>
+        <text x="${x}" y="${y}">${esc(a.short)}</text><text x="${x}" y="${Number(y) + 20}" class="gc-wheel-p">${a.planets.map((p) => PG[p] + '\uFE0E').join(' ')}</text></g>`;
+    }).join('')}<text x="210" y="205" class="gc-wheel-c">My life</text><text x="210" y="230">2027</text></svg>`;
+  }
   type Read = { k: string; t: string; p: string };
-  function chartRead(view: 'self' | 'rituals' | 'look'): Read[] {
+  function chartRead(view: 'self' | 'rituals' | 'life' | 'look'): Read[] {
     const c = chart();
     if (!c) return [];
     const self = (i: number) => ctx.chart.self[i];
@@ -142,7 +166,7 @@ export function initCourse(ctx: Ctx) {
               <span class="gc-go">${full ? 'Review' : now ? (started() ? 'Continue' : 'Start') : d ? 'Continue' : 'Open'}</span>
             </a></li>`;
           }).join('')}</ol>
-          ${ctx.get().tier === 'inner' ? `<a class="gc-session" href="#vip"><b>1:1 session ${p.n} with Allaia</b><span>${ctx.get().checks[`vip-call-${p.n}`] ? 'Done' : `After module ${ms[ms.length - 1].n}`}</span></a>` : ''}
+          ${get().tier === 'inner' ? `<a class="gc-session" href="#vip"><b>1:1 session ${p.n} with Allaia</b><span>${get().checks[`vip-call-${p.n}`] ? 'Done' : `After module ${ms[ms.length - 1].n}`}</span></a>` : ''}
         </section>`;
       }).join('')}`;
   }
@@ -150,7 +174,7 @@ export function initCourse(ctx: Ctx) {
   // --------------------------------------------------------- one screen
   const noteField = (p: { id: string; q: string; hint?: string }) => `
     <div class="gc-field"><label for="cn-${p.id}">${esc(p.q)}</label>${p.hint ? `<p class="gc-hint">${esc(p.hint)}</p>` : ''}
-    <textarea id="cn-${p.id}" class="gp-textarea" rows="5" data-note="${p.id}" placeholder="Write here">${esc(ctx.get().notes[p.id] || '')}</textarea></div>`;
+    <textarea id="cn-${p.id}" class="gp-textarea" rows="5" data-note="${p.id}" placeholder="Write here">${esc(get().notes[p.id] || '')}</textarea></div>`;
 
   function body(s: CourseStep): string {
     switch (s.type) {
@@ -193,7 +217,7 @@ export function initCourse(ctx: Ctx) {
 
       case 'compose':
         return `<p class="gc-intro">${esc(s.intro)}</p>
-          ${s.parts.map((p) => `<div class="gc-field"><label for="cn-${p.id}">${esc(p.label)}</label><input id="cn-${p.id}" class="gp-input" maxlength="140" data-note="${p.id}" value="${esc(ctx.get().notes[p.id] || '')}" placeholder="${esc(p.placeholder)}" /></div>`).join('')}
+          ${s.parts.map((p) => `<div class="gc-field"><label for="cn-${p.id}">${esc(p.label)}</label><input id="cn-${p.id}" class="gp-input" maxlength="140" data-note="${p.id}" value="${esc(get().notes[p.id] || '')}" placeholder="${esc(p.placeholder)}" /></div>`).join('')}
           <div class="gc-compose" aria-live="polite"><p class="gc-kicker">${esc(s.lead)}</p><p data-c-composed>${esc(declaration(s.kind)) || 'Your sentence appears here.'}</p></div>`;
 
       case 'affirm': {
@@ -201,7 +225,7 @@ export function initCourse(ctx: Ctx) {
         return `<div class="gc-affirm"><p class="gc-affirm-text">${esc(s.text)}</p><p class="gc-hint">${esc(s.note)}</p>
           <div class="gc-reps" aria-hidden="true">${[0, 1, 2].map((i) => `<span class="${i < n ? 'is-on' : ''}"></span>`).join('')}</div>
           ${n < 3 ? `<button type="button" class="gp-btn gp-btn-dark" data-c-said>${['I said it', 'Again', 'One more time'][n]}</button>` : '<p class="gc-count" role="status">Beautiful. That one is yours.</p>'}
-          <button type="button" class="gp-link" data-c-keep="${esc(s.text)}">${(ctx.get().myAffirmations || []).includes(s.text) ? 'Saved in my affirmations' : 'Save to my affirmations'}</button></div>`;
+          <button type="button" class="gp-link" data-c-keep="${esc(s.text)}">${(get().myAffirmations || []).includes(s.text) ? 'Saved in my affirmations' : 'Save to my affirmations'}</button></div>`;
       }
 
       case 'rate': {
@@ -227,13 +251,13 @@ export function initCourse(ctx: Ctx) {
 
       case 'brand-answer': {
         const b = schoolStep(s.school);
-        const val = (id: string) => answers()[`${b.id}.${id}`] || (b.id === 'her' && id === 'becoming' ? ctx.get().notes['w1-her'] || '' : '');
+        const val = (id: string) => answers()[`${b.id}.${id}`] || (b.id === 'her' && id === 'becoming' ? get().notes['w1-her'] || '' : '');
         return `<p class="gc-intro">Answer what you can. Then write the one line at the bottom. That line is what you keep.</p>
           ${b.questions.map((q) => `<div class="gc-field"><label for="cs-${q.id}">${esc(q.q)}</label>${q.hint ? `<p class="gc-hint">${esc(q.hint)}</p>` : ''}${
             q.long ? `<textarea id="cs-${q.id}" class="gp-textarea" rows="3" data-c-sq="${b.id}.${q.id}">${esc(val(q.id))}</textarea>`
               : `<input id="cs-${q.id}" class="gp-input" data-c-sq="${b.id}.${q.id}" value="${esc(val(q.id))}" />`}</div>`).join('')}
           <div class="gc-keep"><label for="cs-out">${esc(b.output.label)}</label><p class="gc-hint">Fill in the blanks: ${lineBreaks(b.output.formula)}</p>
-            <textarea id="cs-out" class="gp-textarea" rows="3" data-c-out="${b.output.field}" placeholder="${esc('For example: ' + b.output.placeholder)}">${esc(ctx.get().brand[b.output.field] || '')}</textarea></div>
+            <textarea id="cs-out" class="gp-textarea" rows="3" data-c-out="${b.output.field}" placeholder="${esc('For example: ' + b.output.placeholder)}">${esc(get().brand[b.output.field] || '')}</textarea></div>
           <p class="gc-saved">Stuck? <a class="gp-link" href="#brand">Build your brand</a> has more help, and can draft it with AI.</p>`;
       }
 
@@ -241,6 +265,14 @@ export function initCourse(ctx: Ctx) {
         const c = chart();
         if (!c) return `<p class="gc-intro">${esc(s.intro)}</p><div class="gc-read"><p>Add your date, time and place of birth once, and your reading appears here. If you do not know the time, ask your mother or check your birth certificate. You can start without it.</p></div>
           <a class="gp-btn gp-btn-dark" href="#profile">Add my birth details</a><p class="gc-saved">When you are done, use the button at the top to come back here.</p>`;
+        if (s.view === 'life') {
+          const loud = lifeRead().filter((a) => a.planets.length).sort((a, b) => b.planets.length - a.planets.length).slice(0, 3);
+          return `<p class="gc-intro">${esc(s.intro)}</p>${lifeWheel()}
+            <div class="gc-why"><b>Start with ${loud.map((a) => esc(a.title.toLowerCase())).join(loud.length > 2 ? ', then ' : ' and ')}.</b><p>This is where your chart is the busiest, so this is where a change will be felt the most.</p></div>
+            <div class="gc-areas">${lifeRead().map((a) => `<details data-area="${a.n}"><summary><span><b>${esc(a.title)}</b><small>${SIGN_NAMES[a.sign]}${a.planets.length ? ' · ' + a.planets.join(', ') : ''}</small></span><em>${note(`c-ld-${a.n}`) ? 'Written' : 'Open'}</em></summary>
+              <p>${esc(ctx.chart.lifeSigns[a.sign])}</p>${a.planets.map((p) => `<p>${esc(ctx.chart.lifePlanets[p])}</p>`).join('')}${noteField({ id: `c-ld-${a.n}`, q: a.q })}</details>`).join('')}</div>
+            <p class="gc-saved">Saves as you type. You can find it again in My journal.${c.Rising == null ? ' Without your time of birth, the areas are counted from your Sun sign. <a class="gp-link" href="#profile">Add your time</a> for your exact chart.' : ''}</p>`;
+        }
         const pal = s.view === 'look' ? ctx.chart.signs[c.Rising ?? c.Venus].palette as [string, string][] : null;
         return `<p class="gc-intro">${esc(s.intro)}</p>
           <div class="gc-points">${chartRead(s.view).map((r) => `<section><p class="gc-kicker">${esc(r.t)}</p><h3>${esc(r.k)}</h3><p>${esc(r.p)}</p></section>`).join('')}</div>
@@ -252,7 +284,7 @@ export function initCourse(ctx: Ctx) {
       case 'do':
         return `<div class="gc-read"><p>${esc(s.body)}</p></div>
           ${s.link ? `<a class="gp-btn gp-btn-dark" href="${s.link.href}">${esc(s.link.label)}</a>` : ''}
-          ${s.tasks ? `<ul class="gp-checks gc-tasks">${s.tasks.map((t, i) => `<li><label><input type="checkbox" data-check="${s.id}-${i}"${ctx.get().checks[`${s.id}-${i}`] ? ' checked' : ''} /><span>${esc(t)}</span></label></li>`).join('')}</ul>` : ''}`;
+          ${s.tasks ? `<ul class="gp-checks gc-tasks">${s.tasks.map((t, i) => `<li><label><input type="checkbox" data-check="${s.id}-${i}"${get().checks[`${s.id}-${i}`] ? ' checked' : ''} /><span>${esc(t)}</span></label></li>`).join('')}</ul>` : ''}`;
     }
   }
 
@@ -307,10 +339,10 @@ export function initCourse(ctx: Ctx) {
         ? `<p class="gc-intro">You skipped ${left.length === 1 ? 'one step' : `${left.length} steps`}. Do ${left.length === 1 ? 'it' : 'them'} now, or carry on and come back later.</p>
            <ul class="gc-left">${left.map(({ s, i }) => `<li><a href="${href(m, i)}"><span>${esc(s.title)}</span><small>${KIND[s.type]}</small></a></li>`).join('')}</ul>`
         : `<p class="gc-intro">${esc(m.have)}</p>`}
-      ${lastOfPart && !left.length ? `<p class="gc-key">That was part ${p.n}. ${esc(p.title)}.${ctx.get().tier === 'inner' ? ' Now it is time for your session with Allaia.' : ''}</p>` : ''}
+      ${lastOfPart && !left.length ? `<p class="gc-key">That was part ${p.n}. ${esc(p.title)}.${get().tier === 'inner' ? ' Now it is time for your session with Allaia.' : ''}</p>` : ''}
       <div class="gc-end-act">
-        ${lastOfPart && ctx.get().tier === 'inner' ? `<a class="gp-btn ${left.length ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="#vip">Prepare session ${m.part} with Allaia</a>` : ''}
-        ${next ? `<a class="gp-btn ${left.length || (lastOfPart && ctx.get().tier === 'inner') ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="${openHref(next)}">Go to module ${next.n}: ${esc(next.title)}</a>` : '<a class="gp-btn gp-btn-dark" href="#workbook">Read my journal</a>'}
+        ${lastOfPart && get().tier === 'inner' ? `<a class="gp-btn ${left.length ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="#vip">Prepare session ${m.part} with Allaia</a>` : ''}
+        ${next ? `<a class="gp-btn ${left.length || (lastOfPart && get().tier === 'inner') ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="${openHref(next)}">Go to module ${next.n}: ${esc(next.title)}</a>` : '<a class="gp-btn gp-btn-dark" href="#workbook">Read my journal</a>'}
         <a class="gp-link" href="#course">All modules</a>
       </div></div></div>`;
     $('.gc-title', root).focus({ preventScroll: true });
@@ -377,7 +409,7 @@ export function initCourse(ctx: Ctx) {
       repaint();
       $('[data-c-said]', root)?.focus({ preventScroll: true });
     } else if (d.cKeep) {
-      const mine = (ctx.get().myAffirmations ||= []);
+      const mine = (get().myAffirmations ||= []);
       if (!mine.includes(d.cKeep)) { mine.unshift(d.cKeep); ctx.save(); ctx.affirmed(); ctx.toast('Saved to your affirmations'); }
       t.textContent = 'Saved in my affirmations';
     }
@@ -385,8 +417,8 @@ export function initCourse(ctx: Ctx) {
   root.addEventListener('input', (e) => {
     const el = e.target as HTMLInputElement;
     if (el.dataset.cSq) { answers()[el.dataset.cSq] = el.value; ctx.save(); }
-    if (el.dataset.cOut) { ctx.get().brand[el.dataset.cOut] = el.value; ctx.save(); ctx.onBrandChange(); }
-    if (el.dataset.note) ctx.get().notes[el.dataset.note] = el.value;
+    if (el.dataset.cOut) { get().brand[el.dataset.cOut] = el.value; ctx.save(); ctx.onBrandChange(); }
+    if (el.dataset.note) get().notes[el.dataset.note] = el.value;
     const s = mod?.steps[idx];
     if (s?.type === 'compose') $('[data-c-composed]', root).textContent = declaration(s.kind) || 'Your sentence appears here.';
     syncNext();
@@ -413,7 +445,7 @@ export function initCourse(ctx: Ctx) {
       const n = ms.filter(isDone).length;
       return `<li><a href="${openHref(ms.find((m) => !isDone(m)) || ms[0])}" class="gc-partcard gc-p${p.n}"><span class="gc-kicker">Part ${p.n}</span><b>${esc(p.title)}</b><small>${n} of ${ms.length} modules done</small><span class="gc-bar" aria-hidden="true"><span style="width:${pct(ms)}%"></span></span></a></li>`;
     }).join('');
-    const next = sessions.find((x) => !ctx.get().checks[`vip-call-${x.n}`]);
+    const next = sessions.find((x) => !get().checks[`vip-call-${x.n}`]);
     $('#home-session').innerHTML = next
       ? `<h3 class="gp-h3">Your next 1:1 with Allaia</h3><p class="gc-home-p"><b>Session ${next.n}: ${esc(next.title)}.</b> ${esc(next.about)}</p><a class="gp-btn gp-btn-ghost" href="#vip">Prepare for it</a>`
       : `<h3 class="gp-h3">Your 1:1 with Allaia</h3><p class="gc-home-p">All three sessions are done. Your notes are still here.</p><a class="gp-btn gp-btn-ghost" href="#vip">Open my notes</a>`;
@@ -427,13 +459,14 @@ export function initCourse(ctx: Ctx) {
     for (const m of modules.filter((x) => x.part === part)) for (const s of m.steps) {
       if (s.type === 'journal') s.prompts.forEach((p) => add(p.q, note(p.id)));
       if (s.type === 'chart' && s.view === 'self' && chart()) {
-        add('Her chart', ctx.get().chartText);
+        add('Her chart', get().chartText);
         chartRead('self').forEach((r) => add(`${r.k} (${r.t})`, r.p));
       }
+      if (s.type === 'chart' && s.view === 'life') ctx.chart.areas.forEach((a, i) => add(`Life design: ${a.title}`, note(`c-ld-${i + 1}`)));
       if (s.type === 'pick') add(s.title, (st().picks[s.id] || []).join(', '));
       if (s.type === 'compose') add(s.lead, declaration(s.kind));
       if (s.type === 'rate') add(s.title, s.areas.filter((a) => st().rate[a.id]).map((a) => `${a.label}: ${st().rate[a.id]}`).join('\n'));
-      if (s.type === 'brand-answer') { const b = schoolStep(s.school); add(b.output.label, ctx.get().brand[b.output.field]); }
+      if (s.type === 'brand-answer') { const b = schoolStep(s.school); add(b.output.label, get().brand[b.output.field]); }
       if (s.type === 'quiz' && answered(s)) {
         const tally: Record<string, number> = {};
         st().quiz[s.id].forEach((v, i) => { const to = s.questions[i].options[v].to; tally[to] = (tally[to] || 0) + 1; });
@@ -443,14 +476,49 @@ export function initCourse(ctx: Ctx) {
     sessions.find((x) => x.part === part)!.prep.forEach((p) => add(p.q, note(p.id)));
     return out;
   }
+  /** Everything in one client's saved work, for Allaia's page. */
+  function record(work: any): { title: string; items: { q: string; a: string }[] }[] {
+    peek = { notes: {}, checks: {}, brand: {}, profile: { name: '' }, ...work, course: { done: {}, quiz: {}, picks: {}, rate: {}, ...work?.course } };
+    try {
+      const w = peek as any;
+      const used = new Set([...modules.flatMap((m) => m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts.map((p) => p.id) : s.type === 'compose' ? s.parts.map((p) => p.id) : []))), ...sessions.flatMap((x) => x.prep.map((p) => p.id)), ...ctx.chart.areas.map((_, i) => `c-ld-${i + 1}`)]);
+      const list = (o: any) => Object.entries(o || {}).filter(([, v]) => typeof v === 'string' && v.trim()).map(([q, a]) => ({ q, a: a as string }));
+      const b = w.birth;
+      // Lists and forms from the tools, written out as "name: value" lines.
+      const flat = (v: any): string => (v == null || v === '' ? '' : Array.isArray(v) ? v.map(flat).filter(Boolean).join('\n') : typeof v === 'object' ? Object.entries(v).filter(([k]) => k !== 'id').map(([k, x]) => { const t = flat(x); return t && `${k}: ${t}`; }).filter(Boolean).join(', ') : String(v));
+      const rest = (title: string, ...from: [string, any][]) => ({ title, items: from.map(([q, v]) => ({ q, a: flat(v) })).filter((i) => i.a) });
+      const days = Object.entries(w.checkin || {}).sort(([x], [y]) => (x < y ? 1 : -1)).slice(0, 14) as [string, Record<string, unknown>][];
+      return [
+        rest('About her', ['Who she is becoming', w.profile?.becoming], ['Instagram', w.profile?.handle]),
+        { title: 'Birth details and chart', items: [
+          ...(b ? [{ q: 'Born', a: `${b.date}${b.time ? ', ' + b.time : ', time not known'}, ${b.place}` }] : []),
+          ...(w.chartText ? [{ q: 'Her chart', a: w.chartText }] : []),
+          ...lifeRead().map((a) => ({ q: a.title, a: `${SIGN_NAMES[a.sign]}${a.planets.length ? ' with ' + a.planets.join(', ') : ''}. ${ctx.chart.lifeSigns[a.sign]}` })),
+        ] },
+        ...parts.map((p) => ({ title: `Part ${p.n}: ${p.title}`, items: summary(p.n) })),
+        { title: 'Her brand work', items: [...list(w.brand), ...list(w.school?.a)].map((i) => ({ ...i, q: i.q.replace(/[._-]/g, ' ') })) },
+        { title: 'Her daily routine', items: Object.entries(w.routines || {}).filter(([, v]) => (v as string[]).length).map(([q, v]) => ({ q, a: (v as string[]).join('\n') })) },
+        { title: 'Her last check-ins', items: days.map(([q, v]) => ({ q, a: Object.entries(v || {}).filter(([, x]) => x !== '' && x != null).map(([k, x]) => `${k}: ${x}`).join(', ') })).filter((i) => i.a) },
+        { title: 'Her own affirmations', items: (w.myAffirmations || []).length ? [{ q: 'Saved', a: w.myAffirmations.join('\n') }] : [] },
+        rest('Her results, wishes and brand deals', ['Results', w.results], ['Wishes', w.wishes], ['What she received', w.spoils], ['Brand deals', w.deals], ['Media kit', w.kit], ['Rituals done', w.ritualLog]),
+        { title: 'Other journal pages', items: list(w.notes).filter((i) => !used.has(i.q)).map((i) => ({ q: ctx.noteTitle(i.q), a: i.a })) },
+      ].filter((x) => x.items.length);
+    } finally { peek = null; }
+  }
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-session-copy]');
     if (!b) return;
     const part = Number(b.dataset.sessionCopy);
     const items = summary(part);
     if (!items.length) return ctx.toast('Nothing written yet. Do the modules first.');
-    ctx.copy([`${ctx.get().profile.name || 'Me'} · Part ${part}: ${parts.find((p) => p.n === part)!.title}`, ...items.map((i) => `${i.q}\n${i.a}`)].join('\n\n'));
+    ctx.copy([`${get().profile.name || 'Me'} · Part ${part}: ${parts.find((p) => p.n === part)!.title}`, ...items.map((i) => `${i.q}\n${i.a}`)].join('\n\n'));
   });
 
-  return { open, renderHome, summary, progress: () => ({ pct: pct(modules), module: allDone() ? 'Finished' : `Module ${resume().m.n}: ${resume().m.title}` }), close: () => { mod = null; document.body.classList.remove('is-studying'); }, continueHref: () => { const r = resume(); return href(r.m, r.i); } };
+  root.addEventListener('click', (e) => {
+    const n = (e.target as Element).closest<SVGElement>('[data-c-area]')?.dataset.cArea;
+    const d = n && $<HTMLDetailsElement>(`[data-area="${n}"]`, root);
+    if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); $('summary', d).focus({ preventScroll: true }); }
+  });
+
+  return { open, renderHome, summary, record, progress: () => ({ pct: pct(modules), module: allDone() ? 'Finished' : `Module ${resume().m.n}: ${resume().m.title}` }), close: () => { mod = null; document.body.classList.remove('is-studying'); }, continueHref: () => { const r = resume(); return href(r.m, r.i); } };
 }

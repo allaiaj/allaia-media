@@ -11,8 +11,8 @@ export type SyncStatus = 'none' | 'saved' | 'saving' | 'offline' | 'signedout';
 const ACCT = 'gcp:acct';
 const BASE = 'gcp:base';
 const OUT = 'gcp:out'; // signed out while offline: tell the server next time
-// Stays on the device: her access, and her birth details (we promise that).
-const LOCAL_ONLY = ['tier', 'host', 'code', 'birth', 'memberId', 'circleStamp'];
+// Stays on the device: her access. Everything else she adds is saved to her login.
+const LOCAL_ONLY = ['tier', 'host', 'code', 'memberId', 'circleStamp'];
 
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 const isObj = (x: any) => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -73,8 +73,8 @@ export async function call(body?: Record<string, unknown>, opts: RequestInit = {
 
 export function initSync(ctx: {
   get: () => Work;
-  /** Take in merged work. fresh: nothing on this device belongs to her. */
-  replace: (work: Work, fresh?: boolean) => void;
+  /** Take in merged work. */
+  replace: (work: Work) => void;
   progress: () => { pct: number; module: string };
   onStatus: (s: SyncStatus) => void;
 }) {
@@ -141,7 +141,7 @@ export function initSync(ctx: {
     if (known) take(l);
     else {
       // The account wins where both have something. What only this device has is added.
-      if (!keepLocal) ctx.replace(theirs || {}, true);
+      if (!keepLocal) ctx.replace(theirs || {});
       else if (theirs) ctx.replace(merge({}, theirs, pick(ctx.get())));
       agree(l.rev, theirs || {});
     }

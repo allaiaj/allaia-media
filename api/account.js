@@ -5,8 +5,8 @@
 //                            and for Allaia: clients, invite, uninvite,
 //                            newpassword, tier, remove
 //
-// Her work is private to her. Allaia sees her name, level, how far she is, and
-// the answers she chose to share. Nothing here returns anyone else's saved work.
+// Allaia (the one host login) can open a client's saved work, to help her. The
+// app and the privacy page tell every client so. No client can see another's.
 import { who, TIERS } from '../src/data/goddess-access.js';
 import {
   configured, redis, json, fail, sha256, newToken, newUid, emailKey, memberOf, toObj, hashPassword, checkPassword,
@@ -248,6 +248,11 @@ async function act(request, b) {
   const uid = cleanUid(b.uid);
   const [name, email, host] = uid ? (await redis([['HMGET', `gca:user:${uid}`, 'name', 'email', 'host']]))[0] : [];
   if (!email || host === '1') return fail(404, 'gone', 'That client is not here any more.');
+
+  if (b.action === 'client') {
+    const [data] = await redis([['HGET', `gca:state:${uid}`, 'data']]);
+    return json({ data: data || null });
+  }
 
   if (b.action === 'newpassword') {
     const token = newToken();

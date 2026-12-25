@@ -269,5 +269,5 @@ export const elementStyles: Record<string, { title: string; body: string }> = {
 export const chartNotes = {
   houses: 'Houses use the whole sign system: your rising sign is your first house, the next sign your second, and so on.',
   noTime: 'Without a birth time there is no rising sign, Midheaven or houses, and the Moon is shown for noon. Ask your mother, or check your birth certificate, then add it.',
-  privacy: 'Your birth details stay on this phone. Only your sun, moon and rising signs are shared with the community, and only if you choose. If you share part 1 with Allaia before a 1:1, she sees the signs in your chart too.',
+  privacy: 'Your birth details are saved with your login, and Allaia can see them so she can help you. The community only ever sees your sun, moon and rising signs, and only if you choose.',
 };

@@ -84,6 +84,8 @@ type AppData = {
   communityPrompts: string[];
   astro: any;
   selfReads: any[];
+  life: { areas: any[]; lifeSigns: string[]; lifePlanets: Record<string, string> };
+  noteTitles: Record<string, string>;
   grow: any;
   bank: { s: string; g: string; t: string; title?: string; steps?: string[] }[];
   bankSections: { id: string; title: string; lead: string }[];
@@ -152,9 +154,9 @@ export function initProgramApp() {
   const BLANK = { v: 1, profile: { name: '', handle: '' }, checks: {}, notes: {}, brand: {}, routine: [], daily: {}, checkin: {}, ritualLog: [], deals: [] };
   const sync = initSync({
     get: () => state,
-    replace: (work, fresh) => {
-      const { tier, host, code, birth } = state;
-      state = withRoutines({ ...structuredClone(BLANK), ...work, tier, host, code, ...(fresh ? {} : { birth }) } as State);
+    replace: (work) => {
+      const { tier, host, code } = state;
+      state = withRoutines({ ...structuredClone(BLANK), ...work, tier, host, code } as State);
       localStorage.setItem(KEY, JSON.stringify(state));
       stale = true;
       const typing = document.activeElement?.matches('input, textarea, select');
@@ -338,21 +340,20 @@ export function initProgramApp() {
   function renderShares() {
     $$('[data-share-state]').forEach((n) => {
       const at = sync.shared[Number(n.dataset.shareState)];
-      n.textContent = at ? `Shared with Allaia on ${fmt(new Date(at))}. If you change your answers, share them again.` : 'Not shared yet.';
+      n.textContent = at ? `Allaia knows you are ready since ${fmt(new Date(at))}.` : '';
     });
-    $$('[data-session-unshare]').forEach((n) => (n.hidden = !sync.shared[Number(n.dataset.sessionUnshare)]));
   }
   document.addEventListener('click', async (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-session-share], [data-session-unshare]');
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-session-share]');
     if (!b) return;
-    const part = Number(b.dataset.sessionShare || b.dataset.sessionUnshare);
+    const part = Number(b.dataset.sessionShare);
     try {
       if (b.dataset.sessionShare) {
         const items = courseUI.summary(part);
         if (!items.length) return toast('Nothing written yet. Do the modules first.');
         await sync.share(part, items);
-        toast('Shared with Allaia');
-      } else { await sync.unshare(part); toast('Allaia can no longer see these answers'); }
+        toast('Allaia knows you are ready');
+      }
       renderShares();
     } catch (err: any) { toast(err.message); }
   });
@@ -1691,7 +1692,8 @@ export function initProgramApp() {
   const courseUI = initCourse({
     data: data.course,
     school: data.school.steps,
-    chart: { self: data.selfReads, signs: data.astro.signReads, rituals: Object.fromEntries(data.rituals.map((r: { id: string; title: string }) => [r.id, r.title])) },
+    chart: { self: data.selfReads, signs: data.astro.signReads, rituals: Object.fromEntries(data.rituals.map((r: { id: string; title: string }) => [r.id, r.title])), ...data.life },
+    noteTitle: (id) => data.noteTitles[id] || 'A page from her journal',
     get: () => state,
     save, toast, copy,
     hasHabit: (t) => SLOTS.some((s) => routines()[s].includes(t)),
@@ -1705,7 +1707,7 @@ export function initProgramApp() {
     onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
   });
 
-  const clientsUI = initClients({ tiers: data.tiers, parts: data.course.parts, toast, copy });
+  const clientsUI = initClients({ tiers: data.tiers, parts: data.course.parts, record: courseUI.record, toast, copy });
 
   // ------------------------------------------- results, content plan, media kit
   const growUI = initGrow({
