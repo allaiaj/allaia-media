@@ -1,0 +1,115 @@
+---
+// "I have lived multiple lives" — Allaia's introduction in her words.
+// Blush-to-champagne ground, her portrait, the lives as a path, then
+// what she is here for on a plum card.
+import { lives } from '@data/identity-work';
+import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+
+interface Props { showLink?: boolean; compact?: boolean }
+const { showLink = true, compact = false } = Astro.props;
+---
+
+<section id="who" class="ml relative overflow-hidden scroll-mt-24" aria-labelledby="ml-title">
+  <div class="ml-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 lg:py-44">
+    <div class="grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-20 items-start">
+      <figure class="reveal ml-photo lg:sticky lg:top-28">
+        <div class="ml-halo" aria-hidden="true"></div>
+        <img src="/img/portraits/DV2vp-hiJzx.jpg" alt="Allaia" loading="lazy" decoding="async" />
+      </figure>
+
+      <div>
+        <p class="reveal eyebrow mb-6">{lives.eyebrow}</p>
+        <h2 id="ml-title" class="reveal ml-title">
+          {lives.title} <span class="goddess-grad">{lives.italic}</span>
+        </h2>
+        {lives.intro.map((p) => <p class="reveal lead-sans text-ink-soft mt-6 max-w-prose">{p}</p>)}
+
+        {!compact && (<ol class="ml-path mt-10" aria-label="The lives I have lived">
+          {lives.phases.map((p, i) => (
+            <li class="reveal" style={`transition-delay:${i * 60}ms`}>
+              <span class="ml-dot" aria-hidden="true" style={`--k:${i / (lives.phases.length - 1)}`}></span>
+              <span class="ml-phase">{p}</span>
+            </li>
+          ))}
+          <li class="reveal ml-now">
+            <span class="ml-dot ml-dot-now" aria-hidden="true"></span>
+            <span class="ml-phase">Now: helping women find their power</span>
+          </li>
+        </ol>)}
+
+        <p class="reveal ml-loss">{lives.loss}</p>
+
+        {compact ? (
+          <a href="/about" class="reveal cta-ghost mt-8">My story <ArrowUpRight size={12} /></a>
+        ) : (<div class="reveal ml-mission">
+          <p class="ml-found">{lives.found}</p>
+          <ol>
+            {lives.mission.map((m, i) => (
+              <li><span class="ml-n">{i + 1}</span><span>{m}</span></li>
+            ))}
+          </ol>
+          {showLink && (
+            <a href="/about" class="cta-ghost-dark mt-8">My story <ArrowUpRight size={12} /></a>
+          )}
+        </div>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ml-bg {
+    background:
+      radial-gradient(ellipse 55% 45% at 0% 10%, rgba(226,160,142,0.5), transparent 60%),
+      radial-gradient(ellipse 55% 45% at 100% 90%, rgba(212,175,108,0.42), transparent 60%),
+      linear-gradient(180deg, #FBEFE8 0%, #F7E6DA 55%, #F4E5CC 100%);
+  }
+  .ml-photo { position: relative; }
+  .ml-halo {
+    position: absolute; inset: -5%; border-radius: 2.5rem; filter: blur(40px); opacity: 0.85;
+    background: conic-gradient(from 200deg, rgba(226,160,142,0.8), rgba(212,175,108,0.7), rgba(110,43,58,0.45), rgba(226,160,142,0.8));
+  }
+  .ml-photo img {
+    position: relative; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 1.75rem;
+    box-shadow: 0 40px 80px -42px rgba(75,42,78,0.7);
+  }
+  .ml-title {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(2.6rem, 5.8vw, 4.9rem); line-height: 1; letter-spacing: -0.022em; color: #1A1214;
+  }
+
+  .ml-path { position: relative; display: grid; gap: 0.15rem; padding-left: 0.4rem; }
+  .ml-path::before {
+    content: ''; position: absolute; left: calc(0.4rem + 6px); top: 0.9rem; bottom: 0.9rem; width: 1.5px;
+    background: linear-gradient(180deg, #E2A08E, #D9765F 40%, #D4AF6C 75%, #6E2B3A);
+  }
+  .ml-path li { position: relative; display: flex; align-items: center; gap: 1rem; padding: 0.42rem 0; }
+  .ml-dot {
+    position: relative; z-index: 1; flex: none; width: 13px; height: 13px; border-radius: 9999px;
+    background: color-mix(in srgb, #E2A08E calc((1 - var(--k)) * 100%), #6E2B3A);
+    box-shadow: 0 0 0 4px #F9EDE3;
+  }
+  .ml-dot-now { width: 15px; height: 15px; margin-left: -1px; background: linear-gradient(135deg, #F1DEB4, #D4AF6C); box-shadow: 0 0 0 4px #F9EDE3, 0 0 18px rgba(212,175,108,0.9); }
+  .ml-phase { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(0.946rem, 1.8vw, 1.118rem); line-height: 1.6; color: #3A3530; }
+  .ml-now .ml-phase { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.35rem, 2.4vw, 1.75rem); color: #6E2B3A; }
+
+  .ml-loss {
+    margin-top: 2.5rem; padding-left: 1.25rem; border-left: 2px solid #D9765F;
+    font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.4rem, 2.6vw, 1.95rem); line-height: 1.22; color: #2A1D20;
+  }
+  .ml-mission {
+    margin-top: 2.5rem; padding: 2.25rem 1.8rem; border-radius: 1.75rem; color: #F7EEE6;
+    background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(217,118,95,0.45), transparent 60%), linear-gradient(140deg, #1C0E18 0%, #4B2A4E 60%, #6E2B3A 100%);
+    box-shadow: 0 30px 60px -32px rgba(75,42,78,0.7);
+  }
+  @media (min-width: 768px) { .ml-mission { padding: 2.75rem 2.5rem; } }
+  .ml-found { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; margin-bottom: 1.4rem; }
+  .ml-mission ol { display: grid; gap: 1rem; }
+  .ml-mission li { display: flex; gap: 1rem; align-items: flex-start; font-family: 'Inter', system-ui, sans-serif; font-size: clamp(0.989rem, 1.9vw, 1.161rem); line-height: 1.6; color: rgba(247,238,230,0.92); }
+  .ml-n {
+    flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9999px; margin-top: 0.1rem;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; color: #1A0F14; background: linear-gradient(135deg, #F1DEB4, #D4AF6C);
+  }
+</style>

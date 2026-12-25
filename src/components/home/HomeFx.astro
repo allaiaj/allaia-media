@@ -1,0 +1,51 @@
+---
+// Interactive details for the homepage and program pages:
+//  - [data-spot]: a soft light follows the pointer, and the card tilts a touch.
+//  - [data-count]: numbers count up the first time they come into view.
+// Skipped for touch screens' tilt and for reduced motion.
+---
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(pointer: fine)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-spot]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      el.style.setProperty('--mx', `${x * 100}%`);
+      el.style.setProperty('--my', `${y * 100}%`);
+      if (fine && !reduce && !el.hasAttribute('data-spot-flat')) {
+        el.style.setProperty('--ry', `${(x - 0.5) * 5}deg`);
+        el.style.setProperty('--rx', `${(0.5 - y) * 5}deg`);
+      }
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    });
+  });
+
+  const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+  if (counters.length) {
+    const run = (el: HTMLElement) => {
+      const target = parseFloat(el.dataset.count || '0');
+      const dec = (el.dataset.count || '').includes('.') ? 1 : 0;
+      const suffix = el.dataset.suffix || '';
+      if (reduce) { el.textContent = target.toFixed(dec) + suffix; return; }
+      const t0 = performance.now(), dur = 1600;
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - k, 3);
+        el.textContent = (target * eased).toFixed(dec) + suffix;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { run(en.target as HTMLElement); io.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach((c) => io.observe(c));
+  }
+</script>

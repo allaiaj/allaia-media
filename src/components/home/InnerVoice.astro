@@ -1,0 +1,61 @@
+---
+// The inner voice — wellness as the way to hear yourself. A sunrise
+// gradient (rose into champagne) with the practices as glass cards.
+import { innerVoice } from '@data/identity-work';
+---
+
+<section class="iv relative overflow-hidden" aria-labelledby="iv-title">
+  <div class="iv-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="iv-sun pointer-events-none absolute" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 lg:py-44">
+    <div class="max-w-3xl">
+      <p class="reveal eyebrow mb-6">{innerVoice.eyebrow}</p>
+      <h2 id="iv-title" class="reveal iv-title">
+        {innerVoice.title} <span class="goddess-grad">{innerVoice.italic}</span>
+      </h2>
+      {innerVoice.body.map((p) => (
+        <p class="reveal lead-sans text-ink-soft mt-6 max-w-prose">{p}</p>
+      ))}
+    </div>
+
+    <ul class="iv-grid mt-14 sm:mt-16">
+      {innerVoice.practices.map((p, i) => (
+        <li class="reveal iv-card" style={`transition-delay:${i * 70}ms`}>
+          <span class="iv-orb" aria-hidden="true" style={`--h:${i}`}></span>
+          <h3 class="iv-name">{p.name}</h3>
+          <p class="iv-note">{p.note}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="reveal byline text-ink-mute mt-10">{innerVoice.close}</p>
+  </div>
+</section>
+
+<style>
+  .iv-bg { background: linear-gradient(180deg, #FBEFE8 0%, #F6DDD3 45%, #F1DEB4 100%); }
+  .iv-sun {
+    width: 70vmax; height: 70vmax; right: -25vmax; top: -20vmax; border-radius: 9999px; filter: blur(30px);
+    background: radial-gradient(circle, rgba(255,246,236,0.95) 0%, rgba(241,222,180,0.6) 30%, rgba(226,160,142,0.35) 55%, transparent 70%);
+  }
+  .iv-title {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(2.6rem, 5.8vw, 4.9rem); line-height: 1; letter-spacing: -0.022em; color: #1A1214;
+  }
+  .iv-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .iv-card {
+    position: relative; padding: 1.75rem 1.5rem 1.6rem; border-radius: 1.5rem; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,252,248,0.78), rgba(255,248,240,0.42));
+    border: 1px solid rgba(255,255,255,0.8);
+    box-shadow: 0 24px 50px -30px rgba(110,43,58,0.45);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .iv-orb {
+    display: block; width: 2.6rem; height: 2.6rem; border-radius: 9999px; margin-bottom: 1.25rem;
+    background: radial-gradient(circle at 30% 30%, #FFF6EE 0%, hsl(calc(14 + var(--h) * 7) 70% 72%) 45%, hsl(calc(350 + var(--h) * 6) 45% 42%) 100%);
+    box-shadow: 0 10px 24px -8px rgba(110,43,58,0.5);
+  }
+  .iv-name { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.75rem; line-height: 1.1; color: #1A1214; margin-bottom: 0.4rem; }
+  .iv-note { font-family: 'Inter', system-ui, sans-serif; font-size: 0.946rem; line-height: 1.6; color: #3A3530; }
+</style>

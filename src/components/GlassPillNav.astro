@@ -3,7 +3,7 @@ import { site, navItems } from '@data/site';
 import ArrowUpRight from './icons/ArrowUpRight.astro';
 
 interface Props { cta?: { label: string; href: string; note?: string } }
-const { cta = { label: 'Apply now', href: '#apply', note: '1:1 coaching · by selection' } } = Astro.props;
+const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club' } } = Astro.props;
 ---
 
 <header class="fixed top-4 left-0 right-0 z-50 pointer-events-none">
@@ -137,7 +137,7 @@ const { cta = { label: 'Apply now', href: '#apply', note: '1:1 coaching · by se
         href={site.stan.application}
         class="cta-ghost w-full justify-center"
       >
-        Apply for The Architecture
+        Apply for the 1:1 Program
         <ArrowUpRight size={12} />
       </a>
       <p class="byline text-center pt-3 text-ink-mute">

@@ -1,5 +1,5 @@
 ---
-// Shared application form for The Architecture — rendered on every page
+// Shared application form for the Goddess Creator 1:1 Program — rendered on every page
 // (BaseLayout, above the footer) so applying is never more than a scroll away.
 import { site } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
@@ -31,11 +31,11 @@ const applyQuestions: ApplyQuestion[] = [
 ];
 ---
 
-<div class="apply-wrap bg-cream text-ink border-t border-ink/8">
+<div class="apply-wrap text-ink" style="background: radial-gradient(ellipse 60% 50% at 100% 0%, rgba(226,160,142,0.35), transparent 60%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(212,175,108,0.3), transparent 60%), linear-gradient(180deg, #FBF3EC 0%, #F6E7DC 100%);">
   <section id="apply" class="mx-auto max-w-2xl px-6 py-20 sm:py-28 scroll-mt-28">
     <div class="reveal">
       <p class="eyebrow mb-4">Apply · by selection</p>
-      <h2 class="display-md mb-3">Apply for <span class="italic-grad">The Architecture.</span></h2>
+      <h2 class="display-md mb-3">Apply for the <span class="italic-grad">Goddess Creator 1:1 Program.</span></h2>
       <p class="serif-body text-ink-soft mb-10 max-w-prose">
         A few questions, one at a time. I read every application myself — I take on only the few I see real potential in.
       </p>
@@ -47,7 +47,7 @@ const applyQuestions: ApplyQuestion[] = [
         method="POST"
       >
         <!-- FormSubmit config -->
-        <input type="hidden" name="_subject" value="Application — The Architecture" />
+        <input type="hidden" name="_subject" value="Application — Goddess Creator 1:1 Program" />
         <input type="hidden" name="_template" value="table" />
         <input type="hidden" name="_captcha" value="false" />
         <input type="hidden" name="_cc" value="allaiapower@gmail.com" />
@@ -179,7 +179,7 @@ const applyQuestions: ApplyQuestion[] = [
           new FormData(form).forEach((v, k) => { if (typeof v === 'string' && !k.startsWith('_') && v.trim()) fields[k[0].toUpperCase() + k.slice(1)] = v.trim(); });
           if (new FormData(form).get('_honey')) return;
           fields.Page = location.origin + location.pathname;
-          const sent = await sendToInbox(`Application — The Architecture: ${fields.Name || ''}`.trim(), fields);
+          const sent = await sendToInbox(`Application — Goddess Creator 1:1 Program: ${fields.Name || ''}`.trim(), fields);
           if (sent === 'fail') throw new Error('not delivered');
           form.style.display = 'none';
           if (doneEl) { doneEl.hidden = false; doneEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }

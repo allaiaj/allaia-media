@@ -1,9 +1,12 @@
 ---
-import { architecture } from '@data/site';
+import { oneToOne as architecture } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+
+interface Props { hideIntro?: boolean }
+const { hideIntro = false } = Astro.props;
 ---
 
-<section id="the-architecture" class="relative scroll-mt-28 py-24 sm:py-32 lg:py-40 overflow-hidden">
+<section id="one-to-one" class="relative scroll-mt-28 py-24 sm:py-32 lg:py-40 overflow-hidden">
   <!-- Layered atmospheric depth — sage tint to differentiate from book section -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(248,243,232,0.82) 0%, rgba(244,239,224,0.88) 50%, rgba(248,243,232,0.82) 100%);"></div>
@@ -18,7 +21,7 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
   </div>
 
   <div class="mx-auto max-w-6xl px-6">
-    <div class="reveal max-w-3xl mb-14 sm:mb-16">
+    {!hideIntro && (<div class="reveal max-w-3xl mb-14 sm:mb-16">
       <p class="eyebrow mb-5">{architecture.eyebrow}</p>
       <h2 class="display-lg">
         {architecture.heading.pre}{' '}
@@ -26,12 +29,12 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
       </h2>
       <p class="serif-lg text-ink-soft mt-7 max-w-prose">{architecture.lead}</p>
       <p class="serif-body text-ink-soft mt-5 max-w-prose">{architecture.lead2}</p>
-    </div>
+    </div>)}
 
     <div class="grid lg:grid-cols-[1.1fr_1fr] gap-0 rounded-[1.75rem] overflow-hidden border border-ink/8 bg-cream">
       <!-- LEFT: 4-chapter arc -->
       <div class="reveal p-8 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-ink/8">
-        <p class="eyebrow mb-8">What you walk into</p>
+        <p class="eyebrow mb-8">The work, in order</p>
         <ol class="space-y-7 relative">
           <div
             class="pointer-events-none absolute left-[17px] top-7 bottom-7 w-px hidden sm:block"
@@ -49,7 +52,7 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
                 {isBonus ? '★' : c.n}
               </span>
               <div>
-                <p class="byline text-ink-mute mb-1">{isBonus ? 'Bonus' : `Chapter ${c.n}`}</p>
+                <p class="byline text-ink-mute mb-1">{isBonus ? 'After' : `Step ${c.n}`}</p>
                 <h3 class="font-display italic text-[1.75rem] sm:text-[2rem] text-ink mb-2 leading-tight">
                   <span class="italic-grad">{c.title}</span>
                 </h3>
@@ -79,7 +82,7 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
             What you walk away with
           </p>
           <h3 class="font-display italic text-[2rem] sm:text-[2.5rem] text-cream mb-8 leading-[1.1]">
-            A name. A voice.<br/>A roomful of receipts.
+            Who you are.<br/>And a brand built on her.
           </h3>
 
           <ul class="space-y-3.5 mb-9">

@@ -1,7 +1,7 @@
 ---
 // Goddess Creator Program — sales page.
 // The page switches itself by date (Dubai time): waitlist before the cart
-// opens, founding prices until doors close on Dec 28 (day 1 is Dec 29).
+// opens, founding prices until doors close at the end of Jan 2 (day 1 is Jan 4).
 // Add ?preview=pre|founding|regular|closed to the URL to see each state.
 // Dates, prices, checkout links and spots left: src/data/goddess-program.ts.
 import BaseLayout from '@layouts/BaseLayout.astro';
@@ -11,7 +11,6 @@ import { spoiledSales } from '@data/goddess-spoiled';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 const money = (n: number) => '$' + n.toLocaleString('en-US');
-const checkout = (id: keyof typeof sales.checkout) => sales.checkout[id] || site.stan.base;
 const totalValue = sales.valueStack.reduce((s, [, v]) => s + v, 0);
 const creator = sales.tiers.find((t) => t.id === 'creator')!;
 
@@ -109,7 +108,7 @@ const fastAction = [
 const faqs = [
   { q: 'How much time do I need?', a: 'One 90-minute live call a week, plus the actions that make it real. The program is built around a real life, not on top of one.' },
   { q: 'What if I miss a live call?', a: 'Every call is recorded and ready for you shortly after. Goddess Rising is built entirely on the recordings.' },
-  { q: 'What time are the calls?', a: 'Mondays, from 4 January 2027. Day 1 is Tuesday 29 December, when the app, your routine and your first rituals open. The exact time arrives in your welcome email. If it does not suit your time zone, the recording will.' },
+  { q: 'What time are the calls?', a: 'Mondays, from 4 January 2027. That is also day 1, when the app, your routine and your first rituals open. The exact time arrives in your welcome email. If it does not suit your time zone, the recording will.' },
   { q: 'Do I need to know astrology?', a: 'No. You enter your birth date, time and city, and the app draws your chart and reads it for you, in plain words, as a brand. If you do not know your birth time, you still get most of it.' },
   { q: 'I have 0 followers. Is this for me?', a: 'Yes. This is built for women starting from zero or under 5K. Week 3 is literally called Brand From Zero.' },
   { q: 'Is the price for the 6 weeks?', a: 'It is one payment for the whole program: the 6 live weeks with me and the 90-day roadmap that carries you to day 90. There is no monthly fee and nothing renews.' },
@@ -122,12 +121,12 @@ const faqs = [
 
 <BaseLayout
   title="Goddess Creator Program — make 2027 the year you become her"
-  description="Make 2027 the year you become her. Six live weeks with Allaia: build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Starts 29 December 2026."
+  description="Make 2027 the year you become her. Six live weeks with Allaia: build a personal brand from zero, set up AI systems that do the heavy lifting, and become the woman who already has it. A small group. Day 1 is 4 January 2027."
   image="/img/portraits/DXdmLBNFHa8.jpg"
   bodyClass="gcp-page"
   showPopups={false}
   showApplyForm={false}
-  navCta={{ label: 'Join the program', href: '#join', note: 'Cohort 1 · small group' }}
+  navCta={{ label: 'Apply now', href: '#apply', note: 'Cohort 1 · 5 places' }}
 >
   <div class="gcp relative overflow-hidden text-ink" data-sales={JSON.stringify({ cartOpens: sales.cartOpens, foundingEnds: sales.foundingEnds, cartCloses: sales.cartCloses, fastActionEnds: sales.fastActionEnds })}>
     <div class="gcp-cosmos pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
@@ -139,9 +138,9 @@ const faqs = [
         <div>
           <p class="reveal gcp-eyebrow flex items-center gap-3">
             <span class="h-1.5 w-1.5 rounded-full bg-[#C99B5B]"></span>
-            <span data-when="pre founding">Your new year starts here · day 1 is 29 December</span>
-            <span data-when="regular">Doors close 28 December</span>
-            <span data-when="closed">Cohort 1 began 29 December</span>
+            <span data-when="pre founding">Your new year starts here · day 1 is 4 January</span>
+            <span data-when="regular">Doors close 2 January</span>
+            <span data-when="closed">Doors closed 2 January</span>
           </p>
           <h1 class="reveal mt-8 font-display text-[clamp(3rem,7.4vw,6rem)] leading-[0.96] tracking-tight">
             2027 is the year you <span class="gcp-gold italic">become&nbsp;her.</span>
@@ -154,8 +153,8 @@ const faqs = [
           </p>
 
           <div class="reveal mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href="#join" class="gcp-cta" data-when="founding regular">
-              <span data-when="founding">Save my founding spot</span><span data-when="regular">Join cohort 1</span>
+            <a href="#apply" class="gcp-cta" data-when="founding regular">
+              <span>Apply for cohort 1</span>
               <ArrowUpRight size={12} />
             </a>
             <a href="#waitlist" class="gcp-cta" data-when="pre closed">
@@ -179,7 +178,7 @@ const faqs = [
       <blockquote class="reveal mx-auto max-w-4xl text-center font-display italic text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.12]">
         "The life you see is not sponsored by a sugar daddy. It is sponsored by my <span class="gcp-gold">personal brand."</span>
       </blockquote>
-      <p class="reveal mt-8 text-center font-serif text-xl text-ink-soft">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. From 29 December I am teaching a small group of women to build theirs.</p>
+      <p class="reveal mt-8 text-center font-serif text-xl text-ink-soft">Brand deals, hotel stays, digital products, coaching. All from content I film on my phone. From 4 January I am teaching a small group of women to build theirs.</p>
     </section>
 
     <!-- ============================== NEW YEAR ============================== -->
@@ -193,11 +192,11 @@ const faqs = [
           <p class="reveal font-serif text-[clamp(1.2rem,2vw,1.4rem)] leading-[1.5] text-ink-soft">This one has a start date, women beside you, a live call with me every week, and a plan for every one of the first 90 days. You do not need more motivation. You need a structure that holds you when the motivation is gone.</p>
         </div>
         <ol class="gcp-timeline mt-14">
-          <li class="reveal"><b>29 Dec</b><span>Day 1. Your routine, your first rituals and the women beside you, before the year even turns.</span></li>
-          <li class="reveal"><b>31 Dec</b><span>New Year's Eve ritual, live with me. You close 2026 already inside the work.</span></li>
-          <li class="reveal"><b>4 Jan</b><span>Week 1, Become Her. Your first live call.</span></li>
+          <li class="reveal"><b>31 Dec</b><span>New Year's Eve ritual, live with me, for every woman already in. You close 2026 already inside the work.</span></li>
+          <li class="reveal"><b>2 Jan</b><span>Doors close.</span></li>
+          <li class="reveal"><b>4 Jan</b><span>Day 1. Week 1, Become Her. Your routine, your first rituals and your first live call with me.</span></li>
           <li class="reveal"><b>8 Feb</b><span>The sixth live call. Your brand is posting, your first offer or media kit is ready.</span></li>
-          <li class="reveal"><b>28 Mar</b><span>Day 90. You are not starting in 2027. You are already her.</span></li>
+          <li class="reveal"><b>3 Apr</b><span>Day 90. You are not starting in 2027. You are already her.</span></li>
         </ol>
       </div>
     </section>
@@ -307,7 +306,7 @@ const faqs = [
       <div class="mx-auto max-w-6xl">
         <p class="reveal gcp-eyebrow">What changes, week by week</p>
         <h2 class="reveal mt-5 max-w-3xl font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Six weeks. One <span class="gcp-gold italic">becoming.</span></h2>
-        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-ink-soft">Day 1 is 29 December. Then one 90-minute live call every Monday from 4 January, recorded. Then a self-paced roadmap that carries you to day 90.</p>
+        <p class="reveal mt-5 max-w-2xl font-serif text-xl text-ink-soft">Day 1 is 4 January, with your first 90-minute live call. Then one every Monday, recorded. Then a self-paced roadmap that carries you to day 90.</p>
         <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {weeks.map((w) => (
             <article class="reveal gcp-card">
@@ -371,7 +370,7 @@ const faqs = [
               <span class="gcp-strike text-ink-mute">{money(totalValue)}+</span>
               <span class="gcp-gold" data-when="pre founding">{money(creator.founding)}</span><span class="gcp-gold" data-when="regular closed">{money(creator.regular)}</span>
             </p>
-            <p class="mt-2 text-sm text-ink-mute" data-when="pre founding">Founding price until 28 December</p>
+            <p class="mt-2 text-sm text-ink-mute" data-when="pre founding">Founding price until 2 January</p>
           </div>
           <table class="gcp-value">
             <tbody>
@@ -390,8 +389,8 @@ const faqs = [
         <div class="text-center">
           <p class="reveal gcp-eyebrow">
             <span data-when="pre">Founding spots open Friday 18 December</span>
-            <span data-when="founding">Founding prices · doors close 28 December</span>
-            <span data-when="regular">Doors close 28 December</span>
+            <span data-when="founding">Founding prices · doors close 2 January</span>
+            <span data-when="regular">Doors close 2 January</span>
             <span data-when="closed">Cohort 1 is full</span>
           </p>
           <h2 class="reveal mt-5 font-display text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.02]">Choose how you <span class="gcp-gold italic">become her.</span></h2>
@@ -417,8 +416,8 @@ const faqs = [
               <ul class="mt-7 flex-1 space-y-3">
                 {t.includes.map((i) => (<li class="flex gap-3 text-[0.95rem] leading-snug text-ink-soft"><span class="gcp-tick" aria-hidden="true">✦</span><span>{i}</span></li>))}
               </ul>
-              <a href={checkout(t.id)} target="_blank" rel="noopener" class={`mt-8 ${t.id === 'creator' ? 'gcp-cta' : 'gcp-cta-ghost'} justify-center`} data-when="founding regular" data-buy={t.id}>
-                Join {t.name} <ArrowUpRight size={11} />
+              <a href="#apply" class={`mt-8 ${t.id === 'creator' ? 'gcp-cta' : 'gcp-cta-ghost'} justify-center`} data-when="founding regular" data-pa-tier={t.id}>
+                Apply for {t.name} <ArrowUpRight size={11} />
               </a>
               <a href="#waitlist" class="gcp-cta-ghost mt-8 justify-center" data-when="pre closed">
                 <span data-when="pre">Get early access</span><span data-when="closed">Join the waitlist</span>
@@ -434,6 +433,39 @@ const faqs = [
               <p class="mt-3 font-serif text-[1.12rem] leading-snug text-ink-soft">{f.what}</p>
             </div>
           ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== APPLY (while doors are open) ============================== -->
+    <section id="apply" class="scroll-mt-24 px-6 py-16 sm:py-24" data-when="founding regular">
+      <div class="reveal gcp-card gcp-apply mx-auto max-w-3xl" data-pa-root>
+        <p class="gcp-eyebrow flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-[#C99B5B]"></span>Cohort 1 · 5 places · applications close 2 January</p>
+        <h2 class="mt-5 font-display text-[clamp(2.2rem,4.6vw,3.2rem)] leading-[1.04]">Apply for the <span class="gcp-gold italic">Goddess Creator Program.</span></h2>
+        <p class="mt-4 max-w-xl font-serif text-lg leading-relaxed text-ink-soft">Every application is reviewed for consideration. Only 5 women will be accepted into this first cohort. If you are chosen, your invite and your checkout link arrive by email.</p>
+
+        <form class="gcp-apply-form mt-8" data-pa-form novalidate>
+          <label><span>Name</span><input class="gcp-input" type="text" name="name" autocomplete="name" placeholder="Your name" required maxlength="60" /></label>
+          <label><span>Email</span><input class="gcp-input" type="email" name="email" autocomplete="email" placeholder="you@email.com" required /></label>
+          <label><span>WhatsApp</span><input class="gcp-input" type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+971 50 000 0000" required pattern="[+0-9 ()\-]{7,20}" /></label>
+          <label><span>Instagram</span><input class="gcp-input" type="text" name="instagram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourname" required pattern="@?[A-Za-z0-9._]{1,30}" /></label>
+          <label><span>Country</span><input class="gcp-input" type="text" name="country" autocomplete="country-name" placeholder="Where you live" required maxlength="60" /></label>
+          <label><span>The tier you are applying for</span>
+            <select class="gcp-input" name="tier" required>
+              <option value="creator" selected>Goddess Creator (live group)</option>
+              <option value="inner">Divine Inner Circle (VIP)</option>
+              <option value="rising">Goddess Rising (self-study)</option>
+              <option value="unsure">Not sure yet</option>
+            </select>
+          </label>
+          <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+          <button type="submit" class="gcp-cta justify-center gcp-apply-btn">Send my application <ArrowUpRight size={12} /></button>
+          <p class="gcp-apply-msg" data-pa-msg role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="gcp-apply-done" data-pa-done hidden tabindex="-1">
+          <p class="font-display italic text-[2.2rem] leading-tight">Your application is in.</p>
+          <p class="mt-3 font-serif text-lg leading-relaxed text-ink-soft">I review every application myself. Only 5 women will be accepted into this first cohort. If you are one of them, your invite arrives by email, so keep an eye on your inbox.</p>
         </div>
       </div>
     </section>
@@ -481,7 +513,7 @@ const faqs = [
         <h2 class="reveal font-display text-[clamp(2.4rem,6vw,4.4rem)] leading-[1.02]">She is a set of decisions you have not made <span class="gcp-gold italic">yet.</span></h2>
         <p class="reveal mt-6 font-serif text-[clamp(1.25rem,2.2vw,1.6rem)] text-ink-soft"><span data-when="pre founding">Make them before 2027 begins.</span><span data-when="regular">Make them this January.</span><span data-when="closed">Cohort 2 opens in March.</span></p>
         <div class="reveal mt-10 flex justify-center">
-          <a href="#join" class="gcp-cta" data-when="founding regular">See the tiers <ArrowUpRight size={12} /></a>
+          <a href="#apply" class="gcp-cta" data-when="founding regular">Apply now <ArrowUpRight size={12} /></a>
           <a href="#waitlist" class="gcp-cta" data-when="pre closed">Join the waitlist <ArrowUpRight size={12} /></a>
         </div>
         <p class="reveal mx-auto mt-16 max-w-2xl text-xs leading-relaxed text-ink-mute">
@@ -491,12 +523,28 @@ const faqs = [
     </section>
 
     <!-- Mobile sticky bar -->
-    <a href="#join" class="gcp-sticky" data-when="founding regular" aria-label="See the tiers and join">
+    <a href="#apply" class="gcp-sticky" data-when="founding regular" aria-label="Apply for cohort 1">
       <span><b data-when="founding">Founding {money(creator.founding)}</b><b data-when="regular">{money(creator.regular)}</b> <small data-countdown-short></small></span>
-      <span class="gcp-sticky-btn">Join</span>
+      <span class="gcp-sticky-btn">Apply</span>
     </a>
   </div>
 </BaseLayout>
+
+<script>
+  import { bindProgramApplications } from '../scripts/program-apply';
+  bindProgramApplications();
+</script>
+
+<style is:global>
+  .gcp-apply-form { display: grid; gap: 1rem; position: relative; }
+  @media (min-width: 640px) { .gcp-apply-form { grid-template-columns: 1fr 1fr; } }
+  .gcp-apply-form label { display: grid; gap: 0.4rem; }
+  .gcp-apply-form label > span { font-family: 'Inter', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: #6B5F57; }
+  .gcp-apply-form select.gcp-input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #6B5F57 50%), linear-gradient(135deg, #6B5F57 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 2.5rem; }
+  .gcp-apply-btn { align-self: end; }
+  .gcp-apply-msg { grid-column: 1 / -1; font-size: 0.85rem; color: #8A3B2E; }
+  .gcp-apply-msg:empty { display: none; }
+</style>
 
 <script>
   type Dates = { cartOpens: string; foundingEnds: string; cartCloses: string; fastActionEnds: string };
@@ -527,7 +575,7 @@ const faqs = [
       const s = state();
       document.body.dataset.sale = s;
       const target = s === 'pre' ? d.cartOpens : s === 'founding' ? d.foundingEnds : s === 'regular' ? d.cartCloses : '';
-      const label = s === 'pre' ? 'Founding spots open in' : s === 'founding' ? 'Doors close 28 December · in' : s === 'regular' ? 'Doors close in' : '';
+      const label = s === 'pre' ? 'Founding spots open in' : s === 'founding' ? 'Doors close 2 January · in' : s === 'regular' ? 'Doors close in' : '';
       document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
         el.textContent = target && !preview ? `${label} ${left(t(target))}` : '';
       });

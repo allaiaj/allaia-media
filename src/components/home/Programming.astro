@@ -1,0 +1,81 @@
+---
+// "It is all programming" — Allaia's core belief. Deep plum-to-midnight
+// ground; the sources of programming drift as chips and cross themselves
+// out as the section comes into view.
+import { programming } from '@data/identity-work';
+---
+
+<section class="prog relative overflow-hidden text-cream" aria-labelledby="prog-title">
+  <div class="prog-bg pointer-events-none absolute inset-0" aria-hidden="true">
+    <span class="prog-glow prog-glow-a"></span>
+    <span class="prog-glow prog-glow-b"></span>
+  </div>
+
+  <div class="relative mx-auto max-w-6xl px-6 py-28 sm:py-36 lg:py-44 grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-20 items-center">
+    <div>
+      <p class="reveal prog-eyebrow mb-6">{programming.eyebrow}</p>
+      <h2 id="prog-title" class="reveal prog-title">
+        {programming.title} <span class="goddess-grad-light">{programming.italic}</span>
+      </h2>
+      {programming.body.map((p) => (
+        <p class="reveal lead-sans text-cream/75 mt-6 max-w-prose">{p}</p>
+      ))}
+    </div>
+
+    <div class="reveal prog-cloud" data-prog-cloud>
+      {programming.sources.map((s, i) => (
+        <span class="prog-chip" style={`--i:${i}`}><span class="prog-chip-text">{s}</span></span>
+      ))}
+    </div>
+  </div>
+
+  <div class="relative mx-auto max-w-4xl px-6 pb-28 sm:pb-36 text-center">
+    <p class="reveal prog-turn">{programming.turn}</p>
+  </div>
+</section>
+
+<style>
+  .prog { background: #150C17; }
+  .prog-bg {
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 0%, rgba(110,43,58,0.75), transparent 60%),
+      radial-gradient(ellipse 70% 60% at 100% 100%, rgba(75,42,78,0.85), transparent 62%),
+      linear-gradient(165deg, #2A1424 0%, #150C17 55%, #0E0A12 100%);
+  }
+  .prog-glow { position: absolute; border-radius: 9999px; filter: blur(120px); }
+  .prog-glow-a { width: 46vmax; height: 46vmax; top: 10%; right: -12vmax; background: radial-gradient(circle, rgba(217,118,95,0.38), transparent 65%); }
+  .prog-glow-b { width: 36vmax; height: 36vmax; bottom: -10vmax; left: 10%; background: radial-gradient(circle, rgba(212,175,108,0.28), transparent 65%); }
+
+  .prog-eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.6875rem; letter-spacing: 0.24em; text-transform: uppercase; color: #E9B8A4; font-weight: 500; }
+  .prog-title {
+    font-family: 'Instrument Serif', Georgia, serif; font-weight: 400;
+    font-size: clamp(2.8rem, 6.4vw, 5.6rem); line-height: 0.98; letter-spacing: -0.025em; color: #F7EEE6;
+  }
+
+  .prog-cloud { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+  .prog-chip {
+    position: relative; display: inline-flex; padding: 0.8rem 1.25rem; border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(255,240,232,0.09), rgba(255,240,232,0.03));
+    border: 1px solid rgba(233,184,164,0.22);
+    font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+    font-size: clamp(1.15rem, 2vw, 1.5rem); color: rgba(247,238,230,0.9);
+    animation: chip-float 7s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.8s);
+  }
+  .prog-chip-text { position: relative; }
+  .prog-chip-text::after {
+    content: ''; position: absolute; left: -4%; right: -4%; top: 55%; height: 1.5px;
+    background: linear-gradient(90deg, #E9B8A4, #D4AF6C);
+    transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--ease-editorial);
+    transition-delay: calc(400ms + var(--i) * 140ms);
+  }
+  .prog-cloud.is-visible .prog-chip-text::after { transform: scaleX(1); }
+  .prog-cloud.is-visible .prog-chip { color: rgba(247,238,230,0.55); transition: color 700ms; transition-delay: calc(400ms + var(--i) * 140ms); }
+  @keyframes chip-float { to { transform: translateY(-6px); } }
+
+  .prog-turn {
+    font-family: 'Instrument Serif', Georgia, serif; font-style: italic;
+    font-size: clamp(1.7rem, 3.4vw, 2.75rem); line-height: 1.2; color: #F7EEE6;
+  }
+  @media (prefers-reduced-motion: reduce) { .prog-chip { animation: none; } }
+</style>
