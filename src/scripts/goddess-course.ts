@@ -379,10 +379,10 @@ export function initCourse(ctx: Ctx) {
   }
 
   // ------------------------------------------------------ for her session
-  /** Everything she decided in one part, as plain text she can send. */
+  /** Everything she decided in one part, for Allaia to read before the session. */
   function summary(part: number) {
-    const out = [`${ctx.get().profile.name || 'Me'} · Part ${part}: ${parts.find((p) => p.n === part)!.title}`];
-    const add = (q: string, a?: string) => { if (a?.trim()) out.push(`${q}\n${a.trim()}`); };
+    const out: { q: string; a: string }[] = [];
+    const add = (q: string, a?: string) => { if (a?.trim()) out.push({ q, a: a.trim() }); };
     for (const m of modules.filter((x) => x.part === part)) for (const s of m.steps) {
       if (s.type === 'journal') s.prompts.forEach((p) => add(p.q, note(p.id)));
       if (s.type === 'pick') add(s.title, (st().picks[s.id] || []).join(', '));
@@ -401,10 +401,11 @@ export function initCourse(ctx: Ctx) {
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-session-copy]');
     if (!b) return;
-    const text = summary(Number(b.dataset.sessionCopy));
-    if (text.length === 1) return ctx.toast('Nothing written yet. Do the modules first.');
-    ctx.copy(text.join('\n\n'));
+    const part = Number(b.dataset.sessionCopy);
+    const items = summary(part);
+    if (!items.length) return ctx.toast('Nothing written yet. Do the modules first.');
+    ctx.copy([`${ctx.get().profile.name || 'Me'} · Part ${part}: ${parts.find((p) => p.n === part)!.title}`, ...items.map((i) => `${i.q}\n${i.a}`)].join('\n\n'));
   });
 
-  return { open, renderHome, close: () => { mod = null; document.body.classList.remove('is-studying'); }, continueHref: () => { const r = resume(); return href(r.m, r.i); } };
+  return { open, renderHome, summary, progress: () => ({ pct: pct(modules), module: allDone() ? 'Finished' : `Module ${resume().m.n}: ${resume().m.title}` }), close: () => { mod = null; document.body.classList.remove('is-studying'); }, continueHref: () => { const r = resume(); return href(r.m, r.i); } };
 }

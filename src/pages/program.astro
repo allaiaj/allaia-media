@@ -9,7 +9,7 @@
 import '@styles/global.css';
 import {
   House, Users, Moon, Leaf, CalendarDays, Map, Sparkles, Handshake,
-  Gift, FolderOpen, GraduationCap, LayoutGrid, ArrowLeft, NotebookPen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
+  Gift, FolderOpen, KeyRound, HeartHandshake, GraduationCap, LayoutGrid, ArrowLeft, NotebookPen, Crown, Menu, X, LogOut, RefreshCw, Flower2, Heart, Copy, Orbit, Library, Search, Bookmark, Gem, WandSparkles, TrendingUp, CalendarCheck, BadgeDollarSign,
 } from '@lucide/astro';
 import {
   program, tiers, weeks, roadmap, workbook, prompts, brandFields,
@@ -76,6 +76,7 @@ const mainNav = [
   { id: 'course', label: 'My course', icon: GraduationCap },
   { id: 'workbook', label: 'My journal', icon: NotebookPen },
   { id: 'vip', label: '1:1 with Allaia', icon: Crown, tier: 'inner' },
+  { id: 'clients', label: 'My clients', icon: HeartHandshake, host: true },
   { id: 'community', label: 'Community', icon: Users },
   { id: 'tools', label: 'Tools', icon: LayoutGrid },
 ];
@@ -99,10 +100,11 @@ const tools = [
     { id: 'results', label: 'My results', icon: TrendingUp, line: 'Your numbers and wins, week by week' },
   ] },
   { group: 'More from the program', items: [
-    { id: 'weeks', label: 'Live group calls', icon: CalendarDays, line: 'Call dates, notes and recordings' },
+    ...(program.groupCalls ? [{ id: 'weeks', label: 'Live group calls', icon: CalendarDays, line: 'Call dates, notes and recordings' }] : []),
     { id: 'roadmap', label: '90-day roadmap', icon: Map, line: 'A checklist for each week' },
     { id: 'bonuses', label: 'Bonuses', icon: Gift, line: 'Photo guide, confidence and camera challenge' },
-    { id: 'resources', label: 'Resources', icon: FolderOpen, line: 'Audios, files, and a backup of your work' },
+    { id: 'resources', label: 'Resources', icon: FolderOpen, line: 'Audios and files' },
+    { id: 'login', label: 'My login', icon: KeyRound, line: 'Your password, and a backup of your work' },
   ] },
 ];
 const bottomNav = mainNav.slice(0, 4);
@@ -148,18 +150,55 @@ const upgradeHref =
           <input id="gate-code" name="code" class="gp-gate-input mt-7" placeholder="Your code" spellcheck="false" autocapitalize="characters" required />
           <p id="gate-err" class="mt-3 min-h-[1.5em] text-sm text-terracotta-deep" role="alert"></p>
           <button class="gp-btn gp-btn-dark w-full" type="submit">Open my course</button>
+          <p class="mt-6" data-logins-open hidden><button type="button" class="gp-link" data-show-login>I already have a login</button></p>
           <p class="mt-6 text-sm text-ink-mute">Lost your code? <a class="underline underline-offset-4" href={program.links.support}>Email Allaia</a></p>
         </form>
 
-        <form id="profile-form" class="gp-gate-form" hidden autocomplete="off">
+        <form id="login-form" class="gp-gate-form" hidden>
+          <p class="gp-eyebrow">Allaia · 2027</p>
+          <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,3.4rem)] leading-[1.02]">Welcome <span class="italic gp-accent">back</span></h2>
+          <label for="login-email" class="gp-label mt-7 block">Email</label>
+          <input id="login-email" type="email" class="gp-input mt-1" required autocomplete="username" autocapitalize="none" spellcheck="false" />
+          <label for="login-password" class="gp-label mt-4 block">Password</label>
+          <input id="login-password" type="password" class="gp-input mt-1" required autocomplete="current-password" />
+          <label class="gl-peek"><input type="checkbox" data-peek="#login-password" /> Show password</label>
+          <p id="login-err" class="gl-err" role="alert"></p>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Sign in</button>
+          <p class="mt-6 text-sm text-ink-mute">Forgot your password? <a class="underline underline-offset-4" href="mailto:allaiapower@gmail.com?subject=I%20forgot%20my%20password">Email Allaia</a> and I will send you a link for a new one.</p>
+          <p class="mt-4"><button type="button" class="gp-link" data-show-code>I have a code, not a login</button></p>
+        </form>
+
+        <form id="reset-form" class="gp-gate-form" hidden>
+          <h2 class="font-display text-[clamp(2.4rem,6vw,3.4rem)] leading-[1.02]">Choose a new <span class="italic gp-accent">password</span></h2>
+          <p class="mt-4 font-serif text-xl text-ink-soft">All your work is still there.</p>
+          <label for="reset-email" class="gp-label mt-7 block">Email</label>
+          <input id="reset-email" type="email" class="gp-input mt-1" readonly autocomplete="username" />
+          <label for="reset-password" class="gp-label mt-4 block">New password</label>
+          <input id="reset-password" type="password" class="gp-input mt-1" required minlength="8" maxlength="200" autocomplete="new-password" />
+          <label class="gl-peek"><input type="checkbox" data-peek="#reset-password" /> Show password</label>
+          <p id="reset-err" class="gl-err" role="alert"></p>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Save and open my course</button>
+        </form>
+
+        <form id="profile-form" class="gp-gate-form" hidden>
           <p class="gp-eyebrow">One last thing</p>
           <h2 class="mt-4 font-display text-[clamp(2.4rem,6vw,3.4rem)] leading-[1.02]">What should we <span class="italic gp-accent">call you?</span></h2>
-          <p class="mt-4 font-serif text-xl text-ink-soft">Your first name shows on your posts in the community. Your Instagram is optional, so the others can find you.</p>
+          <p class="mt-4 font-serif text-xl text-ink-soft" id="profile-lead">Your first name shows on your posts in the community. Your Instagram is optional, so the others can find you.</p>
           <label for="profile-name" class="gp-label mt-7 block">First name</label>
           <input id="profile-name" class="gp-input mt-1" maxlength="40" required autocomplete="given-name" />
           <label for="profile-handle" class="gp-label mt-4 block">Instagram <span class="normal-case tracking-normal">(optional)</span></label>
           <input id="profile-handle" class="gp-input mt-1" maxlength="31" placeholder="@yourname" autocapitalize="none" spellcheck="false" />
-          <button class="gp-btn gp-btn-dark mt-6 w-full" type="submit">Take me in</button>
+          <div id="profile-create" hidden>
+            <label for="profile-email" class="gp-label mt-4 block">Email</label>
+            <input id="profile-email" type="email" class="gp-input mt-1" maxlength="120" autocomplete="username" autocapitalize="none" spellcheck="false" />
+            <label for="profile-password" class="gp-label mt-4 block">Choose a password <span class="normal-case tracking-normal">(8 characters or more)</span></label>
+            <input id="profile-password" type="password" class="gp-input mt-1" minlength="8" maxlength="200" autocomplete="new-password" />
+            <label class="gl-peek"><input type="checkbox" data-peek="#profile-password" /> Show password</label>
+            <p class="gc-hint mt-3">What you write is saved to your login. Allaia sees your name, your email and how far you are in the course. She reads your answers only when you press share. <a class="underline underline-offset-4" href="https://allaiamedia.com/privacy" target="_blank" rel="noopener">Privacy</a></p>
+          </div>
+          <p id="profile-err" class="gl-err" role="alert"></p>
+          <button class="gp-btn gp-btn-dark w-full" type="submit">Take me in</button>
+          <p class="mt-4 text-center" id="profile-later" hidden><button type="button" class="gp-link">Not now</button></p>
         </form>
       </div>
     </section>
@@ -173,7 +212,7 @@ const upgradeHref =
         <nav class="mt-9" aria-label="Main">
           <ul class="grid gap-1.5">
             {mainNav.map((t) => (
-              <li data-min-tier={(t as any).tier}>
+              <li data-min-tier={(t as any).tier} data-host-only={(t as any).host ? '' : undefined}>
                 <a href={`#${t.id}`} class="gp-side-link" data-tab={t.id}>
                   <t.icon size={20} stroke-width={1.6} aria-hidden="true" />
                   <span>{t.label}</span>
@@ -204,6 +243,11 @@ const upgradeHref =
 
         <main class="gp-wrap pb-32 pt-2 lg:pb-16">
           <!-- ======================= HOME ======================= -->
+          <div class="gl-banner" id="login-banner" role="status" hidden>
+            <p id="login-banner-text"></p>
+            <button type="button" class="gp-btn gp-btn-dark gp-btn-sm" id="login-banner-go"></button>
+          </div>
+
           <section id="panel-home" class="gp-panel" data-panel="home">
             <header class="gh-hello">
               <p id="dash-date"></p>
@@ -572,9 +616,9 @@ const upgradeHref =
                   <h3 class="gp-h3">How we show up here</h3>
                   <ul class="gp-dots mt-4">{communityGuidelines.map((g) => <li>{g}</li>)}</ul>
                 </div>
-                <div class="gp-card" data-min-tier="creator">
+                <div class="gp-card" data-min-tier="creator" hidden={!program.groupCalls}>
                   <h3 class="gp-h3">The group chat</h3>
-                  <p class="mt-2 text-sm text-ink-soft">For quick messages and voice notes between calls.</p>
+                  <p class="mt-2 text-sm text-ink-soft">For quick messages and voice notes.</p>
                   {program.links.groupChat
                     ? <a class="gp-btn gp-btn-dark mt-4" href={program.links.groupChat} target="_blank" rel="noopener">Open the group chat</a>
                     : <p class="mt-3 text-sm text-ink-mute">The invite is in your welcome email.</p>}
@@ -826,7 +870,7 @@ const upgradeHref =
           <section id="panel-workbook" class="gp-panel" data-panel="workbook" hidden>
             <header class="gp-panel-head">
               <h2 class="gp-h2">My <span class="italic gp-accent">journal</span></h2>
-              <p class="gp-lead">Everything you write in your course is kept here. It is private and saved on this device only, so download a copy now and then.</p>
+              <p class="gp-lead">Everything you write in your course is kept here. Nobody reads it unless you choose to share it. <span data-save-status>Saved on this device only.</span></p>
               <div class="mt-6 flex flex-wrap gap-3">
                 <button class="gp-btn gp-btn-dark" type="button" id="wb-download">Download my journal</button>
                 <button class="gp-btn gp-btn-ghost" type="button" id="wb-print">Print</button>
@@ -915,7 +959,7 @@ const upgradeHref =
   
             <div class="gp-card gp-locked" data-max-tier="rising">
               <h3 class="font-display text-3xl">Included in Goddess Creator</h3>
-              <p class="mt-3 max-w-xl font-serif text-xl text-ink-soft">The Brand Outreach System, the 6 live calls, the group chat, your live profile review and both bonus ebooks. Your $197 counts toward the upgrade if you move up within 14 days of joining.</p>
+              <p class="mt-3 max-w-xl font-serif text-xl text-ink-soft">{program.groupCalls ? 'The Brand Outreach System, the 6 live calls, the group chat, your live profile review and both bonus ebooks.' : 'The Brand Outreach System, the brand-deal prompts and both bonus ebooks.'} Your $197 counts toward the upgrade if you move up within 14 days of joining.</p>
               <a class="gp-btn gp-btn-dark mt-6" href={upgradeHref}>Ask Allaia about upgrading</a>
             </div>
   
@@ -1059,10 +1103,10 @@ const upgradeHref =
               <div class="gp-card">
                 <h3 class="gp-h3">Program links</h3>
                 <ul class="gp-res mt-4">
-                  <li data-min-tier="creator">{program.links.liveCall ? <a href={program.links.liveCall} target="_blank" rel="noopener">Live call room</a> : <span>Live call room <em>in your welcome email</em></span>}</li>
-                  <li data-min-tier="creator">{program.links.groupChat ? <a href={program.links.groupChat} target="_blank" rel="noopener">Private group chat</a> : <span>Private group chat <em>in your welcome email</em></span>}</li>
-                  <li>{program.links.driveFolder ? <a href={program.links.driveFolder} target="_blank" rel="noopener">Recordings and files</a> : <span>Recordings and files <em>arriving soon</em></span>}</li>
-                  <li data-min-tier="creator">{program.links.profileReviewForm ? <a href={program.links.profileReviewForm} target="_blank" rel="noopener">Submit your profile for the live review</a> : <span>Live profile review <em>details in week 4</em></span>}</li>
+                  <li data-min-tier="creator" hidden={!program.groupCalls}>{program.links.liveCall ? <a href={program.links.liveCall} target="_blank" rel="noopener">Live call room</a> : <span>Live call room <em>in your welcome email</em></span>}</li>
+                  <li data-min-tier="creator" hidden={!program.groupCalls}>{program.links.groupChat ? <a href={program.links.groupChat} target="_blank" rel="noopener">Private group chat</a> : <span>Private group chat <em>in your welcome email</em></span>}</li>
+                  <li>{program.links.driveFolder ? <a href={program.links.driveFolder} target="_blank" rel="noopener">Files</a> : <span>Files <em>arriving soon</em></span>}</li>
+                  <li data-min-tier="creator" hidden={!program.groupCalls}>{program.links.profileReviewForm ? <a href={program.links.profileReviewForm} target="_blank" rel="noopener">Submit your profile for the live review</a> : <span>Live profile review <em>details in week 4</em></span>}</li>
                   <li><a href={program.links.support}>Email Allaia</a></li>
                 </ul>
               </div>
@@ -1079,9 +1123,42 @@ const upgradeHref =
                   </ul>
                 </div>
               ))}
-              <div class="gp-card md:col-span-2">
-                <h3 class="gp-h3">Your saved work</h3>
-                <p class="mt-2 max-w-2xl text-ink-soft">Everything you tick and write is saved in this browser, on this device. Download a backup now and then, and use it to move to a new phone or laptop.</p>
+            </div>
+          </section>
+
+          <!-- ======================= MY LOGIN ======================= -->
+          <section id="panel-login" class="gp-panel" data-panel="login" hidden>
+            <header class="gp-panel-head">
+              <h2 class="gp-h2">My <span class="italic gp-accent">login</span></h2>
+              <p class="gp-lead" data-save-status>Saved on this device only.</p>
+            </header>
+            <div class="grid gap-5">
+              <div class="gp-card" data-login-only>
+                <h3 class="gp-h3">Your account</h3>
+                <p class="mt-2">You sign in with <b data-login-email></b></p>
+                <details class="gcl-more"><summary>Change my password</summary>
+                  <form id="password-form" class="mt-3 max-w-md">
+                    <label for="password-now" class="gp-label block">Current password</label>
+                    <input id="password-now" type="password" class="gp-input mt-1" required autocomplete="current-password" />
+                    <label for="password-next" class="gp-label mt-4 block">New password (8 characters or more)</label>
+                    <input id="password-next" type="password" class="gp-input mt-1" required minlength="8" maxlength="200" autocomplete="new-password" />
+                    <p id="password-err" class="gl-err" role="alert"></p>
+                    <button class="gp-btn gp-btn-dark" type="submit">Save new password</button>
+                  </form>
+                </details>
+                <details class="gcl-more"><summary>Delete my login</summary>
+                  <form id="delete-form" class="mt-3 max-w-md">
+                    <p class="gc-hint">This deletes your login, everything you wrote and your community posts, for good. Download a backup first if you want to keep it.</p>
+                    <label for="delete-password" class="gp-label mt-4 block">Your password</label>
+                    <input id="delete-password" type="password" class="gp-input mt-1" required autocomplete="current-password" />
+                    <p id="delete-err" class="gl-err" role="alert"></p>
+                    <button class="gp-btn gp-btn-ghost" type="submit">Delete everything</button>
+                  </form>
+                </details>
+              </div>
+              <div class="gp-card">
+                <h3 class="gp-h3">Your own copy</h3>
+                <p class="mt-2 max-w-2xl text-ink-soft">Download everything you wrote as a file. You can put it back any time.</p>
                 <div class="mt-5 flex flex-wrap gap-3">
                   <button class="gp-btn gp-btn-dark" type="button" id="backup-download">Download backup</button>
                   <label class="gp-btn gp-btn-ghost cursor-pointer">Restore a backup<input type="file" accept="application/json" class="sr-only" id="backup-restore" /></label>
@@ -1091,6 +1168,27 @@ const upgradeHref =
             </div>
           </section>
   
+          <!-- ======================= CLIENTS (Allaia only) ======================= -->
+          <section id="panel-clients" class="gp-panel" data-panel="clients" hidden data-host-only>
+            <header class="gp-panel-head">
+              <h2 class="gp-h2">My <span class="italic gp-accent">clients</span></h2>
+              <p class="gp-lead">Invite a woman, see how far she is, and read what she shared before your session.</p>
+            </header>
+            <form class="gp-card gcl-invite" id="invite-form">
+              <h3 class="gp-h3">Invite a client</h3>
+              <div class="gcl-fields">
+                <div><label for="invite-name" class="gp-label block">Her first name</label><input id="invite-name" class="gp-input mt-1" maxlength="40" required autocomplete="off" /></div>
+                <div><label for="invite-tier" class="gp-label block">Her level</label>
+                  <select id="invite-tier" class="gp-input mt-1">
+                    <option value="inner">{tiers.inner.name} (1:1)</option><option value="creator">{tiers.creator.name}</option><option value="rising">{tiers.rising.name} (own pace)</option>
+                  </select></div>
+                <button class="gp-btn gp-btn-dark" type="submit">Make her invite</button>
+              </div>
+            </form>
+            <div class="gp-card mt-4" id="invite-out" aria-live="polite" hidden></div>
+            <div id="clients-list"></div>
+          </section>
+
           <!-- ======================= INNER CIRCLE ======================= -->
           <section id="panel-vip" class="gp-panel" data-panel="vip" hidden data-min-tier="inner">
             <header class="gp-panel-head">
@@ -1106,8 +1204,13 @@ const upgradeHref =
                     <div class="gv-body">
                       <p class="gv-step"><b>1.</b> <span>Finish modules {ms[0].n} to {ms[ms.length - 1].n}. <a class="gp-link" href="#course">Open my course</a></span></p>
                       <div class="gv-step"><b>2.</b> <div>{x.prep.map((p) => (<><label for={`note-${p.id}`}>{p.q}</label><textarea id={`note-${p.id}`} class="gp-textarea mt-2" rows="3" data-note={p.id}></textarea></>))}</div></div>
-                      <div class="gv-step"><b>3.</b> <div><p>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
-                        <div class="mt-3 flex flex-wrap gap-2"><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
+                      <div class="gv-step"><b>3.</b> <div>
+                        <div data-login-only><p>Share your answers with me before we talk. I see what you wrote in this part, and nothing else.</p>
+                          <div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="gp-btn gp-btn-dark" data-session-share={x.part}>Share part {x.part} with Allaia</button>
+                          <button type="button" class="gp-link" data-session-unshare={x.part} hidden>Stop sharing</button></div>
+                          <p class="gc-hint mt-2" data-share-state={x.part}></p></div>
+                        <p data-no-login>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
+                        <div class="mt-3 flex flex-wrap gap-2" data-no-login><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
                         <a class="gp-btn gp-btn-ghost" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent(`Session ${x.n}: ${x.title}`)}>Email Allaia</a></div></div></div>
                       <p class="gv-step"><b>4.</b> <span>{program.links.vipBooking ? <a class="gp-link" href={program.links.vipBooking} target="_blank" rel="noopener">Book your time</a> : 'Book your time with the link in your welcome email.'}</span></p>
                       <label class="gv-done"><input type="checkbox" data-check={`vip-call-${x.n}`} /> <span>We had this session</span></label>
@@ -1171,7 +1274,7 @@ const upgradeHref =
               <p class="gp-side-group">{g.group}</p>
               <ul class="mt-2 grid grid-cols-2 gap-2">
                 {g.items.map((t: any) => (
-                  <li data-min-tier={t.tier}>
+                  <li data-min-tier={t.tier} data-host-only={t.host ? '' : undefined}>
                     <a href={`#${t.id}`} class="gp-sheet-link" data-tab={t.id} data-close-more>
                       <t.icon size={18} stroke-width={1.6} aria-hidden="true" />
                       <span>{t.label}</span>
@@ -1999,6 +2102,32 @@ const upgradeHref =
   .gv-body label { font-weight: 600; }
   .gv-done { display: flex; align-items: center; gap: 0.75rem; min-height: 44px; padding-top: 1rem; border-top: 1px solid var(--line); }
   @media (min-width: 768px) { .gv-head, .gv-body { padding: 1.85rem; } }
+
+  /* Logins and clients */
+  body:not([data-host]) [data-host-only], body:not([data-login]) [data-login-only], body[data-login] [data-no-login] { display: none !important; }
+  .gl-peek { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 0.95rem; }
+  .gl-peek input { width: 1.15rem; height: 1.15rem; accent-color: #1A1A1A; }
+  .gl-err { min-height: 1.5em; margin: 0.5rem 0; font-size: 0.95rem; line-height: 1.5; color: var(--terra-deep); }
+  .gp-gate-form .gp-input { min-height: 52px; font-size: 1.05rem; }
+  .gl-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; margin-bottom: 1rem; padding: 1rem 1.25rem; border-radius: 1.3rem; background: #fff; border: 1.5px solid var(--gold); }
+  .gcl-fields { display: grid; gap: 1rem; margin-top: 1rem; align-items: end; }
+  @media (min-width: 900px) { .gcl-fields { grid-template-columns: 1fr 1fr auto; } }
+  .gcl-invite { background: linear-gradient(135deg, #FBE3E6, #F1DFF0 55%, #E6DFF5); }
+  .gcl-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; }
+  .gcl-wait { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+  .gcl-wait small { color: #6A6056; }
+  .gcl-parts { display: grid; gap: 0.6rem; margin-top: 1.1rem; }
+  .gcl-part { border-radius: 1.1rem; background: var(--p); padding: 0 1.1rem; }
+  .gcl-part summary, .gcl-part.is-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.2rem 1rem; min-height: 52px; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+  .gcl-part summary { cursor: pointer; list-style: none; }
+  .gcl-part summary::-webkit-details-marker { display: none; }
+  .gcl-part.is-empty { background: rgba(26,26,26,0.04); color: #6A6056; }
+  .gcl-part b { font-weight: 600; }
+  .gcl-part dl { padding: 0.25rem 0 1.25rem; max-width: 46rem; }
+  .gcl-part dt { margin-top: 1rem; font-weight: 600; line-height: 1.45; }
+  .gcl-part dd { margin-top: 0.25rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .gcl-more { margin-top: 0.9rem; }
+  .gcl-more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
   /* Tier gating: the script sets data-tier on <body> */
   body[data-tier="rising"] [data-min-tier="creator"],

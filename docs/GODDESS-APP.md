@@ -52,9 +52,9 @@ Astrology readings live in `src/data/goddess-astro.ts` (one entry per sign for e
 
 Affirmations, rituals, wellness and community content lives in `src/data/goddess-rituals.ts`. To add an affirmation, add a line to a theme in `affirmationThemes`; it joins the daily rotation by itself. The moon dates are calculated in the app (`src/scripts/moon.ts`), so they never need updating.
 
-## The community: switching it on
+## Logins and the community: switching them on
 
-The wall needs somewhere to keep the posts. Until it is connected, members see "Opening soon" and everything else works.
+Both need somewhere to keep things, and it is the same storage. Until it is connected, the app works with codes, saves on her device only, and the community shows "Opening soon".
 
 1. Vercel → the **allaia-media** project → **Storage** → **Create Database** → **Upstash for Redis** (from the Marketplace) → the **Free** plan.
 2. Connect it to the project for all environments. Vercel adds the connection settings itself.
@@ -62,7 +62,21 @@ The wall needs somewhere to keep the posts. Until it is connected, members see "
 
 The free plan covers a cohort comfortably. The wall and the circle are `api/community.js` (posts in `gcp:posts`, the circle in `gcp:members` and `gcp:profile:<member>`).
 
-**Your host code** opens every tier, posts as Allaia with a Host badge, and lets you pin a post to the top and remove any post or reply. It is not in this repo; Claude gave it to you in chat. To change it, set `GODDESS_HOST_CODE` in Vercel's environment variables and redeploy.
+4. **Do this straight away:** open the app, enter your host code and create your login. There is only ever one host login, and the first person to create it with the host code owns it. After that the host code opens nothing by itself.
+
+**How logins work** (`api/account.js`, `src/server/goddess-accounts.js`, `src/scripts/goddess-sync.ts`)
+
+- **My clients** (only you see it): type her name and level, copy the message, send it to her. The link works once, for 30 days. She chooses her own password. A code still works too, for the own-pace level.
+- **Her work** is saved to her login a few seconds after each change, and still on her device, so it works offline. Two devices are merged.
+- **What you see:** her name, email, level, how far she is, and the answers she shared for a session (1:1 with Allaia, step 3). Nothing else. She can stop sharing.
+- **Forgot her password:** My clients, Manage, "She forgot her password". Send her the link. It works once, for 3 days.
+- **Removing a client**, or her deleting her own login, deletes her work and her community posts for good.
+- **You forgot yours:** in Upstash, open the data browser, delete the key `gca:host`, and create a new login with your host code and a different email address. Do it in one go, for the reason in step 4.
+- Birth details never go to the server. On a new device she enters them again.
+
+**Group calls** are hidden while `program.groupCalls` is `false` in `src/data/goddess-program.ts`. Set it to `true` when they start.
+
+**Your host code** opens every tier and creates your login. Your login posts as Allaia with a Host badge, and lets you pin a post to the top and remove any post or reply. The code is not in this repo; Claude gave it to you in chat. To change it, set `GODDESS_HOST_CODE` in Vercel's environment variables and redeploy.
 
 ## Your weekly to-do in the app
 
@@ -84,8 +98,8 @@ You can list several codes for one tier, for example one per member, so you can 
 
 ## Honest limits
 
-- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login. Anyone with a member code can post, so give each member her own code if a code is ever shared outside the group.
-- Members' own progress (ticks, notes, routine, check-ins, rituals, deals) is saved in their own browser. Community posts are the exception: they live on the server. Different phone or laptop means starting fresh, unless she uses Download backup and Restore in Resources. Clearing browser data erases it.
+- The code gate keeps casual visitors out. It is not real security: the program content is in this public repo and in the page itself. For cohort 2, make the repo private or move the content behind a login. Only women with a login can post. A code that leaks lets a stranger create a login at that level, so use personal invites for the 1:1, and change the code if you see a name you do not know in My clients.
+- Without a login (or before the storage is connected), her progress is saved in her own browser only: another phone means starting fresh, unless she uses the backup in My login.
 
 # Sales page
 

@@ -9,6 +9,8 @@ import { initBrandSchool, type School } from './goddess-brand';
 import { initSpoiled, type Spoil, type Wish } from './goddess-spoiled';
 import { initGrow, type Results, type Plan } from './goddess-grow';
 import { initCourse, type CourseState } from './goddess-course';
+import { initSync, call, type Account, type SyncStatus } from './goddess-sync';
+import { initClients } from './goddess-clients';
 import type { SchoolStep } from '../data/goddess-brand-school';
 import type { AssessData } from './goddess-assess';
 
@@ -21,7 +23,7 @@ type State = {
   tier?: Tier;
   host?: boolean;
   code?: string;
-  memberId?: string;
+  memberId?: string; // from before logins, no longer used
   profile: Profile;
   birth?: Birth;
   big3?: Big3;
@@ -58,7 +60,7 @@ type AppData = {
   spoiled: { intro: { eyebrow: string; title: string; accent: string; lead: string }; kinds: { id: string; label: string; glyph: string }[]; questions: string[]; principles: { h: string; p: string }[]; ritualId: string };
   school: { steps: SchoolStep[]; bible: { title: string; accent: string; intro: string; ai: string } };
   assess: AssessData & { hobbyGroups: string[]; intro: { title: string; accent: string; lead: string; privacy: string } };
-  program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; links: Record<string, string> };
+  program: { name: string; startDate: string; totalDays: number; liveWeeks: number; callTime: string; groupCalls: boolean; links: Record<string, string> };
   tiers: Record<Tier, { name: string; short: string; rank: number }>;
   weeks: { n: number; title: string; part: string; walkAway: string; callDate: string }[];
   roadmap: { week: number; theme: string; tasks: string[] }[];
@@ -132,32 +134,60 @@ export function initProgramApp() {
   let state = load();
 
   // First run, or moving up from the first version (one morning list).
-  if (!state.routines) {
-    state.routines = {
-      morning: state.routine.length ? [...state.routine] : [...data.defaultMorningRoutine],
+  const withRoutines = (s: State) => {
+    s.routines ||= {
+      morning: s.routine?.length ? [...s.routine] : [...data.defaultMorningRoutine],
       midday: ['20-minute walk', 'Two litres of water'],
       evening: ['Skincare, morning and night', 'Phone out of the bedroom'],
     };
-  }
-  if (!state.memberId) state.memberId = crypto.randomUUID();
+    return s;
+  };
+  withRoutines(state);
   const routines = () => state.routines!;
+
+  // Her login. Work is saved here first, then to her account.
+  let stale = false; // newer work arrived while she was typing
+  let gone = false; // signed out: write nothing more
+  const BLANK = { v: 1, profile: { name: '', handle: '' }, checks: {}, notes: {}, brand: {}, routine: [], daily: {}, checkin: {}, ritualLog: [], deals: [] };
+  const sync = initSync({
+    get: () => state,
+    replace: (work, fresh) => {
+      const { tier, host, code, birth } = state;
+      state = withRoutines({ ...structuredClone(BLANK), ...work, tier, host, code, ...(fresh ? {} : { birth }) } as State);
+      localStorage.setItem(KEY, JSON.stringify(state));
+      stale = true;
+      const typing = document.activeElement?.matches('input, textarea, select');
+      if (!app.hidden && !typing) { renderAll(); route(); }
+    },
+    progress: () => courseUI.progress(),
+    onStatus: (s) => showStatus(s),
+  });
 
   let saveTimer = 0;
   const save = () => {
+    if (gone) return;
     clearTimeout(saveTimer);
     saveTimer = window.setTimeout(() => {
       saveTimer = 0;
       try { localStorage.setItem(KEY, JSON.stringify(state)); }
-      catch { toast('Could not save. Download a backup in Resources.'); }
+      catch { toast('Could not save. Download a backup in My login.'); }
+      sync.changed();
     }, 150);
   };
   // Never lose the last tap: write at once when she leaves or locks her phone.
   const flush = () => {
-    if (!saveTimer) return;
-    clearTimeout(saveTimer);
-    saveTimer = 0;
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* backup prompt already shown */ }
+    if (saveTimer && !gone) {
+      clearTimeout(saveTimer);
+      saveTimer = 0;
+      try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* backup prompt already shown */ }
+      sync.changed();
+    }
+    sync.leaving();
   };
+  // The app open in two tabs: when she comes back to this one, take the newest.
+  let otherTab = false;
+  addEventListener('storage', (e) => { if (e.key === KEY || e.key === 'gcp:acct') otherTab = true; });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && otherTab) location.reload(); });
   addEventListener('pagehide', flush);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flush(); });
   save();
@@ -217,16 +247,149 @@ export function initProgramApp() {
     state.code = input.value.trim().toUpperCase();
     if (who.host && !state.profile.name) state.profile.name = 'Allaia';
     save();
-    if (!state.profile.name) showProfile();
+    await opened;
+    if (loginsOpen) showProfile(false, { code: state.code });
+    else if (!state.profile.name) showProfile();
     else enter();
   });
 
-  function showProfile(fromApp = false) {
+  // ---------------------------------------------------------------- logins
+  const loginForm = $<HTMLFormElement>('#login-form');
+  const resetForm = $<HTMLFormElement>('#reset-form');
+  let loginsOpen = false;
+  let creating: { code?: string; token?: string } | null = null;
+  const only = (form: HTMLElement) => {
     gate.hidden = false;
     gate.style.display = '';
-    gateForm.hidden = true;
-    profileForm.hidden = false;
-    $<HTMLInputElement>('#profile-name').value = state.profile.name;
+    [gateForm, profileForm, loginForm, resetForm].forEach((f) => (f.hidden = f !== form));
+  };
+  function showLogin(email = sync.account?.email || '') {
+    only(loginForm);
+    $<HTMLInputElement>('#login-email').value = email;
+    $<HTMLInputElement>(email ? '#login-password' : '#login-email').focus();
+  }
+  /** Her account decides her level, not what is on the device. */
+  function signedInAs(u: Account) {
+    state.tier = u.tier;
+    state.host = u.host;
+    delete state.code;
+    if (!state.profile.name) state.profile.name = u.name;
+    save();
+  }
+  const busy = async (form: HTMLFormElement, err: string, fn: () => Promise<void>) => {
+    const b = $<HTMLButtonElement>('button[type="submit"]', form);
+    if (b.disabled) return;
+    b.disabled = true;
+    $(err).textContent = '';
+    try { await fn(); } catch (e: any) { $(err).textContent = e.message; } finally { b.disabled = false; }
+  };
+  const hasWork = () => !!state.course?.at || [state.notes, state.checks, state.brand].some((o) => Object.values(o).some(Boolean));
+  $$('[data-show-login]').forEach((b) => b.addEventListener('click', () => showLogin()));
+  $$('[data-show-code]').forEach((b) => b.addEventListener('click', () => { only(gateForm); $<HTMLInputElement>('#gate-code').focus(); }));
+  $$<HTMLInputElement>('[data-peek]').forEach((c) => c.addEventListener('change', () => { $<HTMLInputElement>(c.dataset.peek!).type = c.checked ? 'text' : 'password'; }));
+
+  loginForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    busy(loginForm, '#login-err', async () => {
+      const l = await call({ action: 'login', email: $<HTMLInputElement>('#login-email').value, password: $<HTMLInputElement>('#login-password').value });
+      const keep = !sync.account && hasWork() && confirm('There is work saved on this device from before you had a login. Is it yours? Press OK to add it to your account, or Cancel to leave it out.');
+      sync.start(l, keep);
+      signedInAs(l.user);
+      $<HTMLInputElement>('#login-password').value = '';
+      enter();
+    });
+  });
+  resetForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    busy(resetForm, '#reset-err', async () => {
+      const l = await call({ action: 'reset', token: resetForm.dataset.token, password: $<HTMLInputElement>('#reset-password').value });
+      sync.start(l, false);
+      signedInAs(l.user);
+      enter();
+      toast('Your new password is saved');
+    });
+  });
+
+  function showStatus(s: SyncStatus) {
+    document.body.toggleAttribute('data-login', !!sync.account);
+    const text = {
+      none: 'Saved on this device only.', saved: 'Everything is saved to your login.', saving: 'Saving to your login.',
+      offline: 'Saved on this device. It goes to your login as soon as you are back online.', signedout: 'You are signed out. Your work is saved on this device only.',
+    }[s];
+    $$('[data-save-status]').forEach((n) => (n.textContent = text));
+    $$('[data-login-email]').forEach((n) => (n.textContent = sync.account?.email || ''));
+    renderBanner();
+  }
+  function renderBanner() {
+    const out = sync.status === 'signedout';
+    const el = $('#login-banner');
+    el.hidden = !(out || (loginsOpen && !sync.account && current === 'home'));
+    $('#login-banner-text').textContent = out ? 'You were signed out. Sign in again so your work stays safe.' : 'Create your login, so your work is safe if you change your phone.';
+    $('#login-banner-go').textContent = out ? 'Sign in' : 'Create my login';
+  }
+  const createOrSignIn = () => {
+    if (sync.status === 'signedout') { app.hidden = true; showLogin(); }
+    else if (state.code) showProfile(true, { code: state.code });
+    else { app.hidden = true; only(gateForm); }
+  };
+  $('#login-banner-go').addEventListener('click', createOrSignIn);
+
+  function renderShares() {
+    $$('[data-share-state]').forEach((n) => {
+      const at = sync.shared[Number(n.dataset.shareState)];
+      n.textContent = at ? `Shared with Allaia on ${fmt(new Date(at))}. If you change your answers, share them again.` : 'Not shared yet.';
+    });
+    $$('[data-session-unshare]').forEach((n) => (n.hidden = !sync.shared[Number(n.dataset.sessionUnshare)]));
+  }
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-session-share], [data-session-unshare]');
+    if (!b) return;
+    const part = Number(b.dataset.sessionShare || b.dataset.sessionUnshare);
+    try {
+      if (b.dataset.sessionShare) {
+        const items = courseUI.summary(part);
+        if (!items.length) return toast('Nothing written yet. Do the modules first.');
+        await sync.share(part, items);
+        toast('Shared with Allaia');
+      } else { await sync.unshare(part); toast('Allaia can no longer see these answers'); }
+      renderShares();
+    } catch (err: any) { toast(err.message); }
+  });
+
+  $<HTMLFormElement>('#password-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    busy(f, '#password-err', async () => {
+      await call({ action: 'password', password: $<HTMLInputElement>('#password-now').value, next: $<HTMLInputElement>('#password-next').value });
+      f.reset();
+      toast('Your new password is saved');
+    });
+  });
+  $<HTMLFormElement>('#delete-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!confirm('Delete your login, everything you wrote and your community posts? This cannot be undone.')) return;
+    busy(e.target as HTMLFormElement, '#delete-err', async () => {
+      await call({ action: 'delete', password: $<HTMLInputElement>('#delete-password').value });
+      wipe();
+    });
+  });
+  function wipe() {
+    gone = true;
+    sync.forget();
+    localStorage.removeItem(KEY);
+    location.hash = '';
+    location.reload();
+  }
+
+  function showProfile(fromApp = false, create: typeof creating = null, name = state.profile.name) {
+    creating = create;
+    only(profileForm);
+    $('#profile-create').hidden = !create;
+    $$<HTMLInputElement>('#profile-email, #profile-password').forEach((i) => (i.required = !!create));
+    $('#profile-later').hidden = !(create && fromApp);
+    $('#profile-err').textContent = '';
+    $('#profile-lead').textContent = create ? 'Your login keeps your work safe, so you can open it on any phone or computer.' : 'Your first name shows on your posts in the community. Your Instagram is optional, so the others can find you.';
+    $<HTMLInputElement>('#profile-name').value = name;
     $<HTMLInputElement>('#profile-handle').value = state.profile.handle ? '@' + state.profile.handle : '';
     profileForm.dataset.fromApp = fromApp ? '1' : '';
     $<HTMLInputElement>('#profile-name').focus();
@@ -238,9 +401,23 @@ export function initProgramApp() {
     const handle = $<HTMLInputElement>('#profile-handle').value.trim().replace(/^@/, '');
     state.profile = { ...state.profile, name, handle: /^[A-Za-z0-9._]{1,30}$/.test(handle) ? handle : '' };
     save();
+    if (creating) {
+      const mine = { ...state.profile };
+      busy(profileForm, '#profile-err', async () => {
+        const l = await call({ action: 'signup', ...creating, name, email: $<HTMLInputElement>('#profile-email').value, password: $<HTMLInputElement>('#profile-password').value });
+        sync.start(l, !sync.account);
+        state.profile = { ...state.profile, name: mine.name, handle: mine.handle };
+        signedInAs(l.user);
+        $<HTMLInputElement>('#profile-password').value = '';
+        enter();
+        toast('Your login is ready');
+      });
+      return;
+    }
     if (profileForm.dataset.fromApp) { hideGate(); renderMe(); toast('Saved'); }
     else enter();
   });
+  $('#profile-later').addEventListener('click', hideGate);
 
   function hideGate() {
     gate.hidden = true;
@@ -251,6 +428,9 @@ export function initProgramApp() {
     hideGate();
     app.hidden = false;
     document.body.dataset.tier = state.tier!;
+    // Only a real login is the host: the clients page needs the server anyway.
+    document.body.toggleAttribute('data-host', !!state.host && !!sync.account);
+    showStatus(sync.status);
     renderAll();
     route();
     loadFeed();
@@ -270,7 +450,8 @@ export function initProgramApp() {
   function route() {
     const [first, ...rest] = location.hash.slice(1).split('/');
     let id = first === 'today' ? 'home' : first;
-    if (!tabIds.includes(id) || (id === 'vip' && state.tier !== 'inner')) id = 'home';
+    if (!tabIds.includes(id) || (id === 'vip' && state.tier !== 'inner') || (id === 'weeks' && !data.program.groupCalls) || (id === 'clients' && !document.body.hasAttribute('data-host'))) id = 'home';
+    if (stale) renderAll();
     const changed = id !== current;
     current = id;
     $$<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== id));
@@ -286,6 +467,9 @@ export function initProgramApp() {
     if (id === 'course') courseUI.open(rest.join('/')); else courseUI.close();
     if (id === 'workbook' || id === 'vip') renderNotes();
     if (id === 'home') renderHome();
+    if (id === 'vip') renderShares();
+    if (id === 'clients') clientsUI.load();
+    renderBanner();
     if (id === 'brand' && changed) brandUI.render();
     if (id === 'spoiled' && changed) spoiledUI.render();
     if (id === 'results' && changed) growUI.renderResults();
@@ -665,7 +849,7 @@ export function initProgramApp() {
   async function api(method: 'GET' | 'POST', body?: unknown) {
     const r = await fetch('/api/community', {
       method,
-      headers: { 'x-gcp-code': state.code || '', 'x-gcp-member': state.memberId!, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+      headers: body ? { 'Content-Type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : undefined,
     });
     let json: any = {};
@@ -675,7 +859,6 @@ export function initProgramApp() {
   }
 
   async function loadFeed() {
-    if (!state.code) { feed.status = 'nocode'; renderFeed(); return; }
     if (feed.status !== 'ok') { feed.status = 'loading'; renderFeed(); }
     try {
       const res = await api('GET');
@@ -688,7 +871,6 @@ export function initProgramApp() {
     } catch (e: any) {
       feed.status = e.status === 503 ? 'off' : e.status === 401 ? 'nocode' : 'error';
       feed.message = e.message;
-      if (e.status === 401) delete state.code;
     }
     feed.loadedAt = Date.now();
     renderFeed();
@@ -700,7 +882,7 @@ export function initProgramApp() {
   const mySigns = () => (state.big3 && state.profile.shareSigns !== false ? [state.big3.sun, state.big3.moon, state.big3.asc ?? null] : null);
   let circleBusy = false;
   async function syncCircle(changed = false, retry = true) {
-    if (!state.code || feed.status === 'off' || feed.status === 'nocode' || circleBusy) return;
+    if (!sync.account || feed.status === 'off' || feed.status === 'nocode' || circleBusy) return;
     const p = state.profile;
     const card = p.circle === false ? 'out' : JSON.stringify([p.name, p.handle, p.becoming || '', mySigns()]);
     const stamp = card + '|' + (card === 'out' ? '' : today());
@@ -876,10 +1058,9 @@ export function initProgramApp() {
       return;
     }
     if (feed.status === 'nocode') {
-      el.innerHTML = msgCard('Join the conversation', 'Enter your access code once more to post in the community.',
-        `<form class="mx-auto mt-5 flex max-w-sm gap-2" id="recode"><label class="sr-only" for="recode-in">Access code</label>
-        <input id="recode-in" class="gp-input text-center uppercase tracking-[0.14em]" placeholder="CREATOR-XXXX-XXXX" autocapitalize="characters" spellcheck="false" />
-        <button class="gp-btn gp-btn-dark" type="submit">Join</button></form>`);
+      el.innerHTML = msgCard('Join the conversation', sync.account ? 'Sign in again to see the community.' : 'Create your login first. Then you can post and meet the others.',
+        `<button type="button" class="gp-btn gp-btn-dark mt-5" data-get-login>${sync.account ? 'Sign in' : 'Create my login'}</button>`);
+      $('[data-get-login]', el).addEventListener('click', createOrSignIn);
       dash.innerHTML = dashMsg('Open the community to join the conversation.');
       return;
     }
@@ -991,15 +1172,6 @@ export function initProgramApp() {
   $('#feed').addEventListener('submit', async (e) => {
     const f = e.target as HTMLFormElement;
     e.preventDefault();
-    if (f.id === 'recode') {
-      const v = $<HTMLInputElement>('#recode-in', f).value;
-      const who = await access(v);
-      if (!who) { toast('That code does not match. Check your welcome email.'); return; }
-      state.code = v.trim().toUpperCase();
-      save();
-      loadFeed();
-      return;
-    }
     if (!f.matches('[data-reply-form]')) return;
     const input = $<HTMLInputElement>('input', f);
     const text = input.value.trim();
@@ -1531,6 +1703,8 @@ export function initProgramApp() {
     onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
   });
 
+  const clientsUI = initClients({ tiers: data.tiers, parts: data.course.parts, toast, copy });
+
   // ------------------------------------------- results, content plan, media kit
   const growUI = initGrow({
     data: data.grow,
@@ -1696,6 +1870,7 @@ export function initProgramApp() {
       if (!state.routines) state.routines = { morning: [...(state.routine || [])], midday: [], evening: [] };
       localStorage.setItem(KEY, JSON.stringify(state));
       renderAll();
+      sync.changed();
       toast('Backup restored');
     } catch {
       toast('That file is not a Goddess Creator backup');
@@ -1703,7 +1878,14 @@ export function initProgramApp() {
       (e.target as HTMLInputElement).value = '';
     }
   });
-  const signOut = () => {
+  const signOut = async () => {
+    if (sync.account) {
+      if (!confirm('Sign out? Everything is saved to your login, and nothing stays on this device.')) return;
+      if (!(await sync.finish()) && !confirm('Your last changes could not be saved to your login. Sign out anyway and lose them?')) return;
+      await sync.logout();
+      wipe();
+      return;
+    }
     if (!confirm('Sign out on this device? Your saved work stays here for next time.')) return;
     delete state.tier; delete state.code; delete state.host;
     localStorage.setItem(KEY, JSON.stringify(state));
@@ -1715,6 +1897,7 @@ export function initProgramApp() {
 
   // ------------------------------------------------------------------ boot
   function renderAll() {
+    stale = false;
     renderMe();
     profileUI.render();
     renderBank();
@@ -1745,9 +1928,50 @@ export function initProgramApp() {
     if (today() !== lastDay && state.tier) { lastDay = today(); renderAll(); }
   }, 60_000);
 
+  const opened = sync.open();
+
   // Validate a remembered tier against the current codes' tiers.
   const remembered = state.tier && (state.host || Object.values(data.accessHashes).includes(state.tier));
-  if (remembered && state.profile.name) enter();
-  else if (remembered) showProfile();
-  else $<HTMLInputElement>('#gate-code').focus();
+  const link = /^#(invite|reset)\/([\w-]{40,50})$/.exec(location.hash);
+  if (link) history.replaceState(null, '', location.pathname);
+  const who = (u: Awaited<typeof opened>) => (typeof u === 'object' ? u : null);
+  opened.then((u) => {
+    loginsOpen = u === 'out' || !!who(u);
+    $$('[data-logins-open]').forEach((n) => (n.hidden = !loginsOpen));
+    renderBanner();
+  });
+
+  if (link) {
+    opened.then(async (u) => {
+      if (who(u)) { signedInAs(who(u)!); enter(); toast('You are already signed in. Sign out first to use that link.'); return; }
+      try {
+        const l = await call({ action: 'link', token: link[2] });
+        if (l.kind !== link[1]) throw new Error('This link does not work. Ask Allaia for a new one.');
+        if (l.kind === 'invite') return showProfile(false, { token: link[2] }, l.name);
+        only(resetForm);
+        resetForm.dataset.token = link[2];
+        $<HTMLInputElement>('#reset-email').value = l.email;
+        $<HTMLInputElement>('#reset-password').focus();
+      } catch (e: any) { only(gateForm); $('#gate-err').textContent = e.message; }
+    });
+  } else if (sync.account) {
+    // Show her newest work, but never keep her waiting for a slow connection.
+    const slow = new Promise<null>((r) => setTimeout(() => r(null), 2500));
+    Promise.race([opened, slow]).then((u) => {
+      if (u === 'out') return showLogin();
+      if (u && who(u)) signedInAs(who(u)!);
+      if (state.tier) enter(); else showLogin();
+    });
+    opened.then((u) => {
+      if (app.hidden || !who(u)) return;
+      signedInAs(who(u)!);
+      document.body.dataset.tier = state.tier!;
+      document.body.toggleAttribute('data-host', !!state.host);
+    });
+  } else {
+    if (remembered && state.profile.name) enter();
+    else if (remembered) showProfile();
+    else $<HTMLInputElement>('#gate-code').focus();
+    opened.then((u) => { if (who(u)) { signedInAs(who(u)!); enter(); } });
+  }
 }
