@@ -1,7 +1,6 @@
 ---
-// "It is all programming" — Allaia's core belief. Deep plum-to-midnight
-// ground; the sources of programming drift as chips and cross themselves
-// out as the section comes into view.
+// Is the dream really yours? A light touch on programming. Deep plum-to-midnight
+// ground; the parts of the life she is dreaming of drift as chips.
 import { programming } from '@data/identity-work';
 ---
 
@@ -22,8 +21,8 @@ import { programming } from '@data/identity-work';
       ))}
     </div>
 
-    <div class="reveal prog-cloud" data-prog-cloud>
-      {programming.sources.map((s, i) => (
+    <div class="reveal prog-cloud">
+      {programming.dreams.map((s, i) => (
         <span class="prog-chip" style={`--i:${i}`}><span class="prog-chip-text">{s}</span></span>
       ))}
     </div>
@@ -63,14 +62,6 @@ import { programming } from '@data/identity-work';
     animation-delay: calc(var(--i) * -0.8s);
   }
   .prog-chip-text { position: relative; }
-  .prog-chip-text::after {
-    content: ''; position: absolute; left: -4%; right: -4%; top: 55%; height: 1.5px;
-    background: linear-gradient(90deg, #E9B8A4, #D4AF6C);
-    transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--ease-editorial);
-    transition-delay: calc(400ms + var(--i) * 140ms);
-  }
-  .prog-cloud.is-visible .prog-chip-text::after { transform: scaleX(1); }
-  .prog-cloud.is-visible .prog-chip { color: rgba(247,238,230,0.55); transition: color 700ms; transition-delay: calc(400ms + var(--i) * 140ms); }
   @keyframes chip-float { to { transform: translateY(-6px); } }
 
   .prog-turn {

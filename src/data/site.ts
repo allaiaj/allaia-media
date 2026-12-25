@@ -206,7 +206,7 @@ export const oneToOne = {
     italic: 'Then build the brand from her.',
   },
   lead:
-    'So much of what we want, and what we believe we are, is programming. In six weeks one to one, we find your inner voice, design the habits and rituals that keep you on your path, help you embody the goddess inside you, and then build a personal brand from who you actually are. Not from a trend. Not from someone else’s idea of the perfect brand.',
+    'The dream life starts with who you are. In six weeks one to one, we find your inner voice, manifest a life you love, design the habits and rituals that keep you in it, help you embody the goddess inside you, and then build a personal brand from who you actually are. Not from a trend. Not from someone else’s idea of the perfect brand.',
   lead2:
     'By selection. I take on only the few I see real potential in, so the work can go deep.',
   chapters: [
@@ -217,8 +217,8 @@ export const oneToOne = {
     },
     {
       n: '02',
-      title: 'Life design',
-      body: 'Staying on the path is the harder part. We design your morning, fitness and evening routines, your rituals (manifestation, affirmations, full moons), your dates with yourself and your girlfriends. Even where in the world you live.',
+      title: 'Your dream life',
+      body: 'We manifest a life you never need a vacation from, then we design it around you. We plan your morning, fitness and evening routines, your rituals (manifestation, affirmations, full moons), your dates with yourself and your girlfriends. Even where in the world you live.',
     },
     {
       n: '03',
@@ -243,7 +243,7 @@ export const oneToOne = {
   ],
   outcomes: [
     'Your inner voice, loud enough that the noise becomes background',
-    'What is really you, and what was programming',
+    'Your dream life written down, and a manifestation practice you love',
     'Your natal chart read: strengths, weaknesses, your aesthetic and public image',
     'Routines and rituals designed around who you are',
     'A goddess who is sovereign, consistent and never shrinks',

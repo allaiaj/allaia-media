@@ -2,6 +2,7 @@
 import PageLayout from '@layouts/PageLayout.astro';
 import OneToOne from '@components/sections/OneToOne.astro';
 import Programming from '@components/home/Programming.astro';
+import DreamLife from '@components/home/DreamLife.astro';
 import InnerVoice from '@components/home/InnerVoice.astro';
 import Goddesses from '@components/home/Goddesses.astro';
 import TrendVsYou from '@components/home/TrendVsYou.astro';
@@ -13,16 +14,17 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 <PageLayout
   title="Goddess Creator 1:1 Program — identity-led coaching, by selection"
-  description="Six weeks one to one with Allaia: find your inner voice beyond your programming, design the habits and rituals that keep you there, embody the goddess inside you, and build a personal brand from who you actually are. By selection."
+  description="Six weeks one to one with Allaia: find your inner voice, manifest a life you love, design the habits and rituals that keep you there, embody the goddess inside you, and build a personal brand from who you actually are. By selection."
   eyebrow={architecture.eyebrow}
   heading={architecture.heading.pre}
   italic={architecture.heading.italic}
   lead={architecture.lead}
-  byline="Identity work · life design · the goddess · personal brand · AI and systems"
+  byline="Identity work · manifestation · life design · the goddess · personal brand · AI and systems"
 >
+  <DreamLife />
+  <OneToOne hideIntro />
   <Programming />
   <InnerVoice />
-  <OneToOne hideIntro />
   <Goddesses />
   <TrendVsYou />
   <HomeFx />
@@ -35,7 +37,7 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
       </h2>
       <ul class="space-y-4 mb-10">
         {[
-          'You feel like you are living someone else’s idea of a good life, and you want to find out what is actually yours.',
+          'You can feel your dream life from where you sit, and you are ready to manifest it.',
           'You want your inner voice to be louder than the noise: the family, the feed, the trends.',
           'You want the routines and rituals that keep you on your path, not just posting tips.',
           'You want a personal brand built on who you are. If you hate matcha, it is not going in your brand.',

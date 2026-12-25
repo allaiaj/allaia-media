@@ -19,3 +19,7 @@ Taken from Allaia's own words, December 2026. Every lesson, email and page for t
 15. **"Not as me, but as the woman they are here for."**
 
 Order: identity, then goddess frequency, then personal brand. Parts 1 and 2 never talk about posting, content or prices, except where the welcome explains the three parts.
+
+## Tone on the website (Allaia, 25 December 2026)
+
+Aspirational first: manifestation, the dream life, a life she loves. The idea of programming is a light touch, never the headline. "Manifest" is a word Allaia uses, so use it.

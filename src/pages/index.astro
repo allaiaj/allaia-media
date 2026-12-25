@@ -2,6 +2,7 @@
 import BaseLayout from '@layouts/BaseLayout.astro';
 import OfferHero from '@components/sections/OfferHero.astro';
 import TwoWaysIn from '@components/home/TwoWaysIn.astro';
+import DreamLife from '@components/home/DreamLife.astro';
 import MultipleLives from '@components/home/MultipleLives.astro';
 import HowItWorks from '@components/home/HowItWorks.astro';
 import Goddesses from '@components/home/Goddesses.astro';
@@ -10,13 +11,14 @@ import HomeFx from '@components/home/HomeFx.astro';
 ---
 
 <BaseLayout
-  title="Goddess Creator Club — live as who you are, then build the brand from her"
-  description="The Goddess Creator Club by Allaia. The Goddess Creator 1:1 Program, six weeks one to one: find your inner voice, embody your goddess, and build a personal brand from who you actually are."
+  title="Goddess Creator Club — manifest the life you love, as who you are"
+  description="The Goddess Creator Club by Allaia. The Goddess Creator 1:1 Program, six weeks one to one: find your inner voice, manifest the life you love, embody your goddess, and build a personal brand from who you actually are."
   showApplyForm={false}
   navCta={{ label: 'Apply now', href: '#program', note: 'Goddess Creator Club' }}
 >
   <OfferHero />
   <TwoWaysIn />
+  <DreamLife />
   <MultipleLives compact />
   <HowItWorks />
   <Goddesses />

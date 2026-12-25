@@ -5,32 +5,50 @@
 export const hero = {
   eyebrow: 'Goddess Creator Club',
   title: 'Live as who you are.',
-  italic: 'Not who you were programmed to be.',
+  italic: 'Manifest the life you love.',
   lead:
-    'So much of what you want, and what you believe you are, was handed to you. I help you find your inner voice, design a life around her, and build a personal brand from who you actually are.',
-  steps: ['Identity work', 'Life design', 'The goddess', 'Personal brand'],
+    'The dream life, a life you never need a vacation from, starts with knowing who you are. I help you find your inner voice, manifest the life that is truly yours, and build a personal brand from her.',
+  steps: ['Identity work', 'Manifestation', 'Life design', 'The goddess', 'Personal brand'],
+};
+
+export const dreamLife = {
+  eyebrow: 'Manifestation',
+  title: 'Your dream life is',
+  italic: 'already yours.',
+  lead:
+    'You can manifest anything you want, have the freedom you want and live your dream life. It starts with knowing what you really want, and believing in yourself so deeply that you live as her now.',
+  scenes: [
+    'Mornings that belong to you',
+    'A life you never need a vacation from',
+    'The freedom to live anywhere in the world',
+    'Work that never feels like work',
+    'The right women around you',
+    'Random days the universe spoils you',
+  ],
+  close: 'We write it down. We say it out loud. Then we build your days around it.',
 };
 
 export const programming = {
-  eyebrow: 'Why identity work',
-  title: 'It is all',
-  italic: 'programming.',
+  eyebrow: 'Why we start with identity',
+  title: 'Make sure the dream',
+  italic: 'is yours.',
   body: [
-    'From your family. Your childhood. Maybe your religion. Your oldest group of friends. Your partner, or your ex. What you see on social media, the influencers you follow, the news.',
-    'Inspiration is one thing. But seeing someone with a certain hobby, or a certain idea of the perfect life, and taking it as your own without checking inside you first? That is still programming. Even when it does not feel like it.',
+    'Inspiration is beautiful. But some of the dreams we carry were handed to us, by family, by an ex, by social media, and we never checked if they were really ours.',
+    'So before you manifest it, you check inside. When the dream is truly yours, everything gets lighter. You stop chasing, and you start becoming her.',
   ],
-  sources: [
-    'your family',
-    'your childhood',
-    'your religion',
-    'your oldest friends',
-    'your partner',
-    'your exes',
-    'social media',
-    'the influencers you follow',
-    'the news',
+  // What she is dreaming of, shown as a cloud of words.
+  dreams: [
+    'your mornings',
+    'your freedom',
+    'your home',
+    'your love',
+    'your peace',
+    'your body',
+    'your travels',
+    'your work',
+    'your people',
   ],
-  turn: 'What do you actually want? What are you actually here for? That is what we find.',
+  turn: 'What do you really want? What lights you up? That is the life we manifest.',
 };
 
 export const innerVoice = {
@@ -63,7 +81,7 @@ export const method = {
       n: '01',
       name: 'Identity work',
       line: 'Find your inner voice. Or return to it.',
-      body: 'We look at what is really you and what is programming: your deepest desires, your deepest goals, your highest purpose. Your quizzes and your natal chart are part of how I read you. Your strengths, your weaknesses, your aesthetic from your rising and Venus signs, and how you should show up in public from your midheaven.',
+      body: 'We look at what is really yours: your deepest desires, your deepest goals, your highest purpose. Your quizzes and your natal chart are part of how I read you. Your strengths, your weaknesses, your aesthetic from your rising and Venus signs, and how you should show up in public from your midheaven.',
       tags: ['Your deepest desires', 'Your purpose', 'Natal chart', 'Aesthetic from rising + Venus', 'Public image from midheaven'],
     },
     {
