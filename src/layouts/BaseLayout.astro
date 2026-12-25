@@ -4,7 +4,7 @@ import { site } from '@data/site';
 import GlassPillNav from '@components/GlassPillNav.astro';
 import AtmosphericBackdrop from '@components/AtmosphericBackdrop.astro';
 import BookModal from '@components/BookModal.astro';
-import InstagramModal from '@components/InstagramModal.astro';
+import ApplyModal from '@components/ApplyModal.astro';
 import EditorialFooter from '@components/EditorialFooter.astro';
 import ApplyForm from '@components/sections/ApplyForm.astro';
 
@@ -85,7 +85,7 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     </main>
     {showApplyForm && <ApplyForm />}
     <EditorialFooter showNewsletter={showNewsletter} />
-    {showPopups && <InstagramModal />}
+    {showPopups && <ApplyModal />}
     {showPopups && <BookModal />}
 
     <!-- Disable browser scroll-restoration BEFORE first paint.

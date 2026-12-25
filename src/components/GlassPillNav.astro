@@ -4,6 +4,7 @@ import ArrowUpRight from './icons/ArrowUpRight.astro';
 
 interface Props { cta?: { label: string; href: string; note?: string } }
 const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club' } } = Astro.props;
+const here = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
 <header class="fixed top-4 left-0 right-0 z-50 pointer-events-none">
@@ -13,7 +14,7 @@ const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club'
       aria-label="Primary"
     >
       <a href="/" class="flex items-center gap-2 pl-3 pr-3 py-1.5 rounded-full hover:bg-ink/5 transition-colors duration-300 ease-editorial">
-        <span class="font-display italic text-[1.15rem] leading-none text-ink tracking-tight">Allaia</span>
+        <span class="nav-logo">Allaia</span>
       </a>
 
       <ul class="hidden lg:flex items-center gap-1">
@@ -23,7 +24,8 @@ const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club'
               href={item.href}
               target={('external' in item && item.external) ? '_blank' : undefined}
               rel={('external' in item && item.external) ? 'noopener' : undefined}
-              class="block px-3 py-2 rounded-full text-nav text-ink/80 hover:text-ink hover:bg-ink/5 transition-colors duration-300 ease-editorial"
+              class="nav-link"
+              aria-current={here === item.href ? 'page' : undefined}
             >
               {item.label}
             </a>
@@ -32,12 +34,9 @@ const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club'
       </ul>
 
       <div class="hidden lg:flex items-center gap-2 pr-1">
-        {cta.note && <span class="hidden xl:inline text-micro text-ink-mute pr-2 border-r border-ink/10 mr-1">
-          {cta.note}
-        </span>}
         <a
           href={cta.href}
-          class="cta-dark !py-2 !px-4 !text-[0.75rem]"
+          class="cta-dark nav-cta"
         >
           <span>{cta.label}</span>
           <ArrowUpRight size={11} />
@@ -46,7 +45,7 @@ const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club'
 
       <a
         href={cta.href}
-        class="lg:hidden cta-dark !py-2 !px-4 !text-[0.75rem] ml-auto"
+        class="lg:hidden cta-dark nav-cta ml-auto"
       >
         <span>{cta.label}</span>
         <ArrowUpRight size={11} />
@@ -58,7 +57,7 @@ const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club'
         aria-controls="mobile-overlay"
         aria-expanded="false"
         data-nav-toggle
-        class="lg:hidden flex items-center gap-2 px-4 py-2 rounded-full text-nav text-ink hover:bg-ink/5 transition-colors duration-300 ease-editorial"
+        class="lg:hidden flex items-center gap-2 nav-menu px-3 rounded-full text-ink hover:bg-ink/5 transition-colors duration-300 ease-editorial"
       >
         <span class="font-medium">Menu</span>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
@@ -146,6 +145,16 @@ const { cta = { label: 'Apply now', href: '#apply', note: 'Goddess Creator Club'
     </div>
   </aside>
 </div>
+
+<style>
+  .nav-logo { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.7rem; line-height: 1; color: #1A1214; }
+  .nav-link { display: block; padding: 0.55rem 0.85rem; border-radius: 9999px; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.35rem; line-height: 1.15; color: #1A1214; white-space: nowrap; transition: background .25s; }
+  .nav-link:hover { background: rgba(26,18,20,0.06); }
+  .nav-link[aria-current] { font-style: italic; color: #A34A32; }
+  header .nav-cta { min-height: 2.75rem; padding: 0 1.2rem; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+  @media (max-width: 379px) { .nav-logo { font-size: 1.5rem; } header .nav-cta { padding: 0 0.75rem; } header .nav-cta :global(svg) { display: none; } .nav-menu { padding-inline: 0.4rem; gap: 0.35rem; } }
+  .nav-menu { min-height: 2.75rem; font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; }
+</style>
 
 <script>
   const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');

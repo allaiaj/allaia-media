@@ -6,13 +6,8 @@
 ---
 
 <script>
-  // Once applications close, dates and places left change by themselves.
-  import { intake } from '@data/site';
-  if (Date.now() >= Date.parse(intake.closedAt)) {
-    document.querySelectorAll<HTMLElement>('[data-after-close]').forEach((e) => {
-      if (e.dataset.afterClose) e.textContent = e.dataset.afterClose; else e.remove();
-    });
-  }
+  import { updateIntake } from '../../scripts/intake';
+  updateIntake();
 </script>
 
 <script>

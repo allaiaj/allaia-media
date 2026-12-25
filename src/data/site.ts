@@ -132,7 +132,10 @@ export const navItems = [
   // The 1:1 program leads. The group program is off the website for now
   // (/goddess-creator-program redirects to the 1:1 page in vercel.json).
   { label: '1:1 Program', href: '/goddess-creator-1-1' },
+  { label: 'Brand collabs', href: '/brand-collabs' },
+  { label: 'The Club', href: '/club' },
   { label: 'Book', href: '/book' },
+  { label: 'Press', href: '/press' },
   { label: 'About', href: '/about' },
 ] as const;
 
@@ -151,7 +154,7 @@ export const editorialOpening = {
   eyebrow: 'The work',
   lead: 'I build personal brands.',
   sub: 'For impact. For freedom. For a life that feels like a vacation.',
-  body: 'The main work now is a private practice — twelve weeks, one to one. First we build the woman: the morning and evening routines of becoming her, and the limiting beliefs you leave behind. Then the brand around her — positioning, voice, rhythm — so you can leave the 9-to-5, earn from what you love, and live the life you actually dream about, whatever your niche.',
+  body: 'The main work now is a private practice — six weeks, one to one. First we build the woman: the morning and evening routines of becoming her, and the limiting beliefs you leave behind. Then the brand around her — positioning, voice, rhythm — so you can leave the 9-to-5, earn from what you love, and live the life you actually dream about, whatever your niche.',
   body2:
     'The goal is impact and freedom: income from your passion, a name that opens doors, and the kind of life where most days feel a little like a vacation. The book, the collaborations, the numbers — those are the receipts that the method works.',
   ctas: [
@@ -197,13 +200,13 @@ const NUM = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 export const intakeLeft = intake.left === 1 ? 'One place left' : `${NUM[intake.left]} places left`;
 
 export const oneToOne = {
-  eyebrow: 'GODDESS CREATOR 1:1 PROGRAM · 12 WEEKS · BY SELECTION',
+  eyebrow: 'GODDESS CREATOR 1:1 PROGRAM · 6 WEEKS · BY SELECTION',
   heading: {
     pre: 'Become the woman you are here for.',
     italic: 'Then build the brand from her.',
   },
   lead:
-    'So much of what we want, and what we believe we are, is programming. In twelve weeks one to one, we find your inner voice, design the habits and rituals that keep you on your path, help you embody the goddess inside you, and then build a personal brand from who you actually are. Not from a trend. Not from someone else’s idea of the perfect brand.',
+    'So much of what we want, and what we believe we are, is programming. In six weeks one to one, we find your inner voice, design the habits and rituals that keep you on your path, help you embody the goddess inside you, and then build a personal brand from who you actually are. Not from a trend. Not from someone else’s idea of the perfect brand.',
   lead2:
     'By selection. I take on only the few I see real potential in, so the work can go deep.',
   chapters: [
@@ -249,7 +252,7 @@ export const oneToOne = {
     'AI and automations so it never feels like another job',
   ],
   format: { label: 'Format', value: 'Weekly 1:1' },
-  length: { label: 'Length', value: '12 weeks' },
+  length: { label: 'Length', value: '6 weeks' },
   seats: { label: 'Seats', value: '6 women' },
   access: { label: 'Access', value: 'By selection' },
   intake: { label: 'Day 1', value: '5 January 2027' },
@@ -395,7 +398,7 @@ export const closingTiles = [
   {
     eyebrow: 'GODDESS CREATOR CLUB · 1:1',
     title: 'Goddess Creator 1:1 Program',
-    sub: 'Twelve weeks, one to one — by selection',
+    sub: 'Six weeks, one to one — by selection',
     href: '/goddess-creator-1-1',
     external: false,
   },

@@ -12,6 +12,8 @@ const TIER_NAMES: Record<string, string> = {
   unsure: 'Not sure yet',
 };
 
+export const APPLIED_KEY = 'allaia_applied';
+
 export function bindProgramApplications() {
   // "Apply for <tier>" buttons preselect the tier in the page's form.
   document.querySelectorAll<HTMLElement>('[data-pa-tier]').forEach((btn) => {
@@ -22,6 +24,9 @@ export function bindProgramApplications() {
   });
 
   document.querySelectorAll<HTMLFormElement>('form[data-pa-form]').forEach((form) => {
+    // The banner and the popup both call this: bind each form once.
+    if (form.dataset.paBound) return;
+    form.dataset.paBound = '1';
     const root = form.closest<HTMLElement>('[data-pa-root]') || form.parentElement!;
     const msg = root.querySelector<HTMLElement>('[data-pa-msg]');
     const done = root.querySelector<HTMLElement>('[data-pa-done]');
@@ -66,6 +71,7 @@ export function bindProgramApplications() {
         if (msg) msg.textContent = 'That didn’t go through. Try again, or DM me GODDESS on Instagram @allaia.power.';
         return;
       }
+      try { localStorage.setItem(APPLIED_KEY, '1'); } catch { /* ignore */ }
       form.hidden = true;
       if (msg) msg.textContent = '';
       if (done) { done.hidden = false; done.focus?.(); }

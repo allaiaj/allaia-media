@@ -188,7 +188,7 @@ const ownsItsModal = path === '/about' || path === '/brand-collabs';
   // new visit. This is an active book campaign — long-lived suppression
   // makes the popup invisible to anyone who tested it once.
   const KEY = 'allaia_book_modal_dismissed';
-  // Shared with InstagramModal — only one auto-popup opens per session.
+  // Shared with ApplyModal — only one auto-popup opens per session.
   // The IG modal fires first (2500ms); the book popup waits until 2800ms
   // and stands down if the IG popup already claimed the session.
   const SHARED_KEY = 'allaia_popup_shown';
