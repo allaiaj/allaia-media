@@ -1,0 +1,151 @@
+---
+// Floating banner on top of the homepage hero: the Goddess Creator Program,
+// the New Year 2027 program of the Goddess Creator Club. Collects email,
+// WhatsApp and Instagram. Each application is emailed to Allaia (FormSubmit)
+// and saved to the Club list (/api/waitlist) when storage is connected.
+import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+---
+
+<aside class="pb reveal" aria-labelledby="pb-title" data-program-banner>
+  <div class="pb-glow" aria-hidden="true"></div>
+  <div class="pb-inner">
+    <div class="pb-copy">
+      <p class="pb-kicker"><span class="pb-dot" aria-hidden="true"></span>Goddess Creator Club · 2027</p>
+      <h2 id="pb-title" class="pb-title">The Goddess Creator <span class="goddess-grad-light">Program.</span></h2>
+      <p class="pb-lead">
+        Make 2027 the year you become her. Six live weeks with me, then a 90-day roadmap.
+        <span class="pb-when" data-pb-when>Day 1 is 29 December.</span>
+      </p>
+      <a href="/goddess-creator-program" class="pb-more">See the program <ArrowUpRight size={10} /></a>
+    </div>
+
+    <form class="pb-form" data-pb-form novalidate>
+      <label class="pb-field">
+        <span>Email</span>
+        <input type="email" name="email" autocomplete="email" placeholder="you@email.com" required />
+      </label>
+      <label class="pb-field">
+        <span>WhatsApp</span>
+        <input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+971 50…" required pattern="[+0-9 ()\-]{7,20}" />
+      </label>
+      <label class="pb-field">
+        <span>Instagram</span>
+        <input type="text" name="instagram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourname" required pattern="@?[A-Za-z0-9._]{1,30}" />
+      </label>
+      <input type="text" name="website" class="pb-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="pb-submit">Apply <ArrowUpRight size={11} /></button>
+      <p class="pb-msg" data-pb-msg role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="pb-done" data-pb-done hidden>
+      <p class="pb-done-h">That's with me now.</p>
+      <p class="pb-done-p">I'll reach out on WhatsApp or by email, personally. Read the full program while you wait.</p>
+      <a href="/goddess-creator-program" class="pb-more">See the program <ArrowUpRight size={10} /></a>
+    </div>
+  </div>
+</aside>
+
+<script>
+  import { sendToInbox } from '../../scripts/send-to-inbox';
+
+  const root = document.querySelector<HTMLElement>('[data-program-banner]');
+  const form = root?.querySelector<HTMLFormElement>('[data-pb-form]');
+  const msg = root?.querySelector<HTMLElement>('[data-pb-msg]');
+  const done = root?.querySelector<HTMLElement>('[data-pb-done]');
+  const when = root?.querySelector<HTMLElement>('[data-pb-when]');
+
+  // Day 1 is 29 December 2026; doors close at the end of 28 December.
+  if (when) {
+    const now = Date.now();
+    if (now >= Date.parse('2026-12-29T00:00:00+04:00')) when.textContent = 'Apply now for the next intake.';
+    else if (now >= Date.parse('2026-12-26T00:00:00+04:00')) when.textContent = 'Doors close 28 December. Day 1 is 29 December.';
+  }
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const data = new FormData(form);
+    if (String(data.get('website') || '')) return; // robots only
+    const email = String(data.get('email') || '').trim();
+    const whatsapp = String(data.get('whatsapp') || '').trim();
+    const instagram = '@' + String(data.get('instagram') || '').trim().replace(/^@+/, '');
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    if (msg) msg.textContent = 'Sending…';
+
+    // Save to the Club list too (needs a name, so the handle stands in).
+    fetch('/api/waitlist', {
+      method: 'POST', keepalive: true,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: instagram, email, instagram, source: 'program-banner' }),
+    }).catch(() => {});
+
+    const sent = await sendToInbox(`Goddess Creator Program application: ${instagram}`, {
+      Program: 'Goddess Creator Program (New Year 2027)',
+      Email: email,
+      WhatsApp: whatsapp,
+      Instagram: instagram,
+      Page: location.pathname,
+    });
+    if (sent === 'fail') {
+      if (btn) btn.disabled = false;
+      if (msg) msg.textContent = 'That didn’t go through. Try again, or DM me @allaia.power.';
+      return;
+    }
+    form.hidden = true;
+    if (done) done.hidden = false;
+  });
+</script>
+
+<style>
+  .pb { position: relative; margin: 0 auto 2.75rem; max-width: 72rem; }
+  .pb-glow {
+    position: absolute; inset: -2px; border-radius: 1.9rem; filter: blur(22px); opacity: 0.75;
+    background: linear-gradient(110deg, rgba(217,118,95,0.85), rgba(212,175,108,0.8), rgba(110,43,58,0.8));
+    animation: pb-shift 9s ease-in-out infinite alternate;
+  }
+  @keyframes pb-shift { from { filter: blur(22px) hue-rotate(0deg); } to { filter: blur(26px) hue-rotate(-18deg); } }
+  .pb-inner {
+    position: relative; border-radius: 1.75rem; color: #F7EEE6; overflow: hidden;
+    display: grid; gap: 1.5rem; padding: 1.6rem 1.4rem;
+    background:
+      radial-gradient(ellipse 60% 90% at 100% 0%, rgba(217,118,95,0.45), transparent 60%),
+      radial-gradient(ellipse 50% 80% at 0% 100%, rgba(212,175,108,0.3), transparent 60%),
+      linear-gradient(120deg, #1C0E18 0%, #3B1F34 55%, #5A2436 100%);
+    box-shadow: 0 30px 70px -30px rgba(60,20,40,0.75), inset 0 0 0 1px rgba(255,236,220,0.12);
+  }
+  @media (min-width: 1024px) { .pb-inner { grid-template-columns: 0.82fr 1.18fr; align-items: center; gap: 2.25rem; padding: 1.9rem 2.2rem; } }
+  .pb-kicker { display: inline-flex; align-items: center; gap: 0.55rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: #F1CDB8; }
+  .pb-dot { width: 7px; height: 7px; border-radius: 9999px; background: #D4AF6C; box-shadow: 0 0 0 4px rgba(212,175,108,0.22); animation: pb-pulse 2.4s ease-in-out infinite; }
+  @keyframes pb-pulse { 50% { box-shadow: 0 0 0 7px rgba(212,175,108,0.05); } }
+  .pb-title { margin-top: 0.6rem; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(1.9rem, 3.6vw, 2.6rem); line-height: 1.02; letter-spacing: -0.015em; }
+  .pb-lead { margin-top: 0.6rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.12rem; line-height: 1.45; color: rgba(247,238,230,0.85); }
+  .pb-when { color: #F1DEB4; }
+  .pb-more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #F1DEB4; border-bottom: 1px solid rgba(241,222,180,0.45); padding-bottom: 2px; }
+
+  .pb-form { display: grid; gap: 0.7rem; }
+  @media (min-width: 640px) { .pb-form { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .pb-form { grid-template-columns: 1.45fr 1.1fr 1fr auto; align-items: end; } }
+  .pb-field { display: grid; gap: 0.35rem; }
+  .pb-field span { font-family: 'Inter', system-ui, sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247,238,230,0.65); }
+  .pb-field input {
+    width: 100%; height: 3rem; border-radius: 9999px; padding: 0 1.05rem; font-family: 'Inter', system-ui, sans-serif; font-size: 16px; color: #F7EEE6;
+    background: rgba(255,244,236,0.08); border: 1px solid rgba(255,236,220,0.22); outline: none; transition: border-color .2s, background .2s;
+  }
+  .pb-field input::placeholder { color: rgba(247,238,230,0.38); }
+  .pb-field input:focus { border-color: #D4AF6C; background: rgba(255,244,236,0.13); }
+  .pb-submit {
+    height: 3rem; border-radius: 9999px; padding: 0 1.6rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-family: 'Inter', system-ui, sans-serif; font-size: 0.85rem; font-weight: 500; color: #1A0F14;
+    background: linear-gradient(135deg, #F7E6BE 0%, #D4AF6C 55%, #B98A48 100%); box-shadow: 0 12px 28px -12px rgba(212,175,108,0.9);
+    transition: transform .2s, filter .2s;
+  }
+  @media (min-width: 640px) and (max-width: 1023px) { .pb-submit { align-self: end; } }
+  .pb-submit:hover { transform: translateY(-1px); filter: brightness(1.05); }
+  .pb-submit:disabled { opacity: 0.6; transform: none; }
+  .pb-msg { grid-column: 1 / -1; min-height: 1.1em; font-family: 'Inter', system-ui, sans-serif; font-size: 0.78rem; color: #F1CDB8; }
+  .pb-msg:empty { display: none; }
+  .pb-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .pb-done-h { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.9rem; line-height: 1.1; }
+  .pb-done-p { margin-top: 0.4rem; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.12rem; color: rgba(247,238,230,0.85); }
+</style>

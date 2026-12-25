@@ -3,7 +3,7 @@
 // phrasing. Sentence case, plain words, no hype, nothing she didn't say.
 
 export const hero = {
-  eyebrow: 'Identity-led coaching · 1:1',
+  eyebrow: 'Goddess Creator Club · identity-led coaching',
   title: 'Live as who you are.',
   italic: 'Not who you were programmed to be.',
   lead:

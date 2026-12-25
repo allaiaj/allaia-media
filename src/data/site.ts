@@ -22,16 +22,16 @@ export const site = {
     base: 'https://stan.store/allaia',
     book: 'https://stan.store/allaia',
     // Application now routes to the on-page application quiz.
-    application: '/the-architecture#apply',
+    application: '#apply',
     // Kept as a "prefer email?" fallback under the quiz.
     applicationMailto:
       'mailto:allaiapower@gmail.com' +
-      '?subject=' + encodeURIComponent('Application — The Architecture') +
+      '?subject=' + encodeURIComponent('Application — Goddess Creator 1:1 Program') +
       '&body=' + encodeURIComponent(
         [
           'Hi Allaia,',
           '',
-          'I would like to apply for The Architecture.',
+          'I would like to apply for the Goddess Creator 1:1 Program.',
           '',
           'Name —',
           'Instagram —',
@@ -129,9 +129,10 @@ export const identities = [
 ] as const;
 
 export const navItems = [
-  // The Architecture is the main offer — 1:1 personal-brand practice — so it
-  // leads the nav.
-  { label: 'The Architecture', href: '/the-architecture' },
+  // The Goddess Creator Club's programs lead the nav: the New Year program,
+  // then the 1:1 program.
+  { label: 'The Program', href: '/goddess-creator-program' },
+  { label: '1:1 Program', href: '/goddess-creator-1-1' },
   { label: 'Book', href: '/book' },
   { label: 'Brand Collabs', href: '/brand-collabs' },
   { label: 'Press', href: '/press' },
@@ -145,7 +146,7 @@ export const heroBeats = {
   bookCue: 'Become her — a debut',
   ctas: [
     { label: 'The book', href: site.stan.book, primary: true, external: true },
-    { label: 'The Architecture', href: site.stan.application, primary: false, external: false },
+    { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1', primary: false, external: false },
   ],
 };
 
@@ -157,7 +158,7 @@ export const editorialOpening = {
   body2:
     'The goal is impact and freedom: income from your passion, a name that opens doors, and the kind of life where most days feel a little like a vacation. The book, the collaborations, the numbers — those are the receipts that the method works.',
   ctas: [
-    { label: 'The Architecture', href: '/the-architecture', primary: true, external: false },
+    { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1', primary: true, external: false },
     { label: 'The book', href: '/book', primary: false, external: false },
   ],
 };
@@ -184,9 +185,9 @@ export const book = {
   },
 };
 
-// The Architecture — 1:1 private practice (identity-led; Allaia's own words, Dec 2026)
+// Goddess Creator 1:1 Program (formerly The Architecture) — 1:1 practice (identity-led; Allaia's own words, Dec 2026)
 export const architecture = {
-  eyebrow: '1:1 IDENTITY-LED COACHING · 12 WEEKS · BY SELECTION',
+  eyebrow: 'GODDESS CREATOR 1:1 PROGRAM · 12 WEEKS · BY SELECTION',
   heading: {
     pre: 'Become the woman you are here for.',
     italic: 'Then build the brand from her.',
@@ -247,7 +248,7 @@ export const architecture = {
   // CTA routes to the on-page application quiz (#apply on /the-architecture).
   cta: {
     label: 'Apply now',
-    href: '/the-architecture#apply',
+    href: '/goddess-creator-1-1#apply',
   },
 };
 
@@ -382,10 +383,10 @@ export const closingTiles = [
     external: true,
   },
   {
-    eyebrow: '1:1 PERSONAL BRAND',
-    title: 'The Architecture',
-    sub: 'Twelve weeks, four seats — by selection',
-    href: site.stan.application,
+    eyebrow: 'GODDESS CREATOR CLUB · 1:1',
+    title: 'Goddess Creator 1:1 Program',
+    sub: 'Twelve weeks, one to one — by selection',
+    href: '/goddess-creator-1-1',
     external: false,
   },
   {
@@ -440,7 +441,8 @@ export const footerNav = {
   ],
   channels: [
     { label: 'Newsletter', href: '/newsletter' },
-    { label: 'The Architecture (1:1)', href: '/the-architecture' },
+    { label: 'Goddess Creator Program', href: '/goddess-creator-program' },
+    { label: 'Goddess Creator 1:1 Program', href: '/goddess-creator-1-1' },
     { label: 'Press inquiries', href: '/press' },
     { label: 'Contact', href: '/contact' },
   ],

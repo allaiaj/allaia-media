@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 import { hero } from '@data/identity-work';
+import ProgramBanner from '@components/home/ProgramBanner.astro';
 
 // Reuse the hero clips in public/video/hero (same set as the brand-collabs
 // wall). HERO_ORDER leads with her chosen clips; the rest follow.
@@ -40,7 +41,11 @@ const mobileClips = ordered.length ? [...ordered, ...ordered] : [];
     <span class="hero-grain"></span>
   </div>
 
-  <div class={`mx-auto max-w-6xl px-6 min-h-[92svh] pt-28 pb-20 sm:py-28 ${columns.length ? 'grid lg:grid-cols-[1fr_0.95fr] gap-12 lg:gap-14 items-center' : 'flex flex-col justify-center'}`}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-24 sm:pt-28">
+    <ProgramBanner />
+  </div>
+
+  <div class={`mx-auto max-w-6xl px-6 lg:min-h-[78svh] pt-4 pb-20 sm:pb-28 ${columns.length ? 'grid lg:grid-cols-[1fr_0.95fr] gap-12 lg:gap-14 items-center' : 'flex flex-col justify-center'}`}>
     <div>
       <p class="reveal hero-eyebrow mb-7"><span class="hero-dot"></span>{hero.eyebrow}</p>
       <h1 class="reveal offer-h1">
@@ -56,8 +61,8 @@ const mobileClips = ordered.length ? [...ordered, ...ordered] : [];
       </ol>
 
       <div class="reveal mt-9 flex flex-wrap items-center gap-4">
-        <a href="#apply" class="cta-dark">Apply for 1:1 <ArrowUpRight size={12} /></a>
-        <a href="#method" class="cta-ghost">How I coach</a>
+        <a href="/goddess-creator-program" class="cta-dark">The New Year program <ArrowUpRight size={12} /></a>
+        <a href="/goddess-creator-1-1" class="cta-ghost">1:1 Program</a>
       </div>
     </div>
 

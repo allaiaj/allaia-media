@@ -75,6 +75,16 @@
       ],
       "destination": "https://allaiamedia.com/$1",
       "permanent": false
+    },
+    {
+      "source": "/the-architecture",
+      "destination": "/goddess-creator-1-1",
+      "permanent": true
+    },
+    {
+      "source": "/the-architecture/(.*)",
+      "destination": "/goddess-creator-1-1",
+      "permanent": true
     }
   ],
   "crons": [
