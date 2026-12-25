@@ -70,6 +70,7 @@ The free plan covers a cohort comfortably. The wall and the circle are `api/comm
 - **Her work** is saved to her login a few seconds after each change, and still on her device, so it works offline. Two devices are merged.
 - **Where it is saved:** in the Upstash database connected to your Vercel account, and a copy on her own device. Every client is told, before she creates her login, that you can read her work.
 - **What you see:** her name, email, level, how far she is, whether she is ready for a session, and with "Read her work" everything she added: birth details, chart, answers, journal, routine, check-ins and brand work.
+- **Your own copy:** My clients, "Download everything" saves one readable file with every client's work to your computer. Do it once a week. It is private, so never put it in this repo or a shared folder.
 - **Forgot her password:** My clients, Manage, "She forgot her password". Send her the link. It works once, for 3 days.
 - **Removing a client**, or her deleting her own login, deletes her work and her community posts for good.
 - **You forgot yours:** in Upstash, open the data browser, delete the key `gca:host`, and create a new login with your host code and a different email address. Do it in one go, for the reason in step 4.

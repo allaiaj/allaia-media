@@ -25,6 +25,28 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
     out.scrollIntoView({ block: 'center' });
   }
 
+  /** Every client's work in one file she can open on her own computer. */
+  async function backup(b: HTMLButtonElement) {
+    b.disabled = true;
+    try {
+      const pages: string[] = [];
+      for (const [i, c] of clients.entries()) {
+        b.textContent = `Saving ${i + 1} of ${clients.length}`;
+        const { data } = await call({ action: 'client', uid: c.uid });
+        const work = data ? ctx.record(JSON.parse(data)) : [];
+        pages.push(`<section><h1>${esc(c.name)}</h1><p>${esc(c.email)} · ${esc(ctx.tiers[c.tier]?.name)} · joined ${day(c.created)} · ${Number(c.progress?.pct) || 0}% done</p>${work.map((x) => `<h2>${esc(x.title)}</h2>${x.items.map((n) => `<h3>${esc(n.q)}</h3><p>${esc(n.a)}</p>`).join('')}`).join('') || '<p>Nothing written yet.</p>'}</section>`);
+      }
+      const now = new Date().toISOString().slice(0, 10);
+      const html = `<!doctype html><html lang="en"><meta charset="utf-8"><title>My clients ${now}</title><style>body{font:17px/1.6 Georgia,serif;max-width:44rem;margin:3rem auto;padding:0 1.5rem;color:#1a1a1a}section{page-break-after:always;margin-bottom:5rem}h1{font-size:2.4rem;font-weight:400}h2{margin-top:2.5rem;color:#8e3d2f;font-weight:400}h3{font-size:1rem;margin:1.2rem 0 0}p{margin:.2rem 0;white-space:pre-wrap;overflow-wrap:anywhere}</style>${pages.join('')}</html>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      a.download = `goddess-clients-${now}.html`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+      ctx.toast('Saved in your Downloads');
+    } finally { b.disabled = false; b.textContent = 'Download everything'; }
+  }
+
   const levels = (now: string) => Object.entries(ctx.tiers).map(([id, t]) => `<option value="${id}"${id === now ? ' selected' : ''}>${esc(t.name)}</option>`).join('');
 
   function render() {
@@ -32,6 +54,7 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
       ${invites.length ? `<h3 class="gh-h">Waiting to join</h3><ul class="grid gap-2">${invites.map((i) => `<li class="gp-card gcl-wait"><span><b>${esc(i.name)}</b> <small>${esc(ctx.tiers[i.tier]?.name)} · invited ${day(i.at)}</small></span><button type="button" class="gp-link" data-uninvite="${esc(i.id)}">Cancel invite</button></li>`).join('')}</ul>` : ''}
       <h3 class="gh-h">${clients.length ? `${clients.length} ${clients.length === 1 ? 'client' : 'clients'}` : 'No clients yet'}</h3>
       ${clients.length ? '' : '<p class="gc-intro">Invite your first one above. She appears here as soon as she creates her login.</p>'}
+      ${clients.length ? '<div class="gp-card gcl-wait mb-4"><span class="max-w-xl"><b>Keep a copy on your computer</b> <small class="block">One file with everything your clients wrote. It is private, so keep it somewhere only you can open.</small></span><button type="button" class="gp-btn gp-btn-ghost gp-btn-sm" data-backup>Download everything</button></div>' : ''}
       <ul class="grid gap-4">${clients.map((c) => `<li class="gp-card" data-client="${esc(c.uid)}">
         <div class="gcl-head"><div class="min-w-0"><h4 class="gp-h3">${esc(c.name)}</h4><p class="gc-hint truncate">${esc(c.email)}</p></div><p class="gc-hint">Here ${ago(c.seen)}</p></div>
         <div class="gc-total mt-3"><div class="gc-bar" aria-hidden="true"><span style="width:${Number(c.progress?.pct) || 0}%"></span></div><span>${Number(c.progress?.pct) || 0}%</span></div>
@@ -69,6 +92,7 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
   root.addEventListener('click', (e) => {
     const t = (e.target as HTMLElement).closest('button');
     if (!t) return;
+    if (t.dataset.backup !== undefined) return void attempt(() => backup(t));
     if (t.dataset.uninvite) return void attempt(async () => { await call({ action: 'uninvite', id: t.dataset.uninvite! }); load(); });
     const c = clients.find((x) => x.uid === t.closest<HTMLElement>('[data-client]')?.dataset.client);
     if (!c) return;
