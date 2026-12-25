@@ -743,7 +743,7 @@ export const sales = {
       label: '1:1 with me · cohort 1',
       status: 'open' as const,
       founding: 1555,
-      regular: 1555,
+      regular: 3333,
       plan: '',
       spots: '5 places',
       blurb: 'The program, one to one with me. Day 1 is 4 January.',

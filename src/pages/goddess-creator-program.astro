@@ -111,7 +111,7 @@ const faqs = [
   { q: 'When does it start?', a: 'Day 1 is Monday 4 January 2027, when the app, your routine and your first rituals open. Applications close at the end of 2 January.' },
   { q: 'Do I need to know astrology?', a: 'No. You enter your birth date, time and city, and the app draws your chart and reads it for you, in plain words, as a brand. If you do not know your birth time, you still get most of it.' },
   { q: 'I have 0 followers. Is this for me?', a: 'Yes. This is built for women starting from zero or under 5K. Week 3 is literally called Brand From Zero.' },
-  { q: 'Is $1,555 one payment?', a: 'Yes. One payment for the whole program one to one with me, and the 90-day roadmap that carries you to day 90. There is no monthly fee and nothing renews.' },
+  { q: 'What is the founding price?', a: 'Cohort 1 pays the founding price of $1,555 instead of the regular $3,333. It closes with applications on 2 January. It is one payment for the whole program one to one with me, and the 90-day roadmap that carries you to day 90. There is no monthly fee and nothing renews.' },
   { q: 'How do I pay?', a: 'Apply first. If you are accepted, your invite email has your checkout link. If you need a payment plan, reply to your invite and we will talk.' },
   { q: 'What about the self-paced and group programs?', a: `The self-paced program launches mid-January at ${money(selfPaced.regular)}. The live group program is not open yet. Join the waitlist on this page and you hear first.` },
   { q: 'Can I get a refund?', a: 'No. All sales are final, because your place is held for you from the moment you join. If you are not sure the program is right for you, message me before you join and I will help you choose.' },
@@ -163,7 +163,7 @@ const faqs = [
             </a>
             <p class="text-sm text-ink-soft" data-countdown></p>
           </div>
-          <p class="reveal mt-6 text-sm text-ink-mute">One to one with me · 5 places · {money(oneToOne.regular)}, one payment · self-paced from mid-January</p>
+          <p class="reveal mt-6 text-sm text-ink-mute">One to one with me · 5 places · {money(oneToOne.founding)} founding price until 2 January (then {money(oneToOne.regular)}) · self-paced from mid-January</p>
         </div>
 
         <figure class="reveal gcp-portrait">
@@ -389,9 +389,9 @@ const faqs = [
               {t.status === 'later' ? (
                 <p class="mt-6 font-display italic text-[2.2rem] leading-none text-ink-mute">Coming later</p>
               ) : (
-                <p class="mt-6 font-display text-[3.4rem] leading-none">{money(t.regular)}</p>
+                <p class="mt-6 font-display text-[3.4rem] leading-none">{money(t.founding)}{t.founding < t.regular && <s class="ml-3 align-middle text-[1.4rem] text-ink-mute">{money(t.regular)}</s>}</p>
               )}
-              <p class="mt-2 text-sm text-ink-mute">{t.status === 'open' ? 'One payment · no monthly fees' : t.launch}</p>
+              <p class="mt-2 text-sm text-ink-mute">{t.status === 'open' ? (t.founding < t.regular ? `Founding price until 2 January, then ${money(t.regular)}` : 'One payment · no monthly fees') : t.launch}</p>
               <p class="gcp-term mt-4">{t.term}</p>
               <ul class="mt-7 flex-1 space-y-3">
                 {t.includes.map((i) => (<li class="flex gap-3 text-[0.95rem] leading-snug text-ink-soft"><span class="gcp-tick" aria-hidden="true">✦</span><span>{i}</span></li>))}
@@ -434,7 +434,7 @@ const faqs = [
           <label><span>Country</span><input class="gcp-input" type="text" name="country" autocomplete="country-name" placeholder="Where you live" required maxlength="60" /></label>
           <label><span>The tier you are applying for</span>
             <select class="gcp-input" name="tier" required>
-              <option value="inner" selected>Divine Inner Circle (1:1, $1,555)</option>
+              <option value="inner" selected>Divine Inner Circle (1:1, $1,555 founding)</option>
               <option value="unsure">Not sure yet</option>
             </select>
           </label>
@@ -503,7 +503,7 @@ const faqs = [
 
     <!-- Mobile sticky bar -->
     <a href="#apply" class="gcp-sticky" data-when="founding regular" aria-label="Apply for cohort 1">
-      <span><b>1:1 · {money(oneToOne.regular)}</b> <small data-countdown-short></small></span>
+      <span><b>1:1 · {money(oneToOne.founding)}</b> <small data-countdown-short></small></span>
       <span class="gcp-sticky-btn">Apply</span>
     </a>
   </div>
