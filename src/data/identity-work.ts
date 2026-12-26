@@ -161,17 +161,18 @@ export const lives = {
   title: 'I have quantum leaped',
   italic: 'more than once.',
   intro: [
-    'I went from a kid with no money to waking up in Bali villas, creating for Dior Beauty, and being paid to live the life I love. Not in one leap. In many. Every chapter, I became a new version of her.',
+    'I went from a kid with no money to the top seller in my real estate company, to travelling the world, to a life between Bali and Dubai. I wake up in the most beautiful five-star hotels and villas, I receive the most beautiful things, and I keep becoming more beautiful. Not in one leap. In many. Every chapter, I became a new version of her.',
     'Not every chapter was pretty. I have had my rock bottoms. But I rose out of every one of them stronger, and each time I called in the next life before I could see it.',
   ],
   phases: [
     'A kid with no money, and big dreams',
     'A small fashion business',
     'Fashion design, then business school',
-    'Real estate, at the same time',
+    'Top seller in my real estate company',
     'My own marketing agency',
     'Airbnbs, subleasing and rentals',
     'A free soul, travelling the world',
+    'A life between Bali and Dubai',
     'Content creator',
   ],
   loss:
