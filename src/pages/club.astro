@@ -33,6 +33,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
     <link rel="preload" as="image" href={photo} />
   </head>
   <body class="gc text-ink antialiased">
+    <div class="gc-sky" aria-hidden="true"><div class="aurora"></div></div>
     <script is:inline id="gc-cfg" type="application/json" set:html={JSON.stringify(cfg)} />
 
     <main class="gc-wrap">
@@ -81,7 +82,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         </section>
 
         <!-- The form -->
-        <section class="gc-card" aria-labelledby="gc-form-h">
+        <section class="gc-card gc-form-card ring" aria-labelledby="gc-form-h">
           <div id="gc-join">
             <h2 id="gc-form-h" class="font-display gc-h2">{club.formTitle}</h2>
             <p class="gc-sub font-serif">{club.formLead}</p>
@@ -176,6 +177,7 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         </section>
 
         <section class="gc-retreats gc-reveal" aria-labelledby="gc-retreats-h">
+          <div class="aurora" aria-hidden="true"></div>
           <p class="gc-eyebrow">{club.retreats.eyebrow}</p>
           <h2 id="gc-retreats-h" class="font-display gc-h2 mt-3">{club.retreats.title}</h2>
           <p class="font-serif gc-retreats-lead">{club.retreats.lead}</p>
@@ -193,8 +195,8 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         </section>
 
         <section class="gc-why gc-reveal" aria-labelledby="gc-why-h">
-          <h2 id="gc-why-h" class="gc-eyebrow gc-eyebrow-dark">Why me</h2>
-          <p class="font-serif">{club.whyMe}</p>
+          <h2 id="gc-why-h" class="gc-eyebrow">Why me</h2>
+          <p class="font-display italic">{club.whyMe}</p>
         </section>
 
         <div class="gc-end gc-reveal">
@@ -507,6 +509,74 @@ const cfg = { newsletter: club.newsletter, instagram: club.instagram };
         .gc-admin { grid-column: 1 / -1; margin: 0 0 3rem; }
         .gc-bar { display: none; }
       }
+
+      /* ── Award layer ─────────────────────────────────────── */
+      .gc { background: radial-gradient(ellipse 60% 45% at 100% 0%, rgba(226,160,142,0.45), transparent 65%), radial-gradient(ellipse 55% 45% at 0% 55%, rgba(200,170,225,0.28), transparent 65%), radial-gradient(ellipse 60% 50% at 100% 100%, rgba(212,175,108,0.4), transparent 65%), linear-gradient(180deg, #FBF2EC 0%, #F7E7DD 50%, #F6EADB 100%); background-attachment: fixed; }
+      .gc-sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0.35; }
+      .gc-wrap, .gc-admin { position: relative; z-index: 1; }
+      /* Hero: a glowing, gold-edged portrait */
+      .gc-hero { box-shadow: 0 50px 100px -50px rgba(43,20,36,0.9), inset 0 0 0 1px rgba(241,222,180,0.35); }
+      .gc-hero::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25); background: linear-gradient(180deg, rgba(217,118,95,0.0) 40%, rgba(110,43,58,0.35) 100%); mix-blend-mode: multiply; }
+      .gc-hero-shade { background: linear-gradient(180deg, rgba(26,14,22,0) 30%, rgba(26,14,22,0.72) 100%); }
+      .gc-hero-text { z-index: 2; }
+      .gc-hero .gc-accent { background: linear-gradient(100deg, #FFF3D6, #F1DEB4 40%, #E9B8A4 70%, #D4AF6C); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 18px rgba(212,175,108,0.4)); }
+      .gc-h1 { text-shadow: 0 8px 40px rgba(26,14,22,0.35); }
+      /* Type: clean sans for reading, serif for the moments */
+      .gc-body-p, .gc-sub, .gc-shift-col li, .gc-inside li p, .gc-retreats-lead, .gc-retreats li p, .gc-for li { font-family: 'Inter', system-ui, sans-serif !important; }
+      .gc-body-p { font-size: 1.02rem; line-height: 1.65; color: #4A3F3A; }
+      .gc-sub { font-size: 0.98rem; line-height: 1.55; }
+      .gc-shift-col li { font-size: 0.98rem; }
+      .gc-inside li p { font-size: 0.95rem; line-height: 1.55; color: #5A4E48; }
+      .gc-retreats-lead { font-size: 1rem; line-height: 1.65; }
+      .gc-retreats li p { font-size: 0.92rem; }
+      .gc-for li { font-size: 1rem; }
+      .gc-lead { background: linear-gradient(100deg, #3B1F34, #6E2B3A 55%, #B85542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .gc-h2 { letter-spacing: -0.015em; }
+      .gc-accent { background: linear-gradient(100deg, #B85542, #D9765F 50%, #C9923F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      /* Proof: glass with gradient numerals */
+      .gc-proof li { background: linear-gradient(135deg, rgba(255,255,255,0.7), rgba(255,255,255,0.3)); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.7); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 20px 40px -28px rgba(75,42,78,0.55); padding: 1.1rem 0.9rem; }
+      .gc-proof b { font-size: 2rem; background: linear-gradient(180deg, #6E2B3A, #B85542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      /* The form: glass with a living gold edge */
+      .gc-card { background: linear-gradient(140deg, rgba(255,255,255,0.78), rgba(255,250,244,0.5)); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); border: 1px solid rgba(255,255,255,0.75); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 40px 80px -45px rgba(75,42,78,0.6); }
+      .gc-form-card { isolation: isolate; }
+      .gc-form-card::after { content: ''; position: absolute; inset: auto -10% -18% -10%; height: 50%; z-index: -2; border-radius: 50%; background: radial-gradient(closest-side, rgba(217,118,95,0.35), transparent); filter: blur(30px); }
+      .gc-field input { background: rgba(255,255,255,0.75); border-color: rgba(110,43,58,0.14); }
+      .gc-btn { background: linear-gradient(135deg, #2A1424 0%, #4B2A4E 55%, #6E2B3A 100%); box-shadow: 0 14px 30px -14px rgba(75,42,78,0.8), inset 0 1px 0 rgba(255,255,255,0.18); transition: transform 250ms, box-shadow 250ms, filter 250ms; }
+      .gc-btn:hover { background: linear-gradient(135deg, #2A1424 0%, #4B2A4E 55%, #6E2B3A 100%); transform: translateY(-2px); box-shadow: 0 22px 40px -16px rgba(110,43,58,0.9), inset 0 1px 0 rgba(255,255,255,0.22); }
+      .gc-btn-light { background: linear-gradient(135deg, #FFF3D6, #F1DEB4 40%, #D4AF6C); color: #2A1424; box-shadow: 0 14px 30px -14px rgba(212,175,108,0.8), inset 0 1px 0 rgba(255,255,255,0.6); }
+      .gc-btn-light:hover { background: linear-gradient(135deg, #FFF3D6, #F1DEB4 40%, #D4AF6C); }
+      .gc-perks span, .gc-for li span { background: linear-gradient(135deg, #D4AF6C, #D9765F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      /* From / to */
+      .gc-out { background: linear-gradient(135deg, rgba(255,255,255,0.45), rgba(255,255,255,0.18)); border: 1px solid rgba(255,255,255,0.6); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+      .gc-in { background: radial-gradient(ellipse 80% 70% at 100% 0%, rgba(255,255,255,0.55), transparent 60%), linear-gradient(140deg, #F6D6C8 0%, #EBB49E 50%, #E2C38C 100%); box-shadow: 0 30px 60px -36px rgba(184,85,66,0.75), inset 0 1px 0 rgba(255,255,255,0.7); }
+      /* The practice: numbered glass cards */
+      .gc-inside:not(.gc-grid) ul { gap: 0.75rem; }
+      .gc-inside:not(.gc-grid) li { padding: 1.1rem 1.1rem 1.2rem; border-radius: 1.4rem; background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.25)); border: 1px solid rgba(255,255,255,0.7); box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 20px 44px -32px rgba(75,42,78,0.55); }
+      .gc-inside:not(.gc-grid) .gc-glyph { width: 2.9rem; height: 2.9rem; border: 0; color: #FFF8EC; font-size: 1.15rem; background: linear-gradient(140deg, #D4AF6C, #D9765F 55%, #6E2B3A); box-shadow: 0 10px 22px -10px rgba(110,43,58,0.8); }
+      /* What comes: tonal gradient tiles */
+      .gc-grid li { border: 0; box-shadow: 0 24px 48px -34px rgba(75,42,78,0.7), inset 0 1px 0 rgba(255,255,255,0.6); }
+      .gc-grid li:nth-child(6n+1) { background: linear-gradient(150deg, #F8DCD3, #EEB9A8); }
+      .gc-grid li:nth-child(6n+2) { background: linear-gradient(150deg, #F6E6C4, #E2C38C); }
+      .gc-grid li:nth-child(6n+3) { background: linear-gradient(150deg, #EDE3F1, #D3C1DF); }
+      .gc-grid li:nth-child(6n+4) { background: linear-gradient(150deg, #FBE9DF, #F2CDB8); }
+      .gc-grid li:nth-child(6n+5) { background: linear-gradient(150deg, #E7EBDD, #CBD3B8); }
+      .gc-grid li:nth-child(6n) { background: linear-gradient(150deg, #F5DAD9, #E1A9A9); }
+      .gc-grid li:first-child { background: radial-gradient(ellipse 70% 70% at 100% 0%, rgba(217,118,95,0.5), transparent 60%), linear-gradient(140deg, #24121F, #4B2A4E 60%, #6E2B3A); color: #FBF4EC; }
+      .gc-grid li:first-child p { color: rgba(251,244,236,0.8); }
+      .gc-grid .gc-glyph { background: rgba(255,255,255,0.55); color: #6E2B3A; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8); }
+      .gc-grid li:first-child .gc-glyph { background: linear-gradient(140deg, #F1DEB4, #D4AF6C); color: #2A1424; }
+      /* Retreats: plum aurora */
+      .gc-retreats { position: relative; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(110,43,58,0.9), transparent 70%), linear-gradient(160deg, #1A0E16 0%, #2A1424 55%, #3B1F34 100%); box-shadow: 0 50px 90px -50px rgba(26,14,22,0.95); }
+      .gc-retreats > .aurora { z-index: -1; opacity: 0.7; }
+      .gc-retreats h2 { background: linear-gradient(100deg, #FFF3D6, #F1DEB4 45%, #E9B8A4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .gc-retreats li { background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03)); border: 1px solid rgba(255,255,255,0.14); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
+      /* Why me: a plum letter */
+      .gc-why { position: relative; padding: 1.8rem 1.5rem; border-radius: 1.75rem; color: #FBF4EC; background: radial-gradient(ellipse 70% 60% at 0% 100%, rgba(212,175,108,0.4), transparent 60%), linear-gradient(140deg, #3B1F34, #6E2B3A); box-shadow: 0 40px 80px -45px rgba(75,42,78,0.9); }
+      .gc-why .gc-eyebrow { color: #E2C38C; }
+      .gc-why p { color: rgba(251,244,236,0.92) !important; font-size: clamp(1.3rem, 2.4vw, 1.6rem) !important; line-height: 1.35 !important; }
+      .gc-closing { background: linear-gradient(100deg, #6E2B3A, #B85542 55%, #C9923F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .gc-bar { background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,250,244,0.6)) !important; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+      @media (min-width: 900px) { .gc-why { padding: 2.4rem 2.2rem; } }
     </style>
   </body>
 </html>
