@@ -64,7 +64,7 @@ const insights90 = {
 
 // Hero strip — the three numbers under the headline
 const heroStats = [
-  { value: '3.3M', label: 'viewers' },
+  { value: '8.6M', label: 'views' },
   { value: '667K', label: 'interactions' },
   { value: '+13.9K', label: 'new followers' },
 ];
@@ -72,7 +72,7 @@ const heroStats = [
 // ── Proof band — each stat translated into what it BUYS the brand ──
 const proofStats = [
   { value: insights90.views, display: '8.6M', label: 'views · last 90 days', body: 'Close to a hundred thousand views a day, on average — with a single day past a million.' },
-  { value: insights90.viewers, display: '3.3M', label: 'viewers · last 90 days', body: 'Real individual people who watched, not the same views counted twice.' },
+  { value: insights90.netFollowers, display: '+13.9K', label: 'new followers · 90 days', body: 'People who saw the work and chose to stay for more of it.' },
   { value: 8, display: '8 in 10', label: 'views from non-followers', body: 'You are paying for discovery, not for the same crowd seeing you twice.' },
   { value: insights90.interactions, display: '667K', label: 'interactions · 90 days', body: 'Likes, saves, shares and comments. They do not just watch — they act.' },
 ];
@@ -238,6 +238,7 @@ const featuredFilms = [
   { brand: 'Stormyy', note: 'Product collab', code: 'DeWFRS9yqNY', views: 22000, saves: null, sends: null, likes: null },
   { brand: 'Ayo Lab', note: 'Product collab', code: 'DcgCLmPMgWn', views: 16000, saves: null, sends: null, likes: null },
   // Carousel posts rather than reels — Instagram serves those under /p/.
+  { brand: 'Dior Beauty', note: 'Beauty · carousel', code: 'DM0d0OMP4Qn', kind: 'p', views: null, saves: null, sends: null },
   // Stills with no Instagram post yet (local: true) — image only, no link.
   { brand: 'Hotel Tugu Bali', note: 'Hotel · Canggu', code: 'hotel-tugu-bali', kind: 'p', local: true, views: null, saves: null, sends: null },
   { brand: 'Cyrus Villa', note: 'Villa · Seminyak', code: 'cyrus-villa-1', kind: 'p', local: true, views: null, saves: null, sends: null },
@@ -391,7 +392,7 @@ const faqs = [
 
 <PageLayout
   title="Brand collaborations"
-  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.6M views and 3.3M viewers in the last 90 days, more than 8 in 10 views from non-followers, 72K+ followers across Instagram and TikTok, content you own outright. Selective, paid."
+  description="Editorial brand partnerships in wellness, luxury travel and feminine power. 8.6M views in the last 90 days, more than 8 in 10 views from non-followers, 72K+ followers across Instagram and TikTok, content you own outright. Selective, paid."
   eyebrow="Brand collaborations · Wellness · Luxury travel · Feminine power"
   heading="8.6M views."
   italic="Last 90 days."
@@ -588,7 +589,7 @@ const faqs = [
       <p class="eyebrow mb-5">The stills · carousels</p>
       <h2 class="display-sm mb-4 max-w-2xl">The rooms, the plates, <span class="italic-grad">the light.</span></h2>
       <p class="serif-body text-ink-soft max-w-prose mb-10">
-        Carousel work across Dubai, Bali and Ubud — from Hotel Tugu and Aksari Ubud to Kitty Activewear and At.mosphere at the top of the Burj Khalifa. Tap a post to open it on Instagram.
+        Carousel work across Dubai, Bali and Ubud — from Hotel Tugu and Aksari Ubud to Dior Beauty, Kitty Activewear and At.mosphere at the top of the Burj Khalifa. Tap a post to open it on Instagram.
       </p>
 
       <div class="mood-grid">
