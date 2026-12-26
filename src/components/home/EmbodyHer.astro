@@ -1,0 +1,42 @@
+---
+// Embody her: the goddess lives in the body first. Short, visual tiles.
+const tiles = [
+  { t: 'More beautiful', l: 'Skin, style, rituals and the way you carry yourself.', tone: 'rose' },
+  { t: 'Wellness', l: 'Slow mornings, meditation, journaling, and time that is yours.', tone: 'sage' },
+  { t: 'Fitness', l: 'Pilates, weights, martial arts. Whatever makes your body feel like home.', tone: 'gold' },
+  { t: 'Your truth', l: 'Your inner voice, louder than every other voice around you.', tone: 'plum' },
+  { t: 'Being seen', l: 'Confident dancing, on camera, and in every room you walk into.', tone: 'coral' },
+  { t: 'Receiving', l: 'From the universe, from men, from anyone. Saying yes, and thank you.', tone: 'wine' },
+];
+---
+
+<section class="eh relative overflow-hidden" aria-labelledby="eh-title">
+  <div class="eh-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-6xl px-6 py-24 sm:py-32">
+    <p class="reveal eyebrow mb-5">Embody her</p>
+    <h2 id="eh-title" class="reveal eh-title">The goddess lives in <span class="goddess-grad">your body first.</span></h2>
+    <p class="reveal lead-sans text-ink-soft mt-5 max-w-2xl">Before the brand, before the money, we come back to her every day: how you look, move, rest, speak and receive.</p>
+    <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {tiles.map((x, i) => (
+        <li class={`reveal eh-tile eh-${x.tone}`} data-spot style={`transition-delay:${i * 60}ms`}>
+          <h3 class="eh-t">{x.t}</h3>
+          <p class="eh-l">{x.l}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .eh-bg { background: radial-gradient(ellipse 55% 45% at 100% 0%, rgba(226,160,142,0.4), transparent 60%), radial-gradient(ellipse 50% 50% at 0% 100%, rgba(212,175,108,0.35), transparent 60%), linear-gradient(180deg, #FBF3EC 0%, #F6E5DA 100%); }
+  .eh-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.4rem, 5.5vw, 4.4rem); line-height: 1.02; letter-spacing: -0.02em; color: #1A1214; }
+  .eh-tile { position: relative; min-height: 11rem; border-radius: 1.6rem; padding: 1.6rem 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.5rem; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(75,42,78,0.7); }
+  .eh-t { font-family: 'Instrument Serif', Georgia, serif; font-size: 2rem; line-height: 1; }
+  .eh-l { font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.5; opacity: 0.88; }
+  .eh-rose { color: #1A1214; background: linear-gradient(150deg, #F8DCD3 0%, #EEB9A8 100%); }
+  .eh-sage { color: #1A1214; background: linear-gradient(150deg, #E7EBDD 0%, #C9D1B4 100%); }
+  .eh-gold { color: #1A1214; background: linear-gradient(150deg, #F6E6C4 0%, #E2C38C 100%); }
+  .eh-plum { color: #F7EEE6; background: radial-gradient(ellipse 70% 60% at 100% 0%, rgba(217,118,95,0.45), transparent 60%), linear-gradient(140deg, #24121F 0%, #4B2A4E 100%); }
+  .eh-coral { color: #F7EEE6; background: linear-gradient(150deg, #E58F78 0%, #B8553F 100%); }
+  .eh-wine { color: #F7EEE6; background: radial-gradient(ellipse 70% 60% at 0% 100%, rgba(212,175,108,0.4), transparent 60%), linear-gradient(140deg, #3B1F34 0%, #6E2B3A 100%); }
+</style>

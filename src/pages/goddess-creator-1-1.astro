@@ -1,11 +1,8 @@
 ---
 import PageLayout from '@layouts/PageLayout.astro';
 import OneToOne from '@components/sections/OneToOne.astro';
-import Programming from '@components/home/Programming.astro';
-import DreamLife from '@components/home/DreamLife.astro';
-import InnerVoice from '@components/home/InnerVoice.astro';
 import Goddesses from '@components/home/Goddesses.astro';
-import TrendVsYou from '@components/home/TrendVsYou.astro';
+import EmbodyHer from '@components/home/EmbodyHer.astro';
 import HomeFx from '@components/home/HomeFx.astro';
 import { oneToOne as architecture, intake, intakeLeft } from '@data/site';
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
@@ -14,19 +11,16 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 
 <PageLayout
   title="Goddess Creator 1:1 Program — identity-led coaching, by selection"
-  description="Six weeks one to one with Allaia: find your inner voice, manifest a life you love, design the habits and rituals that keep you there, embody the goddess inside you, and build a personal brand from who you actually are. By selection."
+  description="Six weeks one to one with Allaia: embody the goddess in you. Beauty, wellness, fitness, your inner voice, confidence and receiving, your goddess frequency, and a personal brand that pays you to be her."
   eyebrow={architecture.eyebrow}
   heading={architecture.heading.pre}
   italic={architecture.heading.italic}
   lead={architecture.lead}
-  byline="Identity work · manifestation · life design · the goddess · personal brand · AI and systems"
+  byline="Find her · embody her · her frequency · let her be seen · get paid as her"
 >
-  <DreamLife />
+  <EmbodyHer />
   <OneToOne hideIntro />
-  <Programming />
-  <InnerVoice />
   <Goddesses />
-  <TrendVsYou />
   <HomeFx />
 
   <section class="mx-auto max-w-3xl px-6 py-16 sm:py-24">
@@ -37,11 +31,10 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
       </h2>
       <ul class="space-y-4 mb-10">
         {[
-          'You can feel your dream life from where you sit, and you are ready to manifest it.',
-          'You want your inner voice to be louder than the noise: the family, the feed, the trends.',
-          'You want the routines and rituals that keep you on your path, not just posting tips.',
-          'You want a personal brand built on who you are. If you hate matcha, it is not going in your brand.',
-          'You are ready to be sovereign: consistent, authentic, and never shrinking for anyone.',
+          'You are ready to become more beautiful, more confident and more yourself.',
+          'You want to feel at home in your body, on camera and on the dance floor.',
+          'You are ready to receive, from the universe, from men, from anyone.',
+          'You want a brand built on who you are, that pays you to be her.',
         ].map((s) => (
           <li class="flex items-start gap-3 serif-lg text-ink-soft">
             <span class="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-terracotta"></span>
