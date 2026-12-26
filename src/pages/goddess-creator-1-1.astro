@@ -43,9 +43,12 @@ import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
         ))}
       </ul>
       <p class="serif-lg text-ink mb-6" data-after-close={intake.closedText}>I am taking {intake.women} women for the New Year. {intakeLeft}. Applications close {intake.closes}, and Day 1 is {intake.dayOne}. The founding price for this intake is {intake.founding}, one payment. After that the 1:1 is {intake.regular}.</p>
-      <a href="#apply" class="cta-dark">
-        {architecture.cta.label} <ArrowUpRight size={12} />
-      </a>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="#apply" class="cta-dark">
+          {architecture.cta.label} <ArrowUpRight size={12} />
+        </a>
+        <a href="/club" class="cta-ghost">Not ready for the 1:1 yet? Apply for the Club <ArrowUpRight size={12} /></a>
+      </div>
     </div>
   </section>
 

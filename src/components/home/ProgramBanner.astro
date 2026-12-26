@@ -48,6 +48,7 @@ const { id = 'program' } = Astro.props;
       <button type="submit" class="pb-submit">Apply now <ArrowUpRight size={11} /></button>
       <p class="pb-note">By selection · every application is reviewed · invites go out by email</p>
       <p class="pb-msg" data-pa-msg role="status" aria-live="polite"></p>
+      <a href="/club" class="pb-club"><span>Not ready for the 1:1 yet?</span> <b>Apply for the Club</b> <ArrowUpRight size={10} /></a>
     </form>
 
     <div class="pb-done" data-pa-done hidden tabindex="-1">
@@ -92,6 +93,9 @@ const { id = 'program' } = Astro.props;
   .pb-more { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.7rem; font-family: 'Inter', system-ui, sans-serif; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: #F1DEB4; border-bottom: 1px solid rgba(241,222,180,0.45); padding-bottom: 2px; }
 
   .pb-form { display: grid; gap: 0.7rem; }
+  .pb-club { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: 0.45rem; margin-top: 0.15rem; padding: 0.6rem 1.1rem; border-radius: 999px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.8rem; color: rgba(247,238,230,0.75); background: rgba(255,255,255,0.06); border: 1px solid rgba(241,222,180,0.28); transition: background 250ms, border-color 250ms, color 250ms; }
+  .pb-club b { font-weight: 500; color: #F1DEB4; }
+  .pb-club:hover { background: rgba(241,222,180,0.12); border-color: rgba(241,222,180,0.55); color: #FBF4EC; }
   @media (min-width: 640px) { .pb-form { grid-template-columns: 1fr 1fr; } }
   .pb-field { display: grid; gap: 0.35rem; }
   .pb-field span { font-family: 'Inter', system-ui, sans-serif; font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(247,238,230,0.65); }
