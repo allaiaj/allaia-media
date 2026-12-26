@@ -66,7 +66,7 @@ export const club = {
   ],
   whyMe: 'I embodied her first: my rituals, my body, my standards, and the way I let myself be loved and spoiled. Then everything caught up. A life that feels like a vacation, 72K+ followers in eight months, and I get paid just by existing. The club is exactly how I did it, and how I keep it. I am taking you with me.',
   // What joining the waitlist gives her, shown above the form.
-  perks: ['First to hear when the self-paced program opens in mid-January', 'First in line for group coaching and goddess retreats', 'Letters from me while you wait'],
+  perks: ['First to hear when the self-paced program opens on 5 January', 'First in line for group coaching and goddess retreats', 'Letters from me while you wait'],
   // What happens after she joins.
   next: ['Watch your inbox. My first letter is on its way.', 'Follow me on Instagram, where I share it as it happens.', 'Send this to the friend you want beside you.'],
   // Group travel. Dates and places go to the waitlist first.
