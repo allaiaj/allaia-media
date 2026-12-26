@@ -10,7 +10,7 @@ const esc = (s: string) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 const day = (t: number) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const ago = (t: number) => { const d = Math.floor((Date.now() - t) / 86_400_000); return d < 1 ? 'in the last day' : d === 1 ? 'yesterday' : `${d} days ago`; };
 
-export function initClients(ctx: { tiers: Record<string, { name: string }>; parts: { n: number; title: string }[]; record: (work: unknown) => { title: string; items: { q: string; a: string }[] }[]; toast: (m: string) => void; copy: (t: string) => void }) {
+export function initClients(ctx: { tiers: Record<string, { name: string }>; sessions: { n: number; part: number; title: string }[]; record: (work: unknown) => { title: string; items: { q: string; a: string }[] }[]; toast: (m: string) => void; copy: (t: string) => void }) {
   const root = $('#clients-list');
   const out = $('#invite-out');
   const link = (kind: string, token: string) => `${location.origin}/program#${kind}/${token}`;
@@ -72,7 +72,7 @@ export function initClients(ctx: { tiers: Record<string, { name: string }>; part
         <div class="gcl-head"><div class="min-w-0"><h4 class="gp-h3">${esc(c.name)}</h4><p class="gc-hint truncate">${esc(c.email)}</p></div><p class="gc-hint">Here ${ago(c.seen)}</p></div>
         <div class="gc-total mt-3"><div class="gc-bar" aria-hidden="true"><span style="width:${Number(c.progress?.pct) || 0}%"></span></div><span>${Number(c.progress?.pct) || 0}%</span></div>
         <p class="gc-hint">${esc(c.progress?.module || 'Not started yet')}</p>
-        <p class="gcl-ready">${ctx.parts.map((p) => { const r = c.shared.find((x) => x.part === p.n); return `<span class="${r ? 'is-on gc-p' + p.n : ''}">${r ? `Ready for session ${p.n} · ${day(r.at)}` : `Session ${p.n}: not ready yet`}</span>`; }).join('')}</p>
+        <p class="gcl-ready">${ctx.sessions.map((p) => { const r = c.shared.find((x) => x.part === p.n); return `<span class="${r ? 'is-on gc-p' + p.part : ''}">${r ? `Ready for week ${p.n} · ${day(r.at)}` : `Week ${p.n}`}</span>`; }).join('')}</p>
         <button type="button" class="gp-btn gp-btn-dark mt-4" data-read>Read her work</button>
         <div class="gcl-parts" data-work aria-live="polite"></div>
         <details class="gcl-more"><summary>Manage</summary>

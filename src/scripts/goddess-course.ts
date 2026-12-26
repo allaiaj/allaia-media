@@ -17,7 +17,7 @@ export type CourseState = {
   picks: Record<string, string[]>;
   rate: Record<string, number>;
 };
-type Session = { n: number; part: number; title: string; about: string; prep: { id: string; q: string }[] };
+type Session = { n: number; part: number; modules: [number, number]; title: string; about: string; prep: { id: string; q: string }[] };
 type Ctx = {
   data: { parts: { n: number; title: string; line: string }[]; modules: CourseModule[]; sessions: Session[] };
   school: SchoolStep[];
@@ -25,6 +25,7 @@ type Ctx = {
   get: () => { chartText?: string; course?: CourseState; notes: Record<string, string>; checks: Record<string, boolean>; brand: Record<string, string>; school?: School; tier?: string; myAffirmations?: string[]; profile: { name: string } };
   save: () => void;
   weekDays: string[];
+  start: string; // Day 1, 2027-01-07
   noteTitle: (id: string) => string;
   toast: (m: string) => void;
   copy: (t: string) => void;
@@ -146,6 +147,14 @@ export function initCourse(ctx: Ctx) {
     return step.parts.map((p) => (p.before.startsWith(',') ? '' : ' ') + p.before + ' ' + note(p.id).replace(/[.,\s]+$/, '')).join('').trim() + '.';
   }
 
+  /** The 1:1 call that comes after this module, if there is one. */
+  const callAfter = (m: CourseModule) => (get().tier === 'inner' ? sessions.find((x) => x.modules[1] === m.n) : undefined);
+  const weekOf = (n: number) => {
+    const d = (k: number) => { const t = new Date(ctx.start + 'T12:00'); t.setDate(t.getDate() + (n - 1) * 7 + k); return t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); };
+    return `${d(0)} to ${d(6)}`;
+  };
+  const callRow = (m: CourseModule) => { const x = callAfter(m); return x ? `<li><a class="gc-session" href="#vip/${x.n}"><b>Week ${x.n}: your 1:1 call with Allaia</b><span>${get().checks[`vip-call-${x.n}`] ? 'Done' : weekOf(x.n)}</span></a></li>` : ''; };
+
   // ------------------------------------------------------------ the map
   function renderMap() {
     const r = resume();
@@ -166,9 +175,8 @@ export function initCourse(ctx: Ctx) {
               <span class="min-w-0"><b>${esc(m.title)}</b><small>${esc(m.promise)}</small>
                 <span class="gc-mod-meta">${full ? 'Done' : d ? `${d} of ${m.steps.length} steps` : `${m.steps.length} steps · about ${minutes(m)} min`}</span></span>
               <span class="gc-go">${full ? 'Review' : now ? (started() ? 'Continue' : 'Start') : d ? 'Continue' : 'Open'}</span>
-            </a></li>`;
+            </a></li>${callRow(m)}`;
           }).join('')}</ol>
-          ${get().tier === 'inner' ? `<a class="gc-session" href="#vip"><b>1:1 session ${p.n} with Allaia</b><span>${get().checks[`vip-call-${p.n}`] ? 'Done' : `After module ${ms[ms.length - 1].n}`}</span></a>` : ''}
         </section>`;
       }).join('')}`;
   }
@@ -334,6 +342,7 @@ export function initCourse(ctx: Ctx) {
     const left = m.steps.map((s, i) => ({ s, i })).filter(({ s }) => !st().done[s.id]);
     const lastOfPart = !next || next.part !== m.part;
     const p = parts.find((x) => x.n === m.part)!;
+    const talk = callAfter(m);
     root.innerHTML = `<div class="gc-player gc-p${m.part}"><div class="gc-end">
       <p class="gc-tag">Module ${m.n}</p>
       <h2 class="gc-title" tabindex="-1">${left.length ? 'Almost there' : next ? 'Module complete' : 'You became her'}</h2>
@@ -341,10 +350,10 @@ export function initCourse(ctx: Ctx) {
         ? `<p class="gc-intro">You skipped ${left.length === 1 ? 'one step' : `${left.length} steps`}. Do ${left.length === 1 ? 'it' : 'them'} now, or carry on and come back later.</p>
            <ul class="gc-left">${left.map(({ s, i }) => `<li><a href="${href(m, i)}"><span>${esc(s.title)}</span><small>${KIND[s.type]}</small></a></li>`).join('')}</ul>`
         : `<p class="gc-intro">${esc(m.have)}</p>`}
-      ${lastOfPart && !left.length ? `<p class="gc-key">That was part ${p.n}. ${esc(p.title)}.${get().tier === 'inner' ? ' Now it is time for your session with Allaia.' : ''}</p>` : ''}
+      ${(lastOfPart || talk) && !left.length ? `<p class="gc-key">${lastOfPart ? `That was part ${p.n}. ${esc(p.title)}.` : ''}${talk ? ` Now it is time for your week ${talk.n} call with Allaia.` : ''}</p>` : ''}
       <div class="gc-end-act">
-        ${lastOfPart && get().tier === 'inner' ? `<a class="gp-btn ${left.length ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="#vip">Prepare session ${m.part} with Allaia</a>` : ''}
-        ${next ? `<a class="gp-btn ${left.length || (lastOfPart && get().tier === 'inner') ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="${openHref(next)}">Go to module ${next.n}: ${esc(next.title)}</a>` : '<a class="gp-btn gp-btn-dark" href="#workbook">Read my journal</a>'}
+        ${talk ? `<a class="gp-btn ${left.length ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="#vip/${talk.n}">Prepare my week ${talk.n} call</a>` : ''}
+        ${next ? `<a class="gp-btn ${left.length || talk ? 'gp-btn-ghost' : 'gp-btn-dark'}" href="${openHref(next)}">Go to module ${next.n}: ${esc(next.title)}</a>` : '<a class="gp-btn gp-btn-dark" href="#workbook">Read my journal</a>'}
         <a class="gp-link" href="#course">All modules</a>
       </div></div></div>`;
     $('.gc-title', root).focus({ preventScroll: true });
@@ -449,16 +458,17 @@ export function initCourse(ctx: Ctx) {
     }).join('');
     const next = sessions.find((x) => !get().checks[`vip-call-${x.n}`]);
     $('#home-session').innerHTML = next
-      ? `<h3 class="gp-h3">Your next 1:1 with Allaia</h3><p class="gc-home-p"><b>Session ${next.n}: ${esc(next.title)}.</b> ${esc(next.about)}</p><a class="gp-btn gp-btn-ghost" href="#vip">Prepare for it</a>`
-      : `<h3 class="gp-h3">Your 1:1 with Allaia</h3><p class="gc-home-p">All three sessions are done. Your notes are still here.</p><a class="gp-btn gp-btn-ghost" href="#vip">Open my notes</a>`;
+      ? `<h3 class="gp-h3">Your next 1:1 with Allaia</h3><p class="gc-home-p"><span class="gc-kicker block">Week ${next.n} of ${sessions.length} · ${weekOf(next.n)}</span><b>${esc(next.title)}.</b> ${esc(next.about)}</p><a class="gp-btn gp-btn-ghost" href="#vip/${next.n}">Prepare for it</a>`
+      : `<h3 class="gp-h3">Your 1:1 with Allaia</h3><p class="gc-home-p">All six calls are done. Your notes are still here.</p><a class="gp-btn gp-btn-ghost" href="#vip">Open my notes</a>`;
   }
 
   // ------------------------------------------------------ for her session
-  /** Everything she decided in one part, for Allaia to read before the session. */
-  function summary(part: number) {
+  /** Everything she decided before one call, for Allaia to read first. */
+  const summary = (n: number) => { const x = sessions.find((y) => y.n === n)!; return answersIn(modules.filter((m) => x.modules.includes(m.n)), [x]); };
+  function answersIn(mods: CourseModule[], calls: Session[]) {
     const out: { q: string; a: string }[] = [];
     const add = (q: string, a?: string) => { if (a?.trim()) out.push({ q, a: a.trim() }); };
-    for (const m of modules.filter((x) => x.part === part)) for (const s of m.steps) {
+    for (const m of mods) for (const s of m.steps) {
       if (s.type === 'journal') s.prompts.forEach((p) => add(p.q, note(p.id)));
       if (s.type === 'chart' && s.view === 'self' && chart()) {
         add('Her chart', get().chartText);
@@ -475,7 +485,7 @@ export function initCourse(ctx: Ctx) {
         add(s.title, s.results[Object.entries(tally).sort((x, y) => y[1] - x[1])[0][0]].title);
       }
     }
-    sessions.find((x) => x.part === part)!.prep.forEach((p) => add(p.q, note(p.id)));
+    calls.forEach((x) => { x.prep.forEach((p) => add(p.q, note(p.id))); });
     return out;
   }
   /** Everything in one client's saved work, for Allaia's page. */
@@ -483,7 +493,7 @@ export function initCourse(ctx: Ctx) {
     peek = { notes: {}, checks: {}, brand: {}, profile: { name: '' }, ...work, course: { done: {}, quiz: {}, picks: {}, rate: {}, ...work?.course } };
     try {
       const w = peek as any;
-      const used = new Set([...modules.flatMap((m) => m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts.map((p) => p.id) : s.type === 'compose' ? s.parts.map((p) => p.id) : []))), ...sessions.flatMap((x) => x.prep.map((p) => p.id)), ...ctx.chart.areas.map((_, i) => `c-ld-${i + 1}`)]);
+      const used = new Set([...modules.flatMap((m) => m.steps.flatMap((s) => (s.type === 'journal' ? s.prompts.map((p) => p.id) : s.type === 'compose' ? s.parts.map((p) => p.id) : []))), ...sessions.flatMap((x) => [...x.prep.map((p) => p.id), `c-s${x.n}-after`]), ...ctx.chart.areas.map((_, i) => `c-ld-${i + 1}`)]);
       const list = (o: any) => Object.entries(o || {}).filter(([, v]) => typeof v === 'string' && v.trim()).map(([q, a]) => ({ q, a: a as string }));
       const b = w.birth;
       // Lists and forms from the tools, written out as "name: value" lines.
@@ -497,7 +507,8 @@ export function initCourse(ctx: Ctx) {
           ...(w.chartText ? [{ q: 'Her chart', a: w.chartText }] : []),
           ...lifeRead().map((a) => ({ q: a.title, a: `${SIGN_NAMES[a.sign]}${a.planets.length ? ' with ' + a.planets.join(', ') : ''}. ${ctx.chart.lifeSigns[a.sign]}` })),
         ] },
-        ...parts.map((p) => ({ title: `Part ${p.n}: ${p.title}`, items: summary(p.n) })),
+        ...parts.map((p) => ({ title: `Part ${p.n}: ${p.title}`, items: answersIn(modules.filter((m) => m.part === p.n), sessions.filter((x) => x.part === p.n)) })),
+        { title: 'What she took from our calls', items: sessions.filter((x) => note(`c-s${x.n}-after`)).map((x) => ({ q: `Week ${x.n}: ${x.title}`, a: note(`c-s${x.n}-after`) })) },
         { title: 'Her brand work', items: [...list(w.brand), ...list(w.school?.a)].map((i) => ({ ...i, q: i.q.replace(/[._-]/g, ' ') })) },
         { title: 'Her goals for 2027', items: (w.goals || []).map((g: any) => ({ q: g.text, a: [g.done ? `Done ${g.done}` : 'Not done yet', g.by && `By month ${g.by} of 2027`, g.step && `First step: ${g.step}`].filter(Boolean).join('\n') })) },
         rest('Words on her vision board', ['Her words', w.board?.words]),
@@ -513,10 +524,10 @@ export function initCourse(ctx: Ctx) {
   document.addEventListener('click', (e) => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-session-copy]');
     if (!b) return;
-    const part = Number(b.dataset.sessionCopy);
-    const items = summary(part);
+    const n = Number(b.dataset.sessionCopy);
+    const items = summary(n);
     if (!items.length) return ctx.toast('Nothing written yet. Do the modules first.');
-    ctx.copy([`${get().profile.name || 'Me'} · Part ${part}: ${parts.find((p) => p.n === part)!.title}`, ...items.map((i) => `${i.q}\n${i.a}`)].join('\n\n'));
+    ctx.copy([`${get().profile.name || 'Me'} · Week ${n}: ${sessions.find((x) => x.n === n)!.title}`, ...items.map((i) => `${i.q}\n${i.a}`)].join('\n\n'));
   });
 
   // ------------------------------------------------- her charts on the home screen

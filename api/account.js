@@ -215,7 +215,8 @@ async function act(request, b) {
   if (b.action === 'photos') return json({ photos: await photos(me.uid, b.ids) });
 
   if (b.action === 'share' || b.action === 'unshare') {
-    const part = [1, 2, 3].includes(b.part) ? String(b.part) : null;
+    // One for each weekly 1:1 call.
+    const part = [1, 2, 3, 4, 5, 6].includes(b.part) ? String(b.part) : null;
     if (!part) return fail(400, 'bad_part', 'Something went wrong. Try again.');
     if (b.action === 'unshare') { await redis([['HDEL', `gca:shared:${me.uid}`, part]]); return json({ ok: true }); }
     const items = (Array.isArray(b.items) ? b.items : []).slice(0, 80)

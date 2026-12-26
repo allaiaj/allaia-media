@@ -503,11 +503,15 @@ export const courseModules: CourseModule[] = [
   },
 ];
 
-// The 1:1: three sessions with Allaia, one for each part of the course.
-export const sessions: { n: number; part: 1 | 2 | 3; title: string; about: string; prep: { id: string; q: string }[] }[] = [
-  { n: 1, part: 1, title: 'Identity', about: 'We go through your answers and your natal chart. What was never yours, what your inner voice is saying, your strengths and weak spots, and what you are here for.', prep: [{ id: 'c-s1-prep', q: 'What do you most want to understand about yourself?' }] },
-  { n: 2, part: 2, title: 'Tapping into goddess frequency', about: 'We design your life. Your morning, your fitness, your evening, your rituals, and where in the world you want to live it.', prep: [{ id: 'c-s2-prep', q: 'Where does your life not match who you are yet?' }] },
-  { n: 3, part: 3, title: 'Personal brand', about: 'We put you out there. Your niche, your look, your content, your offer, and the AI systems that make it fit your life.', prep: [{ id: 'c-s3-prep', q: 'What feels unclear or scary about being visible?' }] },
+// The 1:1: one call a week for 6 weeks, after every two modules.
+export const callMinutes = 45;
+export const sessions: { n: number; part: 1 | 2 | 3; modules: [number, number]; title: string; about: string; prep: { id: string; q: string }[] }[] = [
+  { n: 1, part: 1, modules: [1, 2], title: 'What was never yours', about: 'We look at what you were taught to want, and we listen for what your inner voice is saying underneath it.', prep: [{ id: 'c-s1-prep', q: 'What do you most want to understand about yourself?' }] },
+  { n: 2, part: 1, modules: [3, 4], title: 'What you are here for', about: 'We read your natal chart together. Your strengths, your weak spots, what lights you up, and your purpose in one sentence.', prep: [{ id: 'c-w2-prep', q: 'What keeps coming back to you, even when you try to ignore it?' }] },
+  { n: 3, part: 2, modules: [5, 6], title: 'Design your life', about: 'We decide who you are in 2027 and design a life around her. Your goals, your ideal week, and where in the world you want to live it.', prep: [{ id: 'c-s2-prep', q: 'Where does your life not match who you are yet?' }] },
+  { n: 4, part: 2, modules: [7, 8], title: 'Your habits and rituals', about: 'We build your morning, your fitness, your evening and your rituals, so you stay on your path and stop shrinking for anyone.', prep: [{ id: 'c-w4-prep', q: 'Which habit do you always start, and then let go of?' }] },
+  { n: 5, part: 3, modules: [9, 10], title: 'A brand based on you', about: 'We put into words what you want to be known for. Your story, your niche, your voice and your look.', prep: [{ id: 'c-s3-prep', q: 'What feels unclear or scary about being visible?' }] },
+  { n: 6, part: 3, modules: [11, 12], title: 'Let her be seen', about: 'We plan your content, your first offer, and the AI systems that reach out to brands for you. Then we decide what you do after our six weeks.', prep: [{ id: 'c-w6-prep', q: 'What would make this easy to keep going once our calls end?' }] },
 ];
 
 // Journal prompts from the live weeks that are not in a module.

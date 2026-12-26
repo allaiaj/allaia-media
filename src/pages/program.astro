@@ -34,7 +34,7 @@ import { guides } from '@data/goddess-guides';
 import { goalAreas, goalMonths } from '@data/goddess-goals';
 import { selfReads } from '@data/goddess-chart-self';
 import { lifeAreas, lifeSigns, lifePlanets } from '@data/goddess-life-chart';
-import { courseParts, courseModules, sessions, courseNoteIds } from '@data/goddess-course';
+import { courseParts, courseModules, sessions, callMinutes, courseNoteIds } from '@data/goddess-course';
 
 // Only SHA-256 hashes reach the page, never the codes themselves.
 const accessHashes = memberHashes(import.meta.env.GODDESS_ACCESS_CODES);
@@ -44,6 +44,9 @@ const fmtDate = (iso: string) =>
   new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
 
 const categories = [...new Set(prompts.map((p) => p.category))];
+
+// The dates of each 1:1 week, counted from Day 1.
+const callWeeks = sessions.map((x) => [0, 6].map((k) => { const d = new Date(program.startDate + 'T12:00:00'); d.setDate(d.getDate() + (x.n - 1) * 7 + k); return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }); }).join(' to '));
 
 // My journal: every prompt from the course, then the ones from the live weeks.
 const journal = [
@@ -610,30 +613,25 @@ const upgradeHref =
           <!-- ======================= COMMUNITY ======================= -->
           <section id="panel-community" class="gp-panel" data-panel="community" hidden>
             <header class="gp-panel-head">
-              <p class="gp-eyebrow">Members only · {program.cohort}</p>
-              <h2 class="gp-h2">Wins, questions, and the women <span class="italic gp-accent">who get it</span></h2>
-              <p class="gp-lead">Post your wins, however small. Ask for help. Hold each other to what you said you would do.</p>
+              <p class="gp-eyebrow">Our private space</p>
+              <h2 class="gp-h2">The women <span class="italic gp-accent">who get it</span></h2>
+              <p class="gp-lead">Post your wins, however small. Ask for help. Celebrate each other.</p>
             </header>
 
-            <!-- Community dashboard -->
-            <div id="comm-dash" class="mb-8" hidden>
-              <div class="grid grid-cols-2 gap-4 xl:grid-cols-4" id="comm-stats"></div>
-              <div class="gp-grid mt-6">
-                <div class="gp-card gp-wotw col-span-12 lg:col-span-5" id="comm-win"></div>
-                <div class="gp-card col-span-12 lg:col-span-7">
-                  <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <h3 class="gp-h3">The circle</h3>
-                    <p class="text-sm text-ink-mute" id="circle-sub"></p>
-                    <a href="#profile" class="gp-link ml-auto" id="circle-me-link">Edit my card</a>
-                  </div>
-                  <div class="gp-el-mini mt-4" id="circle-elements" aria-label="The circle by element"></div>
-                  <ul class="gp-circle mt-5" id="circle"></ul>
-                </div>
-              </div>
+            <!-- Who is here. Tap a woman to see her posts. -->
+            <div id="comm-dash" class="cm-who" hidden>
+              <ul class="cm-circle" id="circle"></ul>
+              <p class="cm-sub"><span id="circle-sub"></span> <a href="#profile" class="gp-link" id="circle-me-link">Edit my card</a></p>
+              <div class="gp-el-mini" id="circle-elements" aria-label="The circle by element"></div>
             </div>
 
             <div class="grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-start">
               <div class="min-w-0">
+                <div class="cm-prompt">
+                  <p class="gc-kicker" id="share-week"></p>
+                  <p class="cm-ask" id="share-prompt"></p>
+                  <button type="button" class="gp-btn gp-btn-dark" id="share-answer">Answer it</button>
+                </div>
                 <form class="gp-card" id="composer">
                   <div class="flex items-center gap-3">
                     <span class="gp-avatar" data-me-avatar aria-hidden="true"></span>
@@ -664,11 +662,7 @@ const upgradeHref =
               </div>
 
               <aside class="grid gap-6 lg:sticky lg:top-24">
-                <div class="gp-card gp-prompt-card">
-                  <p class="gp-eyebrow" id="share-week"></p>
-                  <p class="mt-3 font-display text-2xl leading-snug" id="share-prompt"></p>
-                  <button type="button" class="gp-btn gp-btn-ghost mt-5" id="share-answer">Answer it</button>
-                </div>
+                <div class="gp-card gp-wotw" id="comm-win" hidden></div>
                 <div class="gp-card">
                   <h3 class="gp-h3">How we show up here</h3>
                   <ul class="gp-dots mt-4">{communityGuidelines.map((g) => <li>{g}</li>)}</ul>
@@ -1266,29 +1260,29 @@ const upgradeHref =
           <section id="panel-vip" class="gp-panel" data-panel="vip" hidden data-min-tier="inner">
             <header class="gp-panel-head">
               <h2 class="gp-h2">1:1 with <span class="italic gp-accent">Allaia</span></h2>
-              <p class="gp-lead">Three private sessions, one after each part of your course. Do the modules first, so we use our time on what matters most to you.</p>
+              <p class="gp-lead">One private call a week for 6 weeks, {callMinutes} minutes each. Do two modules before every call, so we use our time on what matters most to you.</p>
             </header>
             <ol class="gv">
               {sessions.map((x) => {
-                const ms = courseModules.filter((m) => m.part === x.part);
+                const [a, b] = x.modules.map((n) => courseModules.find((m) => m.n === n)!);
                 return (
-                  <li class={`gp-card gv-card gc-p${x.part}`}>
-                    <div class="gv-head"><p class="gc-kicker">Session {x.n} · 45 minutes</p><h3>{x.title}</h3><p>{x.about}</p></div>
+                  <li><details class={`gp-card gv-card gc-p${x.part}`} data-call={x.n}>
+                    <summary class="gv-head"><span class="gv-n" aria-hidden="true">{x.n}</span><span class="min-w-0"><span class="gc-kicker">Week {x.n} · {callWeeks[x.n - 1]}<em data-call-done={x.n} hidden> · Done</em></span><b>{x.title}</b><span class="gv-about">{x.about}</span></span></summary>
                     <div class="gv-body">
-                      <p class="gv-step"><b>1.</b> <span>Finish modules {ms[0].n} to {ms[ms.length - 1].n}. <a class="gp-link" href="#course">Open my course</a></span></p>
+                      <p class="gv-step"><b>1.</b> <span>Finish module {a.n}, {a.title}, and module {b.n}, {b.title}. <a class="gp-link" href="#course">Open my course</a></span></p>
                       <div class="gv-step"><b>2.</b> <div>{x.prep.map((p) => (<><label for={`note-${p.id}`}>{p.q}</label><textarea id={`note-${p.id}`} class="gp-textarea mt-2" rows="3" data-note={p.id}></textarea></>))}</div></div>
                       <div class="gv-step"><b>3.</b> <div>
-                        <div data-login-only><p>Tell me when you have finished this part. I read everything you wrote before we talk.</p>
-                          <div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="gp-btn gp-btn-dark" data-session-share={x.part}>I am ready for session {x.n}</button></div>
-                          <p class="gc-hint mt-2" data-share-state={x.part}></p></div>
+                        <div data-login-only><p>Tell me when you have finished both modules. I read everything you wrote before we talk.</p>
+                          <div class="mt-3 flex flex-wrap items-center gap-3"><button type="button" class="gp-btn gp-btn-dark" data-session-share={x.n}>I am ready for our week {x.n} call</button></div>
+                          <p class="gc-hint mt-2" data-share-state={x.n}></p></div>
                         <p data-no-login>Send me your answers before we talk. Copy them, then paste them into an email or message to me.</p>
-                        <div class="mt-3 flex flex-wrap gap-2" data-no-login><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.part}>Copy my answers</button>
-                        <a class="gp-btn gp-btn-ghost" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent(`Session ${x.n}: ${x.title}`)}>Email Allaia</a></div></div></div>
+                        <div class="mt-3 flex flex-wrap gap-2" data-no-login><button type="button" class="gp-btn gp-btn-dark" data-session-copy={x.n}>Copy my answers</button>
+                        <a class="gp-btn gp-btn-ghost" href={'mailto:allaiapower@gmail.com?subject=' + encodeURIComponent(`Week ${x.n} call: ${x.title}`)}>Email Allaia</a></div></div></div>
                       <p class="gv-step"><b>4.</b> <span>{program.links.vipBooking ? <a class="gp-link" href={program.links.vipBooking} target="_blank" rel="noopener">Book your time</a> : 'Book your time with the link in your welcome email.'}</span></p>
-                      <label class="gv-done"><input type="checkbox" data-check={`vip-call-${x.n}`} /> <span>We had this session</span></label>
+                      <label class="gv-done"><input type="checkbox" data-check={`vip-call-${x.n}`} /> <span>We had this call</span></label>
                       <div class="gv-after"><label for={`note-c-s${x.n}-after`}>What I am taking from it</label><textarea id={`note-c-s${x.n}-after`} class="gp-textarea mt-2" rows="3" data-note={`c-s${x.n}-after`}></textarea></div>
                     </div>
-                  </li>
+                  </details></li>
                 );
               })}
             </ol>
@@ -2203,9 +2197,9 @@ const upgradeHref =
   .gj-count { font-size: 0.9rem; color: #6A6056; }
   .gv { display: grid; gap: 1.1rem; }
   .gv-card { padding: 0; overflow: hidden; }
-  .gv-head { padding: 1.5rem; background: var(--p); }
-  .gv-head h3 { margin: 0.2rem 0 0.4rem; font: 400 2.2rem/1.05 "Instrument Serif", Georgia, serif; }
-  .gv-head p:last-child { max-width: 42rem; line-height: 1.55; }
+  .gv-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem; padding: 1.5rem; background: var(--p); cursor: pointer; list-style: none; } .gv-head::-webkit-details-marker { display: none; }
+  .gv-n { font: 400 3.6rem/0.85 "Instrument Serif", Georgia, serif; color: var(--pd); min-width: 2.4rem; } .gv-head b { display: block; margin: 0.25rem 0 0.4rem; font: 400 2.2rem/1.05 "Instrument Serif", Georgia, serif; } .gv-head em { font-style: normal; } .gv-about { display: block; max-width: 42rem; line-height: 1.55; }
+  .gv-head:focus-visible { outline: 2px solid var(--terra-deep); outline-offset: -4px; } .gv-card { scroll-margin-top: 5.5rem; } @media (min-width: 768px) { .gv-n { font-size: 5.5rem; min-width: 4rem; } }
   .gv-body { display: grid; gap: 1.25rem; padding: 1.5rem; }
   .gv-step { display: grid; grid-template-columns: 1.4rem 1fr; line-height: 1.55; }
   .gv-body label { font-weight: 600; }
@@ -2353,6 +2347,20 @@ const upgradeHref =
   .gb-ghost i:nth-child(6) { grid-column: span 2; }
   .gp-top a.gp-top-me { margin-left: auto !important; }
   .gh-aff blockquote.is-long { font-size: clamp(1.7rem, 3.6vw, 2.15rem); line-height: 1.1; }
+  /* Community */
+  .cm-who { margin: 0 0 2rem; } .cm-circle { display: flex; gap: 1.1rem; margin: 0 -1rem; padding: 6px 1rem 0.6rem; overflow-x: auto; scrollbar-width: none; } .cm-circle::-webkit-scrollbar { display: none; }
+  .cm-circle li { flex: none; } .cm-circle .gp-member { width: 5.6rem; flex-direction: column; align-items: center; gap: 0.6rem; padding: 0; border: 0; background: none; text-align: center; border-radius: 1rem; }
+  .cm-circle .gp-avatar { width: 4.9rem; height: 4.9rem; font-size: 2.3rem; box-shadow: 0 0 0 3px var(--cream), 0 0 0 4.5px rgba(212,175,108,0.55); transition: transform 240ms; } .cm-circle .gp-member:hover .gp-avatar { transform: translateY(-3px); } .cm-circle .is-host { box-shadow: 0 0 0 3px var(--cream), 0 0 0 5.5px var(--terra); }
+  .cm-circle b { display: block; max-width: 5.6rem; font-size: 0.95rem; } .cm-circle small { font-size: 0.85rem; color: #6A6056; } .cm-sub { margin-top: 0.6rem; font-size: 0.95rem; color: #6A6056; } .cm-sub .gp-link { margin-left: 0.5rem; }
+  .cm-prompt { display: flex; flex-direction: column; align-items: flex-start; justify-content: end; gap: 0.75rem; min-height: 25rem; margin-bottom: 1.25rem; padding: 1.6rem; border-radius: 2rem; color: #FFF6EA; background: linear-gradient(180deg, rgba(27,21,48,0) 25%, rgba(27,21,48,0.85) 80%), url('/img/app/next-2.jpg') 50% 30% / cover; }
+  .cm-prompt .gc-kicker { color: #F6D9B4; } .cm-ask { max-width: 32rem; font: 400 clamp(1.8rem, 4vw, 2.6rem)/1.05 "Instrument Serif", Georgia, serif; letter-spacing: -0.01em; } .cm-prompt .gp-btn { margin-top: 0.4rem; background: #FFF6EA; color: #1A1A1A; }
+  @media (min-width: 768px) { .cm-prompt { min-height: 24rem; padding: 2.25rem; background: linear-gradient(90deg, rgba(27,21,48,0.88) 15%, rgba(27,21,48,0.1) 75%), url('/img/app/next-2.jpg') 50% 33% / cover; } .cm-ask { max-width: 24rem; } }
+  .gp-post-text { font: 400 1.1rem/1.6 Inter, system-ui, sans-serif; } .gp-post .gp-avatar:not(.gp-avatar-sm) { width: 3rem; height: 3rem; font-size: 1.5rem; }
+  .gp-post[data-cat-of="win"] .gp-post-text { font: 400 clamp(1.55rem, 3vw, 1.9rem)/1.18 "Instrument Serif", Georgia, serif; }
+  .gp-act { min-height: 44px; font-size: 0.92rem; } .gp-badge { letter-spacing: 0; text-transform: none; } .gp-filters button { min-height: 42px; font-size: 0.92rem; }
+  .cm-tag { display: inline-block; padding: 0.3rem 0.75rem; border-radius: 99px; font-size: 0.85rem; background: #FDF0CF; color: #6B4F10; } .cm-win { background: #FEE0D6; color: #8E3D2F; } .cm-intro { background: #EBE4F8; color: #573F85; } .cm-question { background: #DDECF5; color: #2C586F; } .cm-accountability { background: #E4F0DF; color: #3D5F35; } .cm-spoiled { background: #F9DFE8; color: #863A5C; }
+  @media (max-width: 639px) { #composer-cats, #feed-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.35rem; padding: 2px 1.35rem; } #feed-filters { margin-inline: 0; padding-inline: 0; max-width: calc(100vw - 5.75rem); } #composer-cats button, #feed-filters button { flex: none; } }
+  .cm-host { margin-bottom: 1.25rem; background: linear-gradient(150deg, #FDF0CF, #FCE2CB 55%, #F9D8CC); } .cm-host blockquote { margin-top: 1rem; white-space: pre-line; line-height: 1.6; }
   .gw-tip { margin-top: 1.25rem; color: #6A6056; } .gw .gcl-more { margin-top: 1.25rem; }
   .gh-hello { padding: 1rem 0 2rem; } .gh-hello h2 { font-size: clamp(3.3rem, 9.5vw, 6.5rem); letter-spacing: -0.03em; line-height: 0.95; margin-top: 0.9rem; } .gh-dec { margin-top: 1.1rem; font-size: 1.15rem; }
   .gh-date { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.65rem; } .gh-date svg { width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: 0 0 18px 2px rgba(244,212,150,0.75); } .gh-date .gp-moon-dark { fill: #4B4058; stroke: none; } .gh-date .gp-moon-lit { fill: #FFF1D0; }
@@ -2380,7 +2388,7 @@ const upgradeHref =
   .gc-mod { border-radius: 1.6rem; } .gc-mod b { font: 400 1.6rem/1.1 "Instrument Serif", Georgia, serif; } .gc-mod-n { font: 400 1.5rem/1 "Instrument Serif", Georgia, serif; }
   @media (max-width: 899px) { .gc-part-head { min-height: 27rem; background-position: 0 0, var(--at); } .gc-p2 .gc-part-head { background-position: 0 0, 50% 0; } }
   @media (min-width: 900px) {
-    .gc-part { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 0.6rem; } .gc-part-head { grid-row: 1 / 3; margin: 0; padding: 2rem; } .gc-part-head h3 { font-size: 3.1rem; } .gc-p2 .gc-part-head { background-position: 0 0, 40% 0; } .gc-part > .gc-session { grid-column: 2; margin: 0; align-self: end; }
+    .gc-part { display: grid; grid-template-columns: 21rem minmax(0, 1fr); gap: 0.6rem; } .gc-part-head { grid-row: 1 / 3; margin: 0; padding: 2rem; } .gc-part-head h3 { font-size: 3.1rem; } .gc-p2 .gc-part-head { background-position: 0 0, 40% 0; } .gc-part-head { grid-row: auto; }
   }
   .gh-session { display: grid; gap: 1.25rem; } .gh-session::before { content: ""; height: 15rem; border-radius: 1.4rem; background: url('/img/app/allaia.jpg') 50% 30% / cover; } .gh-session .gp-btn { justify-self: start; align-self: start; }
   @media (min-width: 768px) { .gh-session { grid-template-columns: 15rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0.75rem 2rem; } .gh-session::before { grid-row: 1 / 4; height: 100%; min-height: 16rem; } }

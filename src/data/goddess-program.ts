@@ -782,10 +782,10 @@ export const sales = {
       plan: '3 x $517',
       spots: 'Very limited',
       blurb: 'Everything, plus me, one to one.',
-      term: 'One payment for the 6 live weeks, your three 1:1 calls and the full 90-day roadmap. No monthly fees.',
+      term: 'One payment for the 6 live weeks, your six weekly 1:1 calls and the full 90-day roadmap. No monthly fees.',
       includes: [
         'Everything in Goddess Creator',
-        'Three 45-minute 1:1 calls with me',
+        'Six weekly 1:1 calls with me, 45 minutes each',
         'Your 90-day content plan, built with me',
         'A personal profile audit',
         'My review of your first 10 brand pitches',

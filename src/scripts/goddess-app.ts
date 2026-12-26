@@ -472,6 +472,15 @@ export function initProgramApp() {
     if (id === 'home') weekUI.toFirst();
   }
   const toSpot = () => { const s = SPOTS[location.hash.slice(1)]; const el = s && $(s); if (el && !app.hidden) (el.hidden ? $('#my-chart') : el).scrollIntoView(); return !!s; };
+  /** Her 1:1 calls: open the one she came for, or the next one. */
+  function openCall(n: number) {
+    const cards = $$<HTMLDetailsElement>('[data-call]');
+    const had = (c: HTMLElement) => !!state.checks[`vip-call-${c.dataset.call}`];
+    const want = cards.find((c) => Number(c.dataset.call) === n);
+    const card = want || cards.find((c) => !had(c));
+    cards.forEach((c) => { c.open = c === card; $('[data-call-done]', c).hidden = !had(c); });
+    if (want) requestAnimationFrame(() => want.scrollIntoView());
+  }
   function route() {
     const [first, ...rest] = location.hash.slice(1).split('/');
     let id = first === 'today' ? 'home' : first;
@@ -493,7 +502,7 @@ export function initProgramApp() {
     if (id === 'course') courseUI.open(rest.join('/')); else courseUI.close();
     if (id === 'workbook' || id === 'vip') renderNotes();
     if (id === 'home') renderHome();
-    if (id === 'vip') renderShares();
+    if (id === 'vip') { renderShares(); openCall(Number(rest[0])); }
     if (id === 'clients') clientsUI.load();
     renderBanner();
     if (id === 'brand' && changed) brandUI.render();
@@ -972,15 +981,16 @@ export function initProgramApp() {
     const pinned = p.id === feed.pinned;
     const canDelete = p.mine || state.host;
     const showReplies = openReplies.has(p.id);
-    return `<article class="gp-card gp-post ${pinned ? 'is-pinned' : ''}" data-post="${p.id}">
+    return `<article class="gp-card gp-post ${pinned ? 'is-pinned' : ''}" data-post="${p.id}" data-cat-of="${esc(p.category)}">
       <header class="flex items-center gap-3">
         ${avatar(p.name, p.host)}
         <div class="min-w-0 flex-1">
           <p class="flex flex-wrap items-center gap-x-2 gap-y-1"><b class="font-medium">${esc(p.name)}</b>${p.host ? '<span class="gp-badge">Host</span>' : ''}
           ${p.handle ? `<a class="text-sm text-ink-mute hover:text-ink" href="https://instagram.com/${encodeURIComponent(p.handle)}" target="_blank" rel="noopener">@${esc(p.handle)}</a>` : ''}
           ${p.signs ? `<span class="gp-signs-sm">${esc(signsOf(p.signs))}</span>` : ''}</p>
-          <p class="text-xs text-ink-mute">${ago(p.at)} · ${esc(catLabel(p.category))}${pinned ? ' · Pinned' : ''}</p>
+          <p class="text-sm text-ink-mute">${ago(p.at)}${pinned ? ' · Pinned' : ''}</p>
         </div>
+        <span class="cm-tag cm-${esc(p.category)}">${esc(catLabel(p.category))}</span>
       </header>
       <p class="gp-post-text mt-4">${esc(p.text)}</p>
       <div class="gp-post-actions">
@@ -1010,6 +1020,7 @@ export function initProgramApp() {
   }
 
   const signsOf = (sg: (number | null)[]) => signsLine({ sun: sg[0]!, moon: sg[1]!, ...(sg[2] != null ? { asc: sg[2] } : {}) }, true);
+  const SIGN = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'];
   const ELEMENT = ['Fire', 'Earth', 'Air', 'Water'];
   let feedWho = '';
 
@@ -1025,29 +1036,19 @@ export function initProgramApp() {
     const week = Date.now() - 7 * DAY;
     const recent = feed.posts.filter((p) => p.at >= week);
     const wins = recent.filter((p) => p.category === 'win');
-    const heartsMine = feed.posts.filter((p) => p.mine).reduce((a, p) => a + p.hearts, 0);
-    const active = new Set(recent.map((p) => p.who)).size;
-    const tiles: [string, string][] = [
-      [String(feed.stats?.members ?? feed.circle?.length ?? 0), 'Goddesses in the circle'],
-      [String(wins.length), 'Wins this week'],
-      [String(active), 'Posting this week'],
-      [String(heartsMine), 'Hearts on your posts'],
-    ];
-    $('#comm-stats').innerHTML = tiles.map(([n, l]) => `<div class="gp-stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('');
-
     // Win of the week: the most loved win in the last seven days.
     const best = [...wins].sort((a, b) => b.hearts - a.hearts || b.at - a.at)[0];
+    $('#comm-win').hidden = !best;
     $('#comm-win').innerHTML = best
       ? `<p class="gp-eyebrow">Win of the week</p>
         <p class="mt-4 font-display text-[1.65rem] leading-snug">${esc(best.text.length > 220 ? best.text.slice(0, 220) + '…' : best.text)}</p>
         <div class="mt-5 flex items-center gap-3">${avatar(best.name, best.host, true)}<b class="text-sm font-medium">${esc(best.name)}</b>
         <span class="text-xs text-ink-mute">${best.hearts ? plural(best.hearts, 'heart') + ' · ' : ''}${ago(best.at)}</span>
         <button type="button" class="gp-act ml-auto ${best.hearted ? 'is-on' : ''}" data-heart-post="${best.id}" aria-pressed="${best.hearted}" aria-label="${best.hearted ? 'Remove your heart' : 'Send a heart'}">${ICON.heart}</button></div>`
-      : `<p class="gp-eyebrow">Win of the week</p><p class="mt-4 font-display text-[1.65rem] leading-snug">No wins yet this week. Yours could be the first one here.</p>
-        <button type="button" class="gp-btn gp-btn-dark mt-5" data-share-win-now>Share a win</button>`;
+      : '';
 
     const circle = feed.circle || [];
-    $('#circle-sub').textContent = circle.length ? `${plural(circle.length, 'goddess', 'goddesses')}, most recently active first` : '';
+    $('#circle-sub').textContent = circle.length ? `${plural(circle.length, 'goddess', 'goddesses')} here${wins.length ? ` · ${plural(wins.length, 'win')} this week` : ''}` : 'Finish your card and you will be the first one here.';
     $('#circle-me-link').textContent = circle.some((m) => m.me) ? 'Edit my card' : 'Join the circle';
     const counts = [0, 0, 0, 0];
     circle.forEach((m) => { if (m.signs) counts[m.signs[0]! % 4]++; });
@@ -1060,12 +1061,8 @@ export function initProgramApp() {
     $('#circle').innerHTML = circle.length
       ? circle.map((m) => `<li><button type="button" class="gp-member ${m.me ? 'is-me' : ''}" data-who="${esc(m.who)}" ${m.signs ? `data-el="${ELEMENT[m.signs[0]! % 4]}"` : ''} aria-label="Show posts by ${esc(m.name)}">
           ${avatar(m.name, m.host)}
-          <span class="min-w-0 text-left">
-            <span class="flex items-center gap-1.5"><b class="truncate font-medium">${esc(m.name)}</b>${m.host ? '<span class="gp-badge">Host</span>' : ''}${m.me ? '<span class="gp-badge">You</span>' : ''}</span>
-            ${m.signs ? `<span class="block truncate text-xs text-ink-mute">${esc(signsOf(m.signs))}</span>` : ''}
-            ${m.becoming ? `<span class="mt-1 block line-clamp-2 font-serif text-[0.95rem] italic leading-snug text-brown">${esc(m.becoming)}</span>` : ''}
-          </span></button></li>`).join('')
-      : '<li class="text-ink-soft">No one in the circle yet. Add your birth details and who you are becoming in your profile, and you will be the first.</li>';
+          <span><b class="truncate font-medium">${esc(m.name)}</b><small>${m.me ? 'You' : m.host ? 'Host' : m.signs ? esc(SIGN[m.signs[0]!]) : ''}</small></span></button></li>`).join('')
+      : '';
   }
 
   document.addEventListener('click', (e) => {
@@ -1086,6 +1083,26 @@ export function initProgramApp() {
     if (t.closest('[data-share-win-now]')) { $<HTMLElement>('[data-cat="win"]')?.click(); $<HTMLTextAreaElement>('#composer-text').focus(); }
   });
 
+  const WELCOME = 'Hi goddess, welcome. I am so happy you are here.\n\nThis is our private space. Share your wins, ask for help, and celebrate each other, especially for the small things.\n\nStart by introducing yourself: your name, where you are in the world, and the woman you are becoming in 2027.\n\nLove, Allaia';
+  document.addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hello], [data-hello-edit]');
+    if (!b) return;
+    if (b.dataset.helloEdit !== undefined) {
+      $<HTMLElement>('#composer-cats [data-cat="intro"]').click();
+      composerText.value = WELCOME;
+      composerText.rows = 12;
+      composerText.scrollIntoView({ block: 'center' });
+      composerText.focus({ preventScroll: true });
+      return;
+    }
+    b.disabled = true;
+    try {
+      const { id } = await api('POST', { action: 'post', category: 'intro', text: WELCOME, name: state.profile.name, handle: state.profile.handle, signs: mySigns() });
+      await api('POST', { action: 'pin', id, on: true });
+      toast('Posted, and pinned to the top');
+      await loadFeed();
+    } catch (err: any) { toast(err.message); b.disabled = false; }
+  });
   function renderFeed() {
     const el = $('#feed');
     const dash = $('#dash-feed') || document.createElement('div');
@@ -1122,11 +1139,16 @@ export function initProgramApp() {
     renderCommDash();
     const whoName = feedWho ? feed.circle?.find((m) => m.who === feedWho)?.name || feed.posts.find((p) => p.who === feedWho)?.name || '' : '';
     $('#who-bar').hidden = !feedWho;
-    $('#who-bar').innerHTML = feedWho ? `Showing posts by <b>${esc(whoName)}</b> <button type="button" class="gp-link ml-2" data-who-clear>Show everyone</button>` : '';
+    const card = feed.circle?.find((m) => m.who === feedWho);
+    $('#who-bar').innerHTML = feedWho ? `Showing posts by <b>${esc(whoName)}</b>${card?.signs ? ` · ${esc(signsOf(card.signs))}` : ''}${card?.becoming ? `. She is becoming: ${esc(card.becoming)}` : ''} <button type="button" class="gp-link ml-2" data-who-clear>Show everyone</button>` : '';
     const posts = sortedPosts().filter((p) => (feedFilter === 'all' || p.category === feedFilter) && (!feedWho || p.who === feedWho));
-    el.innerHTML = posts.length
+    // Until Allaia has said hello, she gets a welcome she can post in one tap.
+    const hello = state.host && feedFilter === 'all' && !feedWho && !feed.posts.some((p) => p.host)
+      ? `<div class="gp-card cm-host"><p class="gc-kicker">Only you can see this</p><h3 class="gp-h3">Welcome your women in</h3><blockquote>${esc(WELCOME)}</blockquote>
+          <div class="mt-5 flex flex-wrap gap-2"><button type="button" class="gp-btn gp-btn-dark" data-hello>Post it and pin it</button><button type="button" class="gp-btn gp-btn-ghost" data-hello-edit>Change it first</button></div></div>` : '';
+    el.innerHTML = hello + (posts.length
       ? posts.map(postHTML).join('')
-      : msgCard(feed.posts.length ? 'Nothing here yet' : 'Be the first', feed.posts.length ? 'Nothing in this category yet. Start it.' : 'Share a win. Small ones count. Especially the small ones.');
+      : msgCard(feed.posts.length ? 'Nothing here yet' : 'Be the first', feed.posts.length ? 'Nothing in this category yet. Start it.' : 'Share a win. Small ones count. Especially the small ones.'));
 
     const top = [...feed.posts].sort((a, b) => (b.category === 'win' ? 1 : 0) - (a.category === 'win' ? 1 : 0) || b.at - a.at).slice(0, 3);
     dash.innerHTML = top.length
@@ -1743,6 +1765,7 @@ export function initProgramApp() {
     school: data.school.steps,
     chart: { self: data.selfReads, signs: data.astro.signReads, rituals: Object.fromEntries(data.rituals.map((r: { id: string; title: string }) => [r.id, r.title])), ...data.life },
     weekDays: data.week.days,
+    start: data.program.startDate,
     noteTitle: (id) => data.noteTitles[id] || 'A page from her journal',
     get: () => state,
     save, toast, copy,
@@ -1757,7 +1780,7 @@ export function initProgramApp() {
     onBrandChange: () => { renderBrand(); renderPrompts(); renderTemplate(); renderBank(); },
   });
 
-  const clientsUI = initClients({ tiers: data.tiers, parts: data.course.parts, record: courseUI.record, toast, copy });
+  const clientsUI = initClients({ tiers: data.tiers, sessions: data.course.sessions, record: courseUI.record, toast, copy });
 
   // ------------------------------------------- results, content plan, media kit
   const growUI = initGrow({
