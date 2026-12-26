@@ -4,10 +4,10 @@
 
 export const hero = {
   eyebrow: 'Goddess Creator Club',
-  title: 'Tap into your goddess frequency.',
-  italic: 'Manifest the life you love.',
+  title: 'Become the goddess you always knew you could be.',
+  italic: 'Then watch your dream life arrive.',
   lead:
-    'When you live as who you truly are, you tap into your goddess frequency. That is when everything you want starts coming to you: the freedom, the money, the love, a life you never need a vacation from. I help you find her, live as her, and build a personal brand from her.',
+    'Your most beautiful, most fun, most daring, most confident self. When you live as her, you tap into your goddess frequency, and the universe starts giving to you constantly: the freedom, the money, the love, a life you never need a vacation from. Then you create from her, and get paid to be her.',
   steps: ['Identity work', 'The goddess frequency', 'Life design', 'The goddess', 'Personal brand'],
 };
 
@@ -18,12 +18,12 @@ export const dreamLife = {
   lead:
     'Manifesting is not just wishing. When you tap into your goddess frequency, sovereign, magnetic and believing in yourself so deeply, you stop chasing and start receiving. That is when you can manifest anything you want: the freedom, the money, the love, your dream life.',
   scenes: [
-    'Mornings that belong to you',
-    'A life you never need a vacation from',
+    'Waking up in five-star hotels and villas',
+    'A body you love, and a face that glows',
     'The freedom to live anywhere in the world',
-    'Work that never feels like work',
-    'The right women around you',
-    'Random days the universe spoils you',
+    'Being paid to be yourself',
+    'Love that adores you and spoils you',
+    'Gifts from the universe on a random Tuesday',
   ],
   close: 'We tune into her every day. We write it down, we say it out loud, and we build your days around her frequency.',
 };
@@ -121,10 +121,10 @@ export const method = {
 
 export const goddesses = {
   eyebrow: 'The goddess',
-  title: 'There is no blueprint.',
-  italic: 'Except that you are sovereign.',
+  title: 'Every goddess is different.',
+  italic: 'Every one of them is sovereign.',
   lead:
-    'Goddesses are all different, but they share one frequency: sovereignty. You own yourself. Everything you are is based on you and you alone. You do not let anyone dictate who you are or what you do, and you believe in yourself so badly.',
+    'Goddesses are all different, but they share one frequency: sovereignty. You own yourself. Everything you are is based on you and you alone. You do not let anyone dictate who you are. You dare, you shine, you believe in yourself so deeply, and you never shrink for anyone.',
   archetypes: [
     { name: 'Athena', of: 'Goddess of wisdom', tone: 'athena' },
     { name: 'Aphrodite', of: 'Goddess of love and beauty', tone: 'aphrodite' },

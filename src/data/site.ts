@@ -209,7 +209,7 @@ export const oneToOne = {
     italic: 'Then let the world see her.',
   },
   lead:
-    'Six weeks, just you and me. You become more beautiful, more confident and more yourself. You tap into your goddess frequency, manifest a life you love, and build a brand that pays you to be her.',
+    'Six weeks, just you and me. You become your most beautiful, most fun, most daring, most confident self. You tap into your goddess frequency, receive your dream life, and build a brand that pays you to be her.',
   lead2:
     'By selection. I take on only the few I see real potential in, so the work can go deep.',
   chapters: [
