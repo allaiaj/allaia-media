@@ -22,7 +22,7 @@ export default defineConfig({
   integrations: [
     tailwind({ applyBaseStyles: false }),
     // The Reel Studio and the program app are private: keep them out of search.
-    sitemap({ filter: (page) => !page.includes('/reel-studio') && !page.includes('/program') && !page.includes('/goddess-creator-program') }),
+    sitemap({ filter: (page) => !page.includes('/reel-studio') && !page.includes('/your-place') && !page.includes('/program') && !page.includes('/goddess-creator-program') }),
   ],
   vite: {
     ssr: { noExternal: ['@lucide/astro'] },

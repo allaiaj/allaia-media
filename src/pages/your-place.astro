@@ -1,0 +1,131 @@
+---
+// The short application, only for women who already applied before and get the
+// New Year invite by email. Private: noindex, not in the menu or the sitemap.
+// New applicants use the full application (#apply, ApplyForm.astro).
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
+import { intake, intakeLeft } from '@data/site';
+---
+
+<BaseLayout
+  title="Your place — Goddess Creator 1:1 Program"
+  description="A short application for women who have already applied to work with Allaia."
+  noindex
+  showNewsletter={false}
+  showPopups={false}
+  showApplyForm={false}
+  navCta={{ label: 'Apply', href: '#place' }}
+>
+  <section class="yp">
+    <div class="yp-grid">
+      <img class="yp-photo" src="/email/new-year-2027/identity.jpg" alt="Allaia in a white dress" width="528" height="704" />
+      <div class="yp-copy" data-yp-root>
+        <p class="yp-kicker" data-after-close="Next opening">New Year 2027 · {intakeLeft}</p>
+        <h1 class="yp-title">Welcome back, <span class="italic-grad">goddess.</span></h1>
+        <p class="yp-lead">You already told me your story, so this one is short. Just tell me where you are now.</p>
+        <p class="yp-when" data-after-close={intake.closedText}>Applications close {intake.closes}. We begin {intake.dayOne}.</p>
+
+        <form id="place" class="yp-form" data-yp-form novalidate>
+          <label><span>Your name</span><input type="text" name="name" autocomplete="name" required maxlength="60" /></label>
+          <label><span>WhatsApp</span><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="+971 50…" required pattern="[+0-9 ()\-]{7,20}" title="Your number with the country code" /></label>
+          <label class="yp-wide"><span>Your email, the one you applied with if you remember it</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label class="yp-wide"><span>What do you want 2027 to be for you?</span><textarea name="year" rows="3" required maxlength="1500" placeholder="One or two sentences is enough."></textarea></label>
+          <fieldset class="yp-wide">
+            <legend>It’s {intake.founding}, one payment, for the 6 weeks. How do you feel?</legend>
+            <label class="yp-pick"><input type="radio" name="ready" value="I am ready" required /><span>I’m ready</span></label>
+            <label class="yp-pick"><input type="radio" name="ready" value="I want to talk first" /><span>I want to talk first</span></label>
+          </fieldset>
+          <input type="text" name="website" class="yp-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" class="yp-submit yp-wide">Apply for my place <ArrowUpRight size={13} /></button>
+          <p class="yp-msg yp-wide" data-yp-msg role="status" aria-live="polite"></p>
+        </form>
+
+        <div data-yp-done hidden tabindex="-1" class="yp-done">
+          <p class="yp-done-h">It’s with me now.</p>
+          <p class="yp-lead">I read every application myself. If I feel it’s a yes, I’ll write to you personally with the next step.</p>
+        </div>
+        <a class="yp-more" href="/goddess-creator-1-1">See the full program</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .yp { padding: 8.5rem 1.25rem 4rem; font-family: 'Inter', system-ui, sans-serif; color: #1A1A1A; }
+  .yp-grid { max-width: 1060px; margin: 0 auto; display: grid; gap: 2rem; }
+  .yp-photo { width: 100%; height: 300px; object-fit: cover; object-position: 50% 16%; border-radius: 1.5rem; }
+  .yp-kicker { font-size: 0.95rem; color: #8A4B2C; }
+  .yp-title { margin-top: 0.5rem; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 7vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .yp-lead { margin-top: 0.9rem; font-size: 1.08rem; line-height: 1.6; color: #3B342D; }
+  .yp-when { margin-top: 0.5rem; font-size: 1rem; line-height: 1.5; color: #6E2B3A; }
+  .yp-form { scroll-margin-top: 7rem; margin-top: 1.6rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .yp-form[hidden], .yp-done[hidden] { display: none; }
+  .yp-form label > span, .yp-form legend { display: block; margin-bottom: 0.4rem; font-size: 0.98rem; line-height: 1.4; color: #3B342D; }
+  .yp-form input:not([type='radio']), .yp-form textarea { width: 100%; font: inherit; font-size: 1.05rem; color: #1A1A1A; background: rgba(255, 252, 246, 0.9); border: 1px solid rgba(28, 26, 23, 0.28); border-radius: 1rem; padding: 0.8rem 1rem; }
+  .yp-form textarea { resize: vertical; display: block; }
+  .yp-form input::placeholder, .yp-form textarea::placeholder { color: #7A6F62; }
+  .yp-form input:focus-visible, .yp-form textarea:focus-visible { outline: 2px solid #6E2B3A; outline-offset: 1px; }
+  .yp-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .yp-form legend { padding: 0; }
+  .yp-pick { position: relative; cursor: pointer; }
+  .yp-pick input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .yp-form .yp-pick span { margin: 0; min-height: 3.1rem; display: grid; place-items: center; text-align: center; padding: 0.5rem 0.7rem; border-radius: 1rem; border: 1px solid rgba(28, 26, 23, 0.28); background: rgba(255, 252, 246, 0.9); color: #1A1A1A; }
+  .yp-form .yp-pick input:checked + span { background: #F1DEDC; border-color: #6E2B3A; box-shadow: inset 0 0 0 1px #6E2B3A; }
+  .yp-pick input:focus-visible + span { outline: 2px solid #6E2B3A; outline-offset: 2px; }
+  .yp-trap { position: absolute !important; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+  .yp-submit { min-height: 3.4rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-size: 1.08rem; font-weight: 500; color: #FFFAF3; background: #6E2B3A; transition: background 0.25s; }
+  .yp-submit:hover { background: #5A2130; } .yp-submit:disabled { opacity: 0.65; }
+  .yp-msg { font-size: 1rem; color: #6E2B3A; } .yp-msg:empty { display: none; }
+  .yp-done { margin-top: 1.6rem; outline: none; } .yp-done-h { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 2.2rem; line-height: 1.1; }
+  .yp-more { display: inline-block; margin-top: 1.1rem; padding: 0.4rem 0; font-size: 1rem; color: #6E2B3A; text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 560px) { .yp-form { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .yp-wide { grid-column: 1 / -1; } }
+  @media (min-width: 900px) {
+    .yp { padding: 9rem 2rem 5rem; }
+    .yp-grid { grid-template-columns: 0.85fr 1fr; gap: 3.5rem; align-items: center; }
+    .yp-photo { height: auto; aspect-ratio: 3 / 4; }
+  }
+</style>
+
+<script>
+  import { sendToInbox } from '../scripts/send-to-inbox';
+  import { updateIntake } from '../scripts/intake';
+  import { APPLIED_KEY } from '../scripts/program-apply';
+  updateIntake();
+
+  const root = document.querySelector<HTMLElement>('[data-yp-root]');
+  const form = root?.querySelector<HTMLFormElement>('[data-yp-form]');
+  if (root && form) {
+    const msg = root.querySelector<HTMLElement>('[data-yp-msg]')!;
+    const done = root.querySelector<HTMLElement>('[data-yp-done]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      const data = new FormData(form);
+      const v = (k: string) => String(data.get(k) || '').trim();
+      if (v('website')) return; // robots only
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      btn.disabled = true;
+      msg.textContent = 'Sending…';
+      const sent = await sendToInbox(`Invited 1:1 application: ${v('name')} (${v('ready')})`, {
+        Program: 'Goddess Creator 1:1 Program (New Year 2027)',
+        Name: v('name'),
+        Email: v('email'),
+        WhatsApp: v('whatsapp'),
+        'Wants 2027 to be': v('year'),
+        'At the founding price': v('ready'),
+        'Applied from': 'Invite email, applied before',
+      });
+      if (sent === 'fail') {
+        btn.disabled = false;
+        msg.textContent = 'That didn’t go through. Try again, or DM me GODDESS on Instagram @allaia.power.';
+        return;
+      }
+      try { localStorage.setItem(APPLIED_KEY, '1'); } catch { /* ignore */ }
+      form.hidden = true;
+      msg.textContent = '';
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      done.scrollIntoView({ block: 'center' });
+    });
+  }
+</script>
