@@ -13,7 +13,8 @@ const { showNewsletter = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative mt-24 sm:mt-32 bg-bone border-t border-ink/8">
+<footer class="ft relative overflow-hidden">
+  <div class="aurora ft-aurora" aria-hidden="true"></div>
   <!-- Top: newsletter band (secondary placement) -->
   {showNewsletter && (
   <div class="border-b border-ink/8">
@@ -119,7 +120,7 @@ const year = new Date().getFullYear();
     <div class="mx-auto max-w-6xl px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
         <span class="font-display italic text-xl text-ink leading-none">Allaia</span>
-        <span class="byline text-ink-mute">Know your worth. Then charge it.</span>
+        <span class="byline text-ink-mute">Become the goddess you always knew you could be.</span>
       </div>
       <div class="byline text-ink-mute flex flex-wrap items-center gap-x-5 gap-y-2">
         {footerNav.legal.map((l) => (
@@ -130,4 +131,23 @@ const year = new Date().getFullYear();
       </div>
     </div>
   </div>
+  <p class="ft-sign" aria-hidden="true">Allaia</p>
 </footer>
+
+<style is:global>
+  footer.ft { color: #F7EEE6; background: radial-gradient(ellipse 60% 50% at 100% 0%, rgba(110,43,58,0.85), transparent 70%), linear-gradient(180deg, #24121F 0%, #1A0E16 100%); }
+  footer.ft > div { position: relative; z-index: 1; }
+  footer.ft .ft-aurora { opacity: 0.45; }
+  footer.ft .text-ink, footer.ft .serif-lg, footer.ft h2 { color: #FBF4EC; }
+  footer.ft .text-ink-soft { color: rgba(247,238,230,0.75); }
+  footer.ft .text-ink-mute, footer.ft .byline { color: rgba(247,238,230,0.55); }
+  footer.ft .eyebrow { color: #E2C38C; }
+  footer.ft a:hover { color: #F1DEB4 !important; }
+  footer.ft [class*="border-ink"] { border-color: rgba(247,238,230,0.1) !important; }
+  footer.ft input { background: rgba(255,255,255,0.07) !important; border-color: rgba(247,238,230,0.18) !important; color: #FBF4EC !important; }
+  footer.ft input::placeholder { color: rgba(247,238,230,0.45) !important; }
+  footer.ft .cta-dark { background: linear-gradient(135deg, #F1DEB4, #D4AF6C); color: #24121F; }
+  footer.ft .italic-grad { background: linear-gradient(100deg, #F1DEB4, #E9B8A4, #D4AF6C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ft-sign { position: relative; z-index: 0; margin: -1rem 0 -0.18em; text-align: center; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(7rem, 26vw, 24rem); line-height: 0.8; letter-spacing: -0.04em; pointer-events: none; user-select: none;
+    background: linear-gradient(180deg, rgba(241,222,180,0.55) 0%, rgba(217,118,95,0.25) 55%, rgba(26,14,22,0) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+</style>
