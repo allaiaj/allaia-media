@@ -5,14 +5,17 @@
 // and saved to the Club list (/api/waitlist) when storage is connected.
 import ArrowUpRight from '@components/icons/ArrowUpRight.astro';
 import { intake, intakeLeft } from '@data/site';
+
+interface Props { id?: string }
+const { id = 'program' } = Astro.props;
 ---
 
-<aside id="program" class="pb reveal" aria-labelledby="pb-title" data-program-banner data-pa-root>
+<aside id={id} class="pb reveal" aria-labelledby={`${id}-title`} data-program-banner data-pa-root>
   <div class="pb-glow" aria-hidden="true"></div>
   <div class="pb-inner ring" data-spot data-spot-flat>
     <div class="pb-copy">
       <p class="pb-kicker"><span class="pb-dot" aria-hidden="true"></span><span data-after-close="Next opening">1:1 with me · {intakeLeft}</span></p>
-      <h2 id="pb-title" class="pb-title">Goddess Creator <span class="goddess-grad-light">1:1 Program.</span></h2>
+      <h2 id={`${id}-title`} class="pb-title">Goddess Creator <span class="goddess-grad-light">1:1 Program.</span></h2>
       <p class="pb-lead">
         Start 2027 as the goddess you always knew you could be, and manifest the life you love. Six weeks, just you and me. <span data-after-close="">I am taking <b class="pb-five">{intake.women} women</b>, and one place is already taken.</span> I read every application, and if you are chosen, your invite arrives by email.
         <span class="pb-when" data-after-close={intake.closedText}>Applications close {intake.closes}. Day 1 is {intake.dayOne}.</span>

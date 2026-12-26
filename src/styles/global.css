@@ -583,3 +583,45 @@ body::after {
 .gold-num { background: linear-gradient(180deg, #FFF3D6 0%, #F1DEB4 35%, #D4AF6C 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 6px 24px rgba(212,175,108,0.45)); }
 
 @media (prefers-reduced-motion: reduce) { body::after, .aurora, .frame-gold::before { animation: none; } }
+
+/* ── Inner pages (award pass) ───────────────────────────── */
+body.bg-cream { background:
+  radial-gradient(ellipse 70% 40% at 100% 0%, rgba(226,160,142,0.28), transparent 65%),
+  radial-gradient(ellipse 60% 40% at 0% 45%, rgba(200,170,225,0.18), transparent 65%),
+  radial-gradient(ellipse 70% 45% at 100% 90%, rgba(212,175,108,0.24), transparent 65%),
+  linear-gradient(180deg, #FBF3EE 0%, #F8EBE3 45%, #F7EDE1 100%) fixed; }
+
+/* Page hero: aurora, floating orbs, gradient headline */
+.pl-hero { background: linear-gradient(180deg, rgba(251,240,234,0.9) 0%, rgba(248,232,224,0.6) 70%, rgba(248,235,227,0) 100%); }
+.pl-hero-bg .aurora { opacity: 0.55; filter: blur(70px); }
+.pl-orb { position: absolute; border-radius: 50%; filter: blur(28px); opacity: 0.75; animation: pl-float 14s ease-in-out infinite; }
+.pl-orb-a { width: 15rem; height: 15rem; right: 8%; top: 18%; background: radial-gradient(circle at 30% 30%, #FFF3E8, #F2BCA8 45%, rgba(217,118,95,0.0) 72%); }
+.pl-orb-b { width: 7rem; height: 7rem; right: 26%; top: 58%; background: radial-gradient(circle at 30% 30%, #FFF8E8, #E8CB8E 50%, rgba(212,175,108,0) 72%); animation-delay: -5s; }
+.pl-orb-c { width: 10rem; height: 10rem; right: -2rem; top: 62%; background: radial-gradient(circle at 30% 30%, #F7E9FF, #CFB3E3 50%, rgba(200,170,225,0) 72%); animation-delay: -9s; }
+@keyframes pl-float { 50% { transform: translate3d(-14px, -18px, 0) scale(1.04); } }
+@media (max-width: 767px) { .pl-orb-a { width: 9rem; height: 9rem; right: -2rem; top: 8%; } .pl-orb-b, .pl-orb-c { display: none; } }
+.pl-hero .italic-grad { background: linear-gradient(100deg, #6E2B3A, #B85542 45%, #D9765F 70%, #C9923F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pl-lead { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.7; color: #4A3F3A; }
+.pl-hero .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: linear-gradient(135deg, rgba(255,255,255,0.75), rgba(255,255,255,0.35)); border: 1px solid rgba(255,255,255,0.8); box-shadow: inset 0 1px 0 #fff, 0 10px 24px -16px rgba(75,42,78,0.5); }
+.pl-hero .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, #F1DEB4, #D9765F); box-shadow: 0 0 10px rgba(217,118,95,0.9); }
+
+/* Reading type on inner pages: clean sans, serif kept for headlines */
+.pl .serif-lg { font-family: 'Inter', system-ui, sans-serif; font-weight: 400; font-size: clamp(1rem, 1.3vw, 1.1rem); line-height: 1.7; }
+.pl .serif-body { font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.7; }
+
+/* Cards on inner pages become frosted glass with a light edge and a lift */
+.pl [class*="rounded"]:is([class*="bg-bone"], [class*="bg-cream"]):not([class*="bg-cream/1"]):not(input):not(textarea):not(select) {
+  background: linear-gradient(140deg, rgba(255,255,255,0.72), rgba(255,250,246,0.38)) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border-color: rgba(255,255,255,0.8) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 26px 54px -36px rgba(75,42,78,0.6);
+  transition: transform 300ms cubic-bezier(.2,.8,.2,1), box-shadow 300ms;
+}
+.pl a[class*="rounded"]:is([class*="bg-bone"], [class*="bg-cream"]):hover { transform: translateY(-4px); box-shadow: inset 0 1px 0 #fff, 0 36px 64px -34px rgba(110,43,58,0.7); }
+.pl-article .eyebrow { background: linear-gradient(100deg, #8A5A2B, #B85542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pl-article .italic-grad { background: linear-gradient(100deg, #6E2B3A, #B85542 50%, #C9923F); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: reduce) { .pl-orb { animation: none; } }
+
+/* The short application above the footer on every inner page */
+.apply-band { background: radial-gradient(ellipse 60% 55% at 100% 0%, rgba(226,160,142,0.45), transparent 62%), radial-gradient(ellipse 55% 55% at 0% 100%, rgba(212,175,108,0.38), transparent 62%), linear-gradient(180deg, rgba(251,243,236,0) 0%, #F7E5DA 30%, #F4E0CF 100%); }
+.apply-band .aurora { opacity: 0.35; }
