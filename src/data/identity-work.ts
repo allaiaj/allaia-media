@@ -4,19 +4,19 @@
 
 export const hero = {
   eyebrow: 'Goddess Creator Club',
-  title: 'Live as who you are.',
+  title: 'Tap into your goddess frequency.',
   italic: 'Manifest the life you love.',
   lead:
-    'The dream life, a life you never need a vacation from, starts with knowing who you are. I help you find your inner voice, manifest the life that is truly yours, and build a personal brand from her.',
-  steps: ['Identity work', 'Manifestation', 'Life design', 'The goddess', 'Personal brand'],
+    'When you live as who you truly are, you tap into your goddess frequency. That is when everything you want starts coming to you: the freedom, the money, the love, a life you never need a vacation from. I help you find her, live as her, and build a personal brand from her.',
+  steps: ['Identity work', 'The goddess frequency', 'Life design', 'The goddess', 'Personal brand'],
 };
 
 export const dreamLife = {
-  eyebrow: 'Manifestation',
+  eyebrow: 'The goddess frequency',
   title: 'Your dream life is',
   italic: 'already yours.',
   lead:
-    'You can manifest anything you want, have the freedom you want and live your dream life. It starts with knowing what you really want, and believing in yourself so deeply that you live as her now.',
+    'Manifesting is not just wishing. When you tap into your goddess frequency, sovereign, magnetic and believing in yourself so deeply, you stop chasing and start receiving. That is when you can manifest anything you want: the freedom, the money, the love, your dream life.',
   scenes: [
     'Mornings that belong to you',
     'A life you never need a vacation from',
@@ -25,7 +25,7 @@ export const dreamLife = {
     'The right women around you',
     'Random days the universe spoils you',
   ],
-  close: 'We write it down. We say it out loud. Then we build your days around it.',
+  close: 'We tune into her every day. We write it down, we say it out loud, and we build your days around her frequency.',
 };
 
 export const programming = {
@@ -124,7 +124,7 @@ export const goddesses = {
   title: 'There is no blueprint.',
   italic: 'Except that you are sovereign.',
   lead:
-    'Goddesses are all different. You own yourself. Everything you are is based on you and you alone. You do not let anyone dictate who you are or what you do, and you believe in yourself so badly.',
+    'Goddesses are all different, but they share one frequency: sovereignty. You own yourself. Everything you are is based on you and you alone. You do not let anyone dictate who you are or what you do, and you believe in yourself so badly.',
   archetypes: [
     { name: 'Athena', of: 'Goddess of wisdom', tone: 'athena' },
     { name: 'Aphrodite', of: 'Goddess of love and beauty', tone: 'aphrodite' },
