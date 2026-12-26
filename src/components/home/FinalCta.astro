@@ -5,39 +5,37 @@ import { intake, intakeLeft } from '@data/site';
 const proof = [
   { big: '72K+', small: 'followers in 8 months', n: '72', suf: 'K+' },
   { big: '8.6M', small: 'views in 90 days', n: '8.6', suf: 'M' },
-  { big: 'Dior Beauty', small: 'and luxury hotels in Bali' },
+  { big: '100+', small: 'brands in 6 months', n: '100', suf: '+' },
 ];
 ---
 
 <section class="fc relative overflow-hidden" aria-labelledby="fc-title">
   <div class="fc-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-5xl px-6 py-24 sm:py-32 text-center">
     <ul class="reveal fc-proof">
-      {proof.map((p) => <li data-spot><b data-count={p.n} data-suffix={p.suf}>{p.big}</b><span>{p.small}</span></li>)}
+      {proof.map((p) => <li class="glass-dark" data-spot><b class="gold-num" data-count={p.n} data-suffix={p.suf}>{p.big}</b><span>{p.small}</span></li>)}
     </ul>
-    <p class="reveal fc-sub mt-6">I built this by being myself, on my phone. Now I teach it.</p>
-    <h2 id="fc-title" class="reveal fc-title mt-14"><span data-after-close="By selection.">{intakeLeft}.</span> <span class="goddess-grad">Is one of them yours?</span></h2>
-    <p class="reveal lead-sans text-ink-soft mt-5 max-w-xl mx-auto"><span data-after-close={intake.closedText}>Applications for the 1:1 Program close {intake.closes}. Day 1 is {intake.dayOne}.</span> If you are chosen, your invite arrives by email.</p>
+    <p class="reveal fc-sub mt-6">I built this life by becoming her. Now I show you how.</p>
+    <h2 id="fc-title" class="reveal fc-title mt-14"><span data-after-close="By selection.">{intakeLeft}.</span> <span class="goddess-grad-light">Is one of them yours?</span></h2>
+    <p class="reveal lead-sans fc-lead mt-5 max-w-xl mx-auto"><span data-after-close={intake.closedText}>Applications for the 1:1 Program close {intake.closes}. Day 1 is {intake.dayOne}.</span> If you are chosen, your invite arrives by email.</p>
     <div class="reveal mt-9 flex flex-wrap justify-center gap-3">
-      <a href="#program" class="cta-dark">Apply for 1:1 <ArrowUpRight size={12} /></a>
-      <a href="/goddess-creator-1-1" class="cta-ghost">See the 1:1 Program</a>
+      <a href="#program" class="cta-gold">Apply for 1:1 <ArrowUpRight size={12} /></a>
+      <a href="/goddess-creator-1-1" class="cta-ghost-dark">See the 1:1 Program</a>
     </div>
   </div>
 </section>
 
 <style>
-  .fc-bg {
-    background:
-      radial-gradient(ellipse 60% 60% at 50% 0%, rgba(226,160,142,0.55), transparent 65%),
-      radial-gradient(ellipse 50% 50% at 0% 100%, rgba(212,175,108,0.4), transparent 60%),
-      radial-gradient(ellipse 50% 50% at 100% 100%, rgba(110,43,58,0.18), transparent 60%),
-      linear-gradient(180deg, #F8E9DF 0%, #F4E2CC 100%);
-  }
-  .fc-proof { display: grid; gap: 0.75rem; }
+  .fc { color: #F7EEE6; }
+  .fc-bg { background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(110,43,58,0.9), transparent 70%), linear-gradient(180deg, #1A0E16 0%, #2A1424 55%, #3B1F34 100%); }
+  .fc > .relative { position: relative; z-index: 1; }
+  .fc-proof { display: grid; gap: 0.9rem; }
   @media (min-width: 640px) { .fc-proof { grid-template-columns: repeat(3, 1fr); } }
-  .fc-proof li { display: grid; gap: 0.3rem; padding: 1.4rem 1rem; border-radius: 1.4rem; background: rgba(255,255,255,0.5); border: 1px solid rgba(26,18,20,0.06); box-shadow: 0 20px 40px -30px rgba(75,42,78,0.5); }
-  .fc-proof b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: #6E2B3A; }
-  .fc-proof span { font-family: 'Inter', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #6B5F57; }
-  .fc-sub { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.25rem; color: #3A3530; }
-  .fc-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.5rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.02em; color: #1A1214; }
+  .fc-proof li { display: grid; gap: 0.5rem; padding: 2rem 1rem 1.6rem; border-radius: 1.6rem; }
+  .fc-proof b { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(3rem, 6vw, 4.6rem); line-height: 0.9; }
+  .fc-proof span { font-family: 'Inter', system-ui, sans-serif; font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,238,230,0.6); }
+  .fc-sub { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.35rem; color: rgba(247,238,230,0.8); }
+  .fc-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.8rem, 7vw, 5.4rem); line-height: 1; letter-spacing: -0.022em; color: #FBF4EC; }
+  .fc-lead { color: rgba(247,238,230,0.72); }
 </style>
