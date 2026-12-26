@@ -87,6 +87,7 @@ const ownsItsModal = path === '/about';
           <input type="text" name="website" class="am-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" class="am-submit am-wide">Apply for my place <ArrowUpRight size={12} /></button>
           <p class="am-msg am-wide" data-pa-msg role="status" aria-live="polite"></p>
+          <a href="/club" class="am-club am-wide">Not ready for the 1:1 yet? <b>Apply for the Club</b> <ArrowUpRight size={10} /></a>
         </form>
 
         <div class="am-done" data-pa-done hidden tabindex="-1">
@@ -113,6 +114,9 @@ const ownsItsModal = path === '/about';
   .am-form label input:focus { border-color: #D4AF6C; background: rgba(255,244,236,0.15); }
   .am-submit { height: 3.1rem; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; font-weight: 500; color: #1A0F14; background: linear-gradient(135deg, #F7E6BE 0%, #D4AF6C 55%, #B98A48 100%); transition: filter .2s; }
   .am-submit:hover { filter: brightness(1.05); } .am-submit:disabled { opacity: 0.6; }
+  .am-club { justify-self: center; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; border-radius: 999px; font-family: 'Inter', system-ui, sans-serif; font-size: 0.8rem; color: rgba(247,238,230,0.75); border: 1px solid rgba(241,222,180,0.28); background: rgba(255,255,255,0.05); }
+  .am-club b { font-weight: 500; color: #F1DEB4; }
+  .am-club:hover { border-color: rgba(241,222,180,0.55); color: #FBF4EC; }
   .am-msg { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: #F1CDB8; } .am-msg:empty { display: none; }
   .am-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   .am-done { margin-top: 1.2rem; outline: none; } .am-done-h { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 1.9rem; line-height: 1.1; }
