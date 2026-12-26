@@ -1,6 +1,7 @@
 // Goddess Creator Program — her week, as a calendar she can change.
 // An item repeats on the days she picks, or happens once on a date.
 import type { WeekItem, WeekKind } from '../data/goddess-week';
+import { upcomingMoons, moonPath } from './moon';
 
 type Seed = [string, WeekKind, string, number, number[]];
 type Ctx = {
@@ -17,6 +18,8 @@ const dow = (d: Date) => (d.getDay() + 6) % 7;
 const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const mins = (t: string) => { const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
 const clock = (n: number) => `${String(Math.floor(n / 60) % 24).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+const arrow = (d: string) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const hours = (m: number) => { const h = Math.round(m / 30) / 2; return `${h} ${h === 1 ? 'hour' : 'hours'}`; };
 const HOUR = 52; // px, same as --h in program.astro
 
 export const until = (i: WeekItem) => clock(mins(i.time) + i.mins);
@@ -69,31 +72,42 @@ export function initWeek(ctx: Ctx) {
     const last = Math.min(24, Math.max(22, ...all.map((i) => Math.ceil((mins(i.time) + i.mins) / 60))));
     const f = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-GB', o);
     const now = new Date(), nowTop = ((now.getHours() - first) * 60 + now.getMinutes()) / 60;
+    const span = m.getMonth() === week[6].getMonth()
+      ? `${m.getDate()} to ${week[6].getDate()} <em>${f(m, { month: 'long' })}</em>`
+      : `${m.getDate()} <em>${f(m, { month: 'short' })}</em> to ${week[6].getDate()} <em>${f(week[6], { month: 'short' })}</em>`;
+    const moons = upcomingMoons(m, 2);
+    const moonOn = (d: Date) => moons.find((x) => iso(x.date) === iso(d));
+    const spent = (Object.keys(kinds) as WeekKind[]).map((k) => ({ k, m: all.filter((i) => i.kind === k).reduce((n, i) => n + i.mins, 0) }));
+    const hers = spent.filter((x) => ['me', 'move', 'ritual'].includes(x.k)).reduce((n, x) => n + x.m, 0);
     root.innerHTML = `
       <div class="gw-bar">
-        <div class="gw-nav"><button type="button" class="gp-icon-btn" data-w-go="-1" aria-label="Week before">‹</button><button type="button" class="gp-icon-btn" data-w-go="1" aria-label="Next week">›</button>
-          <p aria-live="polite"><b>${offset === 0 ? 'This week' : offset === 1 ? 'Next week' : offset === -1 ? 'Last week' : 'Week of'}</b> ${f(m, { day: 'numeric', month: 'short' })} to ${f(week[6], { day: 'numeric', month: 'short' })}</p>
+        <div class="gw-nav"><button type="button" class="gp-icon-btn" data-w-go="-1" aria-label="Week before">${arrow('M14.5 5.5 8 12l6.5 6.5')}</button><button type="button" class="gp-icon-btn" data-w-go="1" aria-label="Next week">${arrow('M9.5 5.5 16 12l-6.5 6.5')}</button>
+          <p aria-live="polite"><b>${offset === 0 ? 'This week' : offset === 1 ? 'Next week' : offset === -1 ? 'Last week' : 'Week of'}</b> <span>${span}</span></p>
           ${offset ? '<button type="button" class="gp-link" data-w-go="0">Back to this week</button>' : ''}</div>
         <button type="button" class="gp-btn gp-btn-dark" data-w-add>Add to my week</button>
       </div>
       ${list().length ? '' : `<div class="gw-start"><p><b>Start with a week that looks like yours.</b> You can change everything after. Or tap any hour to add your own.</p><div>${templates.map((t) => `<button type="button" data-w-template="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.line)}</small></button>`).join('')}</div></div>`}
-      <div class="gw-days" role="group" aria-label="Choose a day">${week.map((d, n) => `<button type="button" data-w-day="${n}" aria-pressed="${n === sel}" class="${n === sel ? 'is-on' : ''}${iso(d) === iso(now) ? ' is-today' : ''}" aria-label="${days[n]} ${d.getDate()}, ${on(d).length} planned"><small>${days[n].slice(0, 3)}</small><b>${d.getDate()}</b></button>`).join('')}</div>
+      <div class="gw-days" role="group" aria-label="Choose a day">${week.map((d, n) => `<button type="button" data-w-day="${n}" aria-pressed="${n === sel}" class="${n === sel ? 'is-on' : ''}${iso(d) === iso(now) ? ' is-today' : ''}" aria-label="${days[n]} ${d.getDate()}, ${on(d).length} planned${moonOn(d) ? `, ${moonOn(d)!.type} moon` : ''}"><small>${days[n].slice(0, 3)}</small><b>${d.getDate()}</b><span class="gw-dots" aria-hidden="true">${moonOn(d) ? `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/><path d="${moonPath(moonOn(d)!.type === 'full' ? 0.5 : 0.001)}"/></svg><em>${moonOn(d)!.type === 'full' ? 'Full moon' : 'New moon'}</em>` : [...new Set(on(d).map((i) => i.kind))].slice(0, 4).map((k) => `<i class="gw-${k}"></i>`).join('')}</span></button>`).join('')}</div>
       <div class="gw-scroll"><div class="gw-grid" style="height:${(last - first) * HOUR}px">
         <div class="gw-hours" aria-hidden="true">${Array.from({ length: last - first }, (_, h) => `<span style="top:${h * HOUR}px">${clock((first + h) * 60)}</span>`).join('')}</div>
         ${week.map((d, n) => `<div class="gw-col${n === sel ? ' is-sel' : ''}${iso(d) === iso(now) ? ' is-today' : ''}" data-w-col="${n}" data-first="${first}">
           ${iso(d) === iso(now) && nowTop > 0 && nowTop < last - first ? `<i class="gw-now" style="top:${nowTop * HOUR}px"></i>` : ''}
           ${lanes(on(d)).map(({ i, lane, of }) => {
             const top = (mins(i.time) / 60 - first) * HOUR, h = Math.max(28, Math.min(i.mins / 60, last - mins(i.time) / 60) * HOUR - 3);
-            return `<button type="button" class="gw-item gw-${i.kind}${h < 44 ? ' is-short' : ''}${done(i, d) ? ' is-done' : ''}" data-w-item="${esc(i.id)}" data-n="${n}" style="top:${top}px;height:${h}px;left:calc(${(lane / of) * 100}% + 2px);width:calc(${100 / of}% - 4px)" aria-label="${esc(`${i.title}, ${days[n]} ${i.time} to ${until(i)}, ${kinds[i.kind]}${done(i, d) ? ', done' : ''}. Change it`)}"><b>${esc(i.title)}</b><small>${i.time}</small></button>`;
+            return `<button type="button" class="gw-item gw-${i.kind}${h < 44 ? ' is-short' : ''}${done(i, d) ? ' is-done' : ''}" data-w-item="${esc(i.id)}" data-n="${n}" style="top:${top}px;height:${h}px;left:calc(${(lane / of) * 100}% + 2px);width:calc(${100 / of}% - 4px)" aria-label="${esc(`${i.title}, ${days[n]} ${i.time} to ${until(i)}, ${kinds[i.kind]}${done(i, d) ? ', done' : ''}. Change it`)}"><b>${esc(i.title)}</b><small>${i.time}${of === 1 && h > 70 ? ` to ${until(i)}` : ''}</small>${done(i, d) ? '<i class="gw-tick" aria-hidden="true">✓</i>' : ''}</button>`;
           }).join('')}</div>`).join('')}
       </div></div>
-      <ul class="gw-key">${Object.entries(kinds).map(([k, v]) => `<li><i class="gw-${k}"></i>${esc(v)}</li>`).join('')}</ul>
+      ${all.length ? `<div class="gw-sum">
+        <p>${hers ? `<b>${hours(hers)}</b> this week ${hers === 60 ? 'is' : 'are'} only for you.` : 'Nothing this week is only for you yet. Start with one hour.'}</p>
+        <div class="gw-mix" aria-hidden="true">${spent.filter((x) => x.m).map((x) => `<i class="gw-${x.k}" style="flex-grow:${x.m}"></i>`).join('')}</div>
+        <ul class="gw-key">${spent.filter((x) => x.m).map((x) => `<li><i class="gw-${x.k}"></i>${esc(kinds[x.k])} <small>${hours(x.m)}</small></li>`).join('')}</ul></div>` : ''}
       ${list().length ? `<details class="gcl-more"><summary>Start again from a ready week</summary><div class="gw-start"><div>${templates.map((t) => `<button type="button" data-w-template="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.line)}</small></button>`).join('')}</div></div></details>` : ''}`;
     $('.gw-scroll', root).scrollTop = kept;
   }
   /** On the home screen the hours scroll. Start at the first thing planned that day. */
   function toFirst() {
     const box = $('.gw-scroll', root);
+    if (!box) return; // not drawn yet
     const tops = $$('.gw-col.is-sel .gw-item, .gw-col.is-sel .gw-now', box).map((e) => e.offsetTop);
     box.scrollTop = Math.max(0, (tops.length ? Math.min(...tops) : HOUR) - 20);
   }

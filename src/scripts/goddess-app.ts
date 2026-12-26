@@ -1295,6 +1295,7 @@ export function initProgramApp() {
     const t = todaysAffirmation();
     const isFav = favs().includes(t.a);
     $('#today-affirmation').textContent = t.a;
+    $('#today-affirmation').classList.toggle('is-long', t.a.length > 70);
     $('#today-aff-theme').textContent = `${t.theme.title} · ${t.theme.line}`;
     $('#aff-today').textContent = t.a;
     const done = affLog().includes(today());
