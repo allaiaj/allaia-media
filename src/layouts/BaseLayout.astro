@@ -6,7 +6,7 @@ import AtmosphericBackdrop from '@components/AtmosphericBackdrop.astro';
 import BookModal from '@components/BookModal.astro';
 import ApplyModal from '@components/ApplyModal.astro';
 import EditorialFooter from '@components/EditorialFooter.astro';
-import ApplyForm from '@components/sections/ApplyForm.astro';
+import ProgramBanner from '@components/home/ProgramBanner.astro';
 
 interface Props {
   title?: string;
@@ -83,7 +83,12 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <main id="main" class="main-clip">
       <slot />
     </main>
-    {showApplyForm && <ApplyForm />}
+    {showApplyForm && (
+      <section class="apply-band relative overflow-hidden px-4 sm:px-6 py-20 sm:py-28" aria-label="Apply for the Goddess Creator 1:1 Program">
+        <div class="aurora" aria-hidden="true"></div>
+        <div class="relative"><ProgramBanner id="apply" /></div>
+      </section>
+    )}
     <EditorialFooter showNewsletter={showNewsletter} />
     {showPopups && <ApplyModal />}
     {showPopups && <BookModal />}
