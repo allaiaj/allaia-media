@@ -1,6 +1,7 @@
 // Goddess Creator Program — her week, as a calendar she can change.
 // An item repeats on the days she picks, or happens once on a date.
 import type { WeekItem, WeekKind } from '../data/goddess-week';
+import { draggable } from './goddess-drag';
 import { upcomingMoons, moonPath } from './moon';
 
 type Seed = [string, WeekKind, string, number, number[]];
@@ -65,6 +66,7 @@ export function initWeek(ctx: Ctx) {
 
   function render() {
     const kept = $('.gw-scroll', root)?.scrollTop || 0;
+    const along = $('.gw-tray > div', root)?.scrollLeft || 0;
     const m = monday();
     const week = days.map((_, n) => add(m, n));
     const all = week.flatMap(on);
@@ -87,6 +89,7 @@ export function initWeek(ctx: Ctx) {
         <button type="button" class="gp-btn gp-btn-dark" data-w-add>Add to my week</button>
       </div>
       ${list().length ? '' : `<div class="gw-start"><p><b>Start with a week that looks like yours.</b> You can change everything after. Or tap any hour to add your own.</p><div>${templates.map((t) => `<button type="button" data-w-template="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.line)}</small></button>`).join('')}</div></div>`}
+      <div class="gw-tray"><p>Drag one into your week, or tap it.</p><div>${ideas.map(([t, k], n) => `<button type="button" class="gw-idea gw-${k}" data-w-tray="${n}"><svg viewBox="0 0 12 20" width="11" height="18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="4" r="1.5"/><circle cx="9" cy="4" r="1.5"/><circle cx="3" cy="10" r="1.5"/><circle cx="9" cy="10" r="1.5"/><circle cx="3" cy="16" r="1.5"/><circle cx="9" cy="16" r="1.5"/></svg>${esc(t)}</button>`).join('')}</div></div>
       <div class="gw-days" role="group" aria-label="Choose a day">${week.map((d, n) => `<button type="button" data-w-day="${n}" aria-pressed="${n === sel}" class="${n === sel ? 'is-on' : ''}${iso(d) === iso(now) ? ' is-today' : ''}" aria-label="${days[n]} ${d.getDate()}, ${on(d).length} planned${moonOn(d) ? `, ${moonOn(d)!.type} moon` : ''}"><small>${days[n].slice(0, 3)}</small><b>${d.getDate()}</b><span class="gw-dots" aria-hidden="true">${moonOn(d) ? `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"/><path d="${moonPath(moonOn(d)!.type === 'full' ? 0.5 : 0.001)}"/></svg><em>${moonOn(d)!.type === 'full' ? 'Full moon' : 'New moon'}</em>` : [...new Set(on(d).map((i) => i.kind))].slice(0, 4).map((k) => `<i class="gw-${k}"></i>`).join('')}</span></button>`).join('')}</div>
       <div class="gw-scroll"><div class="gw-grid" style="height:${(last - first) * HOUR}px">
         <div class="gw-hours" aria-hidden="true">${Array.from({ length: last - first }, (_, h) => `<span style="top:${h * HOUR}px">${clock((first + h) * 60)}</span>`).join('')}</div>
@@ -103,6 +106,7 @@ export function initWeek(ctx: Ctx) {
         <ul class="gw-key">${spent.filter((x) => x.m).map((x) => `<li><i class="gw-${x.k}"></i>${esc(kinds[x.k])} <small>${hours(x.m)}</small></li>`).join('')}</ul></div>` : ''}
       ${list().length ? `<details class="gcl-more"><summary>Start again from a ready week</summary><div class="gw-start"><div>${templates.map((t) => `<button type="button" data-w-template="${t.id}"><b>${esc(t.title)}</b><small>${esc(t.line)}</small></button>`).join('')}</div></div></details>` : ''}`;
     $('.gw-scroll', root).scrollTop = kept;
+    $('.gw-tray > div', root).scrollLeft = along;
   }
   /** On the home screen the hours scroll. Start at the first thing planned that day. */
   function toFirst() {
@@ -207,6 +211,7 @@ export function initWeek(ctx: Ctx) {
     if (b?.dataset.wGo) { const n = Number(b.dataset.wGo); offset = n ? offset + n : 0; if (!n) sel = dow(new Date()); render(); $(`[data-w-go="${n || 1}"]`, root).focus({ preventScroll: true }); return; }
     if (b?.dataset.wDay) { sel = Number(b.dataset.wDay); render(); $(`[data-w-day="${sel}"]`, root).focus({ preventScroll: true }); return; }
     if (b?.dataset.wAdd !== undefined) return openForm(null, add(m, sel));
+    if (b?.dataset.wTray) { const s = make(ideas[Number(b.dataset.wTray)]); return openForm(null, add(m, sel), { title: s.title, kind: s.kind, time: s.time, mins: s.mins, days: s.days }); }
     if (b?.dataset.wItem) { const i = list().find((x) => x.id === b.dataset.wItem); if (i) openForm(i, add(m, Number(b.dataset.n))); return; }
     if (b?.dataset.wTemplate) {
       const tpl = templates.find((x) => x.id === b.dataset.wTemplate)!;
@@ -221,6 +226,57 @@ export function initWeek(ctx: Ctx) {
       const at = Number(col.dataset.first) * 60 + Math.floor(((e as MouseEvent).clientY - col.getBoundingClientRect().top) / HOUR * 2) * 30;
       openForm(null, add(m, Number(col.dataset.wCol)), { time: clock(Math.max(0, Math.min(1410, at))) });
     }
+  });
+  // ------------------------------------------------------------- dragging
+  // What she drags is what moves: that one day, every week. Other days stay.
+  let aim: { n: number; time?: string } | null = null;
+  const mark = document.createElement('div');
+  mark.className = 'gw-drop';
+  const held = (el: HTMLElement) => (el.dataset.wItem ? list().find((x) => x.id === el.dataset.wItem)! : make(ideas[Number(el.dataset.wTray)]));
+  const same = (a: WeekItem, b: WeekItem) => a !== b && !a.date && !b.date && a.title === b.title && a.time === b.time && a.mins === b.mins && a.kind === b.kind && (a.note || '') === (b.note || '');
+  function move(i: WeekItem, from: number, to: number, time: string) {
+    if (from === to && time === i.time) return;
+    const m = monday();
+    if (i.date) { i.date = iso(add(m, to)); i.time = time; return; }
+    const was = done(i, add(m, from));
+    let one = i;
+    if (i.days.length > 1) {
+      i.days = i.days.filter((d) => d !== from);
+      one = { ...i, id: crypto.randomUUID(), days: [to], time };
+      delete one.skip;
+      list().push(one);
+      if (was && from === to) tick(one, add(m, to), true);
+    } else { i.days = [to]; i.time = time; delete i.skip; }
+    const twin = list().find((x) => same(x, one));
+    if (twin) { twin.days = [...new Set([...twin.days, to])].sort(); list().splice(list().indexOf(one), 1); }
+  }
+  draggable(root, '[data-w-item], [data-w-tray]', {
+    over(el, x, y, top) {
+      const at = document.elementFromPoint(x, y);
+      const day = at?.closest<HTMLElement>('[data-w-day]');
+      const col = at?.closest<HTMLElement>('[data-w-col]');
+      $$('[data-w-day]', root).forEach((b) => b.classList.toggle('is-aim', b === day));
+      if (day) { aim = { n: Number(day.dataset.wDay) }; mark.remove(); return; }
+      if (!col) { aim = null; mark.remove(); return; }
+      const i = held(el), first = Number(col.dataset.first) * 60;
+      const from = el.dataset.wItem ? top : y - 14;
+      const start = Math.max(0, Math.min(1440 - Math.max(15, i.mins), first + Math.round(((from - col.getBoundingClientRect().top) / HOUR) * 4) * 15));
+      aim = { n: Number(col.dataset.wCol), time: clock(start) };
+      mark.style.top = `${((start - first) / 60) * HOUR}px`;
+      mark.style.height = `${Math.max(28, (i.mins / 60) * HOUR - 3)}px`;
+      mark.textContent = clock(start);
+      if (mark.parentElement !== col) col.append(mark);
+    },
+    drop(el) {
+      if (!aim) return;
+      const i = held(el), time = aim.time || i.time;
+      if (el.dataset.wItem) move(i, Number(el.dataset.n), aim.n, time);
+      else list().push({ ...i, time, days: [aim.n] });
+      sel = aim.n;
+      changed();
+      ctx.toast(`${el.dataset.wItem ? 'Moved to' : 'Added to'} ${days[aim.n]}, ${time}`);
+    },
+    end() { mark.remove(); aim = null; $$('.is-aim', root).forEach((b) => b.classList.remove('is-aim')); },
   });
   return { render, renderToday, toFirst };
 }

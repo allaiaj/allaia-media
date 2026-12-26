@@ -56,7 +56,7 @@ async function erase(uid) {
   const [email] = await redis([['HGET', `gca:user:${uid}`, 'email']]);
   if (!email) return;
   const member = memberOf(uid);
-  const [ids] = await redis([['LRANGE', 'gcp:posts', 0, -1]]);
+  const [ids, challenges] = await redis([['LRANGE', 'gcp:posts', 0, -1], ['HKEYS', 'gcp:challenges']]);
   const posts = ids.length ? await redis(ids.map((id) => ['HGETALL', `gcp:post:${id}`])) : [];
   const cut = [];
   posts.forEach((raw, i) => {
@@ -68,7 +68,7 @@ async function erase(uid) {
   });
   await redis([
     ['DEL', `gca:user:${uid}`, `gca:state:${uid}`, `gca:shared:${uid}`, `gca:photos:${uid}`, emailKey(email), `gcp:profile:${member}`],
-    ['SREM', 'gca:users', uid], ['ZREM', 'gcp:members', member], ...cut,
+    ['SREM', 'gca:users', uid], ['ZREM', 'gcp:members', member], ...(challenges || []).map((c) => ['SREM', `gcp:chdone:${c}`, member]), ...cut,
   ]);
 }
 

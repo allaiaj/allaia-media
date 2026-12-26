@@ -29,6 +29,8 @@ import * as assessment from '@data/goddess-assessment';
 import { spoiledIntro, spoilKinds, spoilQuestions, spoilPrinciples, spoilRitual } from '@data/goddess-spoiled';
 import { memberHashes, hostHashes } from '@data/goddess-access.js';
 import * as grow from '@data/goddess-grow';
+import { challengeIdeas } from '../data/goddess-challenges';
+import { habitLibrary } from '../data/goddess-library';
 import { weekKinds, weekIdeas, weekTemplates, dayNames } from '@data/goddess-week';
 import { guides } from '@data/goddess-guides';
 import { goalAreas, goalMonths } from '@data/goddess-goals';
@@ -63,7 +65,7 @@ const appData = {
   program, tiers, weeks: weeks.map(({ n, title, part, walkAway, callDate }) => ({ n, title, part, walkAway, callDate })),
   roadmap, prompts, defaultMorningRoutine, confidenceRitual, affirmations,
   outreachStatuses, followUpDays, pitchTemplates, accessHashes, hostHashes: hostCodeHashes,
-  rituals, ritualKinds, slots, pillars, routineTemplates, moods, postCategories, communityPrompts, affirmationThemes,
+  rituals, ritualKinds, slots, pillars, routineTemplates, habitLibrary, challengeIdeas, moods, postCategories, communityPrompts, affirmationThemes,
   astro: { signReads, planetRoles, outerPlanets, houses, elementStyles, chartNotes }, bank, bankSections,
   school: { steps: schoolSteps, bible: schoolBible },
   grow: {
@@ -273,6 +275,8 @@ const upgradeHref =
 
             <div id="home-continue" class="gc-continue"></div>
 
+            <section class="ch-wrap" data-challenges hidden></section>
+
             <h3 class="gh-h">Today</h3>
             <div class="gh-today">
               <div class="gp-card gh-aff"><i class="gh-photo" aria-hidden="true"></i>
@@ -299,6 +303,8 @@ const upgradeHref =
                 <p class="gh-streak" id="routine-streak"></p>
               </div>
             </div>
+
+            <div class="gp-card wt" data-water></div>
 
             <div id="home-week" class="gh-spot"></div>
 
@@ -627,6 +633,7 @@ const upgradeHref =
 
             <div class="grid gap-6 lg:grid-cols-[1fr_20rem] lg:items-start">
               <div class="min-w-0">
+                <section class="ch-wrap" data-challenges hidden></section>
                 <div class="cm-prompt">
                   <p class="gc-kicker" id="share-week"></p>
                   <p class="cm-ask" id="share-prompt"></p>
@@ -751,34 +758,39 @@ const upgradeHref =
             <div id="wellness-week" class="mb-6"><section class="gp-card gw" id="week-card" aria-label="My week">
               <h3 class="sr-only">My week</h3>
               <div id="week-cal"></div>
-              <p class="gw-tip">Tap an hour to add something. Tap anything in your week to change it.</p>
+              <p class="gw-tip">Drag anything to a new day or hour. On your phone, hold it for a moment first. Tap it to change it.</p>
             </section></div>
 
-            <div class="mb-5 grid grid-cols-2 gap-3 xl:grid-cols-4" id="dash-stats"></div>
-            <div class="gp-card">
-              <div class="flex flex-wrap items-center gap-3">
-                <h3 class="gp-h3">What I do each day</h3>
-                <p class="w-full text-sm text-ink-mute sm:w-auto">It shows on your home screen every day and resets each morning.</p>
+            <section class="gp-card rb" id="routine-card" aria-labelledby="rb-h">
+              <h3 class="gp-h3" id="rb-h">What I do each day</h3>
+              <p class="rb-lead">Choose your rituals. Drag one into your day, or just tap it.</p>
+              <div class="gp-seg rb-tabs" role="group" aria-label="Rituals for">
+                {slots.map((s) => <button type="button" data-lib-tab={s.id}>{s.label}</button>)}
               </div>
-              <div class="mt-5 flex flex-wrap items-center gap-2">
-                <span class="gp-label mr-1">Start from</span>
-                {routineTemplates.map((t) => <button type="button" class="gp-pill" data-template={t.id} title={t.note}>{t.title}</button>)}
-              </div>
-              <div class="mt-6 grid gap-4 md:grid-cols-3" id="routine-builder">
+              <div class="rb-library" id="habit-library"></div>
+              <div class="rb-cols" id="routine-builder">
                 {slots.map((s) => (
-                  <div class="gp-slot">
-                    <p class="font-display text-2xl">{s.label}</p>
-                    <p class="text-xs text-ink-mute">{s.hint}</p>
-                    <ul class="mt-3 grid gap-1" data-slot-list={s.id}></ul>
-                    <form class="mt-3 flex gap-2" data-slot-add={s.id}>
-                      <label class="sr-only" for={`add-${s.id}`}>Add to {s.label.toLowerCase()}</label>
-                      <input id={`add-${s.id}`} class="gp-input" placeholder="Add a habit" maxlength="60" />
+                  <div class={`rb-col rb-${s.id}`} data-drop-slot={s.id}>
+                    <div class="rb-top"><h4>{s.label}</h4><small data-slot-count={s.id}></small></div>
+                    <p>{s.hint}</p>
+                    <ul data-slot-list={s.id}></ul>
+                    <form data-slot-add={s.id}>
+                      <label class="sr-only" for={`add-${s.id}`}>Add my own to {s.label.toLowerCase()}</label>
+                      <input id={`add-${s.id}`} class="gp-input" placeholder="Write my own" maxlength="60" autocomplete="off" />
                       <button class="gp-btn gp-btn-ghost px-4" type="submit" aria-label={`Add to ${s.label.toLowerCase()}`}>Add</button>
                     </form>
                   </div>
                 ))}
               </div>
-            </div>
+              <p class="gw-tip">Your rituals show on your home screen every day and start fresh each morning.</p>
+              <details class="gcl-more"><summary>Start from a ready routine</summary>
+                <div class="gw-start"><div>{routineTemplates.map((t) => <button type="button" data-template={t.id}><b>{t.title}</b><small>{t.note}</small></button>)}</div></div>
+              </details>
+              <div class="rb-dock" id="habit-dock" hidden aria-hidden="true">{slots.map((s) => <span class={`rb-${s.id}`} data-drop-slot={s.id}>{s.label}</span>)}</div>
+            </section>
+
+            <div class="gp-card wt mt-6" data-water></div>
+            <div class="mt-6 grid grid-cols-2 gap-3 xl:grid-cols-4" id="dash-stats"></div>
 
             <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_22rem]">
               <div class="gp-card">
@@ -1380,6 +1392,19 @@ const upgradeHref =
         </div>
       </dialog>
 
+      <dialog id="challenge-dialog" class="gp-dialog" aria-labelledby="ch-h">
+        <form class="gp-dialog-body gw-form" id="challenge-form" novalidate>
+          <h2 class="gp-h3" id="ch-h">Set a challenge</h2>
+          <fieldset><legend class="sr-only">Daily or weekly</legend><div class="gw-opts"><label><input type="radio" name="ch-kind" value="week" checked /><span>For the week</span></label><label><input type="radio" name="ch-kind" value="day" /><span>For one day</span></label></div></fieldset>
+          <div><p class="gp-label" id="ch-ideas-l">Tap an idea, or write your own</p><div class="ch-ideas" id="ch-ideas" role="group" aria-labelledby="ch-ideas-l"></div></div>
+          <div><label class="gp-label" for="ch-title">Short name</label><input id="ch-title" class="gp-input mt-1" maxlength="80" autocomplete="off" /></div>
+          <div><label class="gp-label" for="ch-text">What they do</label><textarea id="ch-text" class="gp-input mt-1" rows="4" maxlength="600"></textarea></div>
+          <div><label class="gp-label" for="ch-date">When</label><input id="ch-date" type="date" class="gp-input mt-1" /><p class="gc-hint mt-2" id="ch-when" aria-live="polite"></p></div>
+          <p class="gl-err" id="ch-err" role="alert"></p>
+          <div class="flex flex-wrap items-center gap-2"><button type="submit" class="gp-btn gp-btn-dark">Set the challenge</button><button type="button" class="gp-btn gp-btn-ghost" id="ch-close">Close</button></div>
+          <div class="ch-planned" id="ch-planned"></div>
+        </form>
+      </dialog>
       <dialog id="goal-dialog" class="gp-dialog" aria-labelledby="goal-h">
         <form class="gp-dialog-body gw-form" id="goal-form" novalidate>
           <h2 class="gp-h3" id="goal-h">A goal for 2027</h2>
@@ -1650,6 +1675,64 @@ const upgradeHref =
   .gp-day-bar span { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 0.9rem 0.9rem 0.9rem 0.9rem; background: linear-gradient(180deg, #E2BE7E, #C26A4F); }
   .gp-day b { font: 500 0.8rem/1 Inter, sans-serif; color: #1A1A1A; }
   .gp-day.is-today .gp-day-bar { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* Challenges */
+  .ch-wrap { margin-bottom: 1.5rem; } .ch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; } .ch-head em { color: var(--terra); } #panel-community .ch-head .gh-h { margin-top: 0; }
+  .ch-cards { display: grid; gap: 1rem; } .ch { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; padding: 1.6rem 1.5rem 1.4rem; border-radius: 2rem; }
+  .ch h4 { margin-top: 0.75rem; font: 400 clamp(2.3rem, 5vw, 3.2rem)/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.015em; text-wrap: balance; } .ch-text { margin-top: 0.8rem; max-width: 34rem; font-size: 1.08rem; line-height: 1.55; white-space: pre-line; } .ch-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; margin-top: auto; padding-top: 1.4rem; } .ch-link { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; font-weight: 500; } .ch-count { margin-top: 0.7rem; font-size: 0.95rem; }
+  .ch-week { color: #FFF1E4; background: radial-gradient(ellipse 60% 90% at 100% 0%, rgba(236,160,110,0.6), transparent 65%), radial-gradient(ellipse 60% 80% at 0% 100%, rgba(190,90,120,0.5), transparent 70%), #4E1A2A; } .ch-week .gc-kicker { color: #F8D6A8; } .ch-week .gp-btn { background: #FFF1E4; color: #3A1220; } .ch-week .ch-count { color: #F3D3C8; }
+  .ch-day { background: radial-gradient(ellipse 70% 90% at 100% 0%, #FBE3A6, transparent 65%), linear-gradient(150deg, #FBD3C3, #F6D5E2); } .ch-day .gp-btn { background: #1A1A1A; color: #FAF6EE; } .ch-day .ch-count { color: #5A3F38; }
+  .ch.is-done [data-ch-done] { background: #DCEBD5; color: #274A20; } .ch-note { margin-top: 0.8rem; font-size: 0.95rem; color: #5E554B; }
+  @media (min-width: 900px) { .ch-cards { grid-template-columns: 1.35fr 1fr; } .ch-cards > :only-child { grid-column: 1 / -1; } .ch { padding: 2rem; min-height: 19rem; } #panel-community .ch h4 { font-size: 2.3rem; } #panel-community .ch { padding: 1.5rem; } }
+  .ch-ideas { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; } .ch-ideas button { min-height: 44px; padding: 0 0.95rem; border-radius: 99px; background: linear-gradient(150deg, #FBE3D3, #F9DAE4); font-size: 0.95rem; }
+  .ch-planned ul { display: grid; gap: 0.4rem; margin-top: 0.5rem; } .ch-planned li { display: flex; align-items: center; gap: 0.9rem; padding: 0.7rem 0.9rem; border-radius: 1rem; background: rgba(26,26,26,0.04); } .ch-planned span { flex: 1; min-width: 0; } .ch-planned b, .ch-planned small { display: block; } .ch-planned b { font-weight: 600; } .ch-planned small { font-size: 0.9rem; color: #5E554B; }
+
+  /* Goal tracker */
+  .go-year { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem 1.25rem; align-items: center; margin-bottom: 1rem; padding: 1.3rem; border-radius: 1.6rem; background: radial-gradient(ellipse 60% 100% at 100% 0%, #FBE1C0, transparent 65%), linear-gradient(140deg, #F9E4E8, #FDF3E2); --g: #B85542; }
+  .go-say { font: 400 clamp(1.6rem, 3.4vw, 2.3rem)/1.05 "Instrument Serif", Georgia, serif; } .go-next { margin-top: 0.5rem; line-height: 1.45; overflow-wrap: anywhere; } .go-months { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
+  .go-months li { min-height: 52px; padding: 0.45rem 0.55rem; border-radius: 0.8rem; background: rgba(255,255,255,0.65); } .go-months small { font-size: 0.85rem; color: #5E554B; } .go-months .is-now { box-shadow: inset 0 0 0 2px var(--terra); } .go-months span { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 0.2rem; min-height: 11px; } .go-months i { width: 11px; height: 11px; border-radius: 50%; } .go-months i.is-done { opacity: 0.4; }
+  .go-ring { flex: none; width: 4rem; height: 4rem; } .go-big { width: 6.5rem; height: 6.5rem; } .go-ring circle { fill: none; stroke: rgba(255,255,255,0.85); stroke-width: 6; } .go-ring .go-arc { stroke: var(--g); stroke-linecap: round; } .go-ring text { font: 400 17px "Instrument Serif", Georgia, serif; text-anchor: middle; fill: #1A1A1A; }
+  .go-list li { padding: 1.25rem; border-radius: 1.6rem; display: flex; flex-direction: column; } .go-head { display: flex; justify-content: space-between; gap: 1rem; } .go-list .go-area { margin: 0; font-size: 0.92rem; color: #4A433C; } .go-list .go-text { margin: 0.3rem 0 0; font: 400 1.7rem/1.1 "Instrument Serif", Georgia, serif; color: #1A1A1A; }
+  .go-steps { display: grid; gap: 0.4rem; margin-top: 1rem; } .go-steps > div { display: flex; align-items: center; border-radius: 0.9rem; background: rgba(255,255,255,0.72); } .go-list .go-steps label, .go-list .go-foot label { flex: 1; min-width: 0; min-height: 46px; align-items: center; padding: 0.3rem 0.75rem; } .go-steps span { overflow-wrap: anywhere; line-height: 1.35; } .go-steps input:checked + span { text-decoration: line-through; color: #5E554B; } .go-list input[type="checkbox"] { margin: 0; accent-color: var(--g); } .go-steps form { display: flex; gap: 0.4rem; } .go-steps .gp-input { flex: 1; min-width: 0; background: rgba(255,255,255,0.72); }
+  .go-foot { display: flex; align-items: center; margin-top: auto; padding-top: 0.6rem; } .go-list .go-foot label { padding-left: 0.75rem; } .go-list .go-foot .gp-link { position: static; }
+  @media (min-width: 768px) { .go-months { grid-template-columns: repeat(12, 1fr); } }
+
+  /* Drag and drop */
+  .dg-ghost { position: fixed !important; left: 0 !important; top: 0 !important; z-index: 200; margin: 0; pointer-events: none; opacity: 0.96; box-shadow: 0 26px 44px -16px rgba(74,43,30,0.5) !important; transition: none !important; }
+  .is-lifted { opacity: 0.3; } .is-dragging, .is-dragging * { cursor: grabbing !important; user-select: none; -webkit-user-select: none; }
+  .rb-lib, .rb-item, .gw-item, .gw-idea { -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; cursor: grab; } .rb-grip { touch-action: none; }
+
+  /* What I do each day */
+  .lk-rest { --k: #EBE4F8; --kl: #654A97; } .lk-nourish { --k: #E4F0DF; --kl: #456A3C; } .lk-move { --k: #DDECF5; --kl: #33647F; } .lk-glow { --k: #F9DFE8; --kl: #9A446B; } .lk-calm { --k: #DFEFEA; --kl: #2F6A5B; } .lk-protect { --k: #FEE0D6; --kl: #9C4333; } .lk-dream { --k: #FCF0D0; --kl: #7A5B10; } .lk-own { --k: #F3EAE0; --kl: #6B4F3D; }
+  .rb-lead { margin-top: 0.35rem; line-height: 1.5; color: #3A3530; } .rb-tabs { margin-top: 1.25rem; max-width: 26rem; } .rb-tabs [aria-pressed="true"] { background: #1A1A1A; color: #FAF6EE; }
+  .rb-library { display: grid; grid-template-rows: repeat(3, auto); grid-auto-flow: column; grid-auto-columns: min(18rem, 84%); gap: 0.5rem; margin: 1rem -1.35rem 0; padding: 4px 1.35rem 0.75rem; overflow-x: auto; scrollbar-width: none; } .rb-library::-webkit-scrollbar { display: none; }
+  .rb-lib { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 48px; padding: 0 0.95rem 0 0.8rem; border-radius: 1rem; background: var(--k); color: #1A1A1A; font-size: 0.97rem; transition: transform 200ms, box-shadow 200ms; } .rb-lib svg { color: var(--kl); opacity: 0.55; } .rb-lib span { flex: 1; text-align: left; } .rb-lib i { font-style: normal; font-size: 1.15rem; color: var(--kl); } .rb-lib:hover { transform: translateY(-2px); box-shadow: 0 12px 20px -14px var(--kl); }
+  .rb-lib.is-added { background: #fff; box-shadow: inset 0 0 0 1.5px var(--k); color: #5E554B; }
+  .rb-cols { display: grid; gap: 0.9rem; margin-top: 1.25rem; }
+  .rb-morning { --bg: linear-gradient(170deg, #FFE7D1, #FFF6E6 70%); } .rb-midday { --bg: linear-gradient(170deg, #FBEFC6, #EFF6F3 75%); } .rb-evening { --bg: linear-gradient(170deg, #E6DDF5, #F7E6EC 80%); }
+  .rb-col { display: flex; flex-direction: column; padding: 1.3rem 1.1rem 1.1rem; border-radius: 1.6rem; background: var(--bg); transition: box-shadow 200ms; } .rb-col.is-over { box-shadow: 0 0 0 2.5px var(--terra); }
+  .rb-top { display: flex; align-items: baseline; justify-content: space-between; } .rb-top h4 { font: 400 2.2rem/1 "Instrument Serif", Georgia, serif; } .rb-top small, .rb-col > p { font-size: 0.92rem; color: #5E554B; } .rb-col > p { margin-top: 0.3rem; }
+  .rb-col ul { flex: 1; display: grid; gap: 0.45rem; align-content: start; min-height: 7rem; margin: 1rem 0; } .rb-col form { display: flex; gap: 0.5rem; } .rb-col .gp-input { min-width: 0; flex: 1; }
+  .rb-item { display: flex; align-items: center; min-height: 52px; border-radius: 1rem; background: #fff; box-shadow: inset 5px 0 0 var(--k), 0 8px 16px -14px rgba(74,43,30,0.5); overflow: hidden; line-height: 1.3; list-style: none; } .rb-item > span { flex: 1; min-width: 0; padding: 0.5rem 0; overflow-wrap: anywhere; } .rb-grip { flex: none; display: grid; place-items: center; width: 44px; height: 48px; color: var(--kl); opacity: 0.7; } .rb-item .gp-remove { width: 44px; height: 44px; color: #7A6F62; } .rb-grip:focus-visible { outline: 2px solid var(--terra-deep); outline-offset: -4px; border-radius: 0.8rem; }
+  .rb-none { display: grid; place-items: center; min-height: 5.5rem; border-radius: 1rem; border: 1.5px dashed rgba(107,79,61,0.35); color: #5E554B; } .rb-gap { height: 52px; border-radius: 1rem; border: 2px dashed var(--terra); background: rgba(255,255,255,0.55); } .rb-gap + .rb-none, .rb-none:has(+ .rb-gap) { display: none; }
+  .rb-dock { position: fixed; inset: auto 0 0; z-index: 150; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; padding: 0.75rem 0.75rem calc(0.9rem + env(safe-area-inset-bottom)); background: rgba(250,246,238,0.96); box-shadow: 0 -18px 40px -18px rgba(74,43,30,0.4); border-radius: 1.75rem 1.75rem 0 0; } .rb-dock[hidden] { display: none; }
+  .rb-dock span { display: grid; place-items: center; height: 6.5rem; border-radius: 1.3rem; background: var(--bg); font: 400 1.6rem/1 "Instrument Serif", Georgia, serif; border: 2px dashed rgba(107,79,61,0.3); } .rb-dock .is-over { border: 2.5px solid var(--terra); }
+  @media (min-width: 900px) { .rb-library { display: flex; flex-wrap: wrap; margin: 1.1rem 0 0; padding: 0; overflow: visible; } .rb-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 1.75rem; } .rb-dock { display: none; } }
+
+  /* Eight glasses of water */
+  .wt { display: grid; gap: 1.25rem; background: radial-gradient(ellipse 70% 120% at 100% 0%, #F5E3EC, transparent 60%), linear-gradient(140deg, #DCEEF6, #EEF6F6); } .gh-today + .wt { margin-top: 1rem; }
+  .wt-n { margin-top: 0.4rem; font: 400 1.7rem/1 "Instrument Serif", Georgia, serif; } .wt-n b { font-size: 4.4rem; font-weight: 400; line-height: 0.85; color: #2C6A88; } .wt-line { margin-top: 0.6rem; color: #35505D; }
+  .wt-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; align-items: end; } .wt-row button { display: grid; place-items: center; min-height: 60px; min-width: 0; border-radius: 0.8rem; transition: transform 240ms; } .wt-row button:hover { transform: translateY(-4px); } .wt-row button:focus-visible { outline: 2px solid #2C6A88; } .wt-row svg { width: 100%; max-width: 62px; overflow: visible; }
+  .wt-glass { fill: rgba(255,255,255,0.75); } .wt-edge { fill: none; stroke: #7FB0C6; stroke-width: 2; } .wt-shine { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: 0.85; }
+  .wt-fill { transform: translateY(54px); transition: transform 700ms cubic-bezier(0.3,0.9,0.3,1); } .wt-fill path { fill: #6DB4D3; } .is-on .wt-fill { transform: none; } .wt.is-full .wt-fill path { fill: #4C9BBF; }
+  @media (prefers-reduced-motion: no-preference) { .is-on .wt-fill path { animation: wt-wave 4s linear infinite; } } @keyframes wt-wave { to { transform: translateX(48px); } }
+  @media (min-width: 768px) { .wt { grid-template-columns: 14rem 1fr; align-items: center; gap: 2rem; } .wt-row { gap: 0.5rem; } }
+
+  /* Ideas to drag into the week */
+  .gw-tray { margin-bottom: 1.4rem; } .gw-tray p { margin-bottom: 0.6rem; font-size: 0.95rem; color: #5E554B; } .gw-tray > div { display: flex; gap: 0.5rem; margin: 0 -1.35rem; padding: 2px 1.35rem 0.6rem; overflow-x: auto; scrollbar-width: none; } .gw-tray > div::-webkit-scrollbar { display: none; }
+  .gw-idea { flex: none; display: flex; align-items: center; gap: 0.6rem; min-height: 52px; padding: 0 1.1rem 0 0.8rem; border-radius: 1rem; background: linear-gradient(160deg, var(--k), var(--k2)); font: 400 1.2rem/1 "Instrument Serif", Georgia, serif; color: #1A1A1A; transition: transform 200ms; } .gw-idea:hover { transform: translateY(-2px); } .gw-idea svg { color: var(--kl); opacity: 0.6; }
+  #home-week .gw-tray { display: none; } @media (min-width: 900px) { .gw-tray > div { flex-wrap: wrap; margin: 0; padding: 0; } .gw-idea { min-height: 46px; } }
+  .gw-drop { position: absolute; left: 2px; right: 2px; z-index: 3; padding: 0.35rem 0.6rem; border-radius: 1rem; border: 2px dashed var(--terra); background: rgba(255,255,255,0.8); color: var(--terra-deep); font: 600 0.9rem/1.2 Inter, sans-serif; pointer-events: none; } .gw-days .is-aim { box-shadow: 0 0 0 2.5px var(--terra); }
 
   /* Community */
   .gp-post { position: relative; }

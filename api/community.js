@@ -14,6 +14,9 @@
 //   gcp:pinned         the id of the post Allaia pinned
 //   gcp:members        sorted set: member -> last active (ms), for the circle
 //   gcp:profile:<member>  JSON: name, handle, becoming, sun/moon/rising signs
+//   gcp:challenges     hash: id -> JSON. The id is d or w and its first day, so
+//                      there is one challenge a day and one a week
+//   gcp:chdone:<id>    set of the members who did it
 //   gcp:rl:<action>:<member>  a 3-second lock against double posting
 import { randomBytes } from 'node:crypto';
 import { configured, redis, json, fail, memberOf, toObj, sameOrigin, session } from '../src/server/goddess-accounts.js';
@@ -23,6 +26,8 @@ const FEED = 40;
 const LIMITS = { post: 1200, reply: 500, name: 40, becoming: 120 };
 const CIRCLE = 80;
 
+const validDay = (s) => /^20\d\d-\d\d-\d\d$/.test(s) && !Number.isNaN(Date.parse(s)) && new Date(s).toISOString().slice(0, 10) === s;
+const dayFrom = (ms) => new Date(Date.now() + ms).toISOString().slice(0, 10);
 const newId = () => Date.now().toString(36) + randomBytes(3).toString('hex');
 const clean = (s, max) => String(s ?? '').replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 // Sun, moon and rising as sign numbers 0-11; rising may be unknown.
@@ -64,10 +69,24 @@ function shape(id, hash, me) {
   };
 }
 
+/** Goddesses see what has started, wherever they live. Allaia also sees what is planned. */
+async function challenges(me) {
+  const [raw] = await redis([['HGETALL', 'gcp:challenges']]);
+  const H = 3600e3, from = dayFrom(-9 * 24 * H), to = dayFrom(14 * H);
+  const list = Object.values(toObj(raw) || {}).map((s) => JSON.parse(s)).filter((c) => c.start >= from && (me.host || c.start <= to));
+  if (!list.length) return [];
+  const done = await redis(list.map((c) => ['SMEMBERS', `gcp:chdone:${c.id}`]));
+  const who = me.host ? [...new Set(done.flat())] : [];
+  const cards = who.length ? (await redis([['MGET', ...who.map((m) => `gcp:profile:${m}`)]]))[0] : [];
+  const name = (m) => { const c = cards[who.indexOf(m)]; return c ? JSON.parse(c).name : 'someone new'; };
+  return list.map((c, i) => ({ ...c, count: done[i].length, mine: done[i].includes(me.member), ...(me.host ? { names: done[i].map(name) } : {}) }));
+}
+
 export async function GET(request) {
   const me = await caller(request);
   if (me instanceof Response) return me;
   try {
+    if (new URL(request.url, 'http://x').searchParams.get('only') === 'challenges') return json({ challenges: await challenges(me) });
     const [ids, pinned, members, memberCount, postCount] = await redis([
       ['LRANGE', 'gcp:posts', 0, FEED - 1], ['GET', 'gcp:pinned'],
       ['ZRANGE', 'gcp:members', 0, CIRCLE - 1, 'REV'], ['ZCARD', 'gcp:members'], ['LLEN', 'gcp:posts'],
@@ -145,6 +164,29 @@ export async function POST(request) {
         ['SET', `gcp:profile:${me.member}`, JSON.stringify(profile)],
         ['ZADD', 'gcp:members', Date.now(), me.member],
       ]);
+      return json({ ok: true });
+    }
+
+    if (action === 'challenge' || action === 'challenge-delete') {
+      if (!me.host) return fail(403, 'host_only', 'Only Allaia can set a challenge.');
+      if (action === 'challenge-delete') {
+        const id = String(body.id).replace(/[^a-z0-9-]/g, '');
+        await redis([['HDEL', 'gcp:challenges', id], ['DEL', `gcp:chdone:${id}`]]);
+        return json({ ok: true });
+      }
+      const title = clean(body.title, 80).replace(/\n/g, ' '), text = clean(body.text, 600), start = String(body.start || '');
+      if (!title || !text) return fail(400, 'empty', 'Write the challenge first.');
+      if (!['day', 'week'].includes(body.kind) || !validDay(start) || (body.kind === 'week' && new Date(start).getUTCDay() !== 1)) return fail(400, 'bad_day', 'Choose a day.');
+      const id = `${body.kind[0]}${start}`;
+      await redis([['HSET', 'gcp:challenges', id, JSON.stringify({ id, kind: body.kind, start, title, text })]]);
+      return json({ ok: true, id });
+    }
+
+    if (action === 'challenge-done') {
+      const id = String(body.id).replace(/[^a-z0-9-]/g, '');
+      const [c] = await redis([['HGET', 'gcp:challenges', id]]);
+      if (!c) return fail(404, 'gone', 'That challenge has changed. Open the app again.');
+      await redis([[body.on ? 'SADD' : 'SREM', `gcp:chdone:${id}`, me.member]]);
       return json({ ok: true });
     }
 

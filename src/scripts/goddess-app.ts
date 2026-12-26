@@ -12,8 +12,10 @@ import { initCourse, type CourseState } from './goddess-course';
 import { initSync, call, type Account, type SyncStatus } from './goddess-sync';
 import { initClients } from './goddess-clients';
 import { initBoard, forgetPhotos, type Board } from './goddess-board';
+import { initChallenges } from './goddess-challenges';
 import { initGoals } from './goddess-goals';
 import type { Goal } from '@data/goddess-goals';
+import { initRoutine } from './goddess-routine';
 import { initWeek } from './goddess-week';
 import type { WeekItem } from '../data/goddess-week';
 import type { SchoolStep } from '../data/goddess-brand-school';
@@ -86,6 +88,8 @@ type AppData = {
   ritualKinds: Record<string, string>;
   slots: { id: Slot; label: string; hint: string }[];
   pillars: { id: string; title: string; habits: { text: string; slot: Slot }[] }[];
+  habitLibrary: Record<Slot, [string, string][]>;
+  challengeIdeas: Record<'week' | 'day', [string, string][]>;
   routineTemplates: { id: string; title: string; routine: Record<Slot, string[]> }[];
   moods: string[];
   postCategories: { id: string; label: string; placeholder: string }[];
@@ -449,6 +453,7 @@ export function initProgramApp() {
     renderAll();
     route();
     loadFeed();
+    challengeUI.load(true);
   }
 
   function renderMe() {
@@ -495,6 +500,7 @@ export function initProgramApp() {
       else a.removeAttribute('aria-current');
     });
     placeWeek(id);
+    if ((id === 'community' || id === 'home') && sync.account) challengeUI.load();
     if (id === 'community' && Date.now() - feed.loadedAt > 20_000) loadFeed();
     $('#back-tools').hidden = mainTabs.includes(id);
     $<HTMLAnchorElement>('#back-course').hidden = id === 'home' || id === 'course' || !state.course?.at;
@@ -643,23 +649,28 @@ export function initProgramApp() {
   });
 
   // Builder (wellness tab)
+  const routineUI = initRoutine({
+    library: data.habitLibrary, get: routines, changed: () => routineChanged(), toast,
+    label: (s) => data.slots.find((x) => x.id === s)!.label,
+    water: () => state.checkin[today()]?.water || 0,
+    setWater: (n) => {
+      ci().water = n;
+      // Eight glasses is her two litres, so that habit is done too.
+      const s = SLOTS.find((x) => routines()[x].includes('Two litres of water'));
+      if (s && n === 8) (state.daily[today()] ||= {})[habitKey(s, 'Two litres of water')] = true;
+      save();
+      routineUI.renderWater();
+      renderWeek7();
+      if (s && n === 8) { renderDay(); renderStats(); }
+      if (n === 8) toast('Eight glasses. Glowing.');
+    },
+  });
   function renderBuilder() {
-    SLOTS.forEach((s) => {
-      $(`[data-slot-list="${s}"]`).innerHTML = routines()[s].length
-        ? routines()[s].map((t, i) => `<li><span>${esc(t)}</span><button type="button" class="gp-remove" data-slot-remove="${s}:${i}" aria-label="Remove ${esc(t)}">×</button></li>`).join('')
-        : `<li class="text-ink-mute"><span>Nothing yet</span></li>`;
-    });
+    routineUI.render();
     const all = new Set(SLOTS.flatMap((s) => routines()[s]));
     $$<HTMLElement>('[data-add-habit]').forEach((b) => b.classList.toggle('is-added', all.has(b.dataset.addHabit!)));
   }
   function routineChanged() { save(); renderBuilder(); renderDay(); renderStats(); renderWeek7(); }
-  $('#routine-builder').addEventListener('click', (e) => {
-    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-slot-remove]');
-    if (!b) return;
-    const [s, i] = b.dataset.slotRemove!.split(':');
-    routines()[s as Slot].splice(Number(i), 1);
-    routineChanged();
-  });
   $$<HTMLFormElement>('[data-slot-add]').forEach((f) =>
     f.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -696,13 +707,7 @@ export function initProgramApp() {
   const ci = (): CheckIn => (state.checkin[today()] ||= {});
   function renderCheckin() {
     const c = state.checkin[today()] || {};
-    const water = c.water || 0;
     const html = `
-      <div class="gp-ci-row">
-        <p class="gp-label">Water · ${water} of 8 glasses</p>
-        <div class="gp-drops">${Array.from({ length: 8 }, (_, i) =>
-          `<button type="button" class="${i < water ? 'is-on' : ''}" data-ci-water="${i + 1}" aria-label="${i + 1} ${i ? 'glasses' : 'glass'}" aria-pressed="${i < water}">${ICON.drop}</button>`).join('')}</div>
-      </div>
       <div class="gp-ci-row grid-cols-2 sm:grid-cols-2" style="grid-template-columns:1fr 1fr">
         <div><p class="gp-label">Sleep</p>
           <div class="gp-step mt-2"><button type="button" data-ci-sleep="-0.5" aria-label="Less sleep">−</button><output>${c.sleep != null ? c.sleep + ' h' : '—'}</output><button type="button" data-ci-sleep="0.5" aria-label="More sleep">+</button></div>
@@ -716,19 +721,18 @@ export function initProgramApp() {
         <div class="gp-filters">${data.moods.map((m) => `<button type="button" class="${c.mood === m ? 'is-on' : ''}" data-ci-mood="${m}" aria-pressed="${c.mood === m}">${m}</button>`).join('')}</div>
       </div>`;
     $$('[data-checkin]').forEach((el) => (el.innerHTML = html));
+    routineUI.renderWater();
   }
   document.addEventListener('click', (e) => {
-    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-ci-water],[data-ci-sleep],[data-ci-move],[data-ci-mood]');
+    const t = (e.target as HTMLElement).closest<HTMLElement>('[data-ci-sleep],[data-ci-move],[data-ci-mood]');
     if (!t) return;
     const c = ci();
-    if (t.dataset.ciWater) { const n = Number(t.dataset.ciWater); c.water = c.water === n ? n - 1 : n; }
     if (t.dataset.ciSleep) c.sleep = Math.max(0, Math.min(12, (c.sleep ?? 7) + (c.sleep == null ? 0 : Number(t.dataset.ciSleep))));
     if (t.dataset.ciMove) c.move = Math.max(0, Math.min(240, (c.move ?? 0) + Number(t.dataset.ciMove)));
     if (t.dataset.ciMood) c.mood = c.mood === t.dataset.ciMood ? undefined : t.dataset.ciMood;
     save();
     renderCheckin();
     renderWeek7();
-    if (t.dataset.ciWater && c.water === 8) toast('Eight glasses. Glowing.');
   });
 
   function renderWeek7() {
@@ -905,8 +909,8 @@ export function initProgramApp() {
   let composerCat = 'win';
   const openReplies = new Set<string>();
 
-  async function api(method: 'GET' | 'POST', body?: unknown) {
-    const r = await fetch('/api/community', {
+  async function api(method: 'GET' | 'POST', body?: unknown, query = '') {
+    const r = await fetch('/api/community' + query, {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : {},
       body: body ? JSON.stringify(body) : undefined,
@@ -1273,6 +1277,11 @@ export function initProgramApp() {
     const c = clock();
     focusComposer(c.before || c.week === 1 ? 'intro' : 'win', $('#share-prompt').textContent || undefined);
   });
+  const challengeUI = initChallenges({
+    ideas: data.challengeIdeas, api, toast, signedIn: () => !!sync.account, host: () => !!state.host,
+    share: (hint) => { location.hash = 'community'; setTimeout(() => focusComposer('win', hint), 60); },
+  });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !app.hidden) challengeUI.load(); });
   $$('[data-share-win]').forEach((a) => a.addEventListener('click', () => focusComposer('win')));
 
   // ------------------------------------------------------------------ home
