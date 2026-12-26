@@ -7,7 +7,8 @@ import { dreamLife } from '@data/identity-work';
 <section class="dl relative overflow-hidden" aria-labelledby="dl-title">
   <div class="dl-bg pointer-events-none absolute inset-0" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-6xl px-6 py-24 sm:py-32 grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20 items-center">
-    <figure class="reveal dl-photo">
+    <figure class="reveal dl-photo frame-gold">
+      <span class="dl-badge glass" aria-hidden="true"><i></i>Your goddess frequency</span>
       <img src="/img/portraits/DXv8snOlDS-.jpg" alt="Allaia in a white lace dress at sunset by the sea" loading="lazy" decoding="async" />
     </figure>
     <div>
@@ -15,7 +16,7 @@ import { dreamLife } from '@data/identity-work';
       <h2 id="dl-title" class="reveal dl-title">{dreamLife.title} <span class="goddess-grad">{dreamLife.italic}</span></h2>
       <p class="reveal lead-sans text-ink-soft mt-6 max-w-prose">{dreamLife.lead}</p>
       <ul class="dl-list mt-9">
-        {dreamLife.scenes.map((s, i) => <li class="reveal" style={`transition-delay:${i * 60}ms`}><span aria-hidden="true">✦</span>{s}</li>)}
+        {dreamLife.scenes.map((s, i) => <li class="reveal glass" data-spot style={`transition-delay:${i * 60}ms`}><span aria-hidden="true">✦</span>{s}</li>)}
       </ul>
       <p class="reveal dl-close">{dreamLife.close}</p>
     </div>
@@ -30,12 +31,15 @@ import { dreamLife } from '@data/identity-work';
       radial-gradient(ellipse 50% 50% at 90% 100%, rgba(241,222,180,0.85), transparent 65%),
       linear-gradient(170deg, #F6E6DA 0%, #FBEDEA 50%, #FBF1E2 100%);
   }
-  .dl-photo { border-radius: 2rem; overflow: hidden; aspect-ratio: 4 / 5; box-shadow: 0 40px 80px -40px rgba(75,42,78,0.7); }
+  .dl-photo { aspect-ratio: 4 / 5; }
   .dl-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .dl-badge { position: absolute; z-index: 2; left: -1.25rem; bottom: 2rem; display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.75rem 1.1rem; border-radius: 999px; font: 500 0.68rem/1 Inter, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: #3B1F34; }
+  .dl-badge i { width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #F1DEB4, #D9765F); box-shadow: 0 0 0 4px rgba(217,118,95,0.18), 0 0 14px rgba(217,118,95,0.9); animation: pb-pulse 2.4s ease-in-out infinite; }
+  @keyframes pb-pulse { 50% { box-shadow: 0 0 0 8px rgba(217,118,95,0.0), 0 0 22px rgba(217,118,95,1); } }
   .dl-title { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 5.6vw, 4.4rem); line-height: 1.02; letter-spacing: -0.022em; color: #1A1214; }
-  .dl-list { display: grid; gap: 0.7rem 1.5rem; }
+  .dl-list { display: grid; gap: 0.7rem; }
   @media (min-width: 640px) { .dl-list { grid-template-columns: 1fr 1fr; } }
-  .dl-list li { display: flex; gap: 0.75rem; align-items: baseline; padding: 0.9rem 0; border-top: 1px solid rgba(110,43,58,0.16); font-family: 'Instrument Serif', Georgia, serif; font-size: 1.4rem; line-height: 1.25; color: #1A1214; }
-  .dl-list span { color: #C9923F; font-size: 0.9rem; }
+  .dl-list li { display: flex; gap: 0.75rem; align-items: baseline; padding: 1rem 1.15rem; border-radius: 1.1rem; font-family: 'Instrument Serif', Georgia, serif; font-size: 1.4rem; line-height: 1.25; color: #1A1214; }
+  .dl-list span { background: linear-gradient(135deg, #D4AF6C, #D9765F); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 0.95rem; }
   .dl-close { margin-top: 2rem; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.3; color: #6E2B3A; }
 </style>

@@ -4,28 +4,28 @@
 
 export const hero = {
   eyebrow: 'Goddess Creator Club',
-  title: 'Live as who you are.',
-  italic: 'Manifest the life you love.',
+  title: 'Become the goddess you always knew you could be.',
+  italic: 'Then watch your dream life arrive.',
   lead:
-    'The dream life, a life you never need a vacation from, starts with knowing who you are. I help you find your inner voice, manifest the life that is truly yours, and build a personal brand from her.',
-  steps: ['Identity work', 'Manifestation', 'Life design', 'The goddess', 'Personal brand'],
+    'Your most beautiful, most fun, most daring, most confident self. When you live as her, you tap into your goddess frequency, and the universe starts giving to you constantly: the freedom, the money, the love, a life you never need a vacation from. Then you create from her, and get paid to be her.',
+  steps: ['Identity work', 'The goddess frequency', 'Life design', 'The goddess', 'Personal brand'],
 };
 
 export const dreamLife = {
-  eyebrow: 'Manifestation',
+  eyebrow: 'The goddess frequency',
   title: 'Your dream life is',
   italic: 'already yours.',
   lead:
-    'You can manifest anything you want, have the freedom you want and live your dream life. It starts with knowing what you really want, and believing in yourself so deeply that you live as her now.',
+    'Manifesting is not just wishing. When you tap into your goddess frequency, sovereign, magnetic and believing in yourself so deeply, you stop chasing and start receiving. That is when you can manifest anything you want: the freedom, the money, the love, your dream life.',
   scenes: [
-    'Mornings that belong to you',
-    'A life you never need a vacation from',
+    'Waking up in five-star hotels and villas',
+    'A body you love, and a face that glows',
     'The freedom to live anywhere in the world',
-    'Work that never feels like work',
-    'The right women around you',
-    'Random days the universe spoils you',
+    'Being paid to be yourself',
+    'Love that adores you and spoils you',
+    'Gifts from the universe on a random Tuesday',
   ],
-  close: 'We write it down. We say it out loud. Then we build your days around it.',
+  close: 'We tune into her every day. We write it down, we say it out loud, and we build your days around her frequency.',
 };
 
 export const programming = {
@@ -121,10 +121,10 @@ export const method = {
 
 export const goddesses = {
   eyebrow: 'The goddess',
-  title: 'There is no blueprint.',
-  italic: 'Except that you are sovereign.',
+  title: 'Every goddess is different.',
+  italic: 'Every one of them is sovereign.',
   lead:
-    'Goddesses are all different. You own yourself. Everything you are is based on you and you alone. You do not let anyone dictate who you are or what you do, and you believe in yourself so badly.',
+    'Goddesses are all different, but they share one frequency: sovereignty. You own yourself. Everything you are is based on you and you alone. You do not let anyone dictate who you are. You dare, you shine, you believe in yourself so deeply, and you never shrink for anyone.',
   archetypes: [
     { name: 'Athena', of: 'Goddess of wisdom', tone: 'athena' },
     { name: 'Aphrodite', of: 'Goddess of love and beauty', tone: 'aphrodite' },
@@ -161,17 +161,18 @@ export const lives = {
   title: 'I have quantum leaped',
   italic: 'more than once.',
   intro: [
-    'I went from a kid with no money to waking up in Bali villas, creating for Dior Beauty, and being paid to live the life I love. Not in one leap. In many. Every chapter, I became a new version of her.',
+    'I went from a kid with no money to the top seller in my real estate company, to travelling the world, to a life between Bali and Dubai. I wake up in the most beautiful five-star hotels and villas, I receive the most beautiful things, and I keep becoming more beautiful. Not in one leap. In many. Every chapter, I became a new version of her.',
     'Not every chapter was pretty. I have had my rock bottoms. But I rose out of every one of them stronger, and each time I called in the next life before I could see it.',
   ],
   phases: [
     'A kid with no money, and big dreams',
     'A small fashion business',
     'Fashion design, then business school',
-    'Real estate, at the same time',
+    'Top seller in my real estate company',
     'My own marketing agency',
     'Airbnbs, subleasing and rentals',
     'A free soul, travelling the world',
+    'A life between Bali and Dubai',
     'Content creator',
   ],
   loss:
